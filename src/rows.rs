@@ -261,7 +261,9 @@ fn marks(
                     && mid >= top - ABOVE * cap
                     && mid <= base + ABOVE * cap;
                 // Of the rows at which it can stand, the one with the smallest letters: the nearest in its own measure.
-                let far = (-along).max(0.0) / cap + cap / LARGEST;
+                // A row before a piece alone, which can be a mark itself that goes elsewhere.
+                let far =
+                    (-along).max(0.0) / cap + cap / LARGEST + f64::from(u8::from(lone)) * 10.0;
                 if fits && best.is_none_or(|(least, _)| far < least) {
                     best = Some((far, to));
                 }

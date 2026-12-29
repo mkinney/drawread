@@ -7,6 +7,9 @@ use crate::frame::{Frame, Lines, Span};
 
 /// A row lies aslant from this many degrees on.
 const ASLANT: f64 = 6.0;
+/// Pieces above each other are one sign when the slimmer one has this part of the width of the other: the dot of an i,
+/// and not a point that stands close below a sign.
+const ALIKE: f64 = 0.3;
 /// A ring or box around a sign is at most this many times as wide and as high as the sign.
 const AROUND: f64 = 3.0;
 
@@ -135,7 +138,12 @@ impl Draft {
         for (member, span) in self.members.iter().zip(&self.spans) {
             if let Some(last) = signs.last_mut() {
                 let [along, down] = last.span.shared(span);
-                let above = along > 0.5 * last.span.wide().min(span.wide())
+                let (slim, wide) = (
+                    last.span.wide().min(span.wide()),
+                    last.span.wide().max(span.wide()),
+                );
+                let above = along > 0.5 * slim
+                    && slim >= ALIKE * wide
                     && down < 0.2 * last.span.high().min(span.high());
                 if last.ring.is_empty() && above {
                     last.read.push(*member);

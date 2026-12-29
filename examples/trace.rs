@@ -41,11 +41,12 @@ fn main() -> Result<(), String> {
             rows(sheet.count(), &span, case.page.cap, &leads).map_err(|e| format!("{e:?}"))?;
         for row in &found {
             println!(
-                "  row turned {:.0} cap {:.1} placed {} led {}: {:?}",
+                "  row turned {:.0} cap {:.1} placed {} led {} guests {:?}: {:?}",
                 row.frame.turned(),
                 row.lines.cap(),
                 row.lines.placed,
                 row.led,
+                row.guests,
                 row.signs
             );
             for which in &row.signs {

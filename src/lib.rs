@@ -2,6 +2,7 @@
 //! One reader for the three forms in which a letter can come: strokes of a pen, filled shapes, and pixels of a picture.
 //! Provenance: original code. Decision: docs/decisions/309-letters-slice.md.
 
+pub mod alone;
 pub mod blobs;
 pub mod claim;
 pub mod doubt;
@@ -22,6 +23,7 @@ pub mod rows;
 pub mod settle;
 pub mod sheet;
 pub mod signs;
+pub mod turn;
 
 pub use doubt::Doubt;
 pub use ink::{Fill, Named, Page, Picture, Refusal, Stroke};
