@@ -115,8 +115,28 @@ fn large_or_small(sign: &mut Sign, seen: Seen, tall: Option<f64>, two_heights: b
     }
 }
 
+/// A bracket without its partner in the row can be a bar that a hand has bent: it is not sure, and an I is a candidate.
+fn brackets(signs: &mut [Sign]) {
+    let has = |signs: &[Sign], c: char| signs.iter().any(|s| s.letter == c);
+    for (open, close) in [('(', ')'), ('[', ']')] {
+        let (opens, closes) = (has(signs, open), has(signs, close));
+        for sign in signs
+            .iter_mut()
+            .filter(|s| s.letter == open || s.letter == close)
+        {
+            if opens != closes {
+                sign.sure = false;
+                if !sign.alts.contains(&'I') {
+                    sign.alts.push('I');
+                }
+            }
+        }
+    }
+}
+
 /// `tall`: how high each sign is, in heights of a capital of its row; nothing where the row does not show that height.
 pub fn settle(signs: &mut [Sign], breaks: &[bool], tall: &[f64]) {
+    brackets(signs);
     let row = Seen::of(signs);
     // A row with high and low signs shows how high a capital is, also without a capital that has no twin.
     let two_heights = tall.iter().any(|t| *t < SMALL) && tall.iter().any(|t| *t >= LARGE);
@@ -282,6 +302,12 @@ mod tests {
             "too low for a capital between capitals: open"
         );
         assert_eq!(read_at("Scale", "", &[1.0, 0.7, 0.7, 1.0, 0.7]), "Scale||");
+    }
+
+    #[test]
+    fn a_bracket_without_its_partner_is_not_sure() {
+        assert_eq!(read("T(TLE", ""), "T(TLE||(");
+        assert_eq!(read("(2X)", ""), "(2X)||");
     }
 
     #[test]
