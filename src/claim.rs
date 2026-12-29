@@ -1,0 +1,195 @@
+//! From the signs of a row as they were read to what the slice hands on: the letters, what else each sign can be, the other
+//! readings of the whole text, how clear the choice is, and each doubt. Nothing that was doubtful is left out here.
+//! Provenance: original code. The form of the claim is that of the crate `sheet` (docs/decisions/301-slices.md).
+
+use crate::doubt::Doubt;
+use crate::judge::Sign;
+use crate::line::letters;
+use crate::net::NONE;
+use crate::signs::small;
+use pdf2sc_sheet::{Alt, Area, Claim, Margin, Slice, Text};
+
+/// A gap before a digit that is wider than this part of a capital has room for a point.
+const ROOM: f64 = 0.3;
+
+/// A row as it was read, and what is known about how it was read.
+pub struct Said<'a> {
+    pub signs: &'a [Sign],
+    pub breaks: &'a [bool],
+    /// The gap before each sign, in heights of a capital.
+    pub gaps: &'a [f64],
+    pub area: Area,
+    /// What the row says when it is read from its other end, where that is a reading too.
+    pub other: Option<String>,
+    pub coarse: bool,
+    /// The picture is so coarse that a point can be lost in it.
+    pub faint: bool,
+    pub framed: bool,
+    pub crossed: bool,
+}
+
+/// The text with a point in each gap before a digit where one can have been lost; none when there is no such gap.
+fn with_points(said: &Said, text: &str, places: &[usize]) -> Option<String> {
+    let mut out: Vec<char> = text.chars().collect();
+    let mut found = false;
+    for i in (1..said.signs.len()).rev() {
+        let (before, here) = (said.signs[i - 1].letter, said.signs[i].letter);
+        let room = said.gaps.get(i).is_some_and(|g| *g > ROOM);
+        if !(room && here.is_ascii_digit() && !".,".contains(before)) {
+            continue;
+        }
+        found = true;
+        match (said.breaks[i], places[i].checked_sub(1)) {
+            (true, Some(blank)) => out[blank] = '.',
+            _ => out.insert(places[i], '.'),
+        }
+    }
+    found.then(|| out.into_iter().collect())
+}
+
+pub fn claim(said: &Said) -> Claim<Text, Doubt> {
+    let (text, places) = letters(said.signs, said.breaks);
+    let narrow = said.signs.iter().any(|s| !s.sure || s.open);
+    let mut alts = Vec::new();
+    let mut second: Vec<char> = text.chars().collect();
+    for (sign, at) in said.signs.iter().zip(&places) {
+        alts.extend(sign.alts.iter().map(|letter| Alt {
+            at: *at,
+            letter: *letter,
+        }));
+        let counts = !narrow || !sign.sure || sign.open;
+        let next = sign.alts.first().filter(|_| counts);
+        if let (Some(next), Some(place)) = (next, second.get_mut(*at)) {
+            *place = *next;
+        }
+    }
+    let second: String = second.into_iter().collect();
+    let pointed = with_points(said, &text, &places).filter(|_| said.faint);
+    let area = said.area;
+    let as_text = |letters: String| Text {
+        letters,
+        area,
+        alts: Vec::new(),
+    };
+    let mut others: Vec<Text> = Vec::new();
+    others.extend(said.other.clone().map(as_text));
+    others.extend(pointed.clone().map(as_text));
+    others.extend(Some(second).filter(|s| *s != text).map(as_text));
+    let lost = said
+        .signs
+        .iter()
+        .any(|s| s.letter == NONE || (!s.sure && s.alts.is_empty()));
+    let bare = said.signs.iter().all(|s| s.bare || small(s.letter));
+    let margin = match narrow || pointed.is_some() {
+        true => Margin::Narrow,
+        false => Margin::Clear,
+    };
+    let value = Text {
+        letters: text,
+        area,
+        alts,
+    };
+    let mut claim = Claim::among(value, others, margin);
+    let doubts = [
+        (lost, Doubt::Unknown),
+        (bare, Doubt::Bare),
+        (said.other.is_some(), Doubt::Turned),
+        (said.coarse, Doubt::Coarse),
+        (pointed.is_some(), Doubt::Point),
+        (said.framed, Doubt::Framed),
+        (said.crossed, Doubt::Crossed),
+    ];
+    for (_, doubt) in doubts.into_iter().filter(|(is, _)| *is) {
+        claim.doubt(Slice::Letters, doubt);
+    }
+    claim
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sign(letter: char, sure: bool, alts: &[char]) -> Sign {
+        Sign {
+            letter,
+            alts: alts.to_vec(),
+            sure,
+            open: false,
+            bare: false,
+            nothing: false,
+        }
+    }
+
+    fn said<'a>(signs: &'a [Sign], breaks: &'a [bool], gaps: &'a [f64]) -> Said<'a> {
+        Said {
+            signs,
+            breaks,
+            gaps,
+            area: Area::of([0.0, 0.0, 1.0, 1.0]),
+            other: None,
+            coarse: false,
+            faint: false,
+            framed: false,
+            crossed: false,
+        }
+    }
+
+    #[test]
+    fn a_sure_row_is_clear_and_an_unsure_sign_makes_it_narrow_with_its_candidates() {
+        let signs = [sign('1', true, &[]), sign('7', true, &[])];
+        let sure = claim(&said(&signs, &[false, false], &[0.0, 0.1]));
+        assert_eq!(
+            (sure.value().letters.as_str(), sure.margin()),
+            ("17", Margin::Only)
+        );
+        assert!(sure.doubts().is_empty() && sure.others().is_empty());
+        let signs = [sign('1', false, &['7']), sign('7', true, &['1'])];
+        let open = claim(&said(&signs, &[false, false], &[0.0, 0.1]));
+        assert_eq!(open.margin(), Margin::Narrow);
+        assert_eq!(
+            open.others()[0].letters,
+            "77",
+            "only the unsure sign changes in the second reading"
+        );
+        assert_eq!(open.value().alts.len(), 2);
+    }
+
+    #[test]
+    fn a_sign_that_is_not_known_is_a_doubt() {
+        let signs = [sign('2', true, &[]), sign(NONE, false, &[])];
+        let lost = claim(&said(&signs, &[false, false], &[0.0, 0.1]));
+        assert_eq!(lost.value().letters, "2\u{fffd}");
+        assert!(lost.doubts().iter().any(|d| d.what == Doubt::Unknown));
+    }
+
+    #[test]
+    fn a_gap_before_a_digit_in_a_coarse_picture_can_hide_a_point() {
+        let signs: Vec<Sign> = "R25".chars().map(|c| sign(c, true, &[])).collect();
+        let mut row = said(&signs, &[false, true, false], &[0.0, 0.6, 0.4]);
+        assert!(
+            claim(&row).doubts().is_empty(),
+            "a fine picture shows its points"
+        );
+        row.faint = true;
+        let faint = claim(&row);
+        assert_eq!(faint.value().letters, "R 25");
+        assert_eq!(faint.others()[0].letters, "R.2.5");
+        assert_eq!(faint.margin(), Margin::Narrow);
+        assert!(faint.doubts().iter().any(|d| d.what == Doubt::Point));
+        let signs: Vec<Sign> = "2.5".chars().map(|c| sign(c, true, &[])).collect();
+        let mut row = said(&signs, &[false; 3], &[0.0, 0.1, 0.4]);
+        row.faint = true;
+        assert!(claim(&row).doubts().is_empty(), "the point is there");
+    }
+
+    #[test]
+    fn a_ring_a_line_and_the_other_end_are_doubts() {
+        let signs = [sign('M', true, &[])];
+        let mut row = said(&signs, &[false], &[0.0]);
+        (row.framed, row.crossed, row.other) = (true, true, Some("W".to_string()));
+        let all = claim(&row);
+        let has = |d: Doubt| all.doubts().iter().any(|x| x.what == d);
+        assert!(has(Doubt::Framed) && has(Doubt::Crossed) && has(Doubt::Turned));
+        assert_eq!(all.others()[0].letters, "W");
+    }
+}

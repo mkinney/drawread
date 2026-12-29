@@ -1,0 +1,21 @@
+[package]
+name = "pdf2sc-letters"
+description = "Slice 2: which letter or sign is it, where the PDF does not name it: one reader for strokes, filled shapes and pixels"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+repository = "https://github.com/mkinney/pdf2sc"
+publish = false
+
+# The seam types and the claim (#301). No other dependency, and none is wanted: the crate runs inside SolidCraft as WebAssembly.
+[dependencies]
+pdf2sc-sheet = { path = "../../sheet" }
+
+# Nobody uses the crate yet (#309), so it is a workspace of its own, as `sheet` is, and the Cargo.toml above stays as it is. The
+# pull request that gives it its first user makes it a member there and takes this table and its Cargo.lock away.
+[workspace]
+
+# The tests paint and read some thousand letters: without this they take ten times as long.
+[profile.dev]
+opt-level = 2

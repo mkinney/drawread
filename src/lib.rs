@@ -1,0 +1,27 @@
+//! Slice 2 of the way from a drawing to a part (#301, #309): which letter or sign is it, where the PDF does not name it?
+//! One reader for the three forms in which a letter can come: strokes of a pen, filled shapes, and pixels of a picture.
+//! Provenance: original code. Decision: docs/decisions/309-letters-slice.md.
+
+pub mod blobs;
+pub mod claim;
+pub mod doubt;
+pub mod draft;
+pub mod frame;
+pub mod heads;
+pub mod ink;
+pub mod judge;
+pub mod kept;
+pub mod line;
+pub mod look;
+pub mod net;
+pub mod pack;
+pub mod paint;
+pub mod pieces;
+pub mod read;
+pub mod rows;
+pub mod sheet;
+pub mod signs;
+
+pub use doubt::Doubt;
+pub use ink::{Fill, Named, Page, Picture, Refusal, Stroke};
+pub use read::{Found, Read, Reader};
