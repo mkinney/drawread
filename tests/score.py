@@ -1,0 +1,261 @@
+"""The judge of slice 2 on the made-up sheets (#309): the texts that a reader hands on, held against the labels of the sheets.
+
+    python3 -I slices/02-letters/tests/score.py <truth.json> <answers.jsonl> [more.jsonl ...] [--damaged] [--worst 20] [--json out.json]
+
+`truth.json` is written by sheets.py (or damage.py), the answers by the example `ask` of the slice, one line of JSON for each
+sheet, or by `sheets.py before`. It shares no code with a reader. How signs that programs write in two ways are made one
+follows tests/signs/answers.py of this repository. Original code, no packages.
+
+For each text of the labels (a cell of a region: sheets.py says what that is) the answer texts in its region are put in the order
+in which they are read and cut at their blanks. Then:
+
+- RIGHT: the same letters, and each text that they come from is sure: its margin is not narrow, it has no doubt, and no sign
+  in it stands for one that could not be read (U+FFFD).
+- RIGHT AND MARKED: the same letters, something is not sure.
+- NAMED: the same letters, and the PDF named them: they went through, the slice did not read them. Counted apart.
+- ASKED: not the same letters, not sure, and either a sign that could not be read (U+FFFD) stands in them, or the right letters
+  can be reached: each letter that differs is among the `alts` of its place, or one of the `others` of the text is right. Also
+  each text of a sheet that was refused.
+- WRONG AND MARKED: not the same, not sure, and the right letters are not among the candidates. Also a text for which nothing
+  came out while something in its region is marked that belongs to no text.
+- WRONG WITHOUT A MARK: not the same and sure; or nothing came out for it and nothing in its region says so (`lost`).
+- INVENTED: a sure text that the PDF did not name, that holds a digit or one of Ø R ± °, and that stands in no region or is no
+  text of its region. It is WRONG WITHOUT A MARK too, and counted in a line of its own.
+
+`--damaged`: only the regions that damage.py damaged are counted.
+"""
+
+import argparse
+import collections
+import json
+import math
+import pathlib
+import sys
+
+sys.dont_write_bytecode = True
+GRADES = ("right", "right, marked", "asked", "wrong, marked", "WRONG", "named")
+UNKNOWN = "\ufffd"
+OF_A_SIZE = set("0123456789\u00d8R\u00b1\u00b0")
+
+
+def normal(text):
+    """One letter for each sign that programs write in different ways; no blanks. Capitals stay capitals."""
+    for olds, new in (("\u00d7", "X"), ("\u2212\u2013\u2014", "-"), ("\u2019\u2018\u2032", "'"), ("\u201d\u201c\u2033", '"'), ("\u2300\u2205", "\u00d8")):
+        for old in olds:
+            text = text.replace(old, new)
+    return "".join(text.split())
+
+
+def is_sure(text):
+    return text["margin"] != "narrow" and not text["doubts"] and UNKNOWN not in text["letters"]
+
+
+def words_of(texts):
+    """The words of these texts in their order: [{word, text (its number), at (the place of its first letter in `letters`)}]."""
+    out = []
+    for n, t in enumerate(texts):
+        at = None
+        for i, c in enumerate(t["letters"] + " "):
+            if c.isspace():
+                if at is not None:
+                    out.append({"word": normal(t["letters"][at:i]), "text": n, "at": at})
+                at = None
+            elif at is None:
+                at = i
+    return [w for w in out if w["word"]]
+
+
+def in_order(texts, turn):
+    """As a person reads them: row after row, each along the way of the letters. Places are y down."""
+    a = math.radians(turn)
+    along, down = (math.cos(a), -math.sin(a)), (math.sin(a), math.cos(a))
+    spot = lambda t, way: ((t["area"][0] + t["area"][2]) / 2 * way[0] + (t["area"][1] + t["area"][3]) / 2 * way[1])
+    high = lambda t: abs((t["area"][2] - t["area"][0]) * down[0]) + abs((t["area"][3] - t["area"][1]) * down[1])
+    rows = []
+    for t in sorted(texts, key=lambda t: spot(t, down)):
+        if rows and spot(t, down) - spot(rows[-1][-1], down) < 0.6 * max(high(t), 1.0):
+            rows[-1].append(t)
+        else:
+            rows.append([t])
+    return [t for row in rows for t in sorted(row, key=lambda t: spot(t, along))]
+
+
+def distance(wanted, got):
+    """How many letters have to change; a sign that could not be read stands for any letter at a quarter of the cost."""
+    last = list(range(len(got) + 1))
+    for i, a in enumerate(wanted, 1):
+        now = [i]
+        for j, b in enumerate(got, 1):
+            now.append(min(last[j] + 1, now[-1] + 1, last[j - 1] + (0 if a == b else 0.25 if b == UNKNOWN else 1)))
+        last = now
+    return last[-1]
+
+
+def reachable(wanted, run, texts):
+    """Can the right letters be reached from what was handed on?"""
+    if any(UNKNOWN in w["word"] for w in run):
+        return True
+    one = texts[run[0]["text"]]
+    if all(w["text"] == run[0]["text"] for w in run) and any(normal(o) == wanted for o in one.get("others", ())):
+        return True
+    places = []
+    for w in run:
+        text, at = texts[w["text"]], w["at"]
+        shown = [(i, c) for i, c in enumerate(text["letters"][at:].split()[0], at)]
+        alts = collections.defaultdict(set)
+        for i, c in text.get("alts", ()):
+            alts[i].add(normal(c))
+        places += [{normal(c)} | alts[i] for i, c in shown if normal(c)]
+    return len(places) == len(wanted) and all(c in some for c, some in zip(wanted, places))
+
+
+def judge_region(region, texts):
+    """[(cell, grade, what was read)] for the cells of a region, and the words of the answer that are no text of it."""
+    texts = in_order(texts, region["turn"])
+    words = words_of(texts)
+    cells = [normal(c) for c in region["cells"]]
+    used, found, shared = [False] * len(words), [None] * len(cells), set()
+
+    def runs(most):
+        for i in range(len(words)):
+            for j in range(i + 1, min(len(words), i + most) + 1):
+                if not any(used[i:j]):
+                    yield i, j, "".join(w["word"] for w in words[i:j])
+
+    def take(n, i, j):
+        used[i:j] = [True] * (j - i)
+        found[n] = words[i:j]
+
+    for n, cell in enumerate(cells):  # the same letters, in one word or in some
+        hit = next(((i, j) for i, j, joined in runs(8) if joined == cell), None)
+        if hit:
+            take(n, *hit)
+    for i, w in enumerate(words):  # one word that holds some cells, where a reader left the blank out
+        for n in range(len(cells)):
+            for m in range(n + 2, min(len(cells), n + 6) + 1):
+                if not used[i] and all(f is None for f in found[n:m]) and "".join(cells[n:m]) == w["word"]:
+                    used[i] = True
+                    for k in range(n, m):
+                        found[k] = [w]
+                        shared.add(k)
+    for n, cell in enumerate(cells):  # the nearest other reading
+        if found[n] is None:
+            near = min(((distance(cell, joined) / max(len(cell), len(joined)), i, j) for i, j, joined in runs(4)), default=None)
+            if near and near[0] <= 0.6:
+                take(n, near[1], near[2])
+    rest = [w for w, u in zip(words, used) if not u]
+    out = []
+    for n, cell in enumerate(cells):
+        run = found[n]
+        if run is None:
+            marked = [w for w in rest if not is_sure(texts[w["text"]])]
+            grade = "WRONG" if not marked else "asked" if any(UNKNOWN in w["word"] for w in marked) else "wrong, marked"
+            out.append((region["cells"][n], grade, "nothing" + (", and beside it: " + " ".join(w["word"] for w in marked) if marked else "")))
+            continue
+        got, own = "".join(w["word"] for w in run), [texts[w["text"]] for w in run]
+        sure = all(map(is_sure, own))
+        if got == cell or n in shared:
+            grade = "named" if all(t.get("named") for t in own) else "right" if sure else "right, marked"
+        else:
+            grade = "WRONG" if sure else "asked" if reachable(cell, run, texts) else "wrong, marked"
+        out.append((region["cells"][n], grade, cell if n in shared else got))
+    extra = [w["word"] for w in rest if is_sure(texts[w["text"]]) and not texts[w["text"]].get("named") and OF_A_SIZE & set(w["word"])]
+    return out, extra
+
+
+def region_of(text, regions, pad=2.0):
+    """The region in which a text of the answer lies: the smallest one that holds its middle, else the one that holds most of it."""
+    left, top, right, bottom = text["area"]
+    middle = (left + right) / 2, (top + bottom) / 2
+    holds = [i for i, r in enumerate(regions) if r["box"][0] - pad <= middle[0] <= r["box"][2] + pad and r["box"][1] - pad <= middle[1] <= r["box"][3] + pad]
+    if holds:
+        return min(holds, key=lambda i: (regions[i]["box"][2] - regions[i]["box"][0]) * (regions[i]["box"][3] - regions[i]["box"][1]))
+    own = max((right - left) * (bottom - top), 1e-9)
+    best = None
+    for i, r in enumerate(regions):
+        share = max(0, min(right, r["box"][2] + pad) - max(left, r["box"][0] - pad)) * max(0, min(bottom, r["box"][3] + pad) - max(top, r["box"][1] - pad)) / own
+        if share > 0.5 and (best is None or share > best[0]):
+            best = share, i
+    return best and best[1]
+
+
+def judge_sheet(truth, answer, only_damaged=False):
+    """([(cell, grade, got)], [invented texts]) of one sheet."""
+    regions = truth["regions"]
+    if answer.get("refused"):
+        some = [r for r in regions if r.get("damaged") or not only_damaged]
+        return [(cell, "asked", f"refused: {answer['refused']}") for r in some for cell in r["cells"]], []
+    inside, invented = collections.defaultdict(list), []
+    for t in answer["texts"]:
+        i = region_of(t, regions)
+        if i is not None:
+            inside[i].append(t)
+        elif is_sure(t) and not t.get("named") and OF_A_SIZE & set(normal(t["letters"])):
+            invented.append(t["letters"])
+    rows = []
+    for i, region in enumerate(regions):
+        got, extra = judge_region(region, inside[i])
+        if region.get("damaged") or not only_damaged:
+            rows += got
+            invented += extra
+    return rows, invented
+
+
+def main():
+    ask = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ask.add_argument("truth")
+    ask.add_argument("answers", nargs="+")
+    ask.add_argument("--damaged", action="store_true")
+    ask.add_argument("--before", action="store_true", help="the answers are those of main: only the title of the table changes")
+    ask.add_argument("--worst", type=int, default=20)
+    ask.add_argument("--json")
+    given = ask.parse_args()
+    truth = json.loads(pathlib.Path(given.truth).read_text(encoding="utf-8"))
+    answers = {}
+    for file in given.answers:
+        for line in pathlib.Path(file).read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                answers[json.loads(line)["name"]] = json.loads(line)
+    counts, invented, shown, missing = collections.defaultdict(collections.Counter), collections.Counter(), [], collections.Counter()
+    for name, t in truth.items():
+        key = t["style"], "by hand" if t["hand"] else "plain"
+        if name not in answers:
+            missing[key] += 1
+            continue
+        rows, made_up = judge_sheet(t, answers[name], given.damaged)
+        invented[key] += len(made_up)
+        shown += [(-1, name, "INVENTED", "", word) for word in made_up]
+        for cell, grade, got in rows:
+            counts[key][grade] += 1
+            if grade not in ("right", "named"):
+                shown.append((GRADES.index(grade) if grade != "WRONG" else -1, name, grade, cell, got))
+    print(("What main hands on today" if given.before else "What the slice hands on") + (", damaged texts only" if given.damaged else ""))
+    head = ("style", "letters", *GRADES, "INVENTED", "texts")
+    table = [head]
+    total = collections.Counter()
+    for key in sorted(set(counts) | set(missing)):
+        if key not in counts:
+            table.append((*key, *["not measured"] + [""] * 6, f"{missing[key]} sheets"))
+            continue
+        c = counts[key]
+        table.append((*key, *(c[g] for g in GRADES), invented[key], sum(c.values())))
+        total.update(c)
+        total["INVENTED"] += invented[key]
+    table.append(("all", "", *(total[g] for g in GRADES), total["INVENTED"], sum(total[g] for g in GRADES)))
+    wide = [max(len(str(row[i])) for row in table) for i in range(len(head))]
+    for row in table:
+        print("  ".join(str(cell).ljust(w) for cell, w in zip(row, wide)).rstrip())
+    silent = total["WRONG"] + total["INVENTED"]
+    print(f"WRONG WITHOUT A MARK: {silent} ({total['WRONG']} texts and {total['INVENTED']} invented)")
+    for _, name, grade, cell, got in sorted(shown, key=lambda s: s[:2])[:given.worst]:
+        print(f"  {grade}: {name}: wanted {cell!r}, got {got!r}")
+    if given.json:
+        said = {"by_style": {" ".join(k): {**{g: c[g] for g in GRADES}, "INVENTED": invented[k]} for k, c in counts.items()},
+                "all": {**{g: total[g] for g in GRADES}, "INVENTED": total["INVENTED"]}, "silent_wrong": silent,
+                "not_measured": {" ".join(k): n for k, n in missing.items()}}
+        pathlib.Path(given.json).write_text(json.dumps(said, indent=1) + "\n", encoding="utf-8")
+    sys.exit(1 if silent else 0)
+
+
+if __name__ == "__main__":
+    main()
