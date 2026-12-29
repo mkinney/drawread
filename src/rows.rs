@@ -20,6 +20,11 @@ const ABOVE: f64 = 0.4;
 /// No sign is wider or higher than this many heights of a capital of its row.
 const WIDEST: f64 = 1.7;
 const HIGHEST: f64 = 2.2;
+/// A piece lies flat when it is lower than this part of its width.
+const FLAT: f64 = 0.35;
+/// A sign alone that is smaller than this part of the capitals of a row near it is not led by that row: were it a mark of
+/// the row, it would stand in it.
+const LEAST: f64 = 0.45;
 /// So many pairs are looked at, then the page is too much.
 const MOST_PAIRS: usize = 50_000_000;
 
@@ -39,9 +44,36 @@ pub struct Row {
     pub beside: bool,
     /// A piece that stood in the row was too large for a sign and was left out: a line that runs through the row.
     pub crossed: bool,
+    /// The small marks that were put to this row from elsewhere: when the row says nothing, they are read by themselves.
+    pub guests: Vec<usize>,
 }
 
 impl Row {
+    /// The row without the small marks that were put to it.
+    pub fn without_guests(&self) -> Row {
+        let keep: Vec<bool> = self
+            .signs
+            .iter()
+            .map(|s| !s.iter().any(|p| self.guests.contains(p)))
+            .collect();
+        let kept = |i: &usize| keep.get(*i).copied().unwrap_or(true);
+        let of = |all: &Vec<Vec<usize>>| -> Vec<Vec<usize>> {
+            let all = all.iter().enumerate().filter(|(i, _)| kept(i));
+            all.map(|(_, s)| s.clone()).collect()
+        };
+        let spans = self.spans.iter().enumerate().filter(|(i, _)| kept(i));
+        let mut lines = self.lines;
+        lines.placed = keep.iter().filter(|k| **k).count() > 1;
+        Row {
+            lines,
+            signs: of(&self.signs),
+            rings: of(&self.rings),
+            spans: spans.map(|(_, s)| *s).collect(),
+            guests: Vec::new(),
+            ..self.clone()
+        }
+    }
+
     /// All its pieces, those of rings too.
     pub fn pieces(&self) -> Vec<usize> {
         let all = self.signs.iter().chain(&self.rings);
@@ -165,14 +197,16 @@ fn drafts(
     let mut drafts: Vec<Draft> = members
         .map(|g| Draft::new(g.clone(), frames[way[g[0]]], span))
         .collect();
-    // Two pieces that are a row one way and one sign the other way (±, =, :) are read as the text near them is read, and
-    // level where nothing is near.
+    // Two pieces that are a row one way and one sign the other way (±, =) are read as the text near them is read. Where
+    // nothing is near, they are level when one of them lies flat: a bar below a plus, and not two digits on their side.
     for d in drafts.iter_mut().filter(|d| d.members.len() == 2) {
         let here = span(&d.members, &LEVEL);
-        let wanted = near(&here, named).map_or(LEVEL, |l| l.frame);
+        let lead = near(&here, named);
+        let wanted = lead.map_or(LEVEL, |l| l.frame);
         if wanted != d.frame {
             let other = Draft::new(d.members.clone(), wanted, span);
-            if other.signs().len() == 1 {
+            let flat = other.spans.iter().any(|s| s.high() < FLAT * s.wide());
+            if other.signs().len() == 1 && (lead.is_some() || flat) {
                 *d = other;
             }
         }
@@ -226,8 +260,10 @@ fn marks(
                     && -along <= BESIDE * cap
                     && mid >= top - ABOVE * cap
                     && mid <= base + ABOVE * cap;
-                if fits && best.is_none_or(|(least, _)| -along < least) {
-                    best = Some((-along, to));
+                // Of the rows at which it can stand, the one with the smallest letters: the nearest in its own measure.
+                let far = (-along).max(0.0) / cap + cap / LARGEST;
+                if fits && best.is_none_or(|(least, _)| far < least) {
+                    best = Some((far, to));
                 }
             }
             moves.extend(best.map(|(_, to)| (*piece, to)));
@@ -298,7 +334,8 @@ pub fn rows(
             // A sign is not much higher than the capitals of its lead; two letters that touch are wider.
             let fits = |l: &&Lead| {
                 let s = span(&first.read, &l.frame);
-                s.high() <= 1.6 * l.cap && s.wide() <= 2.0 * WIDEST * l.cap
+                let small = s.high().max(s.wide()) < LEAST * l.cap && !named.contains(l);
+                s.high() <= 1.6 * l.cap && s.wide() <= 2.0 * WIDEST * l.cap && !small
             };
             let fit: Vec<Lead> = leads.iter().filter(fits).copied().collect();
             let near = near(&here, &fit);
@@ -328,6 +365,7 @@ pub fn rows(
             signs: signs.into_iter().map(|s| s.read).collect(),
             led,
             beside,
+            guests: d.guests.clone(),
         });
     }
     Ok(out)

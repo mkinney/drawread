@@ -19,6 +19,7 @@ pub mod paint;
 pub mod pieces;
 pub mod read;
 pub mod rows;
+pub mod settle;
 pub mod sheet;
 pub mod signs;
 

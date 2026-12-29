@@ -15,6 +15,8 @@ pub struct Draft {
     pub lines: Lines,
     pub members: Vec<usize>,
     pub spans: Vec<Span>,
+    /// The small marks that were put to this row from elsewhere.
+    pub guests: Vec<usize>,
 }
 
 /// One sign of a row: the pieces that are read, the pieces of a ring or box around them, and the box of all of them.
@@ -95,6 +97,7 @@ impl Draft {
             lines,
             members: order.iter().map(|i| members[*i]).collect(),
             spans: order.iter().map(|i| spans[*i]).collect(),
+            guests: Vec::new(),
         }
     }
 
@@ -120,6 +123,7 @@ impl Draft {
     pub fn put_in(&mut self, piece: usize, own: Span) {
         let at = self.spans.iter().position(|s| s.u0 > own.u0);
         let at = at.unwrap_or(self.spans.len());
+        self.guests.push(piece);
         self.members.insert(at, piece);
         self.spans.insert(at, own);
     }

@@ -9,9 +9,10 @@ use crate::frame::{LEVEL, Lines, Span, UPRIGHT};
 use crate::ink::{Named, Page, Refusal};
 use crate::judge::{Judge, Sign, Way};
 use crate::kept::Kept;
-use crate::line::{breaks, letters, says_nothing, settle};
+use crate::line::{breaks, letters, says_nothing};
 use crate::net::{NONE, Net};
 use crate::rows::{Lead, Row, rows};
+use crate::settle::settle;
 use crate::sheet::Sheet;
 use crate::signs::{plain, small};
 use pdf2sc_sheet::{Area, Claim, Slice, Text};
@@ -32,6 +33,8 @@ const HIGH: f64 = 2.2;
 /// Why a row is not handed on: a bare line of the drawing, or a shape that says nothing, with where it is.
 enum Left {
     Line,
+    /// The row and the small marks that were put to it are to be read apart.
+    Apart,
     Shape(Area),
 }
 
@@ -93,7 +96,7 @@ fn on_its_head(row: &Row) -> Row {
         signs: row.signs.iter().rev().cloned().collect(),
         rings: row.rings.iter().rev().cloned().collect(),
         spans: row.spans.iter().rev().map(turn).collect(),
-        ..*row
+        ..row.clone()
     }
 }
 
@@ -115,7 +118,7 @@ fn on_its_side(sheet: &Sheet, row: &Row, degrees: f64) -> Row {
         signs: row.signs.clone(),
         rings: row.rings.clone(),
         spans: vec![whole],
-        ..*row
+        ..row.clone()
     }
 }
 
@@ -190,7 +193,12 @@ impl Reader {
             sign.bare = false;
         }
         let breaks = breaks(&row.spans, &row.lines);
-        settle(&mut signs, &breaks);
+        let cap = row.lines.cap().max(f64::MIN_POSITIVE);
+        let tall: Vec<f64> = match row.lines.placed {
+            true => row.spans.iter().map(|s| s.high() / cap).collect(),
+            false => Vec::new(),
+        };
+        settle(&mut signs, &breaks, &tall);
         Line {
             signs,
             breaks,
@@ -221,6 +229,17 @@ impl Reader {
                     (line, frame) = (turned, way);
                 }
             }
+        }
+        // Small marks were put to this row, and without them fewer than half of its signs are sure: it can be lines of
+        // the drawing. The row and its marks are read apart.
+        let guest = |pieces: &Vec<usize>| pieces.iter().any(|p| row.guests.contains(p));
+        let hosts = line.signs.iter().zip(&row.signs).filter(|(_, p)| !guest(p));
+        let (all, sure) = hosts.fold((0, 0), |(all, sure), (s, _)| {
+            (all + 1, sure + usize::from(s.sure && !s.bare))
+        });
+        let framed = row.rings.iter().any(|r| !r.is_empty());
+        if !row.guests.is_empty() && !framed && 2 * sure < all.max(1) {
+            return Err(Left::Apart);
         }
         if alone && let [one] = line.signs.as_mut_slice() {
             // A stroke or a ring alone is a letter only where letters of its height are near; else it is a line.
@@ -264,7 +283,7 @@ impl Reader {
             other,
             coarse: line.pixels.is_some_and(|p| p < COARSE),
             faint: same_end && line.pixels.is_some_and(|p| p < FAINT),
-            framed: row.rings.iter().any(|r| !r.is_empty()),
+            framed,
             crossed: row.crossed,
         });
         Ok(Found {
@@ -299,17 +318,47 @@ impl Reader {
         }
         let mut shapes: Vec<Area> = Vec::new();
         let mut caps: Vec<f64> = vec![0.0; texts.len()];
-        for row in &found {
-            match self.text(&sheet, row, page.cap.is_some()) {
-                Ok(text) => {
-                    texts.push(text);
-                    caps.push(row.lines.cap());
+        let asked = page.cap.is_some();
+        let mut rows_read = 0;
+        let mut waiting = found;
+        // Small marks that were put to a row which says nothing (lines of the drawing) are read by themselves: at most
+        // three times, as each time fewer are left.
+        for _ in 0..3 {
+            let mut again: Vec<usize> = Vec::new();
+            while let Some(row) = waiting.pop() {
+                rows_read += 1;
+                match self.text(&sheet, &row, asked) {
+                    Ok(text) => {
+                        texts.push(text);
+                        caps.push(row.lines.cap());
+                    }
+                    Err(Left::Shape(area)) => shapes.push(area),
+                    Err(Left::Line) => {}
+                    Err(Left::Apart) => {
+                        rows_read -= 1;
+                        again.extend(&row.guests);
+                        waiting.push(row.without_guests());
+                    }
                 }
-                Err(Left::Shape(area)) => shapes.push(area),
-                Err(Left::Line) => {}
+            }
+            if again.is_empty() {
+                break;
+            }
+            let own = |which: &[usize]| -> Vec<usize> {
+                which
+                    .iter()
+                    .filter_map(|i| again.get(*i).copied())
+                    .collect()
+            };
+            let span = |which: &[usize], frame: &_| sheet.span(&own(which), frame);
+            waiting = rows(again.len(), &span, page.cap, &leads)?;
+            for row in waiting.iter_mut() {
+                let all = row.signs.iter_mut().chain(row.rings.iter_mut());
+                all.chain(std::iter::once(&mut row.guests))
+                    .for_each(|sign| *sign = own(sign));
             }
         }
-        left += found.len() + page.named.len() - texts.len();
+        left += rows_read + page.named.len() - texts.len();
         // Ink of the size of a sign that was not read and stands at a text that was: the text may go on in it.
         for (text, cap) in texts.iter_mut().zip(&caps).filter(|(t, _)| !t.named) {
             let own = text.claim.value().area;
