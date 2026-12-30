@@ -74,6 +74,18 @@ In a picture, ink that is much longer than a letter is high goes through three s
 
 **The 9 that are left, and are not solved:** 5 digits that stand alone and were erased by half: what is left is smaller than a sign and is dropped with the specks of the page. 3 where a stroke is missing and what is left is another text that is whole (`14` without its 1, `1.250` without its 1, a `44` whose first 4 is a clean 1): nothing on the page says that ink is gone. 1 `2X` with a letter of another size that is read as `2x`.
 
+## From a real file
+
+`examples/read_file.rs FILE [PAGE]` opens one PDF, PNG or JPEG and prints one line of JSON: for each text its letters, its `place` on the page of the file (points from the top left corner, `[left, top, right, bottom]`), its `height`, its `angle` (degrees against the clock), whether it is `sure`, its `doubts`, and what else it can be (`signs`: another sign at one place; `texts`: another whole text). The page comes with its size in points, how many pixels go on an inch and whether the file says so (a picture that does not say it is taken as 200), and how the picture was turned before it was read.
+
+- A page of a PDF is painted at 300 pixels to the inch (fewer when the page is very large) and read as a picture. The letters that the PDF names are not used here: that is what slice 1 hands on, and the adapter from `reader::Page` is still to be written.
+- A picture that lies askew by up to 8 degrees is set level first (`file/upright.rs`: the slope at which the ink, summed along rows and columns, has the sharpest peaks). A sheet on its side or on its head is found from what was read: when most letters of the rows that read stand another way, the picture is turned by quarters and read again. The places and angles in the answer are those of the file as it came.
+- Limits: a file of at most 64 MB, a picture with sides of at most 20,000 pixels, at most 40 million pixels kept (a larger picture is made smaller), and 120 seconds (`--seconds`), after which the answer is a refusal with its reason.
+- An A3 page at 300 pixels to the inch (17 million pixels) takes 0.9 to 1.5 seconds on one core of a desktop processor with the painting of the PDF, and 115 MB at its peak; 2 to 3 seconds when it has to be turned and read again.
+- The three crates that open the files (hayro, png, zune-jpeg) are dependencies of this example only (`[dev-dependencies]`): the library keeps `sheet` as its one dependency.
+
+Tried with made-up sheets turned by one, two and three quarters and askew by 1.3, 2.5 and 4 degrees (`--try QUARTERS DEGREES` turns the picture first): each was set upright, and the places agree with those of the sheet that stands upright.
+
 ## What it cannot do
 
 - A text whose ink hangs together with a line is marked, and often not read: of the 47 damaged texts that were wrong in silence, 8 are now right with a mark, 16 are asked and 15 are wrong with a mark.
@@ -94,7 +106,7 @@ In a picture, ink that is much longer than a letter is high goes through three s
     python3 -I slices/02-letters/tests/run.py sheets [--damaged 1]
     python3 -I slices/02-letters/tests/test_score.py                                    the judge judges itself
 
-`examples/ask` reads a pack and prints one line of JSON for each page; `examples/trace` shows the pieces and rows of a page. The judges are Python and share no code with the reader. `tests/pairs.rs` holds the pairs that are easily taken for each other (the point and the comma, 1 and 7, 6 and 8, 0 and O and Ø, ± and +) on `tests/pairs.pack`.
+`examples/read_file` reads a real file (above). `examples/ask` reads a pack and prints one line of JSON for each page; `examples/trace` shows the pieces and rows of a page. The judges are Python and share no code with the reader. `tests/pairs.rs` holds the pairs that are easily taken for each other (the point and the comma, 1 and 7, 6 and 8, 0 and O and Ø, ± and +) on `tests/pairs.pack`.
 
 The form of a pack: `case <name> [words]`, `size <w> <h>`, `cap <points>`, `s <pen> x,y ...` a stroke, `f x,y ... ; x,y ...` a filled shape with its outlines, `p <w> <h> <offset> a b c d e f` a picture whose pixels are in `<pack>.bin`, `n <left> <top> <right> <bottom> <text>` a named text, `end`.
 
