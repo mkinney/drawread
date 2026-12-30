@@ -2,7 +2,6 @@
 //!
 //!     python3 -I slices/02-letters/tests/shapes.py --out target/letters/shapes.pack     the shapes: fonts, strokes, hands
 //!     cargo run --release --example teach -- target/letters/shapes.pack src [--seed 1] [--steps 30000] [--without-way 1]
-//!     cargo run --release --example teach -- - - --show target/letters/pen.pgm       our lettering by hand, to look at
 //!
 //! It writes `letters.bin` and `examples.bin` into the folder that is named. The same shapes, seed and steps give the same
 //! bytes on the same computer and compiler: the work is cut into four parts whatever the number of processors is, and their
@@ -12,8 +11,6 @@
 
 mod learn;
 mod make;
-mod pen;
-mod wear;
 
 use learn::{Adam, Blame, add, blame, nothing};
 use make::{Dice, Shapes, plain, sample};
@@ -122,33 +119,6 @@ fn main() -> Result<(), String> {
         option("--steps").unwrap_or(30_000),
         option("--without-way"),
     );
-    // `--show <file.pgm>`: 400 made-up signs of our own lettering by hand as one picture, to look at; nothing is taught.
-    if let Some(file) = args
-        .iter()
-        .position(|a| a == "--show")
-        .and_then(|i| args.get(i + 1))
-    {
-        let signs: Vec<char> = SIGNS.chars().chain([NONE]).collect();
-        let shapes = Shapes::new(Vec::new(), &signs, |_| true);
-        let (mut dice, side) = (made_up(seed, 0, 7), pdf2sc_letters::net::SIDE);
-        let mut grey = vec![255u8; 400 * side * side];
-        let mut done = 0;
-        while done < 400 {
-            let Some((input, sign)) = sample(&shapes, &mut dice) else {
-                continue;
-            };
-            if sign == signs.len() - 1 && done % 8 != 0 {
-                continue;
-            }
-            for (i, ink) in input[..side * side].iter().enumerate() {
-                let (x, y) = (done % 20 * side + i % side, done / 20 * side + i / side);
-                grey[y * 20 * side + x] = (255.0 * (1.0 - ink)) as u8;
-            }
-            done += 1;
-        }
-        let head = format!("P5\n{} {}\n255\n", 20 * side, 20 * side);
-        return std::fs::write(file, [head.into_bytes(), grey].concat()).map_err(|e| e.to_string());
-    }
     let text = std::fs::read_to_string(pack).map_err(|e| format!("{pack}: {e}"))?;
     let cases = pdf2sc_letters::pack::read(&text, &[])
         .map_err(|e| format!("{pack}: line {} is broken", e.0))?;

@@ -1,5 +1,5 @@
 //! Made-up letters for the teaching: a shape of the pack, written anew each time: leaning, wider or narrower, with another pen,
-//! a little off its line, often by a hand that wobbles (`pen`), and often as a scanner would give it (`wear`).
+//! a little off its line, and often as a scanner would give it: soft, grey, with grain and specks.
 //! Provenance: original code. The troubles are those that `tests/signs/hand.py` names, done here to the picture of one sign.
 
 use pdf2sc_letters::frame::{LEVEL, Lines};
@@ -7,9 +7,6 @@ use pdf2sc_letters::ink::{Fill, Stroke};
 use pdf2sc_letters::look::Ink;
 use pdf2sc_letters::net::{INPUT, SIDE};
 use pdf2sc_letters::pack::Case;
-
-use crate::pen;
-use crate::wear::scanned;
 
 /// Numbers that look random and are the same in each run: SplitMix64, a public domain generator.
 pub struct Dice(pub u64);
@@ -57,7 +54,6 @@ pub struct Shape {
 /// The shapes of each sign, in groups by where they are from, so that ten fonts do not count more than one hand.
 pub struct Shapes {
     pub of: Vec<Vec<Vec<Shape>>>,
-    pub signs: Vec<char>,
 }
 
 const GROUPS: [&str; 5] = ["font:", "signs:plain", "signs:", "sheets:", "charts:"];
@@ -87,18 +83,9 @@ impl Shapes {
                 });
             }
         }
-        // Our own lettering by hand, as a group of its own.
-        for (sign, ways) in pen::ways() {
-            if let Some(at) = signs.iter().position(|s| *s == sign) {
-                of[at].push(ways.iter().map(|way| pen::shape(way)).collect());
-            }
-        }
         of.iter_mut()
             .for_each(|groups| groups.retain(|g| !g.is_empty()));
-        Self {
-            of,
-            signs: signs.to_vec(),
-        }
+        Self { of }
     }
 
     fn any(&self, sign: usize, dice: &mut Dice) -> Option<&Shape> {
@@ -173,18 +160,9 @@ fn written(shape: &Shape, dice: &mut Dice) -> Shape {
 /// Two signs so close that they are one piece of ink: no sign.
 fn pair(shapes: &Shapes, dice: &mut Dice) -> Option<Shape> {
     let signs = shapes.of.len() - 1;
-    // In one of four the second one is a point or a comma: a point that hangs on its digit is no digit.
-    let small = shapes
-        .signs
-        .iter()
-        .position(|s| *s == if dice.chance(0.7) { '.' } else { ',' });
-    let second = match (dice.chance(0.25), small) {
-        (true, Some(point)) => point,
-        _ => dice.below(signs),
-    };
     let (a, b) = (
         written(shapes.any(dice.below(signs), dice)?, dice),
-        written(shapes.any(second, dice)?, dice),
+        written(shapes.any(dice.below(signs), dice)?, dice),
     );
     let (left, right) = (ink(&a).span(&LEVEL), ink(&b).span(&LEVEL));
     if left.wide() < 2.5 && right.wide() < 2.5 {
@@ -241,6 +219,50 @@ fn no_sign(dice: &mut Dice) -> Shape {
     }
 }
 
+/// What a scanner or a copy does to the picture of one sign.
+fn scanned(v: &mut [f32], dice: &mut Dice) {
+    let soft = |v: &mut [f32]| {
+        let old = v.to_vec();
+        let at = |x: isize, y: isize| {
+            let inside = x >= 0 && y >= 0 && x < SIDE as isize && y < SIDE as isize;
+            if inside {
+                old[y as usize * SIDE + x as usize]
+            } else {
+                0.0
+            }
+        };
+        for (i, place) in v.iter_mut().enumerate() {
+            let (x, y) = ((i % SIDE) as isize, (i / SIDE) as isize);
+            let around = at(x - 1, y) + at(x + 1, y) + at(x, y - 1) + at(x, y + 1);
+            *place = (2.0 * at(x, y) + around) / 6.0;
+        }
+    };
+    // how many pixels high the letter was: few pixels are a soft picture
+    let high = dice.range(6.0, 40.0);
+    for _ in 0..(18.0 / high).round() as usize {
+        soft(v);
+    }
+    let (low, top) = (dice.range(0.0, 0.2) as f32, dice.range(0.55, 1.0) as f32);
+    let (grain, bow) = (dice.range(0.0, 0.1), dice.range(0.6, 1.7) as f32);
+    for place in v.iter_mut() {
+        let grey = ((*place - low) / (top - low)).clamp(0.0, 1.0).powf(bow);
+        *place = (grey + (dice.bell() * grain) as f32).clamp(0.0, 1.0);
+    }
+    if dice.chance(0.3) {
+        let edge = dice.range(0.3, 0.6) as f32;
+        v.iter_mut()
+            .for_each(|place| *place = if *place > edge { 1.0 } else { 0.0 });
+        if dice.chance(0.6) {
+            soft(v);
+        }
+    }
+    if dice.chance(0.15) {
+        for _ in 0..1 + dice.below(3) {
+            v[dice.below(SIDE * SIDE)] = 1.0;
+        }
+    }
+}
+
 /// A shape as a program draws it, without any trouble: the kept examples of the second witness are made so.
 pub fn plain(shape: &Shape) -> Option<[f32; INPUT]> {
     ink(shape).seen(
@@ -256,62 +278,24 @@ pub fn plain(shape: &Shape) -> Option<[f32; INPUT]> {
 /// One made-up sign as the readers get it, and which one it is.
 pub fn sample(shapes: &Shapes, dice: &mut Dice) -> Option<([f32; INPUT], usize)> {
     let none = shapes.of.len() - 1;
-    let sign = if dice.chance(0.14) {
+    let sign = if dice.chance(0.12) {
         none
     } else {
         dice.below(none)
     };
     let made;
     let shape = match dice.below(10) {
-        0..=3 if sign == none => {
+        0..=2 if sign == none => {
             made = pair(shapes, dice).unwrap_or_else(|| no_sign(dice));
             &made
         }
-        4 if sign == none => {
+        3 if sign == none => {
             made = no_sign(dice);
             &made
         }
         _ => shapes.any(sign, dice)?,
     };
-    // Strokes of a pen are written by a hand in half of the cases.
-    let by_pen;
-    let shape = match shape.fills.is_empty() && !shape.by_hand && dice.chance(0.5) {
-        true => {
-            by_pen = pen::by_hand(shape, dice);
-            &by_pen
-        }
-        false => shape,
-    };
-    let mut shape = written(shape, dice);
-    // A line of the drawing beside a digit leaves it what it is; a line through it makes it no sign that is sure.
-    let mut sign = sign;
-    let digit = shapes.signs.get(sign).is_some_and(char::is_ascii_digit);
-    if digit && dice.chance(0.08) {
-        let through = dice.chance(0.35);
-        let span = ink(&shape).span(&LEVEL);
-        let level = dice.chance(0.6);
-        let (low, high) = if level {
-            (span.v0, span.v1)
-        } else {
-            (span.u0, span.u1)
-        };
-        let at = match (through, dice.chance(0.5)) {
-            (true, _) => dice.range(low + 0.25 * (high - low), high - 0.25 * (high - low)),
-            (false, true) => low - dice.range(0.8, 2.5),
-            (false, false) => high + dice.range(0.8, 2.5),
-        };
-        let points = match level {
-            true => vec![[span.u0 - 30.0, at], [span.u1 + 30.0, at]],
-            false => vec![[at, span.v0 - 30.0], [at, span.v1 + 30.0]],
-        };
-        shape.strokes.push(Stroke {
-            points,
-            pen: dice.range(0.3, 1.0),
-        });
-        if through {
-            sign = none;
-        }
-    }
+    let shape = written(shape, dice);
     let (cap, base) = (
         10.0 * (dice.bell() * 0.035).exp(),
         10.0 + dice.bell() * 0.35,
@@ -326,7 +310,7 @@ pub fn sample(shapes: &Shapes, dice: &mut Dice) -> Option<([f32; INPUT], usize)>
         },
     )?;
     if dice.chance(0.5) {
-        scanned(&mut seen[..SIDE * SIDE], SIDE, dice);
+        scanned(&mut seen[..SIDE * SIDE], dice);
     }
     Some((seen, sign))
 }

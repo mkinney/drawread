@@ -26,9 +26,33 @@ Only made-up letters: the ten open fonts of `tests/charts`, the strokes of `test
     python3 -I slices/02-letters/tests/shapes.py              the shapes, into target/letters/shapes.pack (SHA-256 begins 88723f49)
     cd slices/02-letters && cargo run --release --example teach -- ../../target/letters/shapes.pack <folder> --seed 1 --steps 40000
 
-It runs on the processor and writes `letters.bin` (165,664 bytes: the network, about 41,000 numbers of four bytes) and `examples.bin` (326,681 bytes: the kept examples), which are copied into `src/`. The same shapes, seed and steps give the same bytes; two runs of 400 steps were compared byte by byte in the second round. On 20,000 made-up letters that the teaching did not see, the network alone is wrong for 200; of the 18,646 that it calls sure from 0.98 on, 26 are wrong. That is why it is never the only witness.
+It runs on the processor, about four minutes for 40,000 steps on a laptop, and writes `letters.bin` (165,664 bytes: the network, about 41,000 numbers of four bytes) and `examples.bin` (323,522 bytes: the 3,994 kept examples), which are copied into `src/`. The same shapes, seed and steps give the same bytes on the same computer and compiler: twice on one computer they did, compared byte by byte at 400 steps. On 20,000 made-up letters that the teaching did not see, the network of `src/` alone is wrong for 200; of the 18,646 that it calls sure from 0.98 on, 26 are wrong. That is why it is never the only witness.
 
-**The numbers in `src/` are those of the first round** (the teaching program as it was in commit 3f25a160, seed 1, 40,000 steps). The second round added to the teaching our own lettering by hand (`examples/teach/pen.rs`: skeletons of upright and slanted lettering, an open 4, a 1 of one stroke, a 7 with a bar, written by a pen that wobbles and changes its size, lean and width), a point or comma that hangs on a digit, a line beside or through a digit, and wear (`examples/teach/wear.rs`: uneven light, faint and broken strokes, thick strokes, fax dots, blocks). Taught so with seed 1, twice (30,000 steps, then with milder wear 60,000 steps), the numbers were **worse on what we can measure and were not taken**. With 60,000 steps: on the made-up sheets 3,384 texts right after 3,502, 7 wrong without a mark after 2; by hand 1,420 right after 1,506; on worn sheets fewer right for each kind that was run (grain 925 after 985, uneven light 996 after 1,046); only the doors gained (581 right after 569). The teaching code is kept as it was run, so the program of this branch does not give the bytes in `src/` again: that needs the program of the first round. Not solved: why more kinds of hand make the hands of `tests/sheets` worse; our guess is that the network is too small for both, and that is not tried.
+`examples/teach` is the program of the first round, as it was in commit 3f25a160, file for file: the one that the numbers in `src/` are said to come from.
+
+**Not solved: the network in `src/` could not be made again.** Checked on 2026-12-29 on one Mac with Rust 1.99.1, with the shapes above (their SHA-256 came out the same, from `tests/charts`, `tests/signs` and `tests/sheets` as they are in `main`), seed 1 and 40,000 steps:
+
+| file | made again | in `src/` | |
+|---|---|---|---|
+| `examples.bin` | 323,522 bytes, SHA-256 begins 13c77796 | 323,522 bytes, begins 13c77796 | **the same bytes** |
+| `letters.bin` | 165,664 bytes, begins 3cef9a08 | 165,664 bytes, begins 0db8bdf2 | **not the same**: 133,120 bytes differ |
+
+What was tried to find the cause: the whole tree of commit 3f25a160, built and run for itself, gives the same network as the program here (begins 3cef9a08), so no change since then is the cause. With 30,000 steps, which the program takes when none are named, the network is yet another one (begins b4e4b256). The network that was made again is near the one in `src/` and not the same: wrong for 232 of 20,000 made-up letters, and 28 wrong of the 18,539 that it calls sure from 0.98 on. The file in `src/` came with the first commit of the crate and was never changed. So it was made with other settings, by a state of the program that was never committed, or on another computer or compiler; which of these is not known. Two ways out, and neither is taken here: find what made it, or put the network that the program makes in its place and measure every table of this page again with it. Until then a reader of this page cannot check that the published numbers come from made-up letters alone.
+
+### The teaching that was tried and not taken
+
+`examples/teach_tried` is the teaching of the second round, kept as it was run; it shares the steps of the learning (`teach/learn.rs`) with `examples/teach`. It added our own lettering by hand (`teach_tried/pen.rs`: skeletons of upright and slanted lettering, an open 4, a 1 of one stroke, a 7 with a bar, written by a pen that wobbles and changes its size, lean and width), a point or comma that hangs on a digit, a line beside or through a digit (`teach_tried/make.rs`), and wear (`teach_tried/wear.rs`: uneven light, faint and broken strokes, thick strokes, fax dots, blocks). It was run with seed 1, twice: 30,000 steps, then with milder wear 60,000 steps. Its numbers were **worse on what we can measure and were not taken**:
+
+| with 60,000 steps | the numbers of `src/` | the teaching that was tried |
+|---|---|---|
+| made-up sheets: texts right | 3,502 | 3,384 |
+| made-up sheets: WRONG without a mark | 2 | 7 |
+| texts by hand: right | 1,506 | 1,420 |
+| worn sheets, paper grain: right | 985 | 925 |
+| worn sheets, uneven light: right | 1,046 | 996 |
+| the doors: right | 569 | 581 |
+
+On worn sheets fewer were right for each kind that was run; only the doors gained. Not solved: why more kinds of hand make the hands of `tests/sheets` worse; our guess is that the network is too small for both, and that is not tried. Its `examples.bin` has 326,681 bytes. Never name `src` as its folder.
 
 The fonts of hand lettering in the shapes are Architects Daughter and Reenie Beanie, both under the SIL Open Font License 1.1 (`tests/charts/FONTS.md` names each of the ten fonts with its source and licence); they were in the first round already.
 
