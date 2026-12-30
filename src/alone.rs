@@ -5,7 +5,7 @@
 
 use crate::doubt::Doubt;
 use crate::read::Found;
-use pdf2sc_sheet::{Area, Slice};
+use pdf2sc_sheet::{Area, Slice, What};
 
 /// A sign alone is as high as the capitals of the page when it has between these parts of their usual height.
 const LIKE: [f64; 2] = [0.8, 1.25];
@@ -98,7 +98,8 @@ pub fn unlike(texts: &mut [Found], caps: &[f64], usual: Option<f64>) {
         let signs = text.claim.value().letters.chars();
         let few = signs.filter(|c| !c.is_whitespace()).count() <= 2;
         let fits = (UNLIKE[0] * usual..=UNLIKE[1] * usual).contains(cap);
-        let marked = text.claim.doubts().iter().any(|d| d.what == Doubt::Bare);
+        let bare = What::Doubt(Doubt::Bare);
+        let marked = text.claim.doubts().iter().any(|d| d.what == bare);
         if few && !fits && *cap > 0.0 && !marked {
             text.claim.doubt(Slice::Letters, Doubt::Bare);
         }
@@ -129,7 +130,7 @@ pub fn beside(texts: &mut [Found], caps: &[f64], shapes: &[Area]) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use pdf2sc_sheet::{Claim, Margin, Text};
+    use pdf2sc_sheet::{Claim, Text};
 
     fn found(letters: &str, sides: [f64; 4]) -> Found {
         let text = Text {
@@ -138,7 +139,7 @@ mod tests {
             alts: Vec::new(),
         };
         Found {
-            claim: Claim::among(text, Vec::new(), Margin::Clear),
+            claim: Claim::only(text),
             turned: 0.0,
             named: false,
             unread: Vec::new(),

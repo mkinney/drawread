@@ -1,6 +1,6 @@
 """The judge of slice 2 on the made-up sheets (#309): the texts that a reader hands on, held against the labels of the sheets.
 
-    python3 -I slices/02-letters/tests/score.py <truth.json> <answers.jsonl> [more.jsonl ...] [--damaged] [--worst 20] [--json out.json]
+    python3 -I slices/02-letters/tests/score.py <truth.json> <answers.jsonl> [more.jsonl ...] [--damaged] [--known known.txt] [--worst 20] [--json out.json]
 
 `truth.json` is written by sheets.py (or damage.py), the answers by the example `ask` of the slice, one line of JSON for each
 sheet, or by `sheets.py before`. It shares no code with a reader. How signs that programs write in two ways are made one
@@ -24,6 +24,9 @@ in which they are read and cut at their blanks. Then:
 
 `--damaged`: only the regions that damage.py damaged are counted. Below the table of the texts stands a table of the signs of
 a size (digits, points, fraction bars, Ø, ±, °), one by one: bysign.py.
+
+`--known`: the list of what is wrong without a mark today. Then the judge ends with 1 when one is wrong that the list does not have,
+and when one of the list is not wrong any more. Without it, it ends with 1 when one is wrong.
 """
 
 import argparse
@@ -221,6 +224,15 @@ def judge_sheet(truth, answer, only_damaged=False):
     return rows, invented
 
 
+def against(file, damaged, silent):
+    """What the list of known faults and the answers do not agree on. A line of it: `whole` or `damaged`, the sheet, a colon, the text."""
+    kind = "damaged " if damaged else "whole "
+    lines = [line.strip() for line in pathlib.Path(file).read_text(encoding="utf-8").splitlines()]
+    known = collections.Counter(line.removeprefix(kind) for line in lines if line.startswith(kind))
+    now = collections.Counter(silent)
+    return [f"new: {one}" for one in (now - known).elements()] + [f"not wrong any more, take it out of the list: {one}" for one in (known - now).elements()]
+
+
 def main():
     ask = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ask.add_argument("truth")
@@ -229,6 +241,7 @@ def main():
     ask.add_argument("--before", action="store_true", help="the answers are those of main: only the title of the table changes")
     ask.add_argument("--worst", type=int, default=20)
     ask.add_argument("--json")
+    ask.add_argument("--known")
     given = ask.parse_args()
     truth = json.loads(pathlib.Path(given.truth).read_text(encoding="utf-8"))
     answers = {}
@@ -279,6 +292,10 @@ def main():
                 "all": {**{g: total[g] for g in GRADES}, "INVENTED": total["INVENTED"]}, "silent_wrong": silent,
                 "not_measured": {" ".join(k): n for k, n in missing.items()}}
         pathlib.Path(given.json).write_text(json.dumps(said, indent=1) + "\n", encoding="utf-8")
+    if given.known:
+        off = against(given.known, given.damaged, [f"{name}: {cell or got}" for rank, name, _, cell, got in shown if rank == -1])
+        print("As the list of known faults says" if not off else "Not as the list of known faults says:\n  " + "\n  ".join(off))
+        sys.exit(1 if off else 0)
     sys.exit(1 if silent else 0)
 
 

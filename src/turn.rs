@@ -1,7 +1,7 @@
 //! A row seen another way, to try whether it reads better so: from its other end, a sign alone on each of its sides, and two
 //! pieces above each other as two signs of a row on its side.
-//! Provenance: original code. That a row is tried from its other end follows rule 10 of `docs/standards/RULES.md` (branch
-//! `issue-301-rules`): level first, then from the right, and a mark where both read.
+//! Provenance: original code. That a row is tried from its other end follows rule 10 of `docs/standards/RULES.md`:
+//! level first, then from the right, and a mark where both read.
 
 use crate::frame::{Lines, Span};
 use crate::rows::Row;

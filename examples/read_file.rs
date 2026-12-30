@@ -17,7 +17,7 @@ mod out;
 mod upright;
 
 use load::Grey;
-use pdf2sc_letters::doubt::Doubt;
+use pdf2sc_letters::doubt::{Doubt, named};
 use pdf2sc_letters::ink::{Page, Picture};
 use pdf2sc_letters::read::{Read, Reader};
 use std::sync::mpsc;
@@ -77,8 +77,7 @@ fn work(file: &str, number: usize, tried: Option<(i32, f64)>) -> Result<Done, St
     for _ in 0..2 {
         // A row that reads only from its other end has the mark `Turned` and no other: it counts too.
         let turned_only = |t: &&pdf2sc_letters::read::Found| {
-            let doubts = t.claim.doubts().iter();
-            doubts.clone().all(|d| d.what == Doubt::Turned) && !t.named
+            named(&t.claim).all(|d| d == Doubt::Turned) && !t.named
         };
         let rows = read.texts.iter().filter(turned_only);
         let count = |t: &pdf2sc_letters::read::Found| t.claim.value().letters.chars().count();

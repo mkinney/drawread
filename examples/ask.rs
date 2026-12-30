@@ -6,6 +6,7 @@
 //! The pictures of the pack are in `<file.pack>.bin`. `--numbers`: `letters.bin` and `examples.bin` of another teaching.
 //! Provenance: original code.
 
+use pdf2sc_letters::doubt::named;
 use pdf2sc_letters::judge::Way;
 use pdf2sc_letters::kept::Kept;
 use pdf2sc_letters::net::Net;
@@ -46,11 +47,8 @@ fn text(found: &Found) -> String {
         .iter()
         .map(|o| quoted(&o.letters))
         .collect();
-    let doubts: Vec<String> = found
-        .claim
-        .doubts()
-        .iter()
-        .map(|d| quoted(&format!("{:?}", d.what)))
+    let doubts: Vec<String> = named(&found.claim)
+        .map(|d| quoted(&format!("{d:?}")))
         .collect();
     format!(
         "{{\"letters\": {}, \"area\": [{:.2}, {:.2}, {:.2}, {:.2}], \"turn\": {:.0}, \"named\": {}, \"margin\": \"{}\", \"alts\": [{}], \"others\": [{}], \"doubts\": [{}]}}",

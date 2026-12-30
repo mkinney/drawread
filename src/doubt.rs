@@ -2,6 +2,16 @@
 //! crate `sheet` (docs/decisions/301-slices.md, "the doubt is a parameter").
 //! Provenance: original code.
 
+use pdf2sc_sheet::{Claim, What};
+
+/// The doubts of this list that a claim has. Its narrow choices stand among `Claim::doubts` too, and `Claim::margin` tells them.
+pub fn named<T>(claim: &Claim<T, Doubt>) -> impl Iterator<Item = Doubt> + '_ {
+    claim.doubts().iter().filter_map(|d| match d.what {
+        What::Doubt(doubt) => Some(doubt),
+        What::Narrow => None,
+    })
+}
+
 /// A doubt about one text. That a sign has a second candidate which is nearly as good is no doubt of this list: it is the
 /// narrow margin of the claim, and the candidates are its `alts`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

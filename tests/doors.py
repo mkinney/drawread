@@ -41,7 +41,7 @@ class Signs:
     def __init__(self, folder):
         folder = pathlib.Path(folder).resolve()
         if not (folder / "cases.py").exists():
-            sys.exit(f"{folder}: tests/signs is not there (branch issue-301-signs); name it with --signs")
+            sys.exit(f"{folder}: tests/signs is not there; name it with --signs")
         sys.path.insert(0, str(folder))
         import answers, cases, faces, fonts, hand, signs  # noqa: E401
         fonts.fetched.__defaults__ = (ROOT / "target/sign-fonts",)  # never into the folder of the tests

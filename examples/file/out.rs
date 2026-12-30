@@ -3,6 +3,7 @@
 
 use crate::Done;
 use crate::upright::at;
+use pdf2sc_letters::doubt::named;
 use pdf2sc_letters::read::Found;
 
 pub fn quoted(text: &str) -> String {
@@ -47,8 +48,8 @@ fn text(found: &Found, done: &Done) -> String {
         false => area.bottom - area.top,
     };
     let turned = angle(found.turned + 90.0 * f64::from(done.quarters) - done.askew);
-    let doubts = found.claim.doubts().iter();
-    let doubts: Vec<String> = doubts.map(|d| quoted(&format!("{:?}", d.what))).collect();
+    let doubts = named(&found.claim);
+    let doubts: Vec<String> = doubts.map(|d| quoted(&format!("{d:?}"))).collect();
     let alts = value.alts.iter();
     let alts: Vec<String> = alts
         .map(|a| format!("[{}, {}]", a.at, quoted(&a.letter.to_string())))

@@ -1,7 +1,7 @@
 //! From the ink of a page to its texts: pieces, rows, each sign by two witnesses, the rules of the row, and one claim for
 //! each row with what else it can say and what is doubtful about it. Texts that the PDF names go through as they are.
 //! Provenance: original code. That a row is tried from its other end when it cannot be read follows rule 10 of
-//! `docs/standards/RULES.md` (branch `issue-301-rules`): level first, then from the right, and a mark where both read.
+//! `docs/standards/RULES.md`: level first, then from the right, and a mark where both read.
 
 use crate::alone::{Alone, beside, kept, unlike, usual};
 use crate::claim::{Said, claim};

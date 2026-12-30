@@ -89,7 +89,7 @@ pub fn claim(said: &Said) -> Claim<Text, Doubt> {
         area,
         alts,
     };
-    let mut claim = Claim::among(value, others, margin);
+    let mut claim = Claim::among(Slice::Letters, value, others, margin);
     let doubts = [
         (lost, Doubt::Unknown),
         (bare, Doubt::Bare),
@@ -108,6 +108,7 @@ pub fn claim(said: &Said) -> Claim<Text, Doubt> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use pdf2sc_sheet::What;
 
     fn sign(letter: char, sure: bool, alts: &[char]) -> Sign {
         Sign {
@@ -159,7 +160,11 @@ mod tests {
         let signs = [sign('2', true, &[]), sign(NONE, false, &[])];
         let lost = claim(&said(&signs, &[false, false], &[0.0, 0.1]));
         assert_eq!(lost.value().letters, "2\u{fffd}");
-        assert!(lost.doubts().iter().any(|d| d.what == Doubt::Unknown));
+        assert!(
+            lost.doubts()
+                .iter()
+                .any(|d| d.what == What::Doubt(Doubt::Unknown))
+        );
     }
 
     #[test]
@@ -175,7 +180,12 @@ mod tests {
         assert_eq!(faint.value().letters, "R 25");
         assert_eq!(faint.others()[0].letters, "R.2.5");
         assert_eq!(faint.margin(), Margin::Narrow);
-        assert!(faint.doubts().iter().any(|d| d.what == Doubt::Point));
+        assert!(
+            faint
+                .doubts()
+                .iter()
+                .any(|d| d.what == What::Doubt(Doubt::Point))
+        );
         let signs: Vec<Sign> = "2.5".chars().map(|c| sign(c, true, &[])).collect();
         let mut row = said(&signs, &[false; 3], &[0.0, 0.1, 0.4]);
         row.faint = true;
@@ -188,7 +198,7 @@ mod tests {
         let mut row = said(&signs, &[false], &[0.0]);
         (row.framed, row.crossed, row.other) = (true, true, Some("W".to_string()));
         let all = claim(&row);
-        let has = |d: Doubt| all.doubts().iter().any(|x| x.what == d);
+        let has = |d: Doubt| all.doubts().iter().any(|x| x.what == What::Doubt(d));
         assert!(has(Doubt::Framed) && has(Doubt::Crossed) && has(Doubt::Turned));
         assert_eq!(all.others()[0].letters, "W");
     }

@@ -7,7 +7,7 @@ become the texts that have to come out.
 
 `pack` writes for each style `<out>/<style>.pack` with `<style>.pack.bin`, the sheets themselves into `<out>/made`, and one
 `<out>/truth.json`. `before` writes `<out>/before.jsonl` in the form that the example `ask` of the slice prints, so that score.py
-judges both alike. `--sheets DIR` is the folder of tests/sheets (branch issue-266-steps until it is in). The same call gives the
+judges both alike. `--sheets DIR` is the folder of tests/sheets. The same call gives the
 same bytes. Original code, no packages.
 """
 

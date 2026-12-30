@@ -79,7 +79,15 @@ def main():
     got = {kind: dict(c) for kind, c in some.items()}
     wanted = {"digits": {"right": 4, "right, marked": 2}, "points": {"WRONG": 1}, "diameter signs": {"marked": 1}}
     faults += [] if got == wanted else [f"signs: {got}"]
-    print("\n".join(faults) or f"{len(same) + 3} checks of the judge are right")
+    # The list of known faults: a new one and one that went are both told, and one that stands twice counts twice.
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        known = pathlib.Path(folder) / "known.txt"
+        known.write_text("# a list\nwhole a-1: 14\nwhole a-1: 14\ndamaged b-2: 8\n", encoding="utf-8")
+        got = [score.against(known, False, ["a-1: 14", "a-1: 14"]), score.against(known, False, ["a-1: 14", "c-3: 9"]), score.against(known, True, [])]
+    wanted = [[], ["new: c-3: 9", "not wrong any more, take it out of the list: a-1: 14"], ["not wrong any more, take it out of the list: b-2: 8"]]
+    faults += [] if got == wanted else [f"known: {got}"]
+    print("\n".join(faults) or f"{len(same) + 4} checks of the judge are right")
     sys.exit(1 if faults else 0)
 
 

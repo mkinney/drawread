@@ -1,5 +1,5 @@
 //! The signs that this slice can name, and which of them are the same ink in many hands.
-//! Provenance: original code. The list of signs follows `tests/signs/SIGNS.tsv` (branch `issue-301-signs`): digits, letters,
+//! Provenance: original code. The list of signs follows `tests/signs/SIGNS.tsv`: digits, letters,
 //! and the signs that stand beside a number as text. The twins are those of `tests/signs/answers.py` and of the list `TWINS`
 //! in `reader/src/scan/text.rs` of pull request #275, put together here.
 

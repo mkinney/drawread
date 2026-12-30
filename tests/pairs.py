@@ -5,7 +5,7 @@ other one (#309): the point and the comma, 1 and 7, 6 and 8, 0 and O and Ø, ± 
     python3 -I slices/02-letters/tests/pairs.py
 
 Each case gets its number in tests/signs and, as its second word, what is written. The strokes are those that
-tests/signs (branch `issue-301-signs`) draws: made-up letters by a program, no drawing of a person. Original code, no packages.
+tests/signs draws: made-up letters by a program, no drawing of a person. Original code, no packages.
 """
 
 import json

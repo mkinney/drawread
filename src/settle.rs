@@ -1,8 +1,7 @@
 //! What the row decides and a single shape cannot: whether a ring is a zero or an O, a bar a one or an I, and whether a
 //! letter is the large or the small one. The witnesses are the signs of the same word that have no twin; where the word
 //! has none, those of the row. Where they speak against a shape that was clear, the word wins and the sign stays unsure.
-//! Provenance: original code. That a ring between digits is a zero follows `tests/signs/answers.py` (branch
-//! `issue-301-signs`).
+//! Provenance: original code. That a ring between digits is a zero follows `tests/signs/answers.py`.
 
 use crate::decimal::in_number;
 use crate::judge::Sign;
@@ -135,6 +134,24 @@ fn brackets(signs: &mut [Sign]) {
     }
 }
 
+/// A ring that was read as a zero in a word of letters alone, where each of them is the same ink large and small (`OZ`, `OX`):
+/// they are no witnesses for how large a letter is, but none of them is a digit either. The zero is not sure, and an O is a
+/// candidate. A bar beside it (`10X`) can be a one, so the word is left as it is.
+fn zero_among_letters(word: &mut [Sign]) {
+    let letter = |s: &Sign| twins(s.letter).next().is_some() && s.letter.is_alphabetic();
+    let only = |s: &Sign| letter(s) && digit_for(s.letter).is_none();
+    let mut zeros = (0..word.len()).filter(|i| word[*i].letter == '0');
+    if let (Some(at), None) = (zeros.next(), zeros.next()) {
+        let others = word.iter().enumerate().filter(|(i, _)| *i != at);
+        if word.len() > 1 && others.map(|(_, s)| s).all(only) {
+            word[at].sure = false;
+            if !word[at].alts.contains(&'O') {
+                word[at].alts.insert(0, 'O');
+            }
+        }
+    }
+}
+
 /// `tall`: how high each sign is, in heights of a capital of its row; nothing where the row does not show that height.
 pub fn settle(signs: &mut [Sign], breaks: &[bool], tall: &[f64]) {
     brackets(signs);
@@ -189,6 +206,7 @@ pub fn settle(signs: &mut [Sign], breaks: &[bool], tall: &[f64]) {
                 large_or_small(&mut signs[i], seen, tall.get(i).copied(), two_heights);
             }
         }
+        zero_among_letters(&mut signs[first..last]);
         first = last;
     }
 }
@@ -317,6 +335,15 @@ mod tests {
             "too low for a capital between capitals: open"
         );
         assert_eq!(read_at("Scale", "", &[1.0, 0.7, 0.7, 1.0, 0.7]), "Scale||");
+    }
+
+    #[test]
+    fn a_zero_among_letters_that_are_no_witnesses_is_not_sure() {
+        assert_eq!(read("0Z", ""), "0Z||0");
+        assert_eq!(read("OZ", ""), "OZ||", "read as an O it stands");
+        assert_eq!(read("10X", ""), "10X||", "a count with its X");
+        assert_eq!(read("0", ""), "0||");
+        assert_eq!(read("20X", ""), "20X||", "a digit is a witness");
     }
 
     #[test]

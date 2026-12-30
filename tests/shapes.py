@@ -165,7 +165,7 @@ def main():
     given = ask.parse_args()
     for folder in (given.signs, given.charts, given.sheets):
         if not folder.is_dir():
-            sys.exit(f"{folder.name}: this folder of tests is not there; its branch is not merged yet, or give it by name")
+            sys.exit(f"{folder.name}: this folder of tests is not there; give it by name")
     pack = Pack()
     skipped = of_fonts(pack, given.charts.resolve())
     of_signs(pack, given.signs.resolve())

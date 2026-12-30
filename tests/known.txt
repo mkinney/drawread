@@ -1,0 +1,15 @@
+# What this slice reads wrong without a mark on the made-up sheets today (3 seeds), and on the same sheets damaged with seed 1.
+# The aim is an empty list (docs/decisions/301-slices.md, rule 4). `score.py --known` is red when one is new, and when one went.
+# A line: `whole` or `damaged`, the sheet, a colon, the text that stands there.
+whole pin-hand-1: STEPPED PIN
+whole step-screenshot-2: 2.125
+damaged bracket-hand-1: 2X Ø7 THRU
+damaged bracket-lines-1: 14
+damaged bracket-scan-0: 8
+damaged bracket-scan-2: 8
+damaged clamp-screenshot-0: 30
+damaged cover-screenshot-2: 9
+damaged shaft-lines-1: 1.250
+damaged slotted-lines-0: 44
+damaged washer-screenshot-0: 4
+damaged washer-screenshot-1: 4
