@@ -81,6 +81,15 @@ impl Reader {
             false => Vec::new(),
         };
         settle(&mut signs, &breaks, &tall);
+        // A dash behind the last digit of a row is what is left of a dimension line: no number ends so. In a picture a
+        // dash before the first digit can be the same, and a minus is too much worth to guess it.
+        if let [.., before, last] = signs.as_mut_slice() {
+            last.sure &= !(last.letter == '-' && before.letter.is_ascii_digit());
+        }
+        if let (Some(_), [first, next, ..]) = (pixels, signs.as_mut_slice()) {
+            first.sure &=
+                !(first.letter == '-' && (next.letter.is_ascii_digit() || next.letter == '.'));
+        }
         Line {
             signs,
             breaks,

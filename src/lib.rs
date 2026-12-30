@@ -6,6 +6,7 @@ pub mod alone;
 pub mod arcs;
 pub mod blobs;
 pub mod claim;
+pub mod decimal;
 pub mod doubt;
 pub mod draft;
 pub mod frame;

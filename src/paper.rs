@@ -16,6 +16,8 @@ const SECOND: f64 = 28.0;
 /// Of the pixels of the second ink, at least this part stands away from the dark ink: the soft edge of a dark stroke
 /// does not.
 const AWAY: f64 = 0.3;
+/// Ink lies at least this many spreads of the paper's grain away from the paper.
+const FAR: f64 = 3.5;
 
 /// The grey that splits `counts` into the two heaps that lie farthest apart, and the mean of each (the threshold known
 /// by the name of Otsu). None where there is only one grey.
@@ -43,6 +45,58 @@ pub fn heaps(counts: &[usize; 256]) -> Option<(u8, f64, f64)> {
         }
     }
     found
+}
+
+/// The paper: the grey that most pixels have (over five greys), and how far half of all pixels lie from it at most,
+/// as the spread of a bell curve.
+fn ground(counts: &[usize; 256]) -> (usize, f64) {
+    let around = |g: usize| {
+        counts[g.saturating_sub(2)..(g + 3).min(256)]
+            .iter()
+            .sum::<usize>()
+    };
+    let mode = (0..256).max_by_key(|g| around(*g)).unwrap_or(255);
+    let all: usize = counts.iter().sum();
+    let mut within = counts[mode];
+    let mut far = 0;
+    while 2 * within < all && far < 255 {
+        far += 1;
+        within += counts.get(mode + far).copied().unwrap_or(0);
+        within += mode.checked_sub(far).map_or(0, |g| counts[g]);
+    }
+    (mode, (1.48 * far as f64).max(2.0))
+}
+
+/// Ink is what lies far from the paper: where the paper is dark and more lies lighter than it, the sheet is light on
+/// dark.
+pub fn on_dark(counts: &[usize; 256]) -> bool {
+    let (mode, spread) = ground(counts);
+    let far = (FAR * spread).ceil() as usize;
+    let lighter: usize = counts.iter().skip(mode + far).sum();
+    let darker: usize = counts.iter().take((mode + 1).saturating_sub(far)).sum();
+    // A sheet with a light ground is no blueprint, whatever lies on it: white specks, a white border around a scan.
+    mode < 128 && lighter > 2 * darker
+}
+
+/// For dark ink on light paper: (up to which grey a pixel is ink, the mean grey of the ink, of the paper). The two
+/// heaps that lie farthest apart; but where that bound would cut into the grain of the paper, because the ink is weak
+/// and there is little of it, the bound lies below the grain.
+pub fn levels(counts: &[usize; 256]) -> Option<(u8, f64, f64)> {
+    let (bound, ..) = heaps(counts)?;
+    let (mode, spread) = ground(counts);
+    let below_grain = (mode as f64 - FAR * spread).floor().max(0.0) as u8;
+    let bound = bound.min(below_grain);
+    let mean = |some: &[usize], from: usize| {
+        let n: usize = some.iter().sum();
+        let sum: f64 = some
+            .iter()
+            .enumerate()
+            .map(|(g, c)| (g + from) as f64 * *c as f64)
+            .sum();
+        (n > 0).then(|| sum / n as f64)
+    };
+    let at = usize::from(bound) + 1;
+    Some((bound, mean(&counts[..at], 0)?, mean(&counts[at..], at)?))
 }
 
 pub fn counts(grey: &[u8]) -> [usize; 256] {
@@ -97,11 +151,9 @@ pub fn evened(grey: &[u8], w: usize, h: usize) -> Option<Vec<u8>> {
     if w < 16 || h < 16 || grey.len() != w * h {
         return None;
     }
-    // Ink is what there is less of: where most pixels are in the dark heap, the sheet is light on dark.
     let all = counts(grey);
-    let (bound, ..) = heaps(&all)?;
-    let darker: usize = all[..=usize::from(bound)].iter().sum();
-    let on_dark = 2 * darker > grey.len();
+    heaps(&all)?;
+    let on_dark = on_dark(&all);
     let turned: Vec<u8>;
     let grey = match on_dark {
         true => {
@@ -136,22 +188,25 @@ pub fn evened(grey: &[u8], w: usize, h: usize) -> Option<Vec<u8>> {
 }
 
 /// A second ink between the paper and the dark ink: the grey up to which a pixel is ink. `bound`: up to there it is
-/// the dark ink. None where the greys between are only the soft edges of the dark strokes, or grain.
+/// the dark ink. None where the greys between are only the soft edges of the dark strokes, or grains that lie alone.
 pub fn second(grey: &[u8], w: usize, h: usize, bound: u8) -> Option<u8> {
     let mut light = [0usize; 256];
     for g in grey.iter().filter(|g| **g > bound) {
         light[usize::from(*g)] += 1;
     }
-    let (next, dark, paper) = heaps(&light)?;
-    if paper - dark < SECOND {
+    // What lies between the dark ink and the grain of the paper.
+    let (paper, spread) = ground(&light);
+    let top = (paper as f64 - FAR * spread).floor();
+    if top <= f64::from(bound) {
         return None;
     }
+    let top = top as u8;
     // Is this ink of its own, or the edge of the dark one? Count what has no dark pixel within two pixels.
-    let (mut all, mut away) = (0usize, 0usize);
+    let (mut all, mut away, mut sum) = (0usize, 0usize, 0.0);
     for y in 0..h {
         for x in 0..w {
             let g = grey[y * w + x];
-            if g <= bound || g > next {
+            if g <= bound || g > top {
                 continue;
             }
             all += 1;
@@ -160,10 +215,27 @@ pub fn second(grey: &[u8], w: usize, h: usize, bound: u8) -> Option<u8> {
                 let row = &grey[j * w + x.saturating_sub(2)..j * w + (x + 3).min(w)];
                 row.iter().any(|g| *g <= bound)
             };
-            away += usize::from(!rows.into_iter().any(near));
+            if rows.into_iter().any(near) {
+                continue;
+            }
+            // Ink hangs together; the darkest grains of the paper lie alone.
+            let rows = y.saturating_sub(1)..(y + 2).min(h);
+            let beside = |j: usize| {
+                let row = &grey[j * w + x.saturating_sub(1)..j * w + (x + 2).min(w)];
+                row.iter().filter(|g| **g <= top).count()
+            };
+            if rows.into_iter().map(beside).sum::<usize>() >= 4 {
+                away += 1;
+                sum += f64::from(g);
+            }
         }
     }
-    (all >= 64 && away as f64 >= AWAY * all as f64).then_some(next)
+    if all < 64 || (away as f64) < AWAY * all as f64 {
+        return None;
+    }
+    // Halfway between this ink and the paper, and below the grain.
+    let ink = sum / away as f64;
+    (paper as f64 - ink >= SECOND).then(|| (((ink + paper as f64) / 2.0) as u8).min(top))
 }
 
 #[cfg(test)]
@@ -199,6 +271,38 @@ mod tests {
         );
         let (plain, w, h) = sheet(|x, y| if lines(x, y) { 20 } else { 240 });
         assert_eq!(evened(&plain, w, h), None);
+    }
+
+    #[test]
+    fn weak_ink_on_grainy_paper_is_ink_and_the_grain_is_paper() {
+        // paper between 222 and 248, as a bell; one pixel in a hundred is ink of 170
+        let mut all = [0usize; 256];
+        for (g, n) in [
+            (222, 20),
+            (226, 300),
+            (230, 1500),
+            (235, 4000),
+            (240, 1500),
+            (244, 300),
+            (248, 20),
+        ] {
+            all[g] = n;
+        }
+        all[170] = 77;
+        assert!(!on_dark(&all));
+        let (bound, ink, paper) = levels(&all).unwrap_or_default();
+        assert!((170..222).contains(&bound), "{bound}");
+        assert!((ink - 170.0).abs() < 1.0 && (paper - 235.0).abs() < 2.0);
+        // clean paper of one grey with black ink, and the same light on dark
+        let mut clean = [0usize; 256];
+        (clean[255], clean[0]) = (9000, 500);
+        assert!(!on_dark(&clean));
+        (clean[255], clean[0]) = (500, 9000);
+        assert!(on_dark(&clean));
+        // grey paper with white specks and less dark ink is no blueprint
+        let mut specks = [0usize; 256];
+        (specks[215], specks[255], specks[60]) = (9000, 600, 300);
+        assert!(!on_dark(&specks));
     }
 
     #[test]

@@ -95,7 +95,7 @@ pub fn scanned(v: &mut [f32], side: usize, dice: &mut Dice) {
     // how many pixels high the letter was: few pixels are a soft picture
     let high = dice.range(6.0, 40.0);
     // Thick strokes that run together, as a copy of a copy; thin ones that break, as a hard pencil.
-    match dice.below(10) {
+    match dice.below(15) {
         0 => spread(v, side, true),
         1 => {
             spread(v, side, false);
@@ -134,9 +134,9 @@ pub fn scanned(v: &mut [f32], side: usize, dice: &mut Dice) {
             .powf(bow);
         *place = (grey + (dice.bell() * grain) as f32).clamp(0.0, 1.0);
     }
-    match dice.below(10) {
+    match dice.below(20) {
         // black and white, as a copier gives it
-        0..=2 => {
+        0..=5 => {
             let edge = dice.range(0.3, 0.6) as f32;
             v.iter_mut()
                 .for_each(|place| *place = if *place > edge { 1.0 } else { 0.0 });
@@ -145,7 +145,7 @@ pub fn scanned(v: &mut [f32], side: usize, dice: &mut Dice) {
             }
         }
         // a fax: black and white with ragged edges, and dots that fell out or in
-        3 => {
+        6 => {
             for place in v.iter_mut() {
                 let edge = 0.45 + (dice.bell() * 0.18) as f32;
                 *place = if *place > edge { 1.0 } else { 0.0 };
@@ -155,7 +155,7 @@ pub fn scanned(v: &mut [f32], side: usize, dice: &mut Dice) {
             }
         }
         // a JPEG file: blocks as large as a third or more of the letter, few waves, coarse steps
-        4 => {
+        7 => {
             let block = (8.0 * side as f64 / high).round().clamp(4.0, 16.0) as usize;
             let kept = (2 + dice.below(3)).min(block);
             blocks(v, side, block, kept, dice.range(0.05, 0.3) as f32);

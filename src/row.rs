@@ -52,6 +52,16 @@ impl Row {
         }
     }
 
+    /// A sign in its ring is no mark that was put to a row: it is a sign of its own.
+    pub fn ringed_are_hosts(&mut self) {
+        let ringed = self.signs.iter().zip(&self.rings);
+        let ringed: Vec<usize> = ringed
+            .filter(|(_, ring)| !ring.is_empty())
+            .flat_map(|(sign, _)| sign.clone())
+            .collect();
+        self.guests.retain(|p| !ringed.contains(p));
+    }
+
     /// All its pieces, those of rings too.
     pub fn pieces(&self) -> Vec<usize> {
         let all = self.signs.iter().chain(&self.rings);

@@ -70,7 +70,16 @@ def main():
     wanted = [(["⌴ Ø8", "↧ 3"], [100, 100, 150, 109]), (["40"], [300, 100, 312, 109]), (["1. A", "2. B"], [20, 400, 200, 430]),
               (["NO", "A", "-1", "3.0"], [300, 300, 400, 340])]
     faults += [] if found == wanted else [f"regions: {found}"]
-    print("\n".join(faults) or f"{len(same) + 2} checks of the judge are right")
+    # The signs of a size, one by one: a point that was lost in a sure text is WRONG, a digit of a marked text is marked.
+    import bysign
+    some = bysign.new()
+    bysign.count(some, "2.125", "WRONG", "2125")
+    bysign.count(some, "Ø12", "asked", "\ufffd12")
+    bysign.count(some, "45°", "named", "45°")
+    got = {kind: dict(c) for kind, c in some.items()}
+    wanted = {"digits": {"right": 4, "right, marked": 2}, "points": {"WRONG": 1}, "diameter signs": {"marked": 1}}
+    faults += [] if got == wanted else [f"signs: {got}"]
+    print("\n".join(faults) or f"{len(same) + 3} checks of the judge are right")
     sys.exit(1 if faults else 0)
 
 

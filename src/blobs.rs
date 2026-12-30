@@ -11,7 +11,7 @@ use crate::lines::{BACK, Plane, take_out};
 use crate::mend::{put_back, without_crumbs};
 use crate::net::{INPUT, SIDE};
 use crate::paint::{Grid, Map};
-use crate::paper::{counts, evened, heaps, second};
+use crate::paper::{counts, evened, levels, second};
 
 /// Fewer pixels than this are dust.
 const DUST: usize = 3;
@@ -134,7 +134,7 @@ impl Blobs {
         // Dark ink on even paper (`paper`): a blueprint is turned, light that falls off is evened out.
         let even = evened(&picture.grey, w, h);
         let grey: &[u8] = even.as_deref().unwrap_or(&picture.grey);
-        let Some((bound, ink, paper)) = heaps(&counts(grey)) else {
+        let Some((bound, ink, paper)) = levels(&counts(grey)) else {
             return Self::default();
         };
         if paper - ink < APART {

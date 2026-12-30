@@ -22,7 +22,8 @@ in which they are read and cut at their blanks. Then:
 - INVENTED: a sure text that the PDF did not name, that holds a digit or one of Ø R ± °, and that stands in no region or is no
   text of its region. It is WRONG WITHOUT A MARK too, and counted in a line of its own.
 
-`--damaged`: only the regions that damage.py damaged are counted.
+`--damaged`: only the regions that damage.py damaged are counted. Below the table of the texts stands a table of the signs of
+a size (digits, points, fraction bars, Ø, ±, °), one by one: bysign.py.
 """
 
 import argparse
@@ -33,6 +34,9 @@ import pathlib
 import sys
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import bysign  # noqa: E402
+
 GRADES = ("right", "right, marked", "asked", "wrong, marked", "WRONG", "named")
 UNKNOWN = "\ufffd"
 OF_A_SIZE = set("0123456789\u00d8R\u00b1\u00b0")
@@ -233,6 +237,7 @@ def main():
             if line.strip():
                 answers[json.loads(line)["name"]] = json.loads(line)
     counts, invented, shown, missing = collections.defaultdict(collections.Counter), collections.Counter(), [], collections.Counter()
+    signs = {"plain": bysign.new(), "by hand": bysign.new()}
     for name, t in truth.items():
         key = t["style"], "by hand" if t["hand"] else "plain"
         if name not in answers:
@@ -243,6 +248,7 @@ def main():
         shown += [(-1, name, "INVENTED", "", word) for word in made_up]
         for cell, grade, got in rows:
             counts[key][grade] += 1
+            bysign.count(signs[key[1]], normal(cell), grade, "" if got.startswith(("nothing", "refused:")) else got)
             if grade not in ("right", "named"):
                 shown.append((GRADES.index(grade) if grade != "WRONG" else -1, name, grade, cell, got))
     print(("What main hands on today" if given.before else "What the slice hands on") + (", damaged texts only" if given.damaged else ""))
@@ -261,6 +267,9 @@ def main():
     wide = [max(len(str(row[i])) for row in table) for i in range(len(head))]
     for row in table:
         print("  ".join(str(cell).ljust(w) for cell, w in zip(row, wide)).rstrip())
+    for letters, some in signs.items():
+        print(f"The signs of a size, one by one, {letters} (texts that the PDF named are left out)")
+        print("\n".join("  " + line for line in bysign.table(some)))
     silent = total["WRONG"] + total["INVENTED"]
     print(f"WRONG WITHOUT A MARK: {silent} ({total['WRONG']} texts and {total['INVENTED']} invented)")
     for _, name, grade, cell, got in sorted(shown, key=lambda s: s[:2])[:given.worst]:

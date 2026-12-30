@@ -127,6 +127,15 @@ impl Reader {
             // One sign that is left does not say which way it stands: the stubs made the row.
             cut.lines.placed = cut.signs.len() > 1;
             cut.led &= cut.lines.placed;
+            // The stubs were marks put to one sign in its ring and gave the row its way: it is read again by itself.
+            let host = |sign: &Vec<usize>| !sign.iter().any(|p| row.guests.contains(p));
+            if cut.signs.len() == 1
+                && !row.guests.is_empty()
+                && !cut.rings[0].is_empty()
+                && host(&cut.signs[0])
+            {
+                return Err(Left::Apart);
+            }
             let rest = self.line(sheet, &cut);
             // Where what is left cannot be read either, the line ran through a text: the whole row stays, marked.
             if rest.is_sure() || row.signs.len() < 3 {
@@ -172,7 +181,8 @@ impl Reader {
             hosts().filter(|(s, _)| s.sure && firm).count(),
         );
         let framed = row.rings.iter().any(|r| !r.is_empty());
-        if !row.guests.is_empty() && !framed && 2 * sure <= all {
+        // One sign in its ring with a mark put to it that makes no text with it: the mark is the tick of a line.
+        if !row.guests.is_empty() && (!framed || all == 1) && 2 * sure <= all {
             return Err(Left::Apart);
         }
         // A bar (true) or a shape that is not known (false) which stands alone and which nothing leads.
@@ -300,7 +310,8 @@ impl Reader {
         // three times, as each time fewer are left.
         for _ in 0..3 {
             let mut again: Vec<usize> = Vec::new();
-            while let Some(row) = waiting.pop() {
+            while let Some(mut row) = waiting.pop() {
+                row.ringed_are_hosts();
                 rows_read += 1;
                 match self.text(&sheet, &row, asked) {
                     Ok(text) => {

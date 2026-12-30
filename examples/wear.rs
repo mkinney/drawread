@@ -135,13 +135,14 @@ fn spread(p: &mut Grey, lighter: bool) {
 }
 
 fn broken(p: &mut Grey, dice: &mut Dice) {
-    // Half of the way to the lightest neighbour: thin strokes get thinner and lighter, and some pixels fall out.
+    // Half of the way to the lightest neighbour: thin strokes get thinner and lighter, and in places the stroke is gone.
     let old = p.v.clone();
     spread(p, true);
     let gaps = clouds(p.w, p.h, 3, dice);
     for (i, g) in p.v.iter_mut().enumerate() {
         let mixed = (f64::from(*g) + f64::from(old[i])) / 2.0;
-        *g = byte(if gaps[i] > 1.1 { 255.0 } else { mixed });
+        // where the pen did not hold, the paper beside the stroke shows
+        *g = byte(if gaps[i] > 1.1 { f64::from(*g) } else { mixed });
     }
 }
 

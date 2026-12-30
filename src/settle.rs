@@ -4,6 +4,7 @@
 //! Provenance: original code. That a ring between digits is a zero follows `tests/signs/answers.py` (branch
 //! `issue-301-signs`).
 
+use crate::decimal::in_number;
 use crate::judge::Sign;
 use crate::net::NONE;
 use crate::signs::{capital_for, digit_for, twins};
@@ -149,9 +150,20 @@ pub fn settle(signs: &mut [Sign], breaks: &[bool], tall: &[f64]) {
             true => (word, word.digits.max(word.letters()) > 1),
             false => (row, false),
         };
+        let numbers = in_number(&signs[first..last]);
         for i in first..last {
             let c = signs[i].letter;
             if twins(c).next().is_none() {
+                continue;
+            }
+            // In a number with a point a ring is a zero and a bar a one (`decimal`).
+            let digit = if c.is_ascii_digit() {
+                Some(c)
+            } else {
+                digit_for(c)
+            };
+            if let (true, Some(digit)) = (numbers[i - first], digit) {
+                take(&mut signs[i], digit);
                 continue;
             }
             if c.is_ascii_digit() || digit_for(c).is_some() {
@@ -229,6 +241,9 @@ mod tests {
         assert_eq!(read("l2.5", "l"), "12.5||");
         assert_eq!(read("B0LT", "0"), "BOLT||");
         assert_eq!(read("HOLE 2O", "O"), "HOLE 20||", "each word by itself");
+        assert_eq!(read("lO.OO", ""), "10.00||", "a number with a point");
+        assert_eq!(read("R2.O0", ""), "R2.00||");
+        assert_eq!(read("O.D.", ""), "O.D.||");
         // alone, or with both beside it, it stays open: both are handed on
         assert_eq!(read("O", "O"), "O|O|");
         assert_eq!(read("M5O", "O"), "M5O|O|");

@@ -222,7 +222,7 @@ def judged(s, door, case, said):
 def table(counts):
     """`counts`: {(door, who): [right, unsure, none, wrong]}"""
     rows = [("door", "by", *GRADES[:3], "WRONG", "all")]
-    rows += [(door, who, *n, sum(n)) for (door, who), n in sorted(counts.items(), key=lambda kv: (DOORS.index(kv[0][0]), kv[0][1]))]
+    rows += [(door, who, *n, sum(n)) for (door, who), n in sorted(counts.items(), key=lambda kv: (DOORS.index(kv[0][0]) if kv[0][0] in DOORS else -1, kv[0][1]))]
     total = [sum(n[i] for n in counts.values()) for i in range(4)]
     rows.append(("all", "", *total, sum(total)))
     wide = [max(len(str(r[i])) for r in rows) for i in range(len(rows[0]))]
@@ -235,9 +235,23 @@ def wanted_of(s, case):
     return s.answers.LETTERS.get(case["sign"]) or s.signs.says(case["sign"], case["way"]) or "no size"
 
 
+# The faces of tests/signs whose font the teaching has among its shapes (tests/charts/fonts): Routed Gothic, Arimo, Courier Prime,
+# Architects Daughter. The other fonts (Share Tech Mono, Poiret One, PT Sans Narrow, PT Serif, Allerta Stencil, Patrick Hand and
+# the three Noto fonts of signs) it never saw.
+TAUGHT = ("stencil-round", "stencil-slanted", "stencil-narrow", "plain", "typewriter", "hand-1")
+
+
+def seen(by):
+    if by == "hand":
+        return "hand"
+    if by.startswith("cad"):
+        return "own strokes"
+    return "font, taught" if by in TAUGHT else "font, never seen"
+
+
 def score(s, folder, given):
     kept = json.loads((folder / "cases.json").read_text(encoding="utf-8"))["cases"]
-    counts, wrong = {}, []
+    counts, faces, wrong = {}, {}, []
     for door, path in given:
         rows = []
         for line in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
@@ -246,11 +260,14 @@ def score(s, folder, given):
             grade, taken = judged(s, door, case, said)
             who = "hand" if case["by"] == "hand" else "font"
             counts.setdefault((door, who), [0] * 4)[GRADES.index(grade)] += 1
+            faces.setdefault(("all doors", seen(case["by"])), [0] * 4)[GRADES.index(grade)] += 1
             rows.append([said["name"], s.cases.title(case), grade, taken])
             if grade == "wrong":
                 wrong.append(f"  {door} {said['name']}: {s.cases.title(case)}: wanted {wanted_of(s, case)}, got {taken}")
         (folder / f"{door}.judged.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
     print(table(counts))
+    print("\nBy where the letters are from: a typeface that the teaching had, one that it never saw, strokes of our own, a hand")
+    print(table(faces))
     print(f"\nWRONG without a mark: {len(wrong)}" + (", the first 60:" if len(wrong) > 60 else ""))
     print("\n".join(wrong[:60]))
     return 1 if wrong else 0
