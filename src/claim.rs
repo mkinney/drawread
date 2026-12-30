@@ -3,6 +3,7 @@
 //! Provenance: original code. The form of the claim is that of the crate `sheet` (docs/decisions/301-slices.md).
 
 use crate::doubt::Doubt;
+use crate::form::bar;
 use crate::judge::Sign;
 use crate::line::letters;
 use crate::net::NONE;
@@ -11,6 +12,10 @@ use pdf2sc_sheet::{Alt, Area, Claim, Margin, Slice, Text};
 
 /// A gap before a digit that is wider than this part of a capital has room for a point.
 const ROOM: f64 = 0.3;
+/// A blank between two digits that is narrower than this part of a capital can be the room of one number: `3 4` and 34.
+const LOOSE: f64 = 0.9;
+/// A 1 and a 3 with less than this part of a capital between them can be the two halves of a B of a stencil.
+const CUT: f64 = 0.1;
 
 /// A row as it was read, and what is known about how it was read.
 pub struct Said<'a> {
@@ -47,6 +52,36 @@ fn with_points(said: &Said, text: &str, places: &[usize]) -> Option<String> {
     found.then(|| out.into_iter().collect())
 }
 
+/// The text without the blanks between two digits that can be one number; none when there is no such blank.
+fn without_blanks(said: &Said, text: &str, places: &[usize]) -> Option<String> {
+    let mut out: Vec<char> = text.chars().collect();
+    let digit = |i: usize| said.signs[i].letter.is_ascii_digit();
+    let mut found = false;
+    for i in (1..said.signs.len()).rev() {
+        let near = said.gaps.get(i).is_some_and(|g| *g < LOOSE);
+        if said.breaks[i] && near && digit(i - 1) && digit(i) {
+            out.remove(places[i] - 1);
+            found = true;
+        }
+    }
+    found.then(|| out.into_iter().collect())
+}
+
+/// The text with a B for each 1 that stands close at a 3; none when there is no such pair.
+fn with_b(said: &Said, text: &str, places: &[usize]) -> Option<String> {
+    let mut out: Vec<char> = text.chars().collect();
+    let mut found = false;
+    for i in (1..said.signs.len()).rev() {
+        let close = said.gaps.get(i).is_some_and(|g| *g < CUT);
+        if close && bar(said.signs[i - 1].letter) && said.signs[i].letter == '3' {
+            out[places[i]] = 'B';
+            out.remove(places[i - 1]);
+            found = true;
+        }
+    }
+    found.then(|| out.into_iter().collect())
+}
+
 pub fn claim(said: &Said) -> Claim<Text, Doubt> {
     let (text, places) = letters(said.signs, said.breaks);
     let narrow = said.signs.iter().any(|s| !s.sure || s.open);
@@ -65,6 +100,8 @@ pub fn claim(said: &Said) -> Claim<Text, Doubt> {
     }
     let second: String = second.into_iter().collect();
     let pointed = with_points(said, &text, &places).filter(|_| said.faint);
+    let whole = without_blanks(said, &text, &places);
+    let cut = with_b(said, &text, &places);
     let area = said.area;
     let as_text = |letters: String| Text {
         letters,
@@ -74,13 +111,15 @@ pub fn claim(said: &Said) -> Claim<Text, Doubt> {
     let mut others: Vec<Text> = Vec::new();
     others.extend(said.other.clone().map(as_text));
     others.extend(pointed.clone().map(as_text));
+    others.extend(whole.clone().map(as_text));
+    others.extend(cut.clone().map(as_text));
     others.extend(Some(second).filter(|s| *s != text).map(as_text));
     let lost = said
         .signs
         .iter()
-        .any(|s| s.letter == NONE || (!s.sure && s.alts.is_empty()));
+        .any(|s| s.letter == NONE || ((!s.sure || s.open) && s.alts.is_empty()));
     let bare = said.signs.iter().all(|s| s.bare || small(s.letter));
-    let margin = match narrow || pointed.is_some() {
+    let margin = match narrow || pointed.is_some() || whole.is_some() || cut.is_some() {
         true => Margin::Narrow,
         false => Margin::Clear,
     };
@@ -168,6 +207,14 @@ mod tests {
     }
 
     #[test]
+    fn an_open_sign_without_a_candidate_keeps_its_doubt() {
+        let mut signs = [sign('A', true, &[]), sign('s', true, &[])];
+        signs[1].open = true;
+        let open = claim(&said(&signs, &[false, false], &[0.0, 0.1]));
+        assert!(!open.doubts().is_empty());
+    }
+
+    #[test]
     fn a_gap_before_a_digit_in_a_coarse_picture_can_hide_a_point() {
         let signs: Vec<Sign> = "R25".chars().map(|c| sign(c, true, &[])).collect();
         let mut row = said(&signs, &[false, true, false], &[0.0, 0.6, 0.4]);
@@ -190,6 +237,27 @@ mod tests {
         let mut row = said(&signs, &[false; 3], &[0.0, 0.1, 0.4]);
         row.faint = true;
         assert!(claim(&row).doubts().is_empty(), "the point is there");
+    }
+
+    #[test]
+    fn a_blank_between_two_digits_can_be_none() {
+        let signs: Vec<Sign> = "34".chars().map(|c| sign(c, true, &[])).collect();
+        let loose = claim(&said(&signs, &[false, true], &[0.0, 0.5]));
+        assert_eq!(loose.value().letters, "3 4");
+        assert_eq!(loose.margin(), Margin::Narrow);
+        assert_eq!(loose.others()[0].letters, "34");
+        let two = claim(&said(&signs, &[false, true], &[0.0, 1.2]));
+        assert!(two.others().is_empty() && two.margin() != Margin::Narrow);
+    }
+
+    #[test]
+    fn a_one_close_at_a_three_can_be_a_b_of_a_stencil() {
+        let signs: Vec<Sign> = "213".chars().map(|c| sign(c, true, &[])).collect();
+        let close = claim(&said(&signs, &[false; 3], &[0.0, 0.2, 0.05]));
+        assert_eq!(close.margin(), Margin::Narrow);
+        assert_eq!(close.others()[0].letters, "2B");
+        let number = claim(&said(&signs, &[false; 3], &[0.0, 0.2, 0.2]));
+        assert!(number.others().is_empty());
     }
 
     #[test]

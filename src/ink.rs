@@ -77,7 +77,9 @@ impl Picture {
 impl Page {
     pub fn check(&self) -> Result<(), Refusal> {
         let rings = || self.fills.iter().flat_map(|f| &f.rings);
-        let marks = self.strokes.len() + self.fills.len() + self.named.len();
+        // Each outline inside a filled shape is a mark of its own.
+        let outlines = rings().count().max(self.fills.len());
+        let marks = self.strokes.len() + outlines + self.named.len();
         let of_strokes: usize = self.strokes.iter().map(|s| s.points.len()).sum();
         let of_fills: usize = rings().map(Vec::len).sum();
         let pixels = self.pictures.iter().map(|p| p.w.saturating_mul(p.h));
@@ -98,5 +100,22 @@ impl Page {
             return Err(Refusal::Broken);
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_outlines_inside_one_shape_are_counted() {
+        let of = |many: usize| Page {
+            fills: vec![Fill {
+                rings: vec![vec![[0.0, 0.0]]; many],
+            }],
+            ..Page::default()
+        };
+        assert_eq!(of(MOST_MARKS).check(), Ok(()));
+        assert_eq!(of(MOST_MARKS + 1).check(), Err(Refusal::TooMuch));
     }
 }

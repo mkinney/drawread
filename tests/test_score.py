@@ -32,6 +32,8 @@ def main():
         (grades(["Ø12.5 THRU"], [text("THRU", (134, 101, 158, 109)), text("Ø12.5", (102, 101, 128, 109))]), (["right"], [])),
         (grades(["Ø12.5", "↧ 6"], [text("Ø12.5 ↧6")]), (["right", "right"], [])),
         (grades(["DWG", "NO"], [text("DWGNO")]), (["right", "right"], [])),
+        (grades(["1 1/2"], [text("1 1/2")]), (["right"], [])),
+        (grades(["1 1/2"], [text("11/2")]), (["WRONG"], [])),
         (grades(["12.5"], [text("12.5", margin="narrow", alts=[(0, "I")])]), (["right, marked"], [])),
         (grades(["12.5"], [text("12.5", doubts=["Turned"])]), (["right, marked"], [])),
         (grades(["12.5"], [text("12.5", named=True)]), (["named"], [])),

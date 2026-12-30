@@ -25,6 +25,8 @@ pub fn largest(page: &Page) -> f64 {
 const TOUCH: f64 = 0.07;
 /// So many pairs are looked at closely, then the page is too much.
 const MOST_PAIRS: usize = 20_000_000;
+/// So many are looked at in all, also those that lie far apart above each other: about a second of work.
+const MOST_LOOKS: usize = 400_000_000;
 
 /// One piece of ink of the size of a letter.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -178,13 +180,17 @@ impl Pieces {
         }
         marks.sort_by(|a, b| a.area.u0.total_cmp(&b.area.u0));
         let mut parents: Vec<usize> = (0..marks.len()).collect();
-        let mut pairs = 0;
+        let (mut pairs, mut looks) = (0, 0);
         for i in 0..marks.len() {
             let a = &marks[i];
             let most = a.area.u1 + a.reach + TOUCH * largest;
             for (j, b) in marks.iter().enumerate().skip(i + 1) {
                 if b.area.u0 > most {
                     break;
+                }
+                looks += 1;
+                if looks > MOST_LOOKS {
+                    return Err(Refusal::TooMuch);
                 }
                 let size = a
                     .area
@@ -303,6 +309,18 @@ mod tests {
         let mut sizes: Vec<usize> = pieces.list.iter().map(|p| p.strokes.len()).collect();
         sizes.sort();
         assert_eq!((sizes, pieces.large), (vec![1, 3], 1));
+    }
+
+    #[test]
+    fn many_marks_above_each_other_are_refused_before_all_are_compared() {
+        let dash = |i: usize| stroke(&[[0.0, i as f64], [3.0, i as f64]]);
+        let page = |many: usize| Page {
+            strokes: (0..many).map(dash).collect(),
+            ..Page::default()
+        };
+        assert!(Pieces::of(&page(2_000), &[]).is_ok());
+        let refused = Pieces::of(&page(40_000), &[]).err();
+        assert_eq!(refused, Some(Refusal::TooMuch));
     }
 
     #[test]

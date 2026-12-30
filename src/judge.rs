@@ -47,6 +47,18 @@ pub struct Sign {
     pub nothing: bool,
 }
 
+impl Sign {
+    /// The row has chosen this one among the twins; what the sign was is a candidate.
+    pub fn take(&mut self, letter: char) {
+        if letter != self.letter {
+            self.alts.retain(|c| *c != letter);
+            self.alts.insert(0, self.letter);
+            self.letter = letter;
+        }
+        self.open = false;
+    }
+}
+
 pub struct Judge {
     pub net: Net,
     pub kept: Kept,

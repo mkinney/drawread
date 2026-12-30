@@ -3,7 +3,7 @@
 //! in one line with another bar is a dash of a line. And a text beside ink that was not read gets a mark.
 //! Provenance: original code.
 
-use crate::doubt::Doubt;
+use crate::doubt::{Doubt, named};
 use crate::read::Found;
 use pdf2sc_sheet::{Area, Slice, What};
 
@@ -12,6 +12,10 @@ const LIKE: [f64; 2] = [0.8, 1.25];
 /// A shape alone that is no bar is handed on in a wider band: two digits that touch, or that hang on their line, are
 /// higher than one.
 const SHAPE: [f64; 2] = [0.7, 2.2];
+/// What is left of a sign of which a part is gone is lower. It is handed on from this part of the usual height on, where no
+/// line of the drawing touches it and it is no dash.
+const PART: f64 = 0.25;
+const DASH: f64 = 2.5;
 /// Two bars are dashes of one line when they lie at most this many of their lengths apart, and this part of a length
 /// beside each other.
 const DASHES: f64 = 3.0;
@@ -75,7 +79,15 @@ pub fn kept(alone: Vec<Alone>, usual: Option<f64>) -> (Vec<Found>, Vec<Area>) {
     let (mut texts, mut shapes) = (Vec::new(), Vec::new());
     for one in alone {
         let area = one.found.claim.value().area;
-        let band = if one.bar { LIKE } else { SHAPE };
+        let long = length(&area);
+        let across = (area.right - area.left).min(area.bottom - area.top);
+        let crossed = named(&one.found.claim).any(|d| d == Doubt::Crossed);
+        let part = !crossed && long < DASH * across;
+        let band = match (one.bar, part) {
+            (true, _) => LIKE,
+            (_, true) => [PART, SHAPE[1]],
+            _ => SHAPE,
+        };
         let like = usual.is_some_and(|u| (band[0] * u..=band[1] * u).contains(&one.size));
         let others = || bars.iter().filter(|b| **b != area);
         let dash = one.bar && others().any(|b| dashes(&area, b));
@@ -143,6 +155,7 @@ mod tests {
             turned: 0.0,
             named: false,
             unread: Vec::new(),
+            wide: Vec::new(),
         }
     }
 
@@ -169,6 +182,29 @@ mod tests {
         assert_eq!(texts[0].claim.value().area.left, 10.0);
         let (texts, _) = kept(vec![bar([10.0, 10.0, 10.5, 20.0])], None);
         assert!(texts.is_empty(), "a page without a text has no letters");
+    }
+
+    #[test]
+    fn what_is_left_of_a_sign_is_handed_on_and_a_scrap_of_a_line_is_not() {
+        let shape = |sides: [f64; 4], crossed: bool| {
+            let mut one = bar(sides);
+            one.bar = false;
+            one.size = sides[3] - sides[1];
+            if crossed {
+                one.found.claim.doubt(Slice::Letters, Doubt::Crossed);
+            }
+            one
+        };
+        let half = || shape([10.0, 10.0, 14.0, 13.0], false);
+        let all = vec![
+            half(),
+            shape([30.0, 10.0, 34.0, 13.0], true),
+            shape([50.0, 10.0, 60.0, 13.0], false),
+            shape([70.0, 10.0, 71.0, 11.0], false),
+        ];
+        let (texts, shapes) = kept(all, Some(10.0));
+        assert_eq!((texts.len(), shapes.len()), (1, 3));
+        assert_eq!(texts[0].claim.value().area.left, 10.0);
     }
 
     #[test]

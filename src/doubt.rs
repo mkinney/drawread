@@ -33,6 +33,8 @@ pub enum Doubt {
     Crossed,
     /// Ink of the size of a sign stands at the text and could not be read: the text can go on in it.
     Beside,
+    /// A sign is wider than the same sign elsewhere on the page: it can be two that hang together (`2.` or `IN`).
+    Joined,
 }
 
 impl Doubt {
@@ -55,6 +57,9 @@ impl Doubt {
             }
             Self::Beside => {
                 "Beside this text is a sign that could not be read. Compare it with the drawing."
+            }
+            Self::Joined => {
+                "Two signs of this text can hang together and be read as one. Compare it with the drawing."
             }
             Self::Crossed => {
                 "A line runs through this text, and a sign can be hidden in it. Compare it with the drawing."

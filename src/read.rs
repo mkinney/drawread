@@ -6,8 +6,10 @@
 use crate::alone::{Alone, beside, kept, unlike, usual};
 use crate::claim::{Said, claim};
 use crate::doubt::Doubt;
+use crate::form::bar;
 use crate::frame::{LEVEL, Span, UPRIGHT};
 use crate::ink::{Named, Page, Refusal};
+use crate::joined::{cut, joined};
 use crate::judge::{Judge, Way};
 use crate::kept::Kept;
 use crate::line::says_nothing;
@@ -52,6 +54,8 @@ pub struct Found {
     pub named: bool,
     /// Where signs of it stand that could not be read: another text beside them can go on in them.
     pub unread: Vec<Area>,
+    /// Each sign that was read, with its width in heights of a capital: one that is wider than its like can be two.
+    pub wide: Vec<(char, f64)>,
 }
 
 pub struct Read {
@@ -259,11 +263,18 @@ impl Reader {
             let s = sheet.span(which, &LEVEL);
             Area::of([s.u0, s.v0, s.u1, s.v1])
         });
+        let wide = line.signs.iter().zip(&row.spans).zip(&row.rings);
+        let wide = wide
+            .filter(|((s, _), ring)| {
+                s.letter != NONE && !s.bare && !bar(s.letter) && ring.is_empty()
+            })
+            .map(|((s, span), _)| (s.letter, span.wide() / cap));
         let found = Found {
             claim,
             turned: frame.turned(),
             named: false,
             unread: lost.collect(),
+            wide: wide.collect(),
         };
         match lone {
             None => Ok(found),
@@ -297,6 +308,7 @@ impl Reader {
                 turned: 0.0,
                 named: true,
                 unread: Vec::new(),
+                wide: Vec::new(),
             });
         }
         let mut shapes: Vec<Area> = Vec::new();
@@ -355,6 +367,8 @@ impl Reader {
         shapes.extend(texts.iter().flat_map(|t| t.unread.iter().copied()));
         left += rows_read + page.named.len() - texts.len();
         beside(&mut texts, &caps, &shapes);
+        joined(&mut texts);
+        cut(&mut texts, &caps);
         Ok(Read { texts, left })
     }
 }

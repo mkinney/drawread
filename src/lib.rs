@@ -2,6 +2,7 @@
 //! One reader for the three forms in which a letter can come: strokes of a pen, filled shapes, and pixels of a picture.
 //! Provenance: original code. Decision: docs/decisions/309-letters-slice.md.
 
+pub mod alike;
 pub mod alone;
 pub mod arcs;
 pub mod blobs;
@@ -9,9 +10,11 @@ pub mod claim;
 pub mod decimal;
 pub mod doubt;
 pub mod draft;
+pub mod form;
 pub mod frame;
 pub mod heads;
 pub mod ink;
+pub mod joined;
 pub mod judge;
 pub mod kept;
 pub mod line;
@@ -25,6 +28,7 @@ pub mod paint;
 pub mod paper;
 pub mod pieces;
 pub mod read;
+pub mod rings;
 pub mod row;
 pub mod rows;
 pub mod settle;

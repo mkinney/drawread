@@ -10,7 +10,7 @@ One reader in Rust for letters, digits and signs that come as strokes of a pen, 
 
 In: `Page` (`src/ink.rs`): the strokes with their pen, the filled outlines, the pictures as grey pixels, the texts that the file names (each with the box of its capitals), and the height of a capital where the one who asks knows it. Points are counted from the top left, y goes down. A page with too much on it or with broken numbers is refused with `Refusal`, never read halfway.
 
-Out: `Reader::read` gives one `Claim<Text, Doubt>` for each text, with the degrees by which it is turned. A text that the file names goes through as it came. A text that was read has its letters, for each sign what else it can be (`alts`), the other readings of the whole text (`others`), and what is open about it: a narrow choice, as each claim of `sheet` can have it, and the doubts of `src/doubt.rs`: `Unknown`, `Bare`, `Turned`, `Coarse`, `Point`, `Framed`, `Crossed`, `Beside`. A sign that could not be read stands as `�`. A text is sure only when its margin is not narrow and it has no doubt.
+Out: `Reader::read` gives one `Claim<Text, Doubt>` for each text, with the degrees by which it is turned. A text that the file names goes through as it came. A text that was read has its letters, for each sign what else it can be (`alts`), the other readings of the whole text (`others`), and what is open about it: a narrow choice, as each claim of `sheet` can have it, and the doubts of `src/doubt.rs`: `Unknown`, `Bare`, `Turned`, `Coarse`, `Point`, `Framed`, `Crossed`, `Beside`, `Joined`. A sign that could not be read stands as `�`. A text is sure only when its margin is not narrow and it has no doubt.
 
 ## How it reads
 
@@ -18,8 +18,8 @@ Out: `Reader::read` gives one `Claim<Text, Doubt>` for each text, with the degre
 2. `rows.rs`, `draft.rs`: pieces of like height beside each other are a row, level, on its side or aslant. Small marks go to the row at which they stand. Pieces above each other are one sign; a ring or box around a sign is set apart.
 3. `look.rs`, `paint.rs`, `frame.rs`: each sign becomes a picture of 24 × 24 places and five numbers that say how high and wide it is and where it stands in its row. From here on the three kinds of ink are the same.
 4. `judge.rs`, `net.rs`, `kept.rs`: two witnesses. A small network (165,664 bytes) and 3,994 kept examples with a distance map (323,522 bytes). A sign is sure only when both name it.
-5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. A zero that stands only among letters which look the same large and small (`0Z`) stays unsure.
-6. `read.rs`, `turn.rs`, `alone.rs`, `claim.rs`: a row that does not read is tried from its other end; what stands alone is judged by the whole page; each doubt is put into the claim.
+5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)).
+6. `read.rs`, `turn.rs`, `alone.rs`, `claim.rs`: a row that does not read is tried from its other end; what stands alone is judged by the whole page; `joined.rs`: a sign that is wider than its like can be two, and two texts can be one number; each doubt is put into the claim.
 
 ## The numbers of the network: how they are made again
 
@@ -72,9 +72,9 @@ The signs of `tests/signs` as they were on 2026-12-29 (1,581 cases with our two 
 
 The examples alone are nearly never sure. The network alone is right most often and wrong in silence three times. Both together lose 11 right answers and no wrong one is left. The zones stay in the code for this trial only (`--way zones`).
 
-**Today `tests/signs` has more signs: 1,916 cases, 726 right, 1,101 unsure, 89 none, 0 WRONG.** Right by door (font / by hand): letters 87 of 216 / 276 of 610; words 3 of 18 / 24 of 52; symbol 0 of 20 / 12 of 77; strokes 14 of 81 / 18 of 97; beside 32 of 111 / 30 of 132; filled 9 of 37; our door letters-strokes 9 of 21 / 172 of 341; letters-filled 40 of 103.
+**Today `tests/signs` has more signs: 1,916 cases, 724 right, 1,103 unsure, 89 none, 0 WRONG.** Right by door (font / by hand): letters 87 of 216 / 275 of 610; words 3 of 18 / 24 of 52; symbol 0 of 20 / 12 of 77; strokes 14 of 81 / 18 of 97; beside 32 of 111 / 30 of 132; filled 9 of 37; our door letters-strokes 9 of 21 / 171 of 341; letters-filled 40 of 103.
 
-What main does on the six doors that it has (1,451 cases, `known.json` of `tests/signs`): 737 right, 472 unsure, 141 none, **101 WRONG**. This slice has 505 right there and 0 WRONG: fewer right, and none wrong in silence. The doors `symbol` and `strokes` ask main only whether a sign is one of the 14 characteristics; here a sign that is none of them is judged as a sign.
+What main does on the six doors that it has (1,451 cases, `known.json` of `tests/signs`): 737 right, 472 unsure, 141 none, **101 WRONG**. This slice has 504 right there and 0 WRONG: fewer right, and none wrong in silence. The doors `symbol` and `strokes` ask main only whether a sign is one of the 14 characteristics; here a sign that is none of them is judged as a sign.
 
 One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at two doors. A zero among such letters is not sure now, and an O is a candidate. No other answer changed by it.
 
@@ -85,19 +85,21 @@ One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at tw
 | | right | right, marked | asked | wrong, marked | WRONG without a mark | texts |
 |---|---|---|---|---|---|---|
 | main today (screenshots not measured) | 4,910 | 0 | 2,170 | 0 | **1,063** | 8,143 |
-| **this slice** | 3,795 read + 3,014 named = **6,809** | 864 | 1,645 | 182 | **2** | 9,502 |
+| **this slice** | 3,790 read + 3,014 named = **6,804** | 1,020 | 1,498 | 179 | **1** | 9,502 |
 
 The row of main counts only a mark at the text itself. For 929 of its 1,063 it hands on nothing, most of them letters that are drawn as lines; whether the importer says so for the whole sheet is not in this count. Main reads the style `hand` from the names in the file (1,348 right); here its letters are read by their shape.
 
-By style (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 836 / 216 / 260 / 35 / 1; lines, by hand 230 / 63 / 149 / 34 / 0 and 186 named; lines, plain 392 / 52 / 13 / 4 / 0 and 214 named; no-table, by hand 337 / 46 / 57 / 14 / 0; no-table, plain 762 / 99 / 35 / 9 / 0; scan, by hand 135 / 47 / 181 / 9 / 0; scan, plain 463 / 133 / 367 / 24 / 0; screenshot, by hand 128 / 41 / 179 / 23 / 1; screenshot, plain 395 / 158 / 404 / 30 / 0; strokes 60 / 5 / 0 / 0 / 0 and 1,314 named; tidy 57 / 4 / 0 / 0 / 0 and 1,300 named.
+By style (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 836 / 252 / 224 / 35 / 1; lines, by hand 225 / 78 / 145 / 28 / 0 and 186 named; lines, plain 392 / 62 / 2 / 5 / 0 and 214 named; no-table, by hand 334 / 61 / 44 / 15 / 0; no-table, plain 762 / 124 / 7 / 12 / 0; scan, by hand 136 / 50 / 177 / 9 / 0; scan, plain 464 / 157 / 343 / 23 / 0; screenshot, by hand 128 / 47 / 174 / 23 / 0; screenshot, plain 396 / 180 / 382 / 29 / 0; strokes 60 / 5 / 0 / 0 / 0 and 1,314 named; tidy 57 / 4 / 0 / 0 / 0 and 1,300 named.
 
-**The 2 that are left, and are not solved:** `STEPPED PIN` by hand, where two letters touch and are read as one sure letter; `2.125` by hand in a screenshot, where the point hangs on the 2 and the two are read as a sure 2. Both need signs that touch in the teaching; the teaching that has them was tried and not taken (above). They stand by name in [known.txt](tests/known.txt).
+**The one that is left, and is not solved:** `STEPPED PIN` by hand, where I and N touch and are read as one sure N. It is 1.13 times as wide as an N of that hand, and hands vary by as much: a bound of 1.12 takes "sure" from 176 right texts and still does not find it. It needs signs that touch in the teaching; the teaching that has them was tried and not taken (above). It stands by name in [known.txt](tests/known.txt).
+
+`2.125` in a screenshot, where the point hangs on the 2, has a mark now: that 2 is 1.3 times as wide as the others of its sheet (`Joined`, from 1.25 on; it takes "sure" from 3 right texts). The judge found one more when it began to tell `3 4` from `34` (a blank between two digits counts now): a 34 that came out as two sure texts. Two texts of digits with less room between them than between two words are marked.
 
 How the rounds of the work compare was counted on the 36 sheets for each style that there were on 2026-12-29 (8,741 texts): first round 6,320 right and 18 wrong without a mark, second round 6,298 and 2. A few fewer are right, because a text that a line touches or crosses has a mark now, also where it was read right.
 
 ### Lettering by hand, counted apart
 
-Texts of the sheets whose letters are by hand (3,208; the 186 of them that the PDF names are left out of "right"): **1,666** right, 2 wrong without a mark (the two above). In the doors, signs by a hand: 532 right, 710 unsure, 67 none, 0 wrong of 1,309. The second round did not make lettering by hand better: what it built for it is in the teaching that was not taken. Fractions with a slanted or level bar and degree signs are not in the made-up sheets, so nothing is measured for them.
+Texts of the sheets whose letters are by hand (3,208; the 186 of them that the PDF names are left out of "right"): **1,659** right, 1 wrong without a mark (above). In the doors, signs by a hand: 530 right, 712 unsure, 67 none, 0 wrong of 1,309. The second round did not make lettering by hand better: what it built for it is in the teaching that was not taken. Fractions with a slanted or level bar and degree signs are not in the made-up sheets, so nothing is measured for them.
 
 ### The signs of a size, one by one
 
@@ -105,13 +107,30 @@ A number is worth more than a word. For each text that is a size, the judge coun
 
 | sign | plain: right | right, marked | marked | WRONG | all | by hand: right | right, marked | marked | WRONG | all |
 |---|---|---|---|---|---|---|---|---|---|---|
-| digits | 3,128 | 1,080 | 291 | 0 | 4,499 | 2,540 | 929 | 327 | 0 | 3,796 |
-| points | 398 | 124 | 21 | 0 | 543 | 282 | 137 | 40 | **1** | 460 |
+| digits | 3,133 | 1,244 | 122 | 0 | 4,499 | 2,527 | 1,083 | 186 | 0 | 3,796 |
+| points | 398 | 124 | 21 | 0 | 543 | 281 | 138 | 41 | 0 | 460 |
 | diameter signs | 252 | 58 | 3 | 0 | 313 | 90 | 116 | 5 | 0 | 211 |
 | plus-minus signs | 63 | 3 | 4 | 0 | 70 | 41 | 4 | 5 | 0 | 50 |
 | fraction bars, degree signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-In a number with a point a ring is a zero and a bar is a one, whatever the shape said (`decimal.rs`): no word is written so. A dash behind the last digit of a row is never sure, and in a picture a dash before the first digit is not sure either: it can be what is left of a dimension line, and a minus is worth too much to guess it.
+In a number with a point a ring is a zero and a bar is a one, whatever the shape said (`decimal.rs`): no word is written so. Behind a letter that stands before no size (`NO.10`) that holds only behind the point. A dash behind the last digit of a row is never sure, and in a picture a dash before the first digit is not sure either: it can be what is left of a dimension line, and a minus is worth too much to guess it.
+
+### Letters and digits that look alike
+
+O and 0, I or l and 1 are the same ink in many hands; S and 5, B and 8, Z and 2, G and 6 are near to it. A digit that comes out of a letter, or a letter out of a digit, is sure only with a second witness:
+
+- **a ring or a bar:** a plain digit beside it, a letter on both sides (`BOLT`), a short word of drawings (`NO`, `TO`, `IN`), or the form of a size: Ø, R, SR, CR, M or a count with its X before it, or what is written behind a size (`10MM`, `10THRU`). One letter beside it is none: `R10`, `REV0` and `NOTE1` are written so (`rings.rs`, `form.rs`);
+- **a ring before a point behind another letter** (`NO.10`, `D0.10`): an O only where the word and the shape say so, else not sure (`decimal.rs`);
+- **S, B, Z, G among digits, and 5, 8, 2, 6 among letters:** not sure, with the other one as a candidate. The class of a thread (`2B`) and the number of a drawing (`B1299`) vouch for the letter (`alike.rs`);
+- **two equal signs with a dash between them** (`8-8`, `1-1`): the name of a section as likely as a number, not sure;
+- **a 1 closer than a tenth of a capital to a 3:** it can be the B of a stencil, not sure (`claim.rs`).
+
+`tests/alike.py` draws 79 such words in each open font, each face of single strokes and four times by a hand:
+
+| 1,728 words | right | right, marked | marked | WRONG without a mark |
+|---|---|---|---|---|
+| before these rules | 691 | 373 | 533 | **131** |
+| with them | 654 | 681 | 393 | **0** |
 
 ### Fonts that the teaching never saw
 
@@ -121,9 +140,9 @@ The doors (1,916 signs), by where the letters are from:
 |---|---|---|---|---|---|
 | a font that the teaching never saw (9 fonts) | 71 | 121 | 14 | 0 | 206 |
 | a font that the teaching has (4 fonts) | 51 | 89 | 7 | 0 | 147 |
-| a hand | 532 | 710 | 67 | 0 | 1,309 |
+| a hand | 530 | 712 | 67 | 0 | 1,309 |
 | our own strokes | 72 | 181 | 1 | 0 | 254 |
-| all | 726 | 1,101 | 89 | 0 | 1,916 |
+| all | 724 | 1,103 | 89 | 0 | 1,916 |
 
 A font that was never seen is read as often as one that was taught (34 % and 35 %), and never wrong in silence.
 
@@ -133,9 +152,11 @@ In a picture, ink that is much longer than a letter is high goes through three s
 
 ## Input that is damaged on purpose
 
-`tests/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 960 damaged texts (703 of them named, where the damage does not reach the letters) 53 are right, 83 right with a mark, 65 asked, 46 wrong with a mark and **10 WRONG without a mark**. On the sheets of 2026-12-29 (860 texts) the first round had 49, the second 10.
+`tests/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 960 damaged texts (703 of them named, where the damage does not reach the letters) 54 are right, 82 right with a mark, 73 asked, 44 wrong with a mark and **4 WRONG without a mark**. On the sheets of 2026-12-29 (860 texts) the first round had 49, the second 10.
 
-**The 10 that are left, and are not solved** (by name in [known.txt](tests/known.txt)): 6 texts in pictures that were erased by half (five digits that stand alone and a `30`): what is left is smaller than a sign and is dropped with the specks of the page. 3 where a stroke is missing and what is left is another text that is whole (`14` without its 1, `1.250` without its 1, a `44` whose first 4 is a clean 1): nothing on the page says that ink is gone. 1 `2X` with a letter of another size that is read as `2x`.
+**What is left of a sign** that was erased by half is handed on as `�` now, from a quarter of the usual height on, where no line of the drawing touches it and it is no dash (`alone.rs`). That gave 6 texts their mark and took none from a right one. Its price: 410 more scraps of the 273 whole sheets are handed on with a mark where no text stands, 353 of them on the 78 sheets that are pictures, four or five on each. The tables above do not count them.
+
+**The 4 that are left, and are not solved** (by name in [known.txt](tests/known.txt)): 3 where a stroke is missing and what is left is another text that is whole (`14` without its 1, `1.250` without its 1, a `44` whose first 4 is a clean 1): nothing on the page says that ink is gone. A mark for each number that could have lost a digit would be a mark for nearly all. 1 `2X` with a letter of another size that is read as `2x`: many drawings write the count with a small x beside capitals, and no made-up sheet does, so what a mark would cost is not measured. The number is right.
 
 ## Paper that was used
 
@@ -143,24 +164,26 @@ In a picture, ink that is much longer than a letter is high goes through three s
 
 | wear | right | right, marked | asked | wrong, marked | WRONG without a mark |
 |---|---|---|---|---|---|
-| as made | 1,121 | 379 | 1,131 | 86 | **1** |
-| paper grain and fibres | 1,082 | 364 | 1,161 | 108 | **3** |
-| uneven light and a shadow | 1,129 | 377 | 1,120 | 91 | **1** |
-| half of the sheet in faint ink | 909 | 368 | 1,279 | 140 | **22** |
-| thin strokes with gaps | 658 | 357 | 1,442 | 236 | **28** |
-| thick strokes that run together | 291 | 210 | 2,009 | 167 | **46** |
-| blueprint, light on dark | 1,102 | 367 | 1,151 | 95 | **3** |
-| fax: black and white, ragged, dots | 631 | 412 | 1,518 | 144 | **14** |
-| JPEG blocks | 434 | 263 | 1,851 | 150 | **20** |
-| 100 pixels to the inch | 421 | 354 | 1,789 | 134 | **22** |
-| 300 pixels to the inch | 1,055 | 272 | 1,279 | 109 | **3** |
-| 600 pixels to the inch | 773 | 176 | 1,689 | 76 | **4** |
+| as made | 1,124 | 434 | 1,076 | 84 | **0** |
+| paper grain and fibres | 1,082 | 419 | 1,107 | 106 | **4** |
+| uneven light and a shadow | 1,132 | 434 | 1,062 | 90 | **0** |
+| half of the sheet in faint ink | 910 | 420 | 1,241 | 132 | **15** |
+| thin strokes with gaps | 654 | 388 | 1,420 | 236 | **22** |
+| thick strokes that run together | 290 | 211 | 2,009 | 168 | **45** |
+| blueprint, light on dark | 1,102 | 421 | 1,099 | 91 | **5** |
+| fax: black and white, ragged, dots | 627 | 458 | 1,486 | 135 | **12** |
+| JPEG blocks | 435 | 267 | 1,852 | 145 | **19** |
+| 100 pixels to the inch | 418 | 388 | 1,781 | 116 | **17** |
+| 300 pixels to the inch | 1,056 | 312 | 1,239 | 109 | **2** |
+| 600 pixels to the inch | 774 | 210 | 1,654 | 78 | **2** |
+
+Grain and blueprint have more than before the rules for signs that look alike (3 and 3). The texts that came in were lost before too: the judge gave them the wrong reading `I OF I` that stood in their field, and that one is right now.
 
 On the sheets of 2026-12-29 the first round had 672 with uneven light, 609 with faint ink and 106 with thick strokes ([the counts of both rounds](https://github.com/mkinney/pdf2sc/issues/309#issuecomment-8207990910)).
 
 What does it (`paper.rs`, `blobs.rs`): the level of the paper is measured in fields and the light is evened before ink is told from paper; the bound between ink and paper lies below the grain of the paper (its most common grey less 3.5 times its spread); a sheet with a dark ground and a light tail is a blueprint and is turned; a second, lighter ink is taken where its pixels hang together and lie away from the dark ink; each sign is seen with the depth of its own ink.
 
-**Not solved, and wrong without a mark on worn sheets** (looked at on the sheets of 2026-12-29). Most of them are texts that are lost whole, mostly short numbers, with nothing handed on at their place: in faint ink where the ink comes near the grain of the paper, with broken strokes where the pieces are as small as specks, with thick strokes, JPEG blocks and 100 pixels to the inch where a text runs together into one blot that is taken for a part of the drawing. The others: a number that lost its point (`2.000` read as `2000`, in faint ink, JPEG blocks and at 100 pixels to the inch), a speck read as a point (`16.`, `.15`), a first digit lost (`15` read as `5`), what is left of a line read as a dash before a letter (`-R14`), a list number lost before its note, and with thick strokes five numbers that stand nowhere (`15`, `11`, `17`) made from lines of the drawing. No kind is at 0: **the aim of 0 is not reached.** No CI job counts the worn sheets.
+**Not solved, and wrong without a mark on worn sheets** (looked at on the sheets of 2026-12-29). Most of them are texts that are lost whole, mostly short numbers, with nothing handed on at their place: in faint ink where the ink comes near the grain of the paper, with broken strokes where the pieces are as small as specks, with thick strokes, JPEG blocks and 100 pixels to the inch where a text runs together into one blot that is taken for a part of the drawing. The others: a number that lost its point (`2.000` read as `2000`, in faint ink, JPEG blocks and at 100 pixels to the inch), a speck read as a point (`16.`, `.15`), a first digit lost (`15` read as `5`), what is left of a line read as a dash before a letter (`-R14`), a list number lost before its note, and with thick strokes five numbers that stand nowhere (`15`, `11`, `17`) made from lines of the drawing. Only two kinds are at 0: **the aim of 0 is not reached.** No CI job counts the worn sheets.
 
 ## From a real file
 
@@ -187,7 +210,7 @@ Tried with made-up sheets turned by one, two and three quarters and askew by 1.3
 ## What it cannot do
 
 - A text whose ink hangs together with a line is marked, and often not read.
-- A digit alone of which half is gone, and a text that lost a whole stroke and still reads as a text: see above.
+- A text that lost a whole stroke and still reads as a text: see above.
 - Letters that touch each other come out as `�`, and once as a sure wrong letter (above).
 - **On real scans it is not better than the picture reader that main has.** Counted on private sheets, at an older state of this branch ([counts only](https://github.com/mkinney/pdf2sc/issues/309#issuecomment-8208654261)): it read 461 numbers of 875 where main's reader read 493, and marked nearly all of them. It is better on turned texts, on large letters and on letters that a PDF draws as lines. Neither reads lettering by hand.
 - A level row that reads as well from its other end (66 and 99, 68 and 89) is taken level, without a mark. Rule 10 of [RULES.md](../../docs/standards/RULES.md) asks for a mark there. A decimal point at half height (`23·4`, row 11 of [HARM.md](../../docs/standards/HARM.md)) is not tested.
@@ -206,6 +229,7 @@ Tried with made-up sheets turned by one, two and three quarters and askew by 1.3
     cargo build --release --examples
     python3 -I slices/02-letters/tests/doors.py pack                                    the doors, into target/letters/doors
     python3 -I slices/02-letters/tests/run.py doors [--way net]
+    python3 -I slices/02-letters/tests/alike.py                                         words with signs that look alike
     python3 -I slices/02-letters/tests/sheets.py pack                                   the sheets, into target/letters/sheets
     python3 -I slices/02-letters/tests/damage.py --seed 1                               the damaged sheets, for `--damaged 1`
     python3 -I slices/02-letters/tests/run.py sheets [--damaged 1] [--worn faint] [--known slices/02-letters/tests/known.txt]
@@ -216,7 +240,7 @@ Tried with made-up sheets turned by one, two and three quarters and askew by 1.3
 
 The form of a pack: `case <name> [words]`, `size <w> <h>`, `cap <points>`, `s <pen> x,y ...` a stroke, `f x,y ... ; x,y ...` a filled shape with its outlines, `p <w> <h> <offset> a b c d e f` a picture whose pixels are in `<pack>.bin`, `n <left> <top> <right> <bottom> <text>` a named text, `end`.
 
-The workflow `letters-slice.yml` runs the tests of the crate and the judges of the doors, the sheets and the damaged sheets. It is red when a sign or a text is wrong without a mark that [known.txt](tests/known.txt) does not name, and when one of that list went.
+The workflow `letters-slice.yml` runs the tests of the crate and the judges of the doors, the words with signs that look alike, the sheets and the damaged sheets. It is red when a sign or a text is wrong without a mark that [known.txt](tests/known.txt) does not name, and when one of that list went.
 
 ## For the slice that follows, and the first user
 
@@ -228,4 +252,6 @@ The first user of the crate has to
 2. hand on each doubt and each narrow choice until the person sees it. The list `Doubt` then moves into `sheet`;
 3. run it beside the picture reader of main (`reader/src/scan`), not in its place, and count both on real drawings first: they lose different texts. Where both lose a decimal point they agree on a wrong number, so that both agree must not take away a doubt that both have;
 4. find a way to ask less: in a scan nearly each right number has a mark;
-5. make the crate a member of the workspace, and move the steps of its workflow into `ci.yml`.
+5. make the crate a member of the workspace, and move the steps of its workflow into `ci.yml`;
+6. reach the aim first: `known.txt` empty, and the worn sheets counted in CI like the others;
+7. have fractions in the made-up sheets, with a slanted and with a level bar, and count them. The judge tells `1 1/2` from `11/2` already.

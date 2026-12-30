@@ -1,11 +1,13 @@
 //! What the row decides and a single shape cannot: whether a ring is a zero or an O, a bar a one or an I, and whether a
 //! letter is the large or the small one. The witnesses are the signs of the same word that have no twin; where the word
-//! has none, those of the row. Where they speak against a shape that was clear, the word wins and the sign stays unsure.
+//! has none, those of the row. Where they speak against a shape that was clear, the sign stays unsure.
 //! Provenance: original code. That a ring between digits is a zero follows `tests/signs/answers.py`.
 
-use crate::decimal::in_number;
+use crate::alike::{company, doubtful};
+use crate::decimal::{as_digit, in_number};
 use crate::judge::Sign;
 use crate::net::NONE;
+use crate::rings::ring_or_bar;
 use crate::signs::{capital_for, digit_for, twins};
 
 /// A letter whose small form is the same ink is the capital from this part of a capital's height on, and the small one
@@ -15,10 +17,10 @@ const SMALL: f64 = 0.75;
 
 /// The signs without a twin that a word or a row has: they say what stands beside them.
 #[derive(Clone, Copy, Default)]
-struct Seen {
-    digits: usize,
-    capitals: usize,
-    smalls: usize,
+pub struct Seen {
+    pub digits: usize,
+    pub capitals: usize,
+    pub smalls: usize,
 }
 
 impl Seen {
@@ -36,7 +38,7 @@ impl Seen {
         seen
     }
 
-    fn letters(&self) -> usize {
+    pub fn letters(&self) -> usize {
         self.capitals + self.smalls
     }
 
@@ -45,51 +47,18 @@ impl Seen {
     }
 }
 
-fn take(sign: &mut Sign, letter: char) {
-    if letter != sign.letter {
-        sign.alts.retain(|c| *c != letter);
-        sign.alts.insert(0, sign.letter);
-        sign.letter = letter;
-    }
-    sign.open = false;
-}
-
 /// The small or the large letter that is the same ink as `c`.
 fn other_size(c: char) -> Option<char> {
     twins(c).find(|t| t.is_alphabetic() && t.is_uppercase() != c.is_uppercase())
 }
 
-fn large(c: char) -> char {
+pub fn large(c: char) -> char {
     capital_for(c).unwrap_or(c)
 }
 
-fn small(c: char) -> char {
+pub fn small(c: char) -> char {
     let capital = large(c);
     other_size(capital).unwrap_or(capital)
-}
-
-/// A ring or a bar: a digit between digits, a letter between letters, and what it was where both stand beside it.
-fn ring_or_bar(sign: &mut Sign, seen: Seen, strong: bool) {
-    let c = sign.letter;
-    let digit = if c.is_ascii_digit() {
-        c
-    } else {
-        digit_for(c).unwrap_or(c)
-    };
-    let wanted = if seen.digits > 0 && seen.letters() == 0 {
-        digit
-    } else if seen.letters() > 0 && seen.digits == 0 {
-        match seen.capitals >= seen.smalls {
-            true => large(c),
-            false => small(c),
-        }
-    } else {
-        return;
-    };
-    // A shape that was clear and is overruled by one witness only stays unsure: the other reading is its candidate.
-    let overruled = wanted != c && !sign.open;
-    take(sign, wanted);
-    sign.sure &= !overruled || strong;
 }
 
 /// A letter whose small form is the same ink: as high as a capital it is the capital, where the row shows how high that
@@ -109,7 +78,7 @@ fn large_or_small(sign: &mut Sign, seen: Seen, tall: Option<f64>, two_heights: b
         _ => Some(c),
     };
     match wanted {
-        Some(wanted) => take(sign, wanted),
+        Some(wanted) => sign.take(wanted),
         // Between capitals, and too low for one: it stays open.
         None => sign.open = true,
     }
@@ -144,10 +113,7 @@ fn zero_among_letters(word: &mut [Sign]) {
     if let (Some(at), None) = (zeros.next(), zeros.next()) {
         let others = word.iter().enumerate().filter(|(i, _)| *i != at);
         if word.len() > 1 && others.map(|(_, s)| s).all(only) {
-            word[at].sure = false;
-            if !word[at].alts.contains(&'O') {
-                word[at].alts.insert(0, 'O');
-            }
+            doubtful(&mut word[at], 'O');
         }
     }
 }
@@ -174,13 +140,7 @@ pub fn settle(signs: &mut [Sign], breaks: &[bool], tall: &[f64]) {
                 continue;
             }
             // In a number with a point a ring is a zero and a bar a one (`decimal`).
-            let digit = if c.is_ascii_digit() {
-                Some(c)
-            } else {
-                digit_for(c)
-            };
-            if let (true, Some(digit)) = (numbers[i - first], digit) {
-                take(&mut signs[i], digit);
+            if as_digit(&mut signs[first..last], i - first, numbers[i - first]) {
                 continue;
             }
             if c.is_ascii_digit() || digit_for(c).is_some() {
@@ -199,7 +159,7 @@ pub fn settle(signs: &mut [Sign], breaks: &[bool], tall: &[f64]) {
                 seen.digits += usize::from(after) + usize::from(before);
                 let from_row = !word.any() && !(after || before);
                 let was_open = signs[i].open;
-                ring_or_bar(&mut signs[i], seen, strong);
+                ring_or_bar(&mut signs[first..last], i - first, seen, strong);
                 // What only the row says, and no sign of the word, does not make an open shape sure.
                 signs[i].sure &= !(from_row && was_open && row.any());
             } else {
@@ -207,6 +167,7 @@ pub fn settle(signs: &mut [Sign], breaks: &[bool], tall: &[f64]) {
             }
         }
         zero_among_letters(&mut signs[first..last]);
+        company(&mut signs[first..last]);
         first = last;
     }
 }
@@ -293,7 +254,8 @@ mod tests {
 
     #[test]
     fn a_clear_shape_that_the_word_overrules_is_taken_and_stays_unsure_with_one_witness() {
-        assert_eq!(read("DWGN0", ""), "DWGNO||", "four witnesses");
+        assert_eq!(read("B0LT", ""), "BOLT||", "a letter on both sides");
+        assert_eq!(read("DWGN0", ""), "DWGNO||O", "`REV0` ends so too");
         assert_eq!(read("N0", ""), "NO||O", "one witness");
         assert_eq!(
             read("20", ""),
@@ -339,11 +301,63 @@ mod tests {
 
     #[test]
     fn a_zero_among_letters_that_are_no_witnesses_is_not_sure() {
-        assert_eq!(read("0Z", ""), "0Z||0");
+        assert_eq!(read("0Z", ""), "0Z||0Z", "it can be 02 too");
         assert_eq!(read("OZ", ""), "OZ||", "read as an O it stands");
         assert_eq!(read("10X", ""), "10X||", "a count with its X");
         assert_eq!(read("0", ""), "0||");
         assert_eq!(read("20X", ""), "20X||", "a digit is a witness");
+    }
+
+    #[test]
+    fn a_ring_before_a_point_behind_a_letter_is_no_sure_zero() {
+        // what a drawing writes: the number of a drill or a thread
+        assert_eq!(read("NO.10", "O"), "NO.10||O");
+        assert_eq!(read("NO.12", "O"), "NO.12||O");
+        assert_eq!(read("NO.10-32", "O"), "NO.10-32||O");
+        assert_eq!(read("NO.25", "O"), "NO.25||O");
+        assert_eq!(read("N0.10", ""), "NO.10||O", "a clear zero neither");
+        assert_eq!(read("NO.10", ""), "NO.10||", "the word and the shape agree");
+        assert_eq!(read("DO.10", ""), "D0.10||0", "can be both");
+        assert_eq!(read("NO.IO", ""), "NO.10||10");
+        // a letter that stands before a size
+        assert_eq!(read("R0.50", "0"), "R0.50||");
+        assert_eq!(read("RO.2", ""), "R0.2||");
+        assert_eq!(read("2XO.50", "O"), "2X0.50||");
+        assert_eq!(read("MAXO.50", "O"), "MAX0.50||0");
+    }
+
+    #[test]
+    fn one_letter_does_not_make_a_ring_or_a_bar_a_sure_letter() {
+        for (text, open, is) in [
+            ("R10", "10", "R10||10"),
+            ("M10", "10", "M10||10"),
+            ("R1", "1", "R1||1"),
+            ("R100", "10", "R100||100"),
+            ("RIO", "", "R10||10"),
+            ("R10", "", "R10||"),
+            ("M10THRU", "10", "M10THRU||10"),
+            ("10MM", "10", "10MM||10"),
+            ("10mm", "", "10mm||"),
+            ("RO", "", "RO||O"),
+            ("A1", "1", "AI||I"),
+            ("NOTE1", "", "NOTE1||1"),
+            ("REV0", "0", "REVO||O"),
+            ("REV0", "", "REVO||O"),
+            ("R2O", "", "R2O||O"),
+            ("NO2", "", "NO2||"),
+            ("N02", "", "N02||0"),
+            ("CO2", "O", "C02||0"),
+            ("N0.2", "", "N0.2||0"),
+            ("M1OX1.5", "", "M10X1.5||0"),
+            ("A0512", "", "A0512||"),
+        ] {
+            assert_eq!(read(text, open), is, "{text}, open: {open}");
+        }
+        for word in [
+            "NO", "TO", "IN", "SLOT", "BOLT", "ITEM", "OVERALL", "DIA", "MIN",
+        ] {
+            assert_eq!(read(word, "OI"), format!("{word}||"));
+        }
     }
 
     #[test]

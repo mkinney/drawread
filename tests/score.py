@@ -45,12 +45,20 @@ UNKNOWN = "\ufffd"
 OF_A_SIZE = set("0123456789\u00d8R\u00b1\u00b0")
 
 
+def joined_up(words):
+    """These words without the blanks between them. Only between two digits a blank stays: `1 1/2` is not `11/2`."""
+    out = ""
+    for word in words:
+        out += (" " if out[-1:].isdigit() and word[:1].isdigit() else "") + word
+    return out
+
+
 def normal(text):
-    """One letter for each sign that programs write in different ways; no blanks. Capitals stay capitals."""
+    """One letter for each sign that programs write in different ways; no blanks but between two digits. Capitals stay capitals."""
     for olds, new in (("\u00d7", "X"), ("\u2212\u2013\u2014", "-"), ("\u2019\u2018\u2032", "'"), ("\u201d\u201c\u2033", '"'), ("\u2300\u2205", "\u00d8")):
         for old in olds:
             text = text.replace(old, new)
-    return "".join(text.split())
+    return joined_up(text.split())
 
 
 def is_sure(text):
@@ -112,6 +120,7 @@ def reachable(wanted, run, texts):
         alts = collections.defaultdict(set)
         for i, c in text.get("alts", ()):
             alts[i].add(normal(c))
+        places += [{" "}] if places and any(c.isdigit() for c in places[-1]) and w["word"][0].isdigit() else []
         places += [{normal(c)} | alts[i] for i, c in shown if normal(c)]
     return len(places) == len(wanted) and all(c in some for c, some in zip(wanted, places))
 
@@ -137,7 +146,7 @@ def judge_region(region, texts):
                 if j - i > 1 and not beside(words[j - 2], words[j - 1]):
                     break
                 if not any(used[i:j]):
-                    yield i, j, "".join(w["word"] for w in words[i:j])
+                    yield i, j, joined_up(w["word"] for w in words[i:j])
 
     def take(n, i, j):
         used[i:j] = [True] * (j - i)
@@ -150,7 +159,7 @@ def judge_region(region, texts):
     for i, w in enumerate(words):  # one word that holds some cells, where a reader left the blank out
         for n in range(len(cells)):
             for m in range(n + 2, min(len(cells), n + 6) + 1):
-                if not used[i] and all(f is None for f in found[n:m]) and "".join(cells[n:m]) == w["word"]:
+                if not used[i] and all(f is None for f in found[n:m]) and joined_up(cells[n:m]) == w["word"]:
                     used[i] = True
                     for k in range(n, m):
                         found[k] = [w]
@@ -171,7 +180,7 @@ def judge_region(region, texts):
             grade = "WRONG" if not marked else "asked" if any(UNKNOWN in w["word"] for w in marked) else "wrong, marked"
             out.append((region["cells"][n], grade, "nothing" + (", and beside it: " + " ".join(w["word"] for w in marked) if marked else "")))
             continue
-        got, own = "".join(w["word"] for w in run), [texts[w["text"]] for w in run]
+        got, own = joined_up(w["word"] for w in run), [texts[w["text"]] for w in run]
         sure = all(map(is_sure, own))
         if got == cell or n in shared:
             grade = "named" if all(t.get("named") for t in own) else "right" if sure else "right, marked"
