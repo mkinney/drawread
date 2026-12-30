@@ -7,6 +7,8 @@
 
 use crate::frame::{Frame, Lines, Span, beside, input, window};
 use crate::ink::Picture;
+use crate::lines::{BACK, Plane, take_out};
+use crate::mend::{put_back, without_crumbs};
 use crate::net::{INPUT, SIDE};
 use crate::paint::{Grid, Map};
 
@@ -14,6 +16,11 @@ use crate::paint::{Grid, Map};
 const DUST: usize = 3;
 /// Paper and ink have to be this many greys apart, or the picture shows nothing.
 const APART: f64 = 40.0;
+/// Pixels: a blob that is lower is not asked how high the letters of the picture are.
+const LEAST: u32 = 6;
+/// Ink that runs on straight for this many heights of a capital is a line of the drawing, and at least so many pixels.
+const LONG: f64 = 2.5;
+const LEAST_LONG: f64 = 16.0;
 
 /// A row of pixels of a blob: `y`, and from `x0` to `x1`, both counted in.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -32,6 +39,10 @@ pub struct Blob {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Blobs {
     pub list: Vec<Blob>,
+    /// For each blob: a line was taken out of its ink.
+    pub torn: Vec<bool>,
+    /// Where lines were taken out of the picture; empty when none was.
+    plane: Plane,
     /// How many blobs are too large for a letter: lines of the drawing.
     pub large: usize,
     /// The grey of the paper and of the ink. On a dark sheet the paper is the darker one.
@@ -71,9 +82,81 @@ fn heaps(grey: &[u8]) -> Option<(u8, f64, f64)> {
     (n > 0.0 && n < all).then(|| (at, s / n, (sum - s) / (all - n)))
 }
 
+/// The ink that hangs together, as blobs. `is_ink`: for the pixel with this number, counted row by row.
+pub fn hung(w: usize, h: usize, is_ink: &dyn Fn(usize) -> bool) -> Vec<Blob> {
+    let mut runs: Vec<Run> = Vec::new();
+    let mut parents: Vec<u32> = Vec::new();
+    let mut above = 0..0;
+    for y in 0..h {
+        let first = runs.len();
+        let mut x = 0;
+        while x < w {
+            if !is_ink(y * w + x) {
+                x += 1;
+                continue;
+            }
+            let x0 = x;
+            while x < w && is_ink(y * w + x) {
+                x += 1;
+            }
+            let run = Run {
+                y: y as u32,
+                x0: x0 as u32,
+                x1: x as u32 - 1,
+            };
+            let mut own = runs.len() as u32;
+            parents.push(own);
+            for i in above.clone() {
+                if runs[i].x0 <= run.x1 + 1 && run.x0 <= runs[i].x1 + 1 {
+                    let other = root(&mut parents, i as u32);
+                    let (low, high) = (own.min(other), own.max(other));
+                    parents[high as usize] = low;
+                    own = low;
+                }
+            }
+            let last = parents.len() - 1;
+            parents[last] = own;
+            runs.push(run);
+        }
+        above = first..runs.len();
+    }
+    let mut at = vec![u32::MAX; runs.len()];
+    let mut list: Vec<Blob> = Vec::new();
+    for (i, run) in runs.iter().enumerate() {
+        let r = root(&mut parents, i as u32) as usize;
+        if at[r] == u32::MAX {
+            at[r] = list.len() as u32;
+            list.push(Blob::default());
+        }
+        list[at[r] as usize].runs.push(*run);
+    }
+    list
+}
+
+/// Pixels: ink that runs on straight for this long is a line of the drawing. Two and a half capitals, where a capital
+/// is as high as the middle one of the blobs that can be letters; without such blobs, as long as the largest sign.
+fn long(list: &[Blob], most: f64, cap: Option<f64>) -> usize {
+    let mut highs: Vec<u32> = list
+        .iter()
+        .map(|b| b.sides())
+        .filter(|s| {
+            let (wide, high) = (s[2] - s[0] + 1, s[3] - s[1] + 1);
+            high >= LEAST && f64::from(high) <= most && 5 * high >= 3 * wide && wide * 5 >= high
+        })
+        .map(|s| s[3] - s[1] + 1)
+        .collect();
+    highs.sort_unstable();
+    let usual = highs.get(highs.len() / 2).map(|h| f64::from(*h));
+    match cap.or(usual) {
+        Some(cap) => (LONG * cap).clamp(LEAST_LONG, most.max(LEAST_LONG)) as usize,
+        None => most.max(LEAST_LONG) as usize,
+    }
+}
+
 impl Blobs {
-    /// `largest`: points of the page; a blob that is higher and wider is no letter.
-    pub fn of(picture: &Picture, largest: f64) -> Self {
+    /// `largest`: points of the page; a blob that is higher and wider is no letter. `cap`: points; how high a capital is,
+    /// where the one who asks knows it.
+    pub fn of(picture: &Picture, largest: f64, cap: Option<f64>) -> Self {
         let Some((bound, dark, light)) = heaps(&picture.grey) else {
             return Self::default();
         };
@@ -88,74 +171,88 @@ impl Blobs {
         } else {
             (light, dark)
         };
-        let is_ink = |g: u8| (g <= bound) != on_dark;
-        let mut runs: Vec<Run> = Vec::new();
-        let mut parents: Vec<u32> = Vec::new();
-        let mut above = 0..0;
-        for y in 0..picture.h {
-            let row = &picture.grey[y * picture.w..(y + 1) * picture.w];
-            let first = runs.len();
-            let mut x = 0;
-            while x < picture.w {
-                if !is_ink(row[x]) {
-                    x += 1;
-                    continue;
-                }
-                let x0 = x;
-                while x < picture.w && is_ink(row[x]) {
-                    x += 1;
-                }
-                let run = Run {
-                    y: y as u32,
-                    x0: x0 as u32,
-                    x1: x as u32 - 1,
-                };
-                let mut own = runs.len() as u32;
-                parents.push(own);
-                for i in above.clone() {
-                    if runs[i].x0 <= run.x1 + 1 && run.x0 <= runs[i].x1 + 1 {
-                        let other = root(&mut parents, i as u32);
-                        let (low, high) = (own.min(other), own.max(other));
-                        parents[high as usize] = low;
-                        own = low;
-                    }
-                }
-                let last = parents.len() - 1;
-                parents[last] = own;
-                runs.push(run);
-            }
-            above = first..runs.len();
-        }
-        let mut at = vec![u32::MAX; runs.len()];
-        let mut list: Vec<Blob> = Vec::new();
-        for (i, run) in runs.iter().enumerate() {
-            let r = root(&mut parents, i as u32) as usize;
-            if at[r] == u32::MAX {
-                at[r] = list.len() as u32;
-                list.push(Blob::default());
-            }
-            list[at[r] as usize].runs.push(*run);
-        }
+        let (w, h) = (picture.w, picture.h);
+        let all = hung(w, h, &|i| (picture.grey[i] <= bound) != on_dark);
         let most = largest / picture.step();
-        let all = list.len();
-        list.retain(|b| {
+        let long = long(&all, most, cap.map(|c| c / picture.step()));
+        let extent = |b: &Blob| {
             let [x0, y0, x1, y1] = b.sides();
-            f64::from((x1 - x0).max(y1 - y0)) + 1.0 <= most
-        });
-        let large = all - list.len();
-        list.retain(|b| {
-            b.runs
-                .iter()
-                .map(|r| (r.x1 - r.x0 + 1) as usize)
-                .sum::<usize>()
-                >= DUST
-        });
+            (x1 - x0).max(y1 - y0) as usize + 1
+        };
+        // Lines and arcs are taken out of the ink that is too long for a sign; what is left of it are blobs again.
+        let (big, mut list): (Vec<Blob>, Vec<Blob>) =
+            all.into_iter().partition(|b| extent(b) > long);
+        let mut torn = vec![false; list.len()];
+        let mut plane = Plane::default();
+        let pixels: Vec<[u32; 2]> = big
+            .iter()
+            .flat_map(|b| &b.runs)
+            .flat_map(|r| (r.x0..=r.x1).map(|x| [x, r.y]))
+            .collect();
+        if !pixels.is_empty() {
+            plane = Plane::new(w, h);
+            take_out(&mut plane, &pixels, long);
+            let rest = hung(w, h, &|i| plane.is_ink(i));
+            crate::arcs::take_out(&mut plane, &rest, long);
+            put_back(&mut plane, &pixels, long / 4);
+            let rest = hung(w, h, &|i| plane.is_ink(i));
+            for (blob, cut) in without_crumbs(rest, &plane) {
+                list.push(blob);
+                torn.push(cut);
+            }
+        }
+        let dust = |b: &Blob| {
+            let all: usize = b.runs.iter().map(|r| (r.x1 - r.x0 + 1) as usize).sum();
+            all < DUST
+        };
+        let fits = |b: &Blob| extent(b) as f64 <= most;
+        let large = list.iter().filter(|b| !fits(b)).count();
+        let keep: Vec<bool> = list.iter().map(|b| fits(b) && !dust(b)).collect();
+        let mut kept = keep.iter();
+        list.retain(|_| kept.next().copied().unwrap_or(false));
+        let mut kept = keep.iter();
+        torn.retain(|_| kept.next().copied().unwrap_or(false));
         Self {
             list,
+            torn,
+            plane,
             large,
             paper,
             ink,
         }
+    }
+
+    /// A line of the drawing was taken out of the ink of this blob, or runs through its box: something of a sign can
+    /// be missing, or hidden in the line.
+    pub fn crossed(&self, blob: usize) -> bool {
+        if self.torn.get(blob).copied().unwrap_or(false) {
+            return true;
+        }
+        let Some(blob) = self.list.get(blob).filter(|_| !self.plane.v.is_empty()) else {
+            return false;
+        };
+        let [x0, y0, x1, y1] = blob.sides().map(|v| v as isize);
+        (y0 - 1..=y1 + 1).any(|y| (x0 - 1..=x1 + 1).any(|x| self.plane.gone(x, y)))
+    }
+
+    /// The picture as it is read, for a person who looks for a fault: the ink of the blobs black, what was taken out
+    /// as a line light grey, what was put back dark grey.
+    pub fn shown(&self, picture: &Picture) -> Vec<u8> {
+        let mut out = vec![255_u8; picture.w * picture.h];
+        for (i, place) in out.iter_mut().enumerate().take(self.plane.v.len()) {
+            let (x, y) = ((i % picture.w) as isize, (i / picture.w) as isize);
+            if self.plane.gone(x, y) {
+                *place = 190;
+            }
+        }
+        for r in self.list.iter().flat_map(|b| &b.runs) {
+            for x in r.x0..=r.x1 {
+                let i = r.y as usize * picture.w + x as usize;
+                let back = self.plane.v.get(i).is_some_and(|v| v & BACK != 0);
+                out[i] = if back { 100 } else { 0 };
+            }
+        }
+        out
     }
 
     /// The box of a blob in a frame of the page.

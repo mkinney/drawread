@@ -9,10 +9,15 @@ use pdf2sc_sheet::{Area, Slice};
 
 /// A sign alone is as high as the capitals of the page when it has between these parts of their usual height.
 const LIKE: [f64; 2] = [0.8, 1.25];
+/// A shape alone that is no bar is handed on in a wider band: two digits that touch, or that hang on their line, are
+/// higher than one.
+const SHAPE: [f64; 2] = [0.7, 2.2];
 /// Two bars are dashes of one line when they lie at most this many of their lengths apart, and this part of a length
 /// beside each other.
 const DASHES: f64 = 3.0;
 const IN_LINE: f64 = 0.3;
+/// One or two signs alone are letters of the page when their capitals have between these parts of the usual height.
+const UNLIKE: [f64; 2] = [0.6, 2.5];
 /// Ink that was not read counts for the text beside it when it is at most this far away and at most this large, in
 /// heights of a capital of the text.
 const NEAR: f64 = 0.5;
@@ -70,7 +75,8 @@ pub fn kept(alone: Vec<Alone>, usual: Option<f64>) -> (Vec<Found>, Vec<Area>) {
     let (mut texts, mut shapes) = (Vec::new(), Vec::new());
     for one in alone {
         let area = one.found.claim.value().area;
-        let like = usual.is_some_and(|u| (LIKE[0] * u..=LIKE[1] * u).contains(&one.size));
+        let band = if one.bar { LIKE } else { SHAPE };
+        let like = usual.is_some_and(|u| (band[0] * u..=band[1] * u).contains(&one.size));
         let others = || bars.iter().filter(|b| **b != area);
         let dash = one.bar && others().any(|b| dashes(&area, b));
         match (like && !dash, one.bar) {
@@ -82,6 +88,23 @@ pub fn kept(alone: Vec<Alone>, usual: Option<f64>) -> (Vec<Found>, Vec<Area>) {
     (texts, shapes)
 }
 
+/// One or two signs that are much higher or much lower than the letters of the page: a leader with its shelf looks like
+/// a 7, two specks like a point and a 1. They are handed on, and marked.
+pub fn unlike(texts: &mut [Found], caps: &[f64], usual: Option<f64>) {
+    let Some(usual) = usual else {
+        return;
+    };
+    for (text, cap) in texts.iter_mut().zip(caps).filter(|(t, _)| !t.named) {
+        let signs = text.claim.value().letters.chars();
+        let few = signs.filter(|c| !c.is_whitespace()).count() <= 2;
+        let fits = (UNLIKE[0] * usual..=UNLIKE[1] * usual).contains(cap);
+        let marked = text.claim.doubts().iter().any(|d| d.what == Doubt::Bare);
+        if few && !fits && *cap > 0.0 && !marked {
+            text.claim.doubt(Slice::Letters, Doubt::Bare);
+        }
+    }
+}
+
 /// Ink of the size of a sign that was not read and stands at a text that was: the text may go on in it.
 pub fn beside(texts: &mut [Found], caps: &[f64], shapes: &[Area]) {
     for (text, cap) in texts.iter_mut().zip(caps).filter(|(t, _)| !t.named) {
@@ -89,7 +112,13 @@ pub fn beside(texts: &mut [Found], caps: &[f64], shapes: &[Area]) {
         let at = |s: &&Area| {
             let apart = (s.left - own.right).max(own.left - s.right);
             let off = (s.top - own.bottom).max(own.top - s.bottom);
-            (0.3 * cap..=HIGH * cap).contains(&length(s)) && apart.max(off) <= NEAR * cap
+            // not a sign of the text itself
+            let own_sign = s.left >= own.left
+                && s.right <= own.right
+                && s.top >= own.top
+                && s.bottom <= own.bottom;
+            let size = (0.3 * cap..=HIGH * cap).contains(&length(s));
+            size && !own_sign && apart.max(off) <= NEAR * cap
         };
         if shapes.iter().any(|s| at(&s)) {
             text.claim.doubt(Slice::Letters, Doubt::Beside);
@@ -112,6 +141,7 @@ mod tests {
             claim: Claim::among(text, Vec::new(), Margin::Clear),
             turned: 0.0,
             named: false,
+            unread: Vec::new(),
         }
     }
 
@@ -154,5 +184,21 @@ mod tests {
         assert_eq!(texts[0].claim.doubts().len(), 1);
         assert!(texts[1].claim.doubts().is_empty());
         assert_eq!(usual(&[0.0, 8.0, 10.0, 30.0]), Some(10.0));
+    }
+
+    #[test]
+    fn a_sign_alone_that_is_far_larger_than_the_letters_of_the_page_is_marked() {
+        let mut texts = vec![
+            found("7", [10.0, 10.0, 40.0, 57.0]),
+            found("25", [100.0, 10.0, 112.0, 20.0]),
+            found("OVERALL", [100.0, 40.0, 300.0, 87.0]),
+        ];
+        unlike(&mut texts, &[47.0, 10.0, 47.0], Some(10.0));
+        let marks: Vec<usize> = texts.iter().map(|t| t.claim.doubts().len()).collect();
+        assert_eq!(
+            marks,
+            [1, 0, 0],
+            "a large word is a title, a large 7 can be a leader"
+        );
     }
 }

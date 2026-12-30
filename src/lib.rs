@@ -3,6 +3,7 @@
 //! Provenance: original code. Decision: docs/decisions/309-letters-slice.md.
 
 pub mod alone;
+pub mod arcs;
 pub mod blobs;
 pub mod claim;
 pub mod doubt;
@@ -13,16 +14,22 @@ pub mod ink;
 pub mod judge;
 pub mod kept;
 pub mod line;
+pub mod lines;
 pub mod look;
+pub mod mend;
 pub mod net;
+pub mod oneway;
 pub mod pack;
 pub mod paint;
 pub mod pieces;
 pub mod read;
+pub mod row;
 pub mod rows;
 pub mod settle;
 pub mod sheet;
 pub mod signs;
+pub mod stubs;
+pub mod through;
 pub mod turn;
 
 pub use doubt::Doubt;

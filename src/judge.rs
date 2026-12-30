@@ -19,6 +19,9 @@ const CHOSEN: f32 = 0.85;
 /// A candidate is handed on from this share on.
 const WORTH: f32 = 0.02;
 
+/// Ink is slim when it is spread less than this part across of what it is spread along.
+const SLIM: f32 = 0.15;
+
 /// Which witnesses are asked: both, or one alone for the trial that chose the way.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Way {
@@ -50,17 +53,17 @@ pub struct Judge {
     pub way: Way,
 }
 
-/// A straight bar, by how its ink is spread: narrow one way, long the other.
-fn bar(picture: &[f32]) -> bool {
+/// How the ink of a picture is spread: (along the way in which it reaches farthest, across that way). None: no ink.
+fn spread(picture: &[f32]) -> Option<(f32, f32)> {
     let all: f32 = picture.iter().sum();
     if all <= 0.0 {
-        return false;
+        return None;
     }
     let at = |i: usize| ((i % SIDE) as f32, (i / SIDE) as f32);
     let (mx, my) = picture.iter().enumerate().fold((0.0, 0.0), |m, (i, v)| {
         (m.0 + at(i).0 * v / all, m.1 + at(i).1 * v / all)
     });
-    let spread = |f: &dyn Fn(f32, f32) -> f32| {
+    let part = |f: &dyn Fn(f32, f32) -> f32| {
         picture
             .iter()
             .enumerate()
@@ -68,13 +71,23 @@ fn bar(picture: &[f32]) -> bool {
             .sum::<f32>()
     };
     let (xx, yy, xy) = (
-        spread(&|x, _| x * x),
-        spread(&|_, y| y * y),
-        spread(&|x, y| x * y),
+        part(&|x, _| x * x),
+        part(&|_, y| y * y),
+        part(&|x, y| x * y),
     );
     let root = ((xx - yy) * (xx - yy) / 4.0 + xy * xy).sqrt();
-    let (long, narrow) = ((xx + yy) / 2.0 + root, ((xx + yy) / 2.0 - root).max(0.0));
-    narrow.sqrt() < 1.2 && narrow < 0.04 * long
+    Some(((xx + yy) / 2.0 + root, ((xx + yy) / 2.0 - root).max(0.0)))
+}
+
+/// A straight bar, by how its ink is spread: narrow one way, long the other.
+fn bar(picture: &[f32]) -> bool {
+    spread(picture).is_some_and(|(long, narrow)| narrow.sqrt() < 1.2 && narrow < 0.04 * long)
+}
+
+/// Ink that reaches much farther one way than the other: a bar, the head of an arrow, a stroke with a hook. No digit
+/// and no capital but I is so slim.
+pub fn slim(input: &[f32; INPUT]) -> bool {
+    spread(&input[..SIDE * SIDE]).is_some_and(|(long, narrow)| narrow < SLIM * long)
 }
 
 impl Judge {

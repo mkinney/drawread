@@ -8,6 +8,7 @@ use crate::blobs::Blobs;
 use crate::frame::{Frame, Span};
 use crate::heads::heads;
 use crate::ink::{Page, Refusal};
+use crate::through::{long, straight};
 use pdf2sc_sheet::Point;
 
 /// Points: ink that is higher and wider than this is no letter (25 mm), unless the one who asks says that capitals are
@@ -18,8 +19,9 @@ pub const LARGEST: f64 = 72.0;
 pub fn largest(page: &Page) -> f64 {
     LARGEST.max(2.5 * page.cap.unwrap_or(0.0))
 }
-/// Strokes whose lines come this near to each other, in parts of the smaller one's size, are one piece: a hand misses an
-/// end. The smaller one, so that a long line of the drawing does not take the sign that stands beside it.
+/// Strokes are one piece when the end of one comes this near to the other, in parts of the smaller one's size: a hand
+/// misses an end. The smaller one, so that a long line of the drawing does not take the sign that stands beside it.
+/// Elsewhere two strokes are one piece only where their ink touches: two digits of a thick pen stay two.
 const TOUCH: f64 = 0.07;
 /// So many pairs are looked at closely, then the page is too much.
 const MOST_PAIRS: usize = 20_000_000;
@@ -40,6 +42,8 @@ pub struct Pieces {
     pub list: Vec<Piece>,
     /// How many strokes, outlines and blobs are too large for a letter.
     pub large: usize,
+    /// The strokes that are lines of the drawing: too large for a letter, or straight and much longer than one.
+    pub lines: Vec<usize>,
 }
 
 struct Mark {
@@ -99,11 +103,13 @@ fn one(a: &Mark, b: &Mark) -> bool {
             || inside(b.lines[0], &a.lines);
     }
     let size = |m: &Mark| m.area.wide().max(m.area.high());
-    let near = a.reach + b.reach + TOUCH * size(a).min(size(b));
+    let (ink, miss) = (a.reach + b.reach, TOUCH * size(a).min(size(b)));
     let close = |m: &Mark, o: &Mark| {
-        m.lines
-            .iter()
-            .any(|p| sides(o).any(|s| away(*p, s) <= near * near))
+        let last = m.lines.len() - 1;
+        m.lines.iter().enumerate().any(|(i, p)| {
+            let near = if i == 0 || i == last { ink + miss } else { ink };
+            sides(o).any(|s| away(*p, s) <= near * near)
+        })
     };
     sides(a).any(|s| sides(b).any(|t| cross(s, t))) || close(a, b) || close(b, a)
 }
@@ -119,8 +125,9 @@ fn root(parents: &mut [usize], mut i: usize) -> usize {
 impl Pieces {
     pub fn of(page: &Page, blobs: &[Blobs]) -> Result<Self, Refusal> {
         let mut marks = Vec::new();
-        let mut large = 0;
+        let (mut large, mut lines) = (0, Vec::new());
         let largest = largest(page);
+        let long = long(page);
         let small = |area: &Span| area.wide().max(area.high()) <= largest && area.is_something();
         for (i, s) in page.strokes.iter().enumerate() {
             let reach = s.pen.max(0.0) / 2.0;
@@ -128,7 +135,8 @@ impl Pieces {
                 .points
                 .iter()
                 .fold(Span::NOTHING, |a, p| a.with(*p, reach));
-            match small(&area) {
+            let line = straight(&s.points, s.pen).is_some_and(|l| l > long);
+            match small(&area) && !line {
                 true => marks.push(Mark {
                     piece: Piece {
                         strokes: vec![i],
@@ -139,7 +147,11 @@ impl Pieces {
                     reach,
                     area,
                 }),
-                false => large += usize::from(area.is_something()),
+                false if area.is_something() => {
+                    large += 1;
+                    lines.push(i);
+                }
+                false => {}
             }
         }
         let rings = page
@@ -225,7 +237,11 @@ impl Pieces {
             }));
             large += found.large;
         }
-        Ok(Self { list: kept, large })
+        Ok(Self {
+            list: kept,
+            large,
+            lines,
+        })
     }
 }
 

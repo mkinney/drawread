@@ -3,18 +3,23 @@
 //! Provenance: original code.
 
 use crate::blobs::Blobs;
-use crate::frame::{Frame, Lines, Span};
+use crate::frame::{Frame, LEVEL, Lines, Span};
 use crate::ink::{Page, Refusal};
 use crate::look::Ink;
 use crate::net::INPUT;
 use crate::pieces::{Piece, Pieces, largest, span};
+use crate::through::Through;
 use pdf2sc_sheet::Point;
 use std::collections::BTreeMap;
+
+/// So much of a row, in heights of a capital, may a line touch at its heads and feet without running through it.
+const TRIM: f64 = 0.12;
 
 pub struct Sheet<'a> {
     page: &'a Page,
     blobs: Vec<Blobs>,
     pieces: Vec<Piece>,
+    lines: Through,
 }
 
 impl<'a> Sheet<'a> {
@@ -24,17 +29,23 @@ impl<'a> Sheet<'a> {
         let blobs: Vec<Blobs> = page
             .pictures
             .iter()
-            .map(|p| Blobs::of(p, largest(page)))
+            .map(|p| Blobs::of(p, largest(page), page.cap))
             .collect();
         let pieces = Pieces::of(page, &blobs)?;
         Ok((
             Self {
                 page,
                 blobs,
+                lines: Through::new(page, &pieces.lines),
                 pieces: pieces.list,
             },
             pieces.large,
         ))
+    }
+
+    /// The blobs of each picture of the page.
+    pub fn blobs(&self) -> &[Blobs] {
+        &self.blobs
     }
 
     pub fn count(&self) -> usize {
@@ -48,6 +59,34 @@ impl<'a> Sheet<'a> {
     /// The box of some pieces in a frame.
     pub fn span(&self, which: &[usize], frame: &Frame) -> Span {
         span(self.page, &self.blobs, &self.own(which), frame)
+    }
+
+    /// A line was taken out of the ink of these pieces of a picture, or a line of the drawing runs through their
+    /// strokes: they can be what is left of the line, or a part of it. `cap`: how high a capital of the row is.
+    pub fn torn(&self, which: &[usize], frame: &Frame, cap: f64) -> bool {
+        let torn = |[p, b]: [usize; 2]| {
+            let found = self.blobs.get(p);
+            found.is_some_and(|f| f.torn.get(b).copied().unwrap_or(false))
+        };
+        let own = self.own(which);
+        own.iter().filter_map(|piece| piece.blob).any(torn) || self.lined(which, frame, cap)
+    }
+
+    /// A line of the drawing runs through these pieces of a row, or was taken out of their ink: a sign can be hidden in
+    /// it, or have lost a part.
+    pub fn crossed(&self, which: &[usize], frame: &Frame, cap: f64) -> bool {
+        let own = self.own(which);
+        let torn = |[p, b]: [usize; 2]| self.blobs.get(p).is_some_and(|found| found.crossed(b));
+        own.iter().filter_map(|piece| piece.blob).any(torn) || self.lined(which, frame, cap)
+    }
+
+    fn lined(&self, which: &[usize], frame: &Frame, cap: f64) -> bool {
+        // A line that only touches the heads or the feet of the letters runs beside the row, not through it.
+        let mut inner = self.span(which, frame);
+        let trim = (TRIM * cap).min(inner.high() / 4.0);
+        (inner.v0, inner.v1) = (inner.v0 + trim, inner.v1 - trim);
+        let level = self.span(which, &LEVEL);
+        inner.is_something() && self.lines.crosses(self.page, frame, &inner, &level)
     }
 
     /// (what the readers get for the sign that these pieces are, how many pixels high a capital is where it is a picture)

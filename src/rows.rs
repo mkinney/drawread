@@ -3,10 +3,11 @@
 //! stand. A sign alone is read as the text near it is read.
 //! Provenance: original code. The gaps follow `reader/src/scan/text.rs` of pull request #275.
 
-use crate::draft::Draft;
+use crate::draft::{Draft, Made};
 use crate::frame::{Frame, LEVEL, Lines, Span, UPRIGHT};
 use crate::ink::Refusal;
 use crate::pieces::LARGEST;
+pub use crate::row::{Lead, Row};
 
 /// Two pieces are of like height when the lower one has this part of the higher one.
 const LIKE: f64 = 0.55;
@@ -25,69 +26,12 @@ const FLAT: f64 = 0.35;
 /// A sign alone that is smaller than this part of the capitals of a row near it is not led by that row: were it a mark of
 /// the row, it would stand in it.
 const LEAST: f64 = 0.45;
+/// Of two pieces, one is a line that ends at the other when it is this many times as long, and slimmer than this part
+/// of its length.
+const LONGER: f64 = 2.2;
+const SLIM: f64 = 0.25;
 /// So many pairs are looked at, then the page is too much.
 const MOST_PAIRS: usize = 50_000_000;
-
-/// A row of signs, in the order in which they are read.
-#[derive(Clone, Debug, PartialEq)]
-pub struct Row {
-    pub frame: Frame,
-    pub lines: Lines,
-    /// The pieces of each sign that are read, by their numbers.
-    pub signs: Vec<Vec<usize>>,
-    /// The pieces of a ring or box around each sign: mostly none.
-    pub rings: Vec<Vec<usize>>,
-    pub spans: Vec<Span>,
-    /// The height of its capitals is known: from the row itself, from the one who asks, or from a text near it.
-    pub led: bool,
-    /// A text that the PDF names stands near it.
-    pub beside: bool,
-    /// A piece that stood in the row was too large for a sign and was left out: a line that runs through the row.
-    pub crossed: bool,
-    /// The small marks that were put to this row from elsewhere: when the row says nothing, they are read by themselves.
-    pub guests: Vec<usize>,
-}
-
-impl Row {
-    /// The row without the small marks that were put to it.
-    pub fn without_guests(&self) -> Row {
-        let keep: Vec<bool> = self
-            .signs
-            .iter()
-            .map(|s| !s.iter().any(|p| self.guests.contains(p)))
-            .collect();
-        let kept = |i: &usize| keep.get(*i).copied().unwrap_or(true);
-        let of = |all: &Vec<Vec<usize>>| -> Vec<Vec<usize>> {
-            let all = all.iter().enumerate().filter(|(i, _)| kept(i));
-            all.map(|(_, s)| s.clone()).collect()
-        };
-        let spans = self.spans.iter().enumerate().filter(|(i, _)| kept(i));
-        let mut lines = self.lines;
-        lines.placed = keep.iter().filter(|k| **k).count() > 1;
-        Row {
-            lines,
-            signs: of(&self.signs),
-            rings: of(&self.rings),
-            spans: spans.map(|(_, s)| *s).collect(),
-            guests: Vec::new(),
-            ..self.clone()
-        }
-    }
-
-    /// All its pieces, those of rings too.
-    pub fn pieces(&self) -> Vec<usize> {
-        let all = self.signs.iter().chain(&self.rings);
-        all.flatten().copied().collect()
-    }
-}
-
-/// What says how a sign alone is to be read: a row or a named text near it, with its box on the page.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct Lead {
-    pub area: Span,
-    pub frame: Frame,
-    pub cap: f64,
-}
 
 struct Link {
     a: usize,
@@ -223,6 +167,13 @@ fn marks(
     pairs: &mut usize,
 ) -> Result<(), Refusal> {
     let on_page: Vec<Span> = drafts.iter().map(|d| span(&d.members, &LEVEL)).collect();
+    // How high the capitals of the page usually are: the middle one of its rows of three signs or more and of the texts
+    // that the file names. A piece alone that is much higher is a line of the drawing and no host.
+    let rows = drafts.iter().filter(|d| d.members.len() > 2);
+    let mut caps: Vec<f64> = rows.map(|d| d.lines.cap()).collect();
+    caps.extend(named.iter().map(|l| l.cap));
+    caps.sort_by(f64::total_cmp);
+    let usual = caps.get(caps.len() / 2).copied();
     let mut moves: Vec<(usize, usize)> = Vec::new();
     let few = drafts
         .iter()
@@ -243,6 +194,9 @@ fn marks(
                 let size = on_page[to].high().max(on_page[to].wide());
                 let lone = host.members.len() == 1;
                 if lone && near(&here, named).is_some_and(|l| size > HIGHEST * l.cap) {
+                    continue;
+                }
+                if lone && usual.is_some_and(|u| size > HIGHEST * u) {
                     continue;
                 }
                 if -x > cap || -y > cap || (small.members.len() > 1 && small.high() > 0.3 * cap) {
@@ -304,6 +258,17 @@ pub fn rows(
         let (mut frame, mut lines, mut led) = (d.frame, d.lines, true);
         // What is much wider or higher than a capital of its row is no sign: a line of the drawing that runs through.
         let before = signs.len();
+        // Two pieces of which one is slim and much longer than the other: a line of the drawing that ends at a sign.
+        // The sign may lie on its side in this row, so the line is told by itself, not by the capitals of the row.
+        if let [a, b] = signs.as_slice() {
+            let size = |m: &Made| m.span.wide().max(m.span.high());
+            let slim = |m: &Made| m.span.wide().min(m.span.high()) < SLIM * size(m);
+            let (long, short) = if size(a) > size(b) { (a, b) } else { (b, a) };
+            if size(long) > LONGER * size(short) && slim(long) {
+                let most = size(short);
+                signs.retain(|m| size(m) <= most);
+            }
+        }
         if signs.len() > 1 {
             let cap = lines.cap();
             signs.retain(|s| s.span.wide() <= WIDEST * cap && s.span.high() <= HIGHEST * cap);
@@ -344,6 +309,10 @@ pub fn rows(
             beside = near.is_some_and(|l| named.contains(l));
             if let Some(lead) = near.filter(|l| l.frame != frame) {
                 frame = lead.frame;
+            }
+            // The line that was left out made the row: the one sign that is left does not say which way it stands.
+            if signs.len() < before && near.is_none() {
+                frame = LEVEL;
             }
             let all = span(&first.read, &frame);
             led = cap.is_some() || near.is_some();

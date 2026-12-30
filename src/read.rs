@@ -3,19 +3,19 @@
 //! Provenance: original code. That a row is tried from its other end when it cannot be read follows rule 10 of
 //! `docs/standards/RULES.md` (branch `issue-301-rules`): level first, then from the right, and a mark where both read.
 
-use crate::alone::{Alone, beside, kept, usual};
+use crate::alone::{Alone, beside, kept, unlike, usual};
 use crate::claim::{Said, claim};
 use crate::doubt::Doubt;
 use crate::frame::{LEVEL, Span, UPRIGHT};
 use crate::ink::{Named, Page, Refusal};
-use crate::judge::{Judge, Sign, Way};
+use crate::judge::{Judge, Way};
 use crate::kept::Kept;
-use crate::line::{breaks, letters, says_nothing};
+use crate::line::says_nothing;
 use crate::net::{NONE, Net};
 use crate::rows::{Lead, Row, rows};
-use crate::settle::settle;
 use crate::sheet::Sheet;
 use crate::signs::{plain, small};
+use crate::stubs::{all_stubs, at_ends};
 use crate::turn::{as_two, on_its_head, on_its_side};
 use pdf2sc_sheet::{Area, Claim, Text};
 
@@ -34,14 +34,12 @@ enum Left {
     Alone(Box<Alone>),
     /// The row and the small marks that were put to it are to be read apart.
     Apart,
-    Shape(Area),
+    /// With the box of each of its signs: a text beside one of them gets a mark.
+    Shape(Vec<Area>),
 }
 
-/// A point is at least this part of a capital wide and high.
-const TINY: f64 = 0.08;
-
 pub struct Reader {
-    judge: Judge,
+    pub(crate) judge: Judge,
 }
 
 /// One text with where it came from.
@@ -52,32 +50,14 @@ pub struct Found {
     pub turned: f64,
     /// The PDF named these letters: nothing was read.
     pub named: bool,
+    /// Where signs of it stand that could not be read: another text beside them can go on in them.
+    pub unread: Vec<Area>,
 }
 
 pub struct Read {
     pub texts: Vec<Found>,
     /// How much ink of the page was not looked at as letters: lines of the drawing, and rows that say nothing.
     pub left: usize,
-}
-
-/// A row as it was read one way.
-struct Line {
-    signs: Vec<Sign>,
-    breaks: Vec<bool>,
-    /// In a picture: how many pixels high a capital of the row is.
-    pixels: Option<f64>,
-}
-
-impl Line {
-    fn is_sure(&self) -> bool {
-        self.signs
-            .iter()
-            .all(|s| s.sure && !s.open && s.letter != NONE)
-    }
-
-    fn letters(&self) -> String {
-        letters(&self.signs, &self.breaks).0
-    }
 }
 
 /// What a named text says about a sign that stands alone beside it: which way it is read, and how high a capital is.
@@ -125,54 +105,35 @@ impl Reader {
         self
     }
 
-    fn line(&self, sheet: &Sheet, row: &Row) -> Line {
-        let mut pixels: Option<f64> = None;
-        let unknown = Sign {
-            letter: NONE,
-            alts: Vec::new(),
-            sure: false,
-            open: false,
-            bare: false,
-            nothing: false,
-        };
-        let mut signs: Vec<Sign> = Vec::new();
-        for which in &row.signs {
-            let seen = sheet.seen(which, &row.frame, &row.lines);
-            let high = seen.and_then(|(_, high)| high);
-            pixels = high.map(|h| pixels.map_or(h, |p| p.min(h))).or(pixels);
-            signs.push(seen.map_or(unknown.clone(), |(input, _)| self.judge.sign(&input)));
-        }
-        // A point that is smaller than the points of this writing can be is dust as likely as a point.
-        let cap = row.lines.cap().max(f64::MIN_POSITIVE);
-        for (sign, span) in signs.iter_mut().zip(&row.spans) {
-            let tiny = span.high().max(span.wide()) < TINY * cap;
-            sign.sure &= !(tiny && ".,".contains(sign.letter));
-        }
-        // With a ring around it a bar is no line of the drawing.
-        for (sign, _) in signs
-            .iter_mut()
-            .zip(&row.rings)
-            .filter(|(_, r)| !r.is_empty())
-        {
-            sign.bare = false;
-        }
-        let breaks = breaks(&row.spans, &row.lines);
-        let tall: Vec<f64> = match row.lines.placed {
-            true => row.spans.iter().map(|s| s.high() / cap).collect(),
-            false => Vec::new(),
-        };
-        settle(&mut signs, &breaks, &tall);
-        Line {
-            signs,
-            breaks,
-            pixels,
-        }
-    }
-
     /// `asked`: the one who asks says that this is writing, and how high.
     fn text(&self, sheet: &Sheet, row: &Row, asked: bool) -> Result<Found, Left> {
         let mut row = row.clone();
         let mut line = self.line(sheet, &row);
+        // What is left of a line of the drawing: the stub of a leader, the head of an arrow (`stubs`). A row of nothing
+        // else is no text; at the ends of a row they are no signs of it, and the row gets its mark for the line.
+        let cap = row.lines.cap();
+        let torn = |which: &Vec<usize>| sheet.torn(which, &row.frame, cap);
+        let torn: Vec<bool> = row.signs.iter().map(torn).collect();
+        if all_stubs(&line.signs, &line.slim, &torn) {
+            return Err(Left::Line);
+        }
+        let (first, last) = at_ends(&line.signs, &torn);
+        if first + last > 0 && first + last < row.signs.len() {
+            let keep = first..row.signs.len() - last;
+            let mut cut = row.clone();
+            cut.signs = row.signs[keep.clone()].to_vec();
+            cut.rings = row.rings[keep.clone()].to_vec();
+            cut.spans = row.spans[keep].to_vec();
+            // One sign that is left does not say which way it stands: the stubs made the row.
+            cut.lines.placed = cut.signs.len() > 1;
+            cut.led &= cut.lines.placed;
+            let rest = self.line(sheet, &cut);
+            // Where what is left cannot be read either, the line ran through a text: the whole row stays, marked.
+            if rest.is_sure() || row.signs.len() < 3 {
+                (row, line) = (cut, rest);
+            }
+            row.crossed = true;
+        }
         let mut other: Option<String> = None;
         let alone = row.signs.len() == 1 && !row.lines.placed;
         let upright = (45.0..135.0).contains(&row.frame.turned().abs());
@@ -243,7 +204,8 @@ impl Reader {
         let nothing = line.signs.iter().all(|s| s.nothing);
         let (line_only, idle) = match (asked, alone && row.led, row.beside) {
             (true, _, _) => (false, nothing),
-            (_, true, _) => (bars("Il/"), false),
+            // A bar in the row of a named text can be what is left of a sign: it is handed on, with its mark.
+            (_, true, _) => (bars("Il/") && !row.beside, false),
             (_, _, true) => (bars("Il/-_"), nothing),
             _ => (bars("Il/-_.,'"), says_nothing(&line.signs)),
         };
@@ -252,8 +214,18 @@ impl Reader {
         }
         if idle && lone.is_none() {
             let unknown = line.signs.iter().all(|s| s.letter == NONE);
-            if !(alone && !row.led && unknown) {
-                return Err(Left::Shape(area));
+            // Two signs or more that a line of the drawing ran through are a text that the line cut: handed on, marked.
+            let cut = row.signs.len() > 1
+                && row.lines.placed
+                && !nothing
+                && (row.crossed || sheet.crossed(&row.signs.concat(), &frame, cap));
+            if cut {
+            } else if !(alone && !row.led && unknown) {
+                let each = row.signs.iter().map(|which| {
+                    let s = sheet.span(which, &LEVEL);
+                    Area::of([s.u0, s.v0, s.u1, s.v1])
+                });
+                return Err(Left::Shape(each.collect()));
             }
             lone = Some(false);
         }
@@ -270,12 +242,18 @@ impl Reader {
             coarse: line.pixels.is_some_and(|p| p < COARSE),
             faint: line.pixels.is_some_and(|p| p < FAINT),
             framed,
-            crossed: row.crossed,
+            crossed: row.crossed || sheet.crossed(&row.signs.concat(), &frame, cap),
+        });
+        let lost = line.signs.iter().zip(&row.signs);
+        let lost = lost.filter(|(s, _)| s.letter == NONE).map(|(_, which)| {
+            let s = sheet.span(which, &LEVEL);
+            Area::of([s.u0, s.v0, s.u1, s.v1])
         });
         let found = Found {
             claim,
             turned: frame.turned(),
             named: false,
+            unread: lost.collect(),
         };
         match lone {
             None => Ok(found),
@@ -308,6 +286,7 @@ impl Reader {
                 claim: Claim::only(text),
                 turned: 0.0,
                 named: true,
+                unread: Vec::new(),
             });
         }
         let mut shapes: Vec<Area> = Vec::new();
@@ -328,13 +307,14 @@ impl Reader {
                         texts.push(text);
                         caps.push(row.lines.cap());
                     }
-                    Err(Left::Shape(area)) => shapes.push(area),
+                    Err(Left::Shape(areas)) => shapes.extend(areas),
                     Err(Left::Alone(one)) => alone.push(*one),
                     Err(Left::Line) => {}
                     Err(Left::Apart) => {
                         rows_read -= 1;
                         again.extend(&row.guests);
-                        waiting.push(row.without_guests());
+                        let span = |which: &[usize]| sheet.span(which, &row.frame);
+                        waiting.push(row.without_guests(&span));
                     }
                 }
             }
@@ -355,10 +335,13 @@ impl Reader {
                     .for_each(|sign| *sign = own(sign));
             }
         }
-        let (more, not_read) = kept(alone, usual(&caps));
+        let usual = usual(&caps);
+        unlike(&mut texts, &caps, usual);
+        let (more, not_read) = kept(alone, usual);
         caps.extend(more.iter().map(|_| 0.0));
         texts.extend(more);
         shapes.extend(not_read);
+        shapes.extend(texts.iter().flat_map(|t| t.unread.iter().copied()));
         left += rows_read + page.named.len() - texts.len();
         beside(&mut texts, &caps, &shapes);
         Ok(Read { texts, left })

@@ -50,19 +50,34 @@ By door, with both (font / by hand, counted apart): letters 63 of 158 / 206 of 4
 | | right | right, marked | asked | wrong, marked | WRONG without a mark | texts |
 |---|---|---|---|---|---|---|
 | main today (screenshots not measured) | 4,539 | 0 | 1,987 | 0 | **967** | 7,493 |
-| this slice | 3,524 read + 2,796 named = 6,320 | 729 | 1,450 | 223 | **21** (19 texts, 2 invented) | 8,741 |
+| this slice, first round | 3,524 read + 2,796 named = 6,320 | 729 | 1,450 | 223 | **21** (19 texts, 2 invented) | 8,741 |
+| this slice, lines taken out | 3,483 read + 2,796 named = 6,279 | 777 | 1,450 | 232 | **3** | 8,741 |
 
-By style, this slice (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 772 / 193 / 241 / 29 / 1; lines, by hand 183 / 54 / 143 / 30 / 4; lines, plain 371 / 46 / 10 / 3 / 0; no-table, by hand 308 / 41 / 51 / 13 / 0; no-table, plain 707 / 90 / 28 / 8 / 0; scan, by hand 123 / 33 / 155 / 17 / 3; scan, plain 449 / 103 / 311 / 52 / 2; screenshot, by hand 114 / 28 / 145 / 41 / 3; screenshot, plain 381 / 136 / 366 / 30 / 4; strokes 62 / 3 / 0 / 0 / 0 and 1,202 named; tidy 54 / 2 / 0 / 0 / 2 and 1,214 named. Main reads the style `hand` from the names in the file (1,236 right); here its letters are read by their shape.
+By style, this slice (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 771 / 195 / 240 / 29 / 1; lines, by hand 196 / 54 / 136 / 28 / 0; lines, plain 369 / 48 / 10 / 3 / 0; no-table, by hand 306 / 42 / 52 / 13 / 0; no-table, plain 702 / 92 / 31 / 8 / 0; scan, by hand 121 / 34 / 150 / 26 / 0; scan, plain 426 / 123 / 303 / 65 / 0; screenshot, by hand 111 / 32 / 156 / 31 / 1; screenshot, plain 367 / 148 / 372 / 29 / 1; strokes 60 / 5 / 0 / 0 / 0 and 1,202 named; tidy 54 / 4 / 0 / 0 / 0 and 1,214 named. Main reads the style `hand` from the names in the file (1,236 right); here its letters are read by their shape.
 
-**The 21 that are left, and are not solved:** 14 where a text is lost whole, or a sign of it (a number at a dimension line, a diameter sign beside a number, a word in the frame of its field): in those that were traced, its ink hangs together with a line of the drawing, so that it is taken for a line. 4 where a picture lost a point or a zero, or dust became a point. 1 letter of a hand that was lost. 2 lines of a drawing that were read as a 7 and as .1 and called sure.
+Fewer texts are right without a mark than in the first round (3,483 after 3,524): a text that a line of the drawing touches or crosses now gets the mark `Crossed`, also where it was read right.
+
+**The 3 that are left, and are not solved:** `STEPPED PIN` by hand, where two letters touch and are read as one sure letter; `2.125` in a screenshot, where the point hangs on the 2 and the two are read as a sure 2; `PROJECTION` in a screenshot, where the judge finds no answer at the place of the word. The first two need examples of signs that touch in the teaching.
+
+## Text that hangs together with a line
+
+In a picture, ink that is much longer than a letter is high goes through three steps before it is cut into pieces (`lines`, `arcs`, `mend`). Straight lines are found as runs of ink along the pixel lines of each slope, with one pixel of play to each side; a stroke that stands at a line and goes on beside it is kept. Arcs are circles through three pixels of the ink that many other pixels lie on, fitted by least squares. What was taken between two pieces of ink that stayed is put back, so that a 4 keeps its bar where a line ran through it. In a vector page a straight stroke that is more than three capitals long is a line of the drawing and is not joined with the signs that it crosses (`through`). What is left of a line at the end of a row is no sign of it (`stubs`). A row with ink that was cut, with ink taken out of its box, or with a line through it gets the mark `Crossed`; a row of three signs or more that was cut and cannot be read is handed on with that mark, not dropped.
 
 ## Input that is damaged on purpose
 
-`tests/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 860 damaged texts (621 of them named, where the damage does not reach the letters): 96 right, 23 right and marked, 46 asked, 27 wrong and marked, **49 WRONG without a mark**. 35 of the 49 are in pictures: a line or a blot joins the letters, and the whole text is taken for a line. This is the same fault as above and the next thing to do.
+`tests/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 860 damaged texts (621 of them named, where the damage does not reach the letters):
+
+| | right | right, marked | asked | wrong, marked | WRONG without a mark |
+|---|---|---|---|---|---|
+| first round | 96 | 23 | 46 | 27 | **49** (47 texts, 2 invented) |
+| lines taken out | 50 | 75 | 62 | 43 | **9** |
+
+**The 9 that are left, and are not solved:** 5 digits that stand alone and were erased by half: what is left is smaller than a sign and is dropped with the specks of the page. 3 where a stroke is missing and what is left is another text that is whole (`14` without its 1, `1.250` without its 1, a `44` whose first 4 is a clean 1): nothing on the page says that ink is gone. 1 `2X` with a letter of another size that is read as `2x`.
 
 ## What it cannot do
 
-- A text whose ink hangs together with a line: in a picture nothing of it is read, and nothing marks it. A row from which a line was left out is marked (`Crossed`), a text that vanishes whole is not.
+- A text whose ink hangs together with a line is marked, and often not read: of the 47 damaged texts that were wrong in silence, 8 are now right with a mark, 16 are asked and 15 are wrong with a mark.
+- A digit alone of which half is gone, and a text that lost a whole stroke and still reads as a text: see above.
 - Letters that touch each other come out as `�`.
 - Signs of tolerance frames, welds and surfaces come out as `�` or with `Framed`, not as what they are.
 - A fraction with a level bar and a number above another come out as rows of their own.
