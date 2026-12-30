@@ -11,11 +11,14 @@ use crate::lines::{BACK, Plane, take_out};
 use crate::mend::{put_back, without_crumbs};
 use crate::net::{INPUT, SIDE};
 use crate::paint::{Grid, Map};
+use crate::paper::{counts, evened, heaps, second};
 
 /// Fewer pixels than this are dust.
 const DUST: usize = 3;
 /// Paper and ink have to be this many greys apart, or the picture shows nothing.
 const APART: f64 = 40.0;
+/// The ink of a sign counts as full ink when it is at least this part as dark as the ink of the page.
+const FAINTEST: f64 = 0.2;
 /// Pixels: a blob that is lower is not asked how high the letters of the picture are.
 const LEAST: u32 = 6;
 /// Ink that runs on straight for this many heights of a capital is a line of the drawing, and at least so many pixels.
@@ -45,41 +48,11 @@ pub struct Blobs {
     plane: Plane,
     /// How many blobs are too large for a letter: lines of the drawing.
     pub large: usize,
-    /// The grey of the paper and of the ink. On a dark sheet the paper is the darker one.
+    /// The grey of the paper and of the ink, after the picture was set to dark on light.
     pub paper: f64,
     pub ink: f64,
-}
-
-/// (the bound between the two heaps, the mean grey of each)
-fn heaps(grey: &[u8]) -> Option<(u8, f64, f64)> {
-    let mut counts = [0usize; 256];
-    grey.iter().for_each(|g| counts[usize::from(*g)] += 1);
-    let all: f64 = grey.len() as f64;
-    let sum: f64 = counts
-        .iter()
-        .enumerate()
-        .map(|(g, n)| g as f64 * *n as f64)
-        .sum();
-    let (mut best, mut at, mut below, mut low) = (0.0, 0u8, 0.0, 0.0);
-    for g in 0..255u8 {
-        below += counts[usize::from(g)] as f64;
-        low += f64::from(g) * counts[usize::from(g)] as f64;
-        if below == 0.0 || below == all {
-            continue;
-        }
-        let apart = low / below - (sum - low) / (all - below);
-        let worth = below * (all - below) * apart * apart;
-        if worth > best {
-            (best, at) = (worth, g);
-        }
-    }
-    let dark: Vec<f64> = grey
-        .iter()
-        .filter(|g| **g <= at)
-        .map(|g| f64::from(*g))
-        .collect();
-    let (n, s) = (dark.len() as f64, dark.iter().sum::<f64>());
-    (n > 0.0 && n < all).then(|| (at, s / n, (sum - s) / (all - n)))
+    /// The picture as dark ink on even paper, where it was not so; else empty.
+    even: Vec<u8>,
 }
 
 /// The ink that hangs together, as blobs. `is_ink`: for the pixel with this number, counted row by row.
@@ -157,22 +130,19 @@ impl Blobs {
     /// `largest`: points of the page; a blob that is higher and wider is no letter. `cap`: points; how high a capital is,
     /// where the one who asks knows it.
     pub fn of(picture: &Picture, largest: f64, cap: Option<f64>) -> Self {
-        let Some((bound, dark, light)) = heaps(&picture.grey) else {
+        let (w, h) = (picture.w, picture.h);
+        // Dark ink on even paper (`paper`): a blueprint is turned, light that falls off is evened out.
+        let even = evened(&picture.grey, w, h);
+        let grey: &[u8] = even.as_deref().unwrap_or(&picture.grey);
+        let Some((bound, ink, paper)) = heaps(&counts(grey)) else {
             return Self::default();
         };
-        if light - dark < APART {
+        if paper - ink < APART {
             return Self::default();
         }
-        // Ink is what there is less of.
-        let darker = picture.grey.iter().filter(|g| **g <= bound).count();
-        let on_dark = 2 * darker > picture.grey.len();
-        let (paper, ink) = if on_dark {
-            (dark, light)
-        } else {
-            (light, dark)
-        };
-        let (w, h) = (picture.w, picture.h);
-        let all = hung(w, h, &|i| (picture.grey[i] <= bound) != on_dark);
+        // Numbers in a lighter ink than the lines are ink too.
+        let bound = second(grey, w, h, bound).unwrap_or(bound);
+        let all = hung(w, h, &|i| grey[i] <= bound);
         let most = largest / picture.step();
         let long = long(&all, most, cap.map(|c| c / picture.step()));
         let extent = |b: &Blob| {
@@ -219,6 +189,15 @@ impl Blobs {
             large,
             paper,
             ink,
+            even: even.unwrap_or_default(),
+        }
+    }
+
+    /// The greys in which the ink was looked for: those of the picture, or evened ones.
+    fn grey<'a>(&'a self, picture: &'a Picture) -> &'a [u8] {
+        match self.even.is_empty() {
+            true => &picture.grey,
+            false => &self.even,
         }
     }
 
@@ -307,14 +286,29 @@ impl Blobs {
             }
         }
         let mut local = Grid::new(w, h);
-        let depth = (self.paper - self.ink).abs().max(1.0);
+        // How dark the ink of this sign is: a sign in a lighter ink than the lines is as much a sign.
+        let grey = self.grey(picture);
+        let runs = own.iter().flat_map(|b| &b.runs);
+        let mut darks: Vec<u8> = runs
+            .flat_map(|r| {
+                &grey[r.y as usize * picture.w + r.x0 as usize
+                    ..=r.y as usize * picture.w + r.x1 as usize]
+            })
+            .copied()
+            .collect();
+        let fifth = darks.len() / 5;
+        let dark = match darks.is_empty() {
+            true => self.ink,
+            false => f64::from(*darks.select_nth_unstable(fifth).1),
+        };
+        let whole = (self.paper - self.ink).max(1.0);
+        let depth = (self.paper - dark).clamp(FAINTEST * whole, whole);
         for (i, place) in local.v.iter_mut().enumerate() {
             let (x, y) = ((i % w + x0) as isize - 1, (i / w + y0) as isize - 1);
             let inside = x >= 0 && y >= 0 && (x as usize) < picture.w && (y as usize) < picture.h;
             if mine[i] && inside {
-                let grey = f64::from(picture.grey[y as usize * picture.w + x as usize]);
-                let dark = (self.paper - grey) * (self.paper - self.ink).signum();
-                *place = (dark / depth).clamp(0.0, 1.0) as f32;
+                let here = f64::from(grey[y as usize * picture.w + x as usize]);
+                *place = ((self.paper - here) / depth).clamp(0.0, 1.0) as f32;
             }
         }
         // From the small picture back to the pixels: the frame, the page, the picture, and its corner.

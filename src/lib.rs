@@ -21,6 +21,7 @@ pub mod net;
 pub mod oneway;
 pub mod pack;
 pub mod paint;
+pub mod paper;
 pub mod pieces;
 pub mod read;
 pub mod row;

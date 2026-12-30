@@ -48,6 +48,12 @@ def main():
         (grades(["12.5"], [text("12.5"), text("A", (10, 10, 14, 18))]), (["right"], [])),
         (grades(["12.5"], [text("12.5"), text("7", (10, 10, 14, 18), margin="narrow")]), (["right"], [])),
         (grades(["THRU"], [text("THRU", (102, 101, 128, 109)), text("8", (140, 101, 146, 109))]), (["right"], ["8"])),
+        # A cell takes the reading that is nearest to it of all, and of two as near the shorter one: what is left stays for its own cell.
+        (grades(["TITLE", "DWG NO"], [text("E", (102, 101, 106, 109), doubts=["Crossed"]), text("\ufffdGNO", (120, 101, 150, 109), doubts=["Unknown"])]),
+         (["wrong, marked", "asked"], [])),
+        (grades(["Ø.875 THRU"], [text("/", (102, 101, 106, 109), margin="narrow", doubts=["Bare"]), text(".875 THRU", (108, 101, 158, 109), named=True)]),
+         (["wrong, marked"], [])),
+        (grades(["SHELF", "SHEET"], [text("SHEE\ufffd", (102, 101, 126, 109), doubts=["Unknown"])]), (["WRONG", "asked"], [])),
     ]
     faults = [f"case {i}: {got} is not {wanted}" for i, (got, wanted) in enumerate(same) if got != wanted]
     # An upright row is read from below.

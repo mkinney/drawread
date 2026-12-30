@@ -116,9 +116,19 @@ def judge_region(region, texts):
     cells = [normal(c) for c in region["cells"]]
     used, found, shared = [False] * len(words), [None] * len(cells), set()
 
+    def beside(a, b):
+        """Two words can be one text: of one text of the answer, or not farther apart than three times as thick as they are."""
+        if a["text"] == b["text"]:
+            return True
+        (l1, t1, r1, b1), (l2, t2, r2, b2) = texts[a["text"]]["area"], texts[b["text"]]["area"]
+        gap = max(l2 - r1, l1 - r2, t2 - b1, t1 - b2, 0)
+        return gap <= 3 * max(min(r1 - l1, b1 - t1), min(r2 - l2, b2 - t2))
+
     def runs(most):
         for i in range(len(words)):
             for j in range(i + 1, min(len(words), i + most) + 1):
+                if j - i > 1 and not beside(words[j - 2], words[j - 1]):
+                    break
                 if not any(used[i:j]):
                     yield i, j, "".join(w["word"] for w in words[i:j])
 
@@ -138,11 +148,13 @@ def judge_region(region, texts):
                     for k in range(n, m):
                         found[k] = [w]
                         shared.add(k)
-    for n, cell in enumerate(cells):  # the nearest other reading
-        if found[n] is None:
-            near = min(((distance(cell, joined) / max(len(cell), len(joined)), i, j) for i, j, joined in runs(4)), default=None)
-            if near and near[0] <= 0.6:
-                take(n, near[1], near[2])
+    while True:  # the nearest other reading: the nearest pair of all first, so that no cell takes what fits another one better
+        open_cells = [n for n in range(len(cells)) if found[n] is None]
+        pairs = ((distance(cells[n], joined) / max(len(cells[n]), len(joined)), j - i, n, i, j) for n in open_cells for i, j, joined in runs(4))
+        near = min(pairs, default=None)  # of two that are as near, the one of fewer words: it leaves the others to their own cells
+        if near is None or near[0] > 0.6:
+            break
+        take(near[2], near[3], near[4])
     rest = [w for w, u in zip(words, used) if not u]
     out = []
     for n, cell in enumerate(cells):
@@ -158,6 +170,10 @@ def judge_region(region, texts):
             grade = "named" if all(t.get("named") for t in own) else "right" if sure else "right, marked"
         else:
             grade = "WRONG" if sure else "asked" if reachable(cell, run, texts) else "wrong, marked"
+            # A marked reading that stands beside a sure one and was left out of it marks the place: a person looks there.
+            marks = [w for w in rest if not is_sure(texts[w["text"]]) and any(beside(w, r) for r in run)]
+            if sure and marks:
+                grade = "asked" if any(UNKNOWN in w["word"] for w in marks) else "wrong, marked"
         out.append((region["cells"][n], grade, cell if n in shared else got))
     extra = [w["word"] for w in rest if is_sure(texts[w["text"]]) and not texts[w["text"]].get("named") and OF_A_SIZE & set(w["word"])]
     return out, extra
