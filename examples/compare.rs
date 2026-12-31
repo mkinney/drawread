@@ -5,7 +5,7 @@
 //!
 //!     cargo run --release --example compare -- FILE.png [MORE.png ...]
 //!
-//! With each picture come the sizes that the rules make of it. Of a PDF only these are printed, read from its own lines and
+//! With each picture come the sizes that the rules make of it, and the whole rounds and the lines of the drawing. Of a PDF only these are printed, read from its own lines and
 //! texts: the truth for a picture of the same page.
 //!
 //! It opens these files and nothing else, and has no network.
@@ -24,6 +24,8 @@ use std::time::Instant;
 const STEP: f64 = 72.0 / 200.0;
 /// The part of a letter's height that a capital is high, in a page of the reader.
 const CAPITAL: f64 = 0.72;
+/// Radians: an arc that goes on so far is a round.
+const WHOLE: f64 = 5.8;
 
 fn quoted(text: &str) -> String {
     let mut out = String::from("\"");
@@ -66,6 +68,26 @@ fn sizes(page: Result<pdf2sc_reader::Page, Refusal>) -> String {
             .map(|v| format!("[\"{:?}\", {v}, {marked}]", s.kind))
     });
     format!("[{}]", all.collect::<Vec<_>>().join(", "))
+}
+
+/// The rounds that go all the way, `[x, y, radius]`, and the lines, `[x, y, x, y]`: the drawing that is left beside the letters.
+fn drawn(page: Result<pdf2sc_reader::Page, Refusal>, wide: usize) -> String {
+    let Ok(page) = page else {
+        return "\"rounds\": [], \"lines\": []".to_string();
+    };
+    let k = wide as f64 / page.width;
+    let row = |all: &[f64]| {
+        let all: Vec<String> = all.iter().map(|n| format!("{:.1}", n * k)).collect();
+        format!("[{}]", all.join(", "))
+    };
+    let whole = page.arcs.iter().filter(|(a, _)| a.sweep.abs() > WHOLE);
+    let rounds = whole.map(|(a, _)| row(&[a.centre[0], a.centre[1], a.radius]));
+    let lines = page.lines.iter().map(|(ends, _)| row(&ends.concat()));
+    format!(
+        "\"rounds\": [{}], \"lines\": [{}]",
+        rounds.collect::<Vec<_>>().join(", "),
+        lines.collect::<Vec<_>>().join(", ")
+    )
 }
 
 fn today(shot: &Shot) -> String {
@@ -146,10 +168,11 @@ fn main() -> Result<(), String> {
         }
         let line = match Shot::open(&bytes) {
             Ok(shot) => format!(
-                "{{\"file\": {}, \"wide\": {}, \"sizes\": {}, \"today\": {}, \"slice\": {}}}",
+                "{{\"file\": {}, \"wide\": {}, \"sizes\": {}, {}, \"today\": {}, \"slice\": {}}}",
                 quoted(&file),
                 shot.picture().0[0],
                 sizes(shot.read()),
+                drawn(shot.read(), shot.picture().0[0]),
                 today(&shot),
                 slice(&reader, &shot)
             ),

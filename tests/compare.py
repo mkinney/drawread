@@ -5,10 +5,13 @@ which one is wrong without a doubt?
     python3 -I slices/02-letters/tests/compare.py [--sets clean,lines,...]           the public sets, below
     python3 -I slices/02-letters/tests/compare.py --folder DIR [--dpi 150,200]       the PDFs of a folder, counts only, no names
     ... --sizes         in place of the texts: the sizes that the rules make of the picture reader's texts
+    ... --drawn         the holes and lines of the drawing that are left, and numbers with a doubt where no text stands (left.py)
+    ... --parts FOLDER  the whole parts that SolidCraft builds with this package of the importer (left.py)
     ... --pairs         what each reader made of the same number, side by side
     ... --program FILE  the example `compare` of another commit, for a count before a change and after it
 
 The sets: `clean`, `lines`, `hand`: made-up sheets of tests/sheets, painted by pdftoppm at 100, 150, 200 and 300 dots to the inch.
+`beside`: clean ones with a small hole and an edge that stand beside a number like a sign of it (left.py).
 `screenshot`, `scan`, `old-scan`, `blueprint`: made-up sheets that are pictures, as they are. `real`: the ten scans of
 tests/old-us-sheets, whose texts were typed by hand; what is not certain there is left out. In a folder the answer is what the PDF
 itself names on its first page (pdftotext); folders with the name `engines` or that begin with a point are not entered.
@@ -32,11 +35,14 @@ import xml.etree.ElementTree
 
 sys.dont_write_bytecode = True
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import left  # noqa: E402
+
 ROOT = HERE.parents[2]
 READ = ROOT / "target/release/examples/compare"
 OUT = ROOT / "target/letters/compare"
 PLACES = {"program": READ, "out": OUT}
-PAINTED = {"clean": "tidy", "lines": "lines", "hand": "hand"}
+PAINTED = {"clean": "tidy", "lines": "lines", "hand": "hand", "beside": "tidy"}
 PICTURES = ("screenshot", "scan", "old-scan", "blueprint")
 KINDS = ("right", "right, marked", "wrong, marked", "WRONG", "missed", "refused")
 HEIGHTS = (0, 12, 16, 20, 28, 1000)
@@ -91,7 +97,9 @@ def made(name, seeds, dpis):
     style = PAINTED.get(name, name)
     for part in (p for p in make.PARTS if make.fits(p, style)):
         for seed in range(seeds):
-            path = make.write(folder, part, style, seed)
+            path = left.write(make, folder, part, style, seed, name == "beside")
+            if not path:
+                continue
             if name in PAINTED:
                 for dpi in dpis:
                     yield painted(path, dpi, folder / f"{path.stem}-{dpi}"), labelled(path, scale(dpi)), f"{name} {dpi}", path
@@ -261,24 +269,34 @@ def printed(table, columns, first):
 
 def main():
     ask = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ask.add_argument("--sets", default=",".join([*PAINTED, *PICTURES, "real"]))
+    ask.add_argument("--sets", default=",".join([*PAINTED, *PICTURES, "real"]), help="names with commas between them")
     ask.add_argument("--folder")
     ask.add_argument("--dpi", default="100,150,200,300")
     ask.add_argument("--seeds", type=int, default=1)
     ask.add_argument("--show", action="store_true", help="each number that is wrong without a doubt; not for a folder")
     ask.add_argument("--pairs", action="store_true", help="what each reader made of the same text, side by side")
     ask.add_argument("--sizes", action="store_true", help="the sizes that the rules make of the picture reader's texts")
+    ask.add_argument("--drawn", action="store_true", help="the holes and lines of the drawing, and marked numbers where no text is")
+    ask.add_argument("--parts", metavar="PACKAGE", help="the whole parts that SolidCraft builds with this package folder of the importer")
     ask.add_argument("--program", default=str(READ), help="the example of another commit")
     ask.add_argument("--out", default=str(OUT), help="where the pictures go: another one for a second run at the same time")
     ask.add_argument("--json", help="the counts, for a second look")
     given = ask.parse_args()
     PLACES.update(program=pathlib.Path(given.program).resolve(), out=pathlib.Path(given.out))
+    if (given.drawn or given.parts) and (given.folder or "real" in given.sets.split(",")):
+        ask.error("--drawn and --parts need made-up sheets: only they know what was drawn. Name them with --sets")
     dpis = [int(n) for n in given.dpi.split(",")]
     if given.folder:
         sheets = list(named(given.folder, dpis))
     else:
         sheets = [s for name in given.sets.split(",") for s in (real() if name == "real" else made(name, given.seeds, dpis))]
+    if given.parts:
+        printed(left.parts(sheets, given.parts, PLACES["out"]), left.STATES, ("set",))
+        return
     answers = read([str(s[0]) for s in sheets])
+    if given.drawn:
+        printed(left.counted(sheets, answers, fitted, numbers, over), left.COLUMNS, ("set",))
+        return
     if given.sizes:
         printed(sized(sheets, answers), ("all", "right", "right, marked", "wrong, marked", "WRONG", "missed"), ("set",))
         return
