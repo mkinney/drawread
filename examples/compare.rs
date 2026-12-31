@@ -5,6 +5,9 @@
 //!
 //!     cargo run --release --example compare -- FILE.png [MORE.png ...]
 //!
+//! With each picture come the sizes that the rules make of it. Of a PDF only these are printed, read from its own lines and
+//! texts: the truth for a picture of the same page.
+//!
 //! It opens these files and nothing else, and has no network.
 //! Provenance: original code.
 
@@ -12,6 +15,8 @@ use pdf2sc_letters::doubt::named;
 use pdf2sc_letters::ink::{Page, Picture};
 use pdf2sc_letters::read::Reader;
 use pdf2sc_reader::scan::Shot;
+use pdf2sc_reader::sizes::Doubt;
+use pdf2sc_reader::{Drawing, Refusal};
 use pdf2sc_sheet::Margin;
 use std::time::Instant;
 
@@ -49,6 +54,18 @@ fn answer(refused: Option<String>, texts: &[String], start: Instant) -> String {
         "{{\"refused\": {refused}, \"ms\": {ms}, \"texts\": [{}]}}",
         texts.join(", ")
     )
+}
+
+/// Each size: its kind, its value, and whether it has a doubt beside "read from a picture".
+fn sizes(page: Result<pdf2sc_reader::Page, Refusal>) -> String {
+    let sizes = page.and_then(|p| p.sizes()).map(|s| s.sizes);
+    let all = sizes.unwrap_or_default().into_iter().filter_map(|s| {
+        let doubts = s.doubts.iter().filter(|d| !matches!(d, Doubt::Picture));
+        let marked = doubts.count() > 0;
+        s.value
+            .map(|v| format!("[\"{:?}\", {v}, {marked}]", s.kind))
+    });
+    format!("[{}]", all.collect::<Vec<_>>().join(", "))
 }
 
 fn today(shot: &Shot) -> String {
@@ -118,11 +135,21 @@ fn main() -> Result<(), String> {
     let reader = Reader::new().ok_or("the numbers of this crate are broken")?;
     for file in std::env::args().skip(1) {
         let bytes = std::fs::read(&file).map_err(|e| format!("a file cannot be opened: {e}"))?;
+        if bytes.starts_with(b"%PDF") {
+            let page = Drawing::open(bytes).and_then(|d| d.read(0));
+            println!(
+                "{{\"file\": {}, \"sizes\": {}}}",
+                quoted(&file),
+                sizes(page)
+            );
+            continue;
+        }
         let line = match Shot::open(&bytes) {
             Ok(shot) => format!(
-                "{{\"file\": {}, \"wide\": {}, \"today\": {}, \"slice\": {}}}",
+                "{{\"file\": {}, \"wide\": {}, \"sizes\": {}, \"today\": {}, \"slice\": {}}}",
                 quoted(&file),
                 shot.picture().0[0],
+                sizes(shot.read()),
                 today(&shot),
                 slice(&reader, &shot)
             ),
