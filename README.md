@@ -189,7 +189,7 @@ What does it (`paper.rs`, `blobs.rs`): the level of the paper is measured in fie
 
 `tests/compare.py` gives the same grey pixels to the picture reader of `reader/src/scan` and to this crate, and counts the numbers (texts with a digit) of both against the truth. Counted on 2026-12-30. "Private" are 42 pages of PDFs that are not public, painted at 100 and 200 pixels to the inch, with the texts that the PDF names as the truth: counts only. "Real" are the ten public scans of `tests/old-us-sheets`. The 54 real scans with labels of [#163](https://github.com/mkinney/pdf2sc/issues/163) were not at hand, so nothing is said about them here.
 
-Each cell: right / right, marked / wrong, marked / **WRONG without a mark** / missed or refused.
+Each cell: right / right, marked / wrong, marked / **WRONG without a mark** / missed or refused. "Marked" says that a doubt lies in the box of the text. It does not say that a person reads "Check this" there: a number that finds no line becomes no size, and can only stand in the list of texts that nothing was made from.
 
 | pictures | the picture reader alone | this crate alone | **the picture reader, and this crate where it says nothing** |
 |---|---|---|---|

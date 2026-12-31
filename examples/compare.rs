@@ -97,7 +97,7 @@ fn today(shot: &Shot) -> String {
         Err(why) => return answer(Some(format!("{why:?}")), &[], start),
     };
     let k = shot.picture().0[0] as f64 / page.width;
-    let doubtful = page.scanned.iter().flatten();
+    let doubtful = page.texts.iter().flat_map(|t| &t.unclear);
     let doubtful: Vec<[f64; 2]> = doubtful.map(|d| d.at.map(|n| n * k)).collect();
     let texts = page.texts.iter().map(|t| {
         let ([x, y], [a, b]) = (t.at, t.along);
