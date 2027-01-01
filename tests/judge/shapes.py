@@ -3,7 +3,7 @@
     python3 -I tests/judge/shapes.py [--signs DIR] [--charts DIR] [--sheets DIR] [--out target/letters/shapes.pack]
     python3 -I tests/judge/shapes.py --taught
 
-All of it is made up or comes from open fonts: the ten typefaces of tests/charts/fonts (their licences are in tests/charts/FONTS.md), our
+All of it is made up or comes from open fonts: ten typefaces of tests/fonts (FONTS.md there has their licences), our
 own strokes of tests/signs (plain and by its hand), of tests/sheets/letters.py and of tests/charts/alphabet.py. Nothing of a real
 drawing has a part in it. The same folders give the same bytes. `--taught`: without
 the signs that came into tests/signs after the network of `src` was taught, and only with the sum that its shapes had. The three folders are read only; their own modules read the fonts and
@@ -28,6 +28,9 @@ CLASSES = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,-+±/
 SAME = {"\u2300": "Ø", "\u2205": "Ø", "\u2212": "-", "\u2032": "'", "\u2033": '"', "\u00d7": "X"}
 # The letters of a font for each sign, all of them: a second one is a second way.
 IN_FONT = {c: [c] for c in CLASSES} | {"Ø": ["\u00d8", "\u2300"], "-": ["-", "\u2212"], "'": ["'", "\u2032"], '"': ['"', "\u2033"]}
+# The typefaces that the network was taught with, in this order. The other files of tests/fonts are for tests only, and never teach.
+TAUGHT_FONTS = ("ArchitectsDaughter", "Arimo", "CourierPrime", "Cousine", "OldStandard", "PathwayGothicOne", "Questrial", "ReenieBeanie", "RoutedGothic",
+                "StardosStencil")
 CAP = 10.0
 HANDS = (100, 101, 102, 103)  # the hands of tests/sheets that the shapes are written by
 TAUGHT = "88723f49cca9d77aee9eaf14567c7064fd3afe08bb8a115d98af9c9e73d701b3"  # the shapes of 2026-12-29: SHA-256
@@ -82,11 +85,11 @@ class Pack:
 
 
 def of_fonts(pack, charts):
-    """Source 1: the typefaces of tests/charts/fonts as filled outlines."""
+    """Source 1: the typefaces of TAUGHT_FONTS as filled outlines."""
     (typeface,) = load(charts, "typeface")
     skipped = 0
-    for file in sorted((charts / "fonts").glob("*.ttf")):
-        face = typeface.Typeface(file.read_bytes())
+    for name in TAUGHT_FONTS:
+        face = typeface.Typeface((ROOT / f"tests/fonts/{name}.ttf").read_bytes())
         if not face.has("H"):
             continue
         k = CAP / max(y for line in face.outline("H") for _, y in line)
@@ -100,7 +103,7 @@ def of_fonts(pack, charts):
                     skipped += 1
                     continue
                 rings = [[(x * k, CAP - y * k) for x, y in line] for line in lines if len(line) > 2]
-                pack.add(sign, f"font:{file.stem}", way, [(None, rings)])
+                pack.add(sign, f"font:{name}", way, [(None, rings)])
     return skipped
 
 

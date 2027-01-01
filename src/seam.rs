@@ -131,6 +131,21 @@ impl Claim {
     pub fn doubt(&mut self, what: Doubt) {
         self.doubts.push(what);
     }
+
+    /// The row can stand on its head, and says this then.
+    pub fn turned(&mut self, letters: String) {
+        let area = self.value.area;
+        let alts = Vec::new();
+        self.others.insert(
+            0,
+            Written {
+                letters,
+                area,
+                alts,
+            },
+        );
+        self.doubt(Doubt::Turned);
+    }
 }
 
 #[cfg(test)]

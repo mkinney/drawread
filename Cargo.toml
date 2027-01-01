@@ -7,6 +7,8 @@ rust-version = "1.95"
 license = "Apache-2.0"
 repository = "https://github.com/mkinney/drawread"
 publish = false
+# The fonts of the tests are not ours and have licences of their own (NOTICE): they stay in the repository.
+exclude = ["/tests/fonts/"]
 
 # No dependency at run time, and none is wanted: the crate runs as WebAssembly inside other programs.
 [dependencies]

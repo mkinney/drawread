@@ -96,8 +96,15 @@ fn hold_against(texts: &mut [Found], old: &[Found]) {
                     others.for_each(|other| text.claim.or(other));
                 }
                 for doubt in one.claim.doubts() {
-                    if !text.claim.doubts().contains(doubt) {
-                        text.claim.doubt(*doubt);
+                    if text.claim.doubts().contains(doubt) {
+                        continue;
+                    }
+                    match one.claim.others().first() {
+                        // This doubt never stands without what the row says from its other end.
+                        Some(other) if *doubt == Doubt::Turned => {
+                            text.claim.turned(other.letters.clone());
+                        }
+                        _ => text.claim.doubt(*doubt),
                     }
                 }
                 one.claim.is_sure()
@@ -141,6 +148,7 @@ mod tests {
             named: false,
             unread: Vec::new(),
             wide: Vec::new(),
+            row: None,
             pieces: pieces.to_vec(),
             limit: None,
         }
@@ -200,6 +208,16 @@ mod tests {
             hold_against(&mut now, &[old()]);
             assert!(!now[0].claim.is_sure());
         }
+    }
+
+    #[test]
+    fn a_text_that_can_stand_on_its_head_the_old_way_keeps_the_other_reading() {
+        let mut old = text("66", 0.0, &[0, 1]);
+        old.claim.turned("99".to_string());
+        let mut now = [text("66", 0.0, &[0, 1])];
+        hold_against(&mut now, &[old]);
+        assert_eq!(now[0].claim.doubts(), [Doubt::Turned]);
+        assert_eq!(others(&now[0]), ["99"]);
     }
 
     #[test]

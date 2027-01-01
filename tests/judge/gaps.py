@@ -2,7 +2,7 @@
 
     python3 -I tests/judge/gaps.py [--seed 1] [--rounds 1] [--ask <the example ask>] [--worst 40] [--write]
 
-In each open font of tests/signs and tests/charts that has the digits, each digit stands once before the point and once behind it in a
+In each open font of tests/fonts that has the digits, each digit stands once before the point and once behind it in a
 round, with more digits around them, a blank of 0 to 1 digit behind the point, and mostly a second text beside them, all by chance from
 the seed. Each page is read level and turned by a quarter, as it is read from the right of the sheet.
 
@@ -39,15 +39,14 @@ DIGITS = "0123456789"
 WORDS = ("M6", "R5", "HOLES", "PLACES", "THRU", "25")
 # The point of a number with a digit close behind it, or with a blank. No text beside them has a point.
 ONE, TWO = re.compile(r"[.,]\S"), re.compile(r"[.,] \S")
-# The same fonts as in tests/signs, under their other names.
-TWICE = ("Arimo", "ArchitectsDaughter", "CourierPrime", "RoutedGothic", "StardosStencil")
+# The fonts of tests/fonts that tests/signs has no name for, but for a second Arimo.
+OTHERS = ("Cousine", "OldStandard", "PathwayGothicOne", "Questrial", "ReenieBeanie")
 
 
 def faces():
     """{name: typeface}, each font once, where it has all letters that are needed. Noto Sans Symbols 2 has digits of a display only."""
-    out = {name: Typeface(fonts.fetched(name, ROOT / "target/sign-fonts")) for name in fonts.FONTS | fonts.MORE if name != "signs-3"}
-    kept = sorted((ROOT / "tests/charts/fonts").glob("*.ttf"))
-    out |= {file.stem: Typeface(file.read_bytes()) for file in kept if file.stem not in TWICE}
+    out = {name: Typeface(fonts.kept(name)) for name in fonts.FONTS | fonts.MORE if name != "signs-3"}
+    out |= {name: Typeface((fonts.FOLDER / f"{name}.ttf").read_bytes()) for name in OTHERS}
     return {name: face for name, face in out.items() if all(map(face.has, DIGITS + ". "))}
 
 

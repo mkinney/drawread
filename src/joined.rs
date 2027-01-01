@@ -119,6 +119,7 @@ mod tests {
             named: false,
             unread: Vec::new(),
             wide: letters.chars().zip(wide.iter().copied()).collect(),
+            row: None,
             pieces: Vec::new(),
             limit: None,
         }

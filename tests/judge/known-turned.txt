@@ -2,37 +2,22 @@
 # ./check.sh --daily is red when one is new, and when one went. Made new by: python3 -I tests/judge/turned.py chance --write
 # A line: the value, its font, its angle against the clock, what was read, and how it is read level.
 121 in the font mono at 185 degrees: got IZI, level it is right
-166 in the font signs at 175 degrees: got 99L, level it is right
-196 in the font typewriter at 160 degrees: got 96↧, level it is right
-196 in the font typewriter at 165 degrees: got 96↧, level it is right
-196 in the font typewriter at 170 degrees: got 96↧, level it is right
-196 in the font typewriter at 180 degrees: got 96↧, level it is right
-196 in the font typewriter at 185 degrees: got 96↧, level it is right
-196 in the font typewriter at 190 degrees: got 96↧, level it is right
-196 in the font typewriter at 195 degrees: got 96↧, level it is right
-196 in the font typewriter at 200 degrees: got 96↧, level it is right
 51 in the font signs at 170 degrees: got LS, level it is right
 51 in the font signs at 175 degrees: got LS, level it is right
 51 in the font signs at 260 degrees: got LS, level it is right
 68° in the font cad-narrow at 155 degrees: got °89, level it is right
-68° in the font cad-narrow at 160 degrees: got °89, level it is right
 68° in the font cad-narrow at 245 degrees: got °89, level it is right
 73 in the font hand-1 at 245 degrees: got ⌵W, level it is right
-93 in the font stencil-round at 170 degrees: got E6, level it is right
-93 in the font stencil-round at 175 degrees: got E6, level it is right
 95 in the font signs-3 at 325 degrees: got SS, level it is right, marked
 98° in the font stencil-slanted at 185 degrees: got 086, level it is right
 98° in the font stencil-slanted at 275 degrees: got 086, level it is right
-M161 in the font typewriter at 185 degrees: got ↧9↧W, level it is right
 M165 in the font cad at 185 degrees: got S91W, level it is wrong, marked
 M165 in the font cad at 215 degrees: got 91WS, level it is wrong, marked
 M165 in the font cad at 220 degrees: got 91WS, level it is wrong, marked
 M165 in the font cad at 275 degrees: got S91W, level it is wrong, marked
 M165 in the font cad at 305 degrees: got 91WS, level it is wrong, marked
 M165 in the font cad at 310 degrees: got 91WS, level it is wrong, marked
-M191 in the font typewriter at 185 degrees: got ↧6↧W, level it is right
 M5 in the font typewriter at 175 degrees: got SW, level it is right
-M67 in the font narrow at 185 degrees: got L9W, level it is right
 M88 in the font hand-2 at 175 degrees: got 88H, level it is right, marked
 M88 in the font hand-2 at 265 degrees: got 88H, level it is right, marked
 R104.76 in the font serif at 335 degrees: got R104.7 6, level it is right
@@ -41,15 +26,3 @@ R114.8 in the font narrow at 150 degrees: got R114. 8, level it is right
 R114.8 in the font narrow at 210 degrees: got R114. 8, level it is right
 R114.8 in the font narrow at 240 degrees: got R114. 8, level it is right
 R114.8 in the font narrow at 300 degrees: got R114. 8, level it is right
-Ø21 in the font typewriter at 155 degrees: got ↧ZØ, level it is right
-Ø21 in the font typewriter at 185 degrees: got ↧ZØ, level it is right
-Ø53 in the font mono at 185 degrees: got ESØ, level it is right
-Ø53 in the font mono at 190 degrees: got ESØ, level it is right
-Ø53 in the font mono at 195 degrees: got ESØ, level it is right
-Ø53 in the font mono at 200 degrees: got ESØ, level it is right
-Ø53 in the font mono at 205 degrees: got ESØ, level it is right
-Ø53 in the font mono at 210 degrees: got ESØ, level it is right
-Ø53 in the font mono at 215 degrees: got ESØ, level it is right
-Ø53 in the font mono at 220 degrees: got ESØ, level it is right
-Ø77 in the font stencil-narrow at 180 degrees: got LLØ, level it is right
-Ø77 in the font stencil-narrow at 185 degrees: got LLØ, level it is right
