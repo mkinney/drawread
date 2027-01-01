@@ -11,7 +11,7 @@
 | [fonts](fonts) | all fonts of the tests, 27 files | [fonts/FONTS.md](fonts/FONTS.md) links the source of each: SIL Open Font License 1.1, each with its licence text |
 | [hand](hand/README.md) | real lettering by hand, cut out of old plates | public domain, below |
 | [pairs.pack](pairs.pack) | signs that are easily taken for each other | our own, Apache-2.0 |
-| [beside.pack](beside.pack) | 196 and 93 on their head beside a level 25, in the ink and named by the file | written by `judge/beside.py --case`; the letters are outlines of Courier Prime, SIL Open Font License 1.1: [charts/FONTS.md](charts/FONTS.md) |
+| [beside.pack](beside.pack) | 196 and 93 on their head beside a level 25, in the ink and named by the file | written by `judge/beside.py --case`; the letters are outlines of Courier Prime, SIL Open Font License 1.1: [fonts/FONTS.md](fonts/FONTS.md) |
 | [../docs/example.png](../docs/example.png) | the picture of the README | our own, Apache-2.0: a part of `python3 -I tests/sheets/make.py plate screenshot --seed 1` |
 
 The files of `signs`, `sheets` and `charts` are those of [pdf2sc](https://github.com/mkinney/pdf2sc) that are used here. Paths and issue numbers in them are of that repository.
