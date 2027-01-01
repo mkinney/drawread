@@ -62,8 +62,7 @@ impl Reader {
             sign.sure &= !(tiny && ".,".contains(sign.letter));
         }
         // In a row aslant a letter can lean against the row, and a point that lies under it can stand on either side of it.
-        let level = row.frame.dir.contains(&0.0);
-        for i in (0..signs.len()).filter(|_| !level) {
+        for i in (0..signs.len()).filter(|_| row.aslant) {
             let mid = (row.spans[i].u0 + row.spans[i].u1) / 2.0;
             let beside = [i.checked_sub(1), Some(i + 1)].into_iter().flatten();
             let mut beside = beside.filter_map(|k| row.spans.get(k));

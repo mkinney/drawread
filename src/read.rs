@@ -6,10 +6,10 @@
 use crate::alone::{Alone, beside, kept, unlike, usual};
 use crate::claim::{Said, claim};
 use crate::form::bar;
-use crate::frame::{LEVEL, Span, UPRIGHT};
+use crate::frame::{LEVEL, Lines, Span, UPRIGHT};
 use crate::ink::{Named, Page, Refusal};
 use crate::joined::{cut, joined};
-use crate::judge::{Judge, Way};
+use crate::judge::{Judge, Sign, Way};
 use crate::kept::Kept;
 use crate::line::says_nothing;
 use crate::net::{NONE, Net};
@@ -28,6 +28,11 @@ const COARSE: f64 = 7.0;
 /// Pixels: where a capital is lower than this, a point is three pixels or fewer and can be lost as dust.
 const FAINT: f64 = 24.0;
 
+/// Degrees: so near to the turn where the other end of a row is its beginning, both ends are read.
+const ABOUT: f64 = 5.0;
+/// The digits of one number miss the lines of their row by at most this part of a capital.
+const OFF: f64 = 0.1;
+
 /// Why a row is not handed on: a bare line of the drawing, or a shape that says nothing, with where it is.
 enum Left {
     Line,
@@ -37,6 +42,14 @@ enum Left {
     Apart,
     /// With the box of each of its signs: a text beside one of them gets a mark.
     Shape(Vec<Area>),
+}
+
+/// Is a digit of this row, which was found aslant, not on both of its lines? It can be one of a limit beside it.
+fn off_its_lines(row: &Row, signs: &[Sign]) -> bool {
+    let (Lines { top, base, .. }, most) = (row.lines, OFF * row.lines.cap());
+    let off = |s: &Span| (s.v0 - top).abs().max((s.v1 - base).abs()) > most;
+    let mut signs = signs.iter().zip(&row.spans);
+    row.aslant && signs.any(|(s, span)| s.letter.is_ascii_digit() && off(span))
 }
 
 pub struct Reader {
@@ -145,7 +158,9 @@ impl Reader {
         }
         let mut other: Option<String> = None;
         let alone = row.signs.len() == 1 && !row.lines.placed;
-        let upright = (45.0..135.0).contains(&row.frame.turned().abs());
+        // At 45 degrees to the left a row found aslant can begin at either end, and a hair decides at which.
+        let more = if row.aslant { ABOUT } else { 0.0 };
+        let upright = (45.0 - more..135.0 + more).contains(&row.frame.turned().abs());
         if !line.is_sure() || (upright && !alone) {
             // From its other end; a sign alone that nothing leads also on each of its sides, and two pieces above each
             // other also as two signs of a row on its side.
@@ -253,6 +268,7 @@ impl Reader {
             faint: line.pixels.is_some_and(|p| p < FAINT),
             framed,
             crossed: row.crossed || sheet.crossed(&row.signs.concat(), &frame, cap),
+            torn: row.torn || off_its_lines(row, &line.signs),
         });
         let lost = line.signs.iter().zip(&row.signs);
         let lost = lost.filter(|(s, _)| s.letter == NONE).map(|(_, which)| {

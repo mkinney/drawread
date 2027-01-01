@@ -24,6 +24,8 @@ pub enum Doubt {
     Beside,
     /// A sign is wider than the same sign elsewhere on the page: it can be two that hang together (`2.` or `IN`).
     Joined,
+    /// A row stands aslant here or beside it, and a sign can belong to the one or to the other.
+    Aslant,
 }
 
 impl Doubt {
@@ -49,6 +51,9 @@ impl Doubt {
             }
             Self::Joined => {
                 "Two signs of this text can hang together and be read as one. Compare it with the drawing."
+            }
+            Self::Aslant => {
+                "Signs of this text can belong to another row, which stands at another angle. Compare it with the drawing."
             }
             Self::Crossed => {
                 "A line runs through this text, and a sign can be hidden in it. Compare it with the drawing."

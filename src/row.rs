@@ -21,6 +21,10 @@ pub struct Row {
     pub crossed: bool,
     /// The small marks that were put to this row from elsewhere: when the row says nothing, they are read by themselves.
     pub guests: Vec<usize>,
+    /// It was found by its own direction (`aslant`).
+    pub aslant: bool,
+    /// Signs of it can belong to another row, or signs of another row to it, as one of the two stands aslant.
+    pub torn: bool,
 }
 
 impl Row {
@@ -48,6 +52,8 @@ impl Row {
             signs,
             rings,
             guests: Vec::new(),
+            // A point that is read apart from a row aslant can be its own.
+            torn: self.torn || self.aslant && !self.guests.is_empty(),
             ..self.clone()
         }
     }

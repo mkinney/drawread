@@ -3,19 +3,24 @@
 //! asked along and across this direction.
 //! Provenance: original code.
 
+use crate::chain::{Seed, chains, looked};
 use crate::draft::Draft;
 use crate::frame::{Frame, LEVEL, Lines, Span};
 use crate::ink::Refusal;
 use crate::judge::Judge;
 use crate::net::NONE;
 use crate::pieces::LARGEST;
-use crate::rows::{FLAT, GAP, MOST_PAIRS, SpanOf, linked};
+use crate::rows::{FLAT, GAP, SpanOf};
 use crate::sheet::Sheet;
 use crate::signs::plain;
-use crate::slope::{ROUNDS, flush, pair, quarter, straight};
+use crate::slope::{STEEP, flush, on_lines, pair, quarter};
 
 /// Two pieces that are lower than this part of the signs of a row beside them are no row of their own.
 const SMALL: f64 = 0.7;
+/// Of two signs that are a row by themselves the lower one has at least this part of the height of the other.
+pub const ALIKE: f64 = 0.9;
+/// The signs of a row that was written aslant miss its lines by at most this part of a capital. Level ones miss them by more.
+const EXACT: f64 = 0.06;
 /// Fewer than one of so many signs of a row may be no sign at all.
 const UNKNOWN: usize = 3;
 /// To find the direction of a pair costs as much as so many looks at a pair.
@@ -24,69 +29,17 @@ const COST: usize = 50;
 /// What one piece says by itself in a row with these lines.
 pub type Reads<'a> = &'a dyn Fn(usize, &Frame, &Lines) -> char;
 
-struct Found {
-    frame: Frame,
-    /// In the order of reading.
-    members: Vec<usize>,
-    /// How high its highest sign is.
-    high: f64,
-    /// How little room is between its signs, from 0 to 1.
-    tight: f64,
+/// Do all signs of this row stand on both of its lines?
+fn exact(row: &Draft) -> bool {
+    let Lines { top, base, .. } = row.lines;
+    let off = |s: &Span| (s.v0 - top).abs().max((s.v1 - base).abs());
+    row.spans.iter().all(|s| off(s) <= EXACT * row.high())
 }
 
-/// So many more pairs were looked at, or what costs as much.
-fn looked(pairs: &mut usize, more: usize) -> Result<(), Refusal> {
-    *pairs += more;
-    match *pairs > MOST_PAIRS {
-        true => Err(Refusal::TooMuch),
-        false => Ok(()),
-    }
-}
-
-/// The row that goes on from a pair to both of its ends.
-fn follow(
-    two: [usize; 2],
-    frame: Frame,
-    near: &[Vec<usize>],
-    span: SpanOf,
-    pairs: &mut usize,
-) -> Result<Found, Refusal> {
-    let (mut frame, mut members) = (frame, two.to_vec());
-    let along = |i: usize, frame: &Frame| span(&[i], frame);
-    members.sort_by(|a, b| along(*a, &frame).u0.total_cmp(&along(*b, &frame).u0));
-    let mut ends = [true; 2];
-    while ends.contains(&true) {
-        for (side, open) in ends.iter_mut().enumerate() {
-            let end = members[if side == 0 { 0 } else { members.len() - 1 }];
-            let here = along(end, &frame);
-            let next = near[end].iter().filter(|i| !members.contains(i));
-            let next = next.filter_map(|i| {
-                let s = along(*i, &frame);
-                let mid = (s.u0 + s.u1) / 2.0;
-                let goes_on = if side == 0 {
-                    mid < here.u0
-                } else {
-                    mid > here.u1
-                };
-                linked(&here, &s).filter(|_| goes_on).map(|t| (*i, t))
-            });
-            let next = next.max_by(|a, b| a.1.total_cmp(&b.1));
-            *open = next.is_some();
-            if let Some((i, _)) = next {
-                members.insert(if side == 0 { 0 } else { members.len() }, i);
-                frame = straight(&members, frame, span).0;
-                looked(pairs, ROUNDS * members.len() + near[end].len())?;
-            }
-        }
-    }
-    let spans: Vec<Span> = members.iter().map(|i| along(*i, &frame)).collect();
-    let tight = spans.windows(2).filter_map(|w| linked(&w[0], &w[1]));
-    Ok(Found {
-        high: spans.iter().map(Span::high).fold(0.0, f64::max),
-        tight: tight.fold(1.0, f64::min),
-        frame,
-        members,
-    })
+/// Are all signs of this row of one height?
+fn alike(row: &Draft) -> bool {
+    let highs = || row.spans.iter().map(Span::high);
+    highs().fold(f64::MAX, f64::min) >= ALIKE * highs().fold(0.0, f64::max)
 }
 
 /// Do the pieces of this row read as writing, from one of its ends? Dashes, crosses and specks of a drawing stand in line
@@ -137,10 +90,17 @@ fn put(drafts: &mut Vec<Draft>, home: &[usize], row: Draft, span: SpanOf) {
             let all = d.members.iter().copied();
             let rest: Vec<usize> = all.filter(|i| !row.members.contains(i)).collect();
             let frame = if rest.len() > 1 { d.frame } else { LEVEL };
-            *d = Draft::new(rest, frame, span);
+            let torn = d.torn;
+            *d = Draft {
+                torn,
+                ..Draft::new(rest, frame, span)
+            };
         }
     }
-    drafts.push(row);
+    drafts.push(Draft {
+        aslant: true,
+        ..row
+    });
 }
 
 /// Finds the rows that stand aslant among the pieces that stand in no level or upright row, or in one whose signs climb or
@@ -193,17 +153,47 @@ pub fn aslant(
             }
         }
     }
-    let mut found: Vec<Found> = Vec::new();
-    let mut of: Vec<Vec<usize>> = vec![Vec::new(); count];
-    for ([a, b], frame) in seeds {
-        // Both stand in one row that was found already.
-        if of[a].iter().any(|row| of[b].contains(row)) {
-            continue;
+    // What stands in a row of two signs that is level or on its side is not taken.
+    let mut firm = vec![false; count];
+    for a in &order {
+        for b in near[*a].iter().filter(|b| *b > a) {
+            looked(pairs, 1)?;
+            if on_lines(*a, *b, span) {
+                (firm[*a], firm[*b]) = (true, true);
+            }
         }
-        let row = follow([a, b], frame, &near, span, pairs)?;
-        row.members.iter().for_each(|i| of[*i].push(found.len()));
-        found.push(row);
     }
+    // Nor are the signs that stand in one row with such two today.
+    for d in drafts.iter() {
+        if d.members.iter().any(|i| firm[*i]) {
+            d.members.iter().for_each(|i| firm[*i] = true);
+        }
+    }
+    // But where it can be a part of a longer row aslant, nothing of the two is sure.
+    let (of_firm, seeds): (Vec<Seed>, Vec<Seed>) =
+        (seeds.into_iter()).partition(|(two, _)| two.iter().any(|i| firm[*i]));
+    for row in chains(of_firm, &near, span, pairs)?.0 {
+        let draft = Draft::along(row.members, row.frame, span);
+        // In one row with each other they stand today too, and that row found its direction by all of its signs. Two
+        // count when each of them would be a text by itself.
+        let other = draft
+            .members
+            .iter()
+            .any(|i| home[*i] != home[draft.members[0]]);
+        let lone = |i: &usize| drafts[home[*i]].members.len() == 1;
+        let [x, y] = draft.frame.dir.map(f64::abs);
+        let leans = x.min(y) > STEEP * x.max(y);
+        let enough = draft.members.len() > 2 || leans && draft.members.iter().all(lone);
+        let good = other && enough && exact(&draft);
+        let good = good && says_something(&draft, reads);
+        if good && !leaves_a_gap(&draft, drafts, &home, span) {
+            for i in &draft.members {
+                drafts[home[*i]].torn = true;
+            }
+        }
+    }
+    near.iter_mut().for_each(|n| n.retain(|i| !firm[*i]));
+    let (found, of) = chains(seeds, &near, span, pairs)?;
     let mut order_of: Vec<usize> = (0..found.len()).collect();
     order_of.sort_by(|a, b| {
         let (a, b) = (&found[*a], &found[*b]);
@@ -229,6 +219,12 @@ pub fn aslant(
             continue;
         }
         let draft = Draft::along(row.members.clone(), row.frame, span);
+        // Nothing but their height says that two signs alone are of one row: a limit beside a digit is lower.
+        // The bar of a Ø stands out of its row.
+        let barred = |i: &usize| reads(*i, &draft.frame, &draft.lines) == 'Ø';
+        if row.members.len() == 2 && !alike(&draft) && !row.members.iter().any(barred) {
+            continue;
+        }
         if leaves_a_gap(&draft, drafts, &home, span)
             || !says_something(&draft, reads)
             || tail(&row.members, &row.frame, span, reads)
@@ -307,6 +303,27 @@ mod tests {
             assert!((row.lines.cap() - 10.0).abs() < 0.1, "at {degrees}");
             assert_eq!(found.len(), 2, "the point waits for its row");
         }
+    }
+
+    /// A size of two signs with a limit of one, which stands a little higher.
+    const SIZE: [[f64; 4]; 3] = [
+        [0.0, 0.0, 6.0, 10.0],
+        [8.0, 0.0, 14.0, 10.0],
+        [17.0, -3.0, 22.0, 5.0],
+    ];
+
+    #[test]
+    fn two_level_signs_are_not_taken_by_a_row_with_their_limit() {
+        for degrees in [0.0, 90.0] {
+            let found = rows(&SIZE, degrees, '4');
+            assert!(found.iter().all(|d| !d.aslant && !d.torn), "at {degrees}");
+        }
+        let found = rows(&SIZE, 45.0, '4');
+        let size = found.iter().find(|d| d.members.contains(&0)).unwrap();
+        assert!(
+            size.aslant && size.members.contains(&1),
+            "aslant they are a row"
+        );
     }
 
     #[test]

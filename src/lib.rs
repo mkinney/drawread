@@ -27,6 +27,7 @@ mod alone;
 mod arcs;
 mod aslant;
 mod blobs;
+mod chain;
 mod claim;
 mod decimal;
 mod door;
@@ -59,6 +60,7 @@ mod signs;
 mod slope;
 mod stubs;
 mod through;
+mod torn;
 mod turn;
 
 pub use door::{Answer, Text};

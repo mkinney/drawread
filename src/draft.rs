@@ -20,6 +20,10 @@ pub struct Draft {
     pub spans: Vec<Span>,
     /// The small marks that were put to this row from elsewhere.
     pub guests: Vec<usize>,
+    /// It was found by its own direction (`aslant`).
+    pub aslant: bool,
+    /// Signs of it can belong to another row, or signs of another row to it, as one of the two stands aslant.
+    pub torn: bool,
 }
 
 /// One sign of a row: the pieces that are read, the pieces of a ring or box around them, and the box of all of them.
@@ -101,6 +105,8 @@ impl Draft {
             members: order.iter().map(|i| members[*i]).collect(),
             spans: order.iter().map(|i| spans[*i]).collect(),
             guests: Vec::new(),
+            aslant: false,
+            torn: false,
         }
     }
 

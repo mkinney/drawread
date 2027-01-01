@@ -11,6 +11,8 @@ const OFF: f64 = 0.15;
 const TWO: f64 = 1.3;
 /// Only signs of at least this part of the height of the highest one say where the lines are.
 const HIGH: f64 = 0.75;
+/// Two signs of a level row climb by less than this part of the way from one to the other: about 11 degrees.
+pub const STEEP: f64 = 0.2;
 /// So often a direction is made better by the signs as they stand in it.
 pub const ROUNDS: usize = 4;
 
@@ -38,6 +40,20 @@ pub fn flush(spans: &[Span]) -> bool {
     let off = heads.abs().min(feet.abs()) * long.max(0.0);
     let loose = if spans.len() < 3 { TWO * OFF } else { OFF };
     heads * feet <= 0.0 || off <= loose * most
+}
+
+/// Do these two signs stand beside each other on two lines, level or on their side? Both their heads and their feet say so, and
+/// the way from one to the other: two slim signs (`11`) stand so near that they miss no line by much in a row at 30 degrees.
+pub fn on_lines(a: usize, b: usize, span: SpanOf) -> bool {
+    [LEVEL, UPRIGHT].iter().any(|frame| {
+        let (a, b) = (span(&[a], frame), span(&[b], frame));
+        let high = a.high().max(b.high());
+        let (heads, feet) = (b.v0 - a.v0, b.v1 - a.v1);
+        let along = ((a.u0 + a.u1 - b.u0 - b.u1) / 2.0).abs();
+        let down = ((heads + feet) / 2.0).abs();
+        let off = heads.abs().max(feet.abs());
+        linked(&a, &b).is_some() && off <= TWO * OFF * high && down <= STEEP * along
+    })
 }
 
 /// The way from the left to the right, or from below to above: as a drawing is read.
