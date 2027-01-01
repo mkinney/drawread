@@ -50,14 +50,14 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 
 | what is read | right | right, with a mark | wrong, with a mark | nothing, or "I do not know" | **WRONG without a mark** |
 |---|---|---|---|---|---|
-| 352 values alone, one by one | 139 | 42 | 132 | 0 | **39** |
+| 403 values alone, one by one | 178 | 57 | 136 | 0 | **32** |
 | 6,488 texts on 273 made-up sheets | 3,790 | 1,020 | 179 | 1,498 | **1** |
 | 1,728 words with signs that look alike (0 and O, 1 and I) | 654 | 681 | 393 | – | **0** |
 | 1,916 single signs | 724 | 1,103, right or wrong | | 89 | **0** |
 | 108,441 signs, the same at each size, angle and trouble | 36,938 | 64,712, right or wrong | | 6,563 | **228** |
 | 2,511 signs by hand, from books printed before 1931 and one of the US Navy | 463 | 958 | 640 | 386 | **64** |
 
-The last column is the one that must become 0. Most of the 39 are signs of a surface finish and points with a wide gap behind them; most of the 228 are single letters on their side, such as a C that looks like the sign of a counterbore. It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
+The last column is the one that must become 0. Most of the 32 are signs of a surface finish; most of the 228 are single letters on their side, such as a C that looks like the sign of a counterbore. It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
 
 ## Add a case
 

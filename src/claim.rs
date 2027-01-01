@@ -21,6 +21,8 @@ const CUT: f64 = 0.1;
 pub struct Said<'a> {
     pub signs: &'a [Sign],
     pub breaks: &'a [bool],
+    /// The gap before this sign stands at a point, and can be a blank or not.
+    pub open: &'a [bool],
     /// The gap before each sign, in heights of a capital.
     pub gaps: &'a [f64],
     pub area: Area,
@@ -67,6 +69,24 @@ fn without_blanks(said: &Said, text: &str, places: &[usize]) -> Option<String> {
     found.then(|| out.into_iter().collect())
 }
 
+/// The text with a blank in each open gap that has none, and without the blank where it has one; none when no gap is open.
+fn other_gaps(said: &Said, text: &str, places: &[usize]) -> Option<String> {
+    let mut out: Vec<char> = text.chars().collect();
+    let mut found = false;
+    for i in (1..said.signs.len()).rev() {
+        if said.open.get(i) != Some(&true) {
+            continue;
+        }
+        found = true;
+        if said.breaks[i] {
+            out.remove(places[i] - 1);
+        } else {
+            out.insert(places[i], ' ');
+        }
+    }
+    found.then(|| out.into_iter().collect())
+}
+
 /// The text with a B for each 1 that stands close at a 3; none when there is no such pair.
 fn with_b(said: &Said, text: &str, places: &[usize]) -> Option<String> {
     let mut out: Vec<char> = text.chars().collect();
@@ -101,6 +121,7 @@ pub fn claim(said: &Said) -> Claim {
     let second: String = second.into_iter().collect();
     let pointed = with_points(said, &text, &places).filter(|_| said.faint);
     let whole = without_blanks(said, &text, &places);
+    let gaps = other_gaps(said, &text, &places);
     let cut = with_b(said, &text, &places);
     let area = said.area;
     let as_text = |letters: String| Written {
@@ -112,6 +133,7 @@ pub fn claim(said: &Said) -> Claim {
     others.extend(said.other.clone().map(as_text));
     others.extend(pointed.clone().map(as_text));
     others.extend(whole.clone().map(as_text));
+    others.extend(gaps.clone().map(as_text));
     others.extend(cut.clone().map(as_text));
     others.extend(Some(second).filter(|s| *s != text).map(as_text));
     let lost = said
@@ -119,7 +141,10 @@ pub fn claim(said: &Said) -> Claim {
         .iter()
         .any(|s| s.letter == NONE || ((!s.sure || s.open) && s.alts.is_empty()));
     let bare = said.signs.iter().all(|s| s.bare || small(s.letter));
-    let margin = match narrow || pointed.is_some() || whole.is_some() || cut.is_some() {
+    let other = [&pointed, &whole, &gaps, &cut]
+        .into_iter()
+        .any(Option::is_some);
+    let margin = match narrow || other {
         true => Margin::Narrow,
         false => Margin::Clear,
     };
@@ -163,6 +188,7 @@ mod tests {
         Said {
             signs,
             breaks,
+            open: &[],
             gaps,
             area: Area::of([0.0, 0.0, 1.0, 1.0]),
             other: None,
@@ -238,6 +264,20 @@ mod tests {
         assert_eq!(loose.others()[0].letters, "34");
         let two = claim(&said(&signs, &[false, true], &[0.0, 1.2]));
         assert!(two.others().is_empty() && two.margin() != Margin::Narrow);
+    }
+
+    #[test]
+    fn an_open_gap_at_a_point_can_be_a_blank_or_none() {
+        let signs: Vec<Sign> = "1.6H".chars().map(|c| sign(c, true, &[])).collect();
+        let other = |breaks: &[bool]| {
+            let mut row = said(&signs, breaks, &[0.0, 0.1, 0.5, 0.5]);
+            row.open = &[false, false, true, false];
+            let claim = claim(&row);
+            assert_eq!(claim.margin(), Margin::Narrow);
+            [claim.value(), &claim.others()[0]].map(|t| t.letters.clone())
+        };
+        assert_eq!(other(&[false, false, true, true]), ["1. 6 H", "1.6 H"]);
+        assert_eq!(other(&[false, false, false, true]), ["1.6 H", "1. 6 H"]);
     }
 
     #[test]

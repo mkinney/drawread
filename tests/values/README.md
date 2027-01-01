@@ -25,7 +25,7 @@ A PNG that says how many pixels go on an inch is read with that, else with 200. 
 
 ## What is in it
 
-- **`own.tsv`, 302 values of our own,** written in 25 ways as real drawings write them, in six of the free fonts of [tests/charts](../charts/FONTS.md) (SIL Open Font License 1.1). The sizes, threads and notes are made up. The signs of finishes, frames and welds and the Chinese characters are strokes of our own.
+- **`own.tsv`, 353 values of our own,** written in 34 ways as real drawings write them, in seven of the free fonts of [tests/charts](../charts/FONTS.md) (SIL Open Font License 1.1). The sizes, threads and notes are made up. The signs of finishes, frames and welds and the Chinese characters are strokes of our own.
 - **`draftforge.tsv`, 50 sizes** from 8 sheets of the test split of [DraftForge](https://huggingface.co/datasets/dattasid/draftforge-cad-engineering-drawings) by Siddhartha Datta, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), revision `ef6f394eee898b58e26265b149ecd51deaa15d5a`. The parts on those sheets are made up by the program of the set.
 
 **Changed in DraftForge:** each sheet was an SVG. It was made a PDF, and its words were set in another font. Then the sizes were cut out, set level and scaled to hundredths of a point, and the curves of the letters were made short lines. Names, titles and numbers of drawings were left out. What a size says comes from the text of the sheet itself; nobody read it by eye.

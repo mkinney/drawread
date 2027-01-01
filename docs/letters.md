@@ -14,7 +14,7 @@ Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters
 2. `rows.rs`, `draft.rs`: pieces of like height beside each other are a row, level, on its side or aslant. Small marks go to the row at which they stand. Pieces above each other are one sign; a ring or box around a sign is set apart.
 3. `look.rs`, `paint.rs`, `frame.rs`: each sign becomes a picture of 24 × 24 places and five numbers that say how high and wide it is and where it stands in its row. From here on the three kinds of ink are the same.
 4. `judge.rs`, `net.rs`, `kept.rs`: two witnesses. A small network (165,664 bytes) and 3,994 kept examples with a distance map (323,522 bytes). A sign is sure only when both name it.
-5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)).
+5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. `gap.rs`: whether the gap at a decimal point is a blank ([below](#the-room-at-a-decimal-point)). A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)).
 6. `read.rs`, `turn.rs`, `alone.rs`, `claim.rs`: a row that does not read is tried from its other end; what stands alone is judged by the whole page; `joined.rs`: a sign that is wider than its like can be two, and two texts can be one number; each doubt is put into the claim.
 
 ## The numbers of the network: how they are made again
@@ -126,6 +126,16 @@ O and 0, I or l and 1 are the same ink in many hands; S and 5, B and 8, Z and 2,
 | before these rules | 691 | 373 | 533 | **131** |
 | with them | 654 | 681 | 393 | **0** |
 
+### The room at a decimal point
+
+Some fonts give the point as much room as a digit. `gap.rs` looks at a point between two digits of one height that stand on one line, in one row or in two:
+
+- **The gaps on its two sides are even:** one number. A blank stands on one side only.
+- **The wider gap is behind the point, and the point with its gaps takes the room of one digit of this text:** one number where nothing else stands on the line. Beside other words it can be a list too (`1. 6 HOLES`): the letters stay as they are, with a mark.
+- **More room than that:** two texts, with a mark where less than 0.8 of a capital lies between them.
+
+Not solved: `1. 6` of a narrow point and a blank is the same ink as `1.6` of a wide point. With nothing beside it, it is read as the number, and sure. And a number that lies far aslant can still be cut in two sure texts: `125.375` in Arimo at 60 degrees.
+
 ### Fonts that the teaching never saw
 
 The doors (1,916 signs), by where the letters are from:
@@ -223,7 +233,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
 ## Still to do
 
 1. a way to ask less: in a scan nearly each right number has a mark;
-2. a decimal point in a coarse picture, and one with a wide gap behind it;
+2. a decimal point in a coarse picture;
 3. the sign of a surface finish, the frame of a tolerance, and the box or ring around a text;
 4. an empty `known.txt`, and the worn sheets counted in the daily run like the others;
 5. fractions in the made-up sheets, with a slanted and with a level bar. The judge tells `1 1/2` from `11/2` already.

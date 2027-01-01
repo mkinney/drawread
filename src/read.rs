@@ -246,6 +246,7 @@ impl Reader {
         let claim = claim(&Said {
             signs: &line.signs,
             breaks: &line.breaks,
+            open: &line.open,
             gaps: &gaps,
             area,
             other,
@@ -314,7 +315,7 @@ impl Reader {
         let mut caps: Vec<f64> = page.named.iter().map(box_high).collect();
         let asked = page.cap.is_some();
         let mut rows_read = 0;
-        let mut waiting = found;
+        let mut waiting = self.whole_numbers(&sheet, found);
         // Small marks that were put to a row which says nothing (lines of the drawing) are read by themselves: at most
         // three times, as each time fewer are left.
         for _ in 0..3 {
