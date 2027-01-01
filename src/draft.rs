@@ -104,6 +104,24 @@ impl Draft {
         }
     }
 
+    /// A row whose direction is known already.
+    pub fn along(
+        members: Vec<usize>,
+        frame: Frame,
+        span: &dyn Fn(&[usize], &Frame) -> Span,
+    ) -> Self {
+        let mut of: Vec<(usize, Span)> =
+            members.iter().map(|m| (*m, span(&[*m], &frame))).collect();
+        of.sort_by(|a, b| a.1.u0.total_cmp(&b.1.u0));
+        let (members, spans): (Vec<usize>, Vec<Span>) = of.into_iter().unzip();
+        Self {
+            lines: lines(&spans, members.len() > 1),
+            members,
+            spans,
+            ..Self::new(Vec::new(), frame, span)
+        }
+    }
+
     pub fn all(&self) -> Span {
         self.spans.iter().fold(Span::NOTHING, |a, s| a.and(s))
     }

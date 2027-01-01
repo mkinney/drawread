@@ -292,6 +292,7 @@ impl Reader {
             &|which, frame| sheet.span(which, frame),
             page.cap,
             &leads,
+            &|piece, frame, lines| self.judge.alone(&sheet, piece, frame, lines),
         )?;
         let mut texts: Vec<Found> = Vec::new();
         for named in &page.named {
@@ -348,7 +349,11 @@ impl Reader {
                     .collect()
             };
             let span = |which: &[usize], frame: &_| sheet.span(&own(which), frame);
-            waiting = rows(again.len(), &span, page.cap, &leads)?;
+            let reads = |i: usize, frame: &_, lines: &_| match again.get(i) {
+                Some(piece) => self.judge.alone(&sheet, *piece, frame, lines),
+                None => NONE,
+            };
+            waiting = rows(again.len(), &span, page.cap, &leads, &reads)?;
             for row in waiting.iter_mut() {
                 let all = row.signs.iter_mut().chain(row.rings.iter_mut());
                 all.chain(std::iter::once(&mut row.guests))

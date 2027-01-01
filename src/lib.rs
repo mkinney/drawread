@@ -25,6 +25,7 @@
 mod alike;
 mod alone;
 mod arcs;
+mod aslant;
 mod blobs;
 mod claim;
 mod decimal;
