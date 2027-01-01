@@ -6,7 +6,7 @@
 - It needs about 40 % less time for a sheet: the sums of the network and the distances to the kept examples are the same, in the same order, and wait less for each other.
 - A small public interface: `Reader`, `Page` in, `Answer` and `Text` out. No dependency.
 - `examples/read` reads a PNG and prints its texts. It opens no PDF and no JPEG, as it did in pdf2sc.
-- A text that reads surely both ways round has the doubt `Turned`, with the other reading among its `others`, when the other texts of the page stand the other way, or when it is a size only from its other end: `96↧` and 196. A 6 that stands as drawings are read stays sure (#13).
+- A text that reads surely both ways round has the doubt `Turned`, with the other reading among its `others`, when the other texts of the page stand the other way. Where they do not say how it stands, a size only from its other end has it too: `96↧` and 196. A 6 that stands as drawings are read stays sure (#13).
 - 352 values, each a test of its own, and `examples/score` for sets that must stay private.
 
 What the reader had learned before the move (issue numbers of pdf2sc):

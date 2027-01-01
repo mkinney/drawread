@@ -71,7 +71,7 @@ The examples alone are nearly never sure. The network alone is right most often 
 
 One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at two doors. A zero among such letters is not sure now, and an O is a candidate. No other answer changed by it.
 
-**The large set,** each sign at each size, angle and trouble, is counted in the daily run. Of 108,441 cases 36,938 are right, 64,712 unsure, 6,563 none and **228 WRONG**. They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
+**The large set,** each sign at each size, angle and trouble, is counted in the daily run. Of 108,441 cases 36,928 are right, 64,722 unsure, 6,563 none and **228 WRONG**. They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
 
 ## The made-up sheets, with the true input
 
@@ -166,7 +166,7 @@ A font that was never seen is read as often as one that was taught (34 % and 35 
 | 85° | 123 + 97, **0** | 0 + 120, **3** | 0 + 117, **1** | 130 + 92, **0** |
 
 - **Aslant** hardly anything is right near 45 degrees: rows are looked for level and on their side, and a slope is found only among signs that were joined so. 180 of the 198 are numbers that come out as two or more sure texts ([#12](https://github.com/mkinney/drawread/issues/12)).
-- **On its head** a row that reads surely both ways round is settled by `stands.rs`. First by the texts of the page that read one way only, those that the file names too: where most of them stand the other way, it has the mark `Turned` and the other reading beside it. Where they say nothing, a text that stands as drawings are read, from below or from the right, is sure, and has the mark only when it is a size from its other end, and neither a size nor a word this way (`96↧` and 196, `ESØ` and Ø53). That gave 27 of these values their mark and took "sure" from no right one.
+- **On its head** a row that reads surely both ways round is settled by `stands.rs`. First by the texts of the page that read one way only, those that the file names too: where most of them stand the other way, it has the mark `Turned` and the other reading beside it. Where they say nothing, a text that stands as drawings are read, from below or from the right, is sure, and has the mark only when it is a size from its other end, and neither a size nor a word this way (`96↧` and 196, `ESØ` and Ø53). That gave 27 of these values their mark and took "sure" from no right one. In the large set of signs it took "sure" from 10 right ones, `SØ` and `↧` by hand, and gave no wrong one its mark.
 - **The other 18 on their head** ([#13](https://github.com/mkinney/drawread/issues/13)): 5 are words that way (`LS` is 51, `SW` is M5), 8 are not sure from their other end (`S91W` is M165, `086` is 98°), 5 come out in two. `turned.py traps` asks for 6, 9, 0.9, 6.0, 66, 99, 1 and 7 in each font at each quarter: 53 of 576 are wrong without a mark, all at 180 degrees: 6, 9, 66 and 99. Alone on a page such a value is the same ink as the other one level, and no reader can tell them apart; a mark there would be a mark at each level 6 ([known-traps.txt](../tests/judge/known-traps.txt)).
 - The judge does not look at the angle that the reader gives.
 
@@ -226,7 +226,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
 - A text that lost a whole stroke and still reads as a text: see above.
 - Letters that touch each other come out as `�`, and once as a sure wrong letter (above).
 - **On real scans it is not good yet.** At 100 pixels to the inch it loses decimal points, with a mark nearly each time.
-- A level row that reads as well from its other end (66 and 99, 68 and 89) is taken level, without a mark, where no other text of the page says that it stands on its head ([#13](https://github.com/mkinney/drawread/issues/13)). A decimal point at half height (`23·4`) is not tested.
+- A level row that reads as well from its other end (66 and 99, 68 and 89) is taken level, without a mark, where no other text of the page says that it stands on its head ([#13](https://github.com/mkinney/drawread/issues/13)). **A text that is a size only from its other end is sure again where the other texts of the page stand level:** 196 on its head beside a level 25 is a sure `96↧`. To mark it there too was tried: it takes "sure" from 3 more right signs of the large set (`SØ` and `↧` beside a number) and gives no wrong answer of the sets its mark. A decimal point at half height (`23·4`) is not tested.
 - Signs of tolerance frames, welds and surfaces come out as `�` or with `Framed`, not as what they are.
 - A fraction with a level bar and a number above another come out as rows of their own.
 - Lettering by hand is not better than in the first round, and the teaching with our own pen strokes was not taken (above). Fractions, degree signs, commas as short strokes and a 7 with a bar have shapes in the teaching code and no test that measures them.
