@@ -23,6 +23,10 @@ pub struct Row {
     pub cuts: Vec<[usize; 2]>,
     /// The small marks that were put to this row from elsewhere: when the row says nothing, they are read by themselves.
     pub guests: Vec<usize>,
+    /// The limit of a size: a piece of that size.
+    pub limit: Option<usize>,
+    /// A size or its limit: the limit stands behind, so it is known which end is the first.
+    pub paired: bool,
 }
 
 impl Row {

@@ -157,6 +157,8 @@ mod tests {
             named: false,
             unread: Vec::new(),
             wide: Vec::new(),
+            pieces: Vec::new(),
+            limit: None,
         }
     }
 

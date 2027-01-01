@@ -2,6 +2,7 @@
 //! it, the examples name it too, and it is not far from all of them. If not, the best candidates are handed on.
 //! Provenance: original code. The rule is that of issue #301: two witnesses that agree are sure, two that differ are a mark.
 
+use crate::form::ring;
 use crate::kept::{Kept, Measure};
 use crate::net::{INPUT, NONE, Net, SIDE};
 use crate::signs::twins;
@@ -155,6 +156,15 @@ impl Judge {
             _ => false,
         };
         sign
+    }
+
+    /// What a shape says by itself, for the limits of a size. A ring as wide as high is a degree sign and no zero.
+    pub fn says(&self, input: &[f32; INPUT]) -> char {
+        let sign = self.sign(input);
+        match sign.bare && ring(sign.letter) {
+            true => NONE,
+            false => sign.letter,
+        }
     }
 
     fn by_both(&self, input: &[f32; INPUT]) -> Sign {

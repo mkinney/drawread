@@ -210,5 +210,7 @@ fn joined(sheet: &Sheet, two: [&Row; 2], point: &[usize], frame: &Frame) -> Row 
         crossed: a.crossed || b.crossed,
         cuts,
         guests: [a.guests, b.guests].concat(),
+        limit: a.limit.or(b.limit),
+        paired: a.paired || b.paired,
     }
 }
