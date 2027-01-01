@@ -143,6 +143,41 @@ fn each_value_gives_what_the_list_says() {
     );
 }
 
+/// Size, upper and lower limit are three texts, and each limit says which of them is its size.
+#[test]
+fn each_limit_names_its_size() {
+    let packs = packs();
+    let reader = Reader::new().expect("the numbers of the crate are whole");
+    let list = labels::table(&folder().join("values.tsv")).expect("the list");
+    let rows = list.columns(HEAD).expect("the columns of the list");
+    let mut seen = 0;
+    for row in rows {
+        let parts: Vec<&str> = row[2].split(judge::LIMITS).collect();
+        let [size, limits @ ..] = parts.as_slice() else {
+            continue;
+        };
+        // What is not read right is counted by the list.
+        if !row[0].ends_with("small digits") || limits.len() != 2 || !row[7].starts_with("right") {
+            continue;
+        }
+        let (page, _) = drawn(row[4], &packs).expect("the case is drawn");
+        let texts = reader.read(&page).expect("a small page is read").texts;
+        let of = |t: &drawread::Text| t.limit_of.map(|i| texts[i].letters.as_str());
+        let mut said: Vec<&str> = texts
+            .iter()
+            .filter(|t| of(t) == Some(size))
+            .map(|t| t.letters.as_str())
+            .collect();
+        let mut wanted = limits.to_vec();
+        said.sort_unstable();
+        wanted.sort_unstable();
+        assert_eq!(said, wanted, "{}", row[0]);
+        assert_eq!(texts.iter().filter(|t| of(t).is_none()).count(), 1);
+        seen += 1;
+    }
+    assert!(seen > 20, "{seen}");
+}
+
 #[test]
 fn each_value_has_a_name_of_its_own_a_source_and_a_licence() {
     let list = labels::table(&folder().join("values.tsv")).expect("the list");

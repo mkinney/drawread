@@ -5,6 +5,7 @@
 use crate::doubt::Doubt;
 use crate::form::bar;
 use crate::judge::Sign;
+use crate::limits::LOWER;
 use crate::line::letters;
 use crate::net::NONE;
 use crate::seam::{Alt, Area, Claim, Margin, Written};
@@ -23,6 +24,8 @@ pub struct Said<'a> {
     pub breaks: &'a [bool],
     /// The gap before each sign, in heights of a capital.
     pub gaps: &'a [f64],
+    /// The height of each sign.
+    pub tall: &'a [f64],
     pub area: Area,
     /// What the row says when it is read from its other end, where that is a reading too.
     pub other: Option<String>,
@@ -67,6 +70,27 @@ fn without_blanks(said: &Said, text: &str, places: &[usize]) -> Option<String> {
     found.then(|| out.into_iter().collect())
 }
 
+/// The text with a blank before its last digits where they are lower than the rest: 40 can be a 4 with a limit of 0.
+fn with_limit(said: &Said, text: &str, places: &[usize]) -> Option<String> {
+    let digit = |i: usize| said.signs[i].letter.is_ascii_digit();
+    let lower = |j: usize, i: usize| match (said.tall.get(j), said.tall.get(i)) {
+        (Some(limit), Some(size)) => *limit <= LOWER * size,
+        _ => false,
+    };
+    let limit = |i: &usize| {
+        let mut rest = *i..said.signs.len();
+        let fits = |j: usize| match digit(j) {
+            true => lower(j, i - 1),
+            false => ".,".contains(said.signs[j].letter),
+        };
+        digit(i - 1) && digit(*i) && !said.breaks[*i] && rest.all(fits)
+    };
+    let at = (1..said.signs.len()).find(limit)?;
+    let mut out: Vec<char> = text.chars().collect();
+    out.insert(places[at], ' ');
+    Some(out.into_iter().collect())
+}
+
 /// The text with a B for each 1 that stands close at a 3; none when there is no such pair.
 fn with_b(said: &Said, text: &str, places: &[usize]) -> Option<String> {
     let mut out: Vec<char> = text.chars().collect();
@@ -102,6 +126,7 @@ pub fn claim(said: &Said) -> Claim {
     let pointed = with_points(said, &text, &places).filter(|_| said.faint);
     let whole = without_blanks(said, &text, &places);
     let cut = with_b(said, &text, &places);
+    let limit = with_limit(said, &text, &places);
     let area = said.area;
     let as_text = |letters: String| Written {
         letters,
@@ -113,16 +138,18 @@ pub fn claim(said: &Said) -> Claim {
     others.extend(pointed.clone().map(as_text));
     others.extend(whole.clone().map(as_text));
     others.extend(cut.clone().map(as_text));
+    others.extend(limit.clone().map(as_text));
     others.extend(Some(second).filter(|s| *s != text).map(as_text));
     let lost = said
         .signs
         .iter()
         .any(|s| s.letter == NONE || ((!s.sure || s.open) && s.alts.is_empty()));
     let bare = said.signs.iter().all(|s| s.bare || small(s.letter));
-    let margin = match narrow || pointed.is_some() || whole.is_some() || cut.is_some() {
-        true => Margin::Narrow,
-        false => Margin::Clear,
-    };
+    let margin =
+        match narrow || pointed.is_some() || whole.is_some() || cut.is_some() || limit.is_some() {
+            true => Margin::Narrow,
+            false => Margin::Clear,
+        };
     let value = Written {
         letters: text,
         area,
@@ -164,6 +191,7 @@ mod tests {
             signs,
             breaks,
             gaps,
+            tall: &[],
             area: Area::of([0.0, 0.0, 1.0, 1.0]),
             other: None,
             coarse: false,
@@ -238,6 +266,19 @@ mod tests {
         assert_eq!(loose.others()[0].letters, "34");
         let two = claim(&said(&signs, &[false, true], &[0.0, 1.2]));
         assert!(two.others().is_empty() && two.margin() != Margin::Narrow);
+    }
+
+    #[test]
+    fn a_number_with_lower_digits_at_its_end_can_be_a_size_and_its_limit() {
+        let signs: Vec<Sign> = "250".chars().map(|c| sign(c, true, &[])).collect();
+        let mut row = said(&signs, &[false; 3], &[0.0, 0.2, 0.2]);
+        row.tall = &[7.0, 7.1, 5.0];
+        let low = claim(&row);
+        assert_eq!(low.value().letters, "250");
+        assert_eq!(low.others()[0].letters, "25 0");
+        assert!(!low.is_sure());
+        row.tall = &[7.0, 7.1, 6.9];
+        assert!(claim(&row).is_sure());
     }
 
     #[test]

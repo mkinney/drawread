@@ -6,6 +6,7 @@
 use crate::draft::{Draft, Made};
 use crate::frame::{Frame, LEVEL, Lines, Span, UPRIGHT};
 use crate::ink::Refusal;
+use crate::limits::{Reads, apart};
 use crate::pieces::LARGEST;
 pub use crate::row::{Lead, Row};
 
@@ -33,6 +34,15 @@ const SLIM: f64 = 0.25;
 /// So many pairs are looked at, then the page is too much.
 const MOST_PAIRS: usize = 50_000_000;
 
+/// One more pair is looked at.
+pub fn count_pair(pairs: &mut usize) -> Result<(), Refusal> {
+    *pairs += 1;
+    match *pairs > MOST_PAIRS {
+        true => Err(Refusal::TooMuch),
+        false => Ok(()),
+    }
+}
+
 struct Link {
     a: usize,
     b: usize,
@@ -50,10 +60,7 @@ fn links(spans: &[Span], pairs: &mut usize) -> Result<Vec<Link>, Refusal> {
             if b.u0 > a.u1 + GAP * LARGEST {
                 break;
             }
-            *pairs += 1;
-            if *pairs > MOST_PAIRS {
-                return Err(Refusal::TooMuch);
-            }
+            count_pair(pairs)?;
             let (high, low) = (a.high().max(b.high()), a.high().min(b.high()));
             let [along, down] = a.shared(b);
             if low >= LIKE * high && down >= SHARED * high && -along <= GAP * high {
@@ -97,7 +104,7 @@ fn near<'a>(here: &Span, leads: &'a [Lead]) -> Option<&'a Lead> {
     near.min_by(|a, b| gap(here, a).total_cmp(&gap(here, b)))
 }
 
-type SpanOf<'a> = &'a dyn Fn(&[usize], &Frame) -> Span;
+pub type SpanOf<'a> = &'a dyn Fn(&[usize], &Frame) -> Span;
 
 /// The rows as their pieces stand: each piece is read the way in which more pieces stand with it, and of two ways with
 /// as many, the way in which its neighbour is nearer. A piece alone is level.
@@ -178,21 +185,18 @@ fn marks(
     let few = drafts
         .iter()
         .enumerate()
-        .filter(|(_, d)| d.members.len() <= 2);
+        .filter(|(_, d)| d.members.len() <= 2 && !d.paired);
     for (from, small) in few {
         for piece in &small.members {
             let here = span(&[*piece], &LEVEL);
             let mut best: Option<(f64, usize)> = None;
             for (to, host) in drafts.iter().enumerate().filter(|(to, _)| *to != from) {
-                *pairs += 1;
-                if *pairs > MOST_PAIRS {
-                    return Err(Refusal::TooMuch);
-                }
+                count_pair(pairs)?;
                 let cap = host.high();
                 let [x, y] = here.shared(&on_page[to]);
                 // What is much larger than the capitals of a text near the mark is a line of the drawing, and no host.
                 let size = on_page[to].high().max(on_page[to].wide());
-                let lone = host.members.len() == 1;
+                let lone = host.members.len() == 1 && !host.paired;
                 if lone && near(&here, named).is_some_and(|l| size > HIGHEST * l.cap) {
                     continue;
                 }
@@ -203,7 +207,7 @@ fn marks(
                     continue;
                 }
                 let (own, all) = (span(&[*piece], &host.frame), host.all());
-                let [along, _] = own.shared(&all);
+                let [along, down] = own.shared(&all);
                 let mid = (own.v0 + own.v1) / 2.0;
                 let (top, base) = match lone {
                     false => (host.lines.top, host.lines.base),
@@ -215,9 +219,12 @@ fn marks(
                     && mid >= top - ABOVE * cap
                     && mid <= base + ABOVE * cap;
                 // Of the rows at which it can stand, the one with the smallest letters: the nearest in its own measure.
+                // Of two limits above each other it is the one beside which it stands.
                 // A row before a piece alone, which can be a mark itself that goes elsewhere.
-                let far =
-                    (-along).max(0.0) / cap + cap / LARGEST + f64::from(u8::from(lone)) * 10.0;
+                let off = if host.paired { (-down).max(0.0) } else { 0.0 };
+                let far = ((-along).max(0.0) + off) / cap
+                    + cap / LARGEST
+                    + f64::from(u8::from(lone)) * 10.0;
                 if fits && best.is_none_or(|(least, _)| far < least) {
                     best = Some((far, to));
                 }
@@ -235,15 +242,17 @@ fn marks(
 }
 
 /// `count` pieces; `span` gives the box of some of them in a frame. `cap`: how high a capital is, where the one who asks
-/// knows it. `named`: the texts that the PDF names, which lead a sign that stands alone beside them.
+/// knows it. `named`: the texts that the PDF names, which lead a sign that stands alone beside them. `reads`: what one piece says.
 pub fn rows(
     count: usize,
     span: SpanOf,
     cap: Option<f64>,
     named: &[Lead],
+    reads: Reads,
 ) -> Result<Vec<Row>, Refusal> {
     let mut pairs = 0;
     let mut drafts = drafts(count, span, named, &mut pairs)?;
+    apart(&mut drafts, span, reads, &mut pairs)?;
     marks(&mut drafts, span, named, &mut pairs)?;
     // A sign alone does not say how high a capital is, nor which way it is read: the one who asks does, or what is near.
     let rows_lead = drafts.iter().filter(|d| d.lines.placed).map(|d| Lead {
@@ -287,7 +296,7 @@ pub fn rows(
         let Some(first) = signs.first() else {
             continue;
         };
-        lines.placed = signs.len() > 1;
+        lines.placed = signs.len() > 1 || d.paired;
         // A row stands beside a named text when its capitals are not much higher; a sign alone, when that text leads it.
         let like: Vec<Lead> = named
             .iter()
@@ -324,7 +333,7 @@ pub fn rows(
             };
             let whole: Vec<usize> = first.read.iter().chain(&first.ring).copied().collect();
             signs[0].span = span(&whole, &frame);
-        } else if let Some(cap) = cap.filter(|cap| lines.cap() < 0.85 * cap) {
+        } else if let Some(cap) = cap.filter(|cap| d.limit.is_none() && lines.cap() < 0.85 * cap) {
             lines.top = lines.base - cap;
         }
         out.push(Row {
@@ -337,6 +346,8 @@ pub fn rows(
             led,
             beside,
             guests: d.guests.clone(),
+            limit: d.limit,
+            paired: d.paired,
         });
     }
     Ok(out)
