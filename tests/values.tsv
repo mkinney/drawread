@@ -261,7 +261,7 @@ R8 in CourierPrime	radius	R8	main 0,0,1060,601 R8	own 259	drawn by us in Courier
 C0.5 in CourierPrime	chamfer	C0.5	main 0,0,2234,601 C0.5	own 260	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	wrong, marked	co ¦ . ¦ 5
 2.5x45° in CourierPrime	chamfer	2.5x45°	main 0,0,3900,601 2.5x45°	own 261	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	wrong, marked	2 ¦ . ¦ 5x45 ¦ °
 30° in CourierPrime	angle	30°	main 0,0,1500,601 30°	own 262	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	30 ¦ °
-120° in CourierPrime	angle	120°	main 0,0,2085,603 120°	own 263	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right	120°
+120° in CourierPrime	angle	120°	main 0,0,2085,603 120°	own 263	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	120°
 M8-6H in CourierPrime	thread	M8-6H	main 0,0,2944,601 M8-6H	own 264	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	wrong, marked	M8 ¦ - ¦ H9
 M20-6g in CourierPrime	thread	M20-6g	main 0,0,3555,791 M20-6g	own 265	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	wrong, marked	M2o ¦ - ¦ 6g
 2xØ7 in CourierPrime	count	2xØ7	main 0,0,2210,661 2xØ7	own 266	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right	2xØ7
@@ -323,7 +323,7 @@ SØ62 on eyebolt-1500195-d0 at 207.6,322.3	sizes of DraftForge	SØ62	main 0,0,14
 14.0 on link-2600073-d0 at 248.6,367.5	sizes of DraftForge	14.0	main 0,0,1191,534 14.0	draftforge 20	DraftForge, test split, link-2600073-d0	CC-BY-4.0, letters Bitstream Vera	right	14.0
 13.0 on link-2600073-d0 at 554.8,368.9	sizes of DraftForge	13.0	main 0,0,1191,534 13.0	draftforge 21	DraftForge, test split, link-2600073-d0	CC-BY-4.0, letters Bitstream Vera	right	13.0
 4 on locknut-1400071-d0 at 278.4,296.8	sizes of DraftForge	4	main 0,0,356,516 4	draftforge 22	DraftForge, test split, locknut-1400071-d0	CC-BY-4.0, letters Bitstream Vera	right	4
-0.5 x 45° on locknut-1400071-d0 at 303.6,302.0	sizes of DraftForge	0.5 x 45°	main 0,0,3399,534 0.5 x 45°	draftforge 23	DraftForge, test split, locknut-1400071-d0	CC-BY-4.0, letters Bitstream Vera	right	0.5 x 45°
+0.5 x 45° on locknut-1400071-d0 at 303.6,302.0	sizes of DraftForge	0.5 x 45°	main 0,0,3399,534 0.5 x 45°	draftforge 23	DraftForge, test split, locknut-1400071-d0	CC-BY-4.0, letters Bitstream Vera	right, marked	0.5 x 45°
 4X 3 on locknut-1400071-d0 at 166.4,354.2	sizes of DraftForge	4X 3	main 0,0,1491,534 4X 3	draftforge 24	DraftForge, test split, locknut-1400071-d0	CC-BY-4.0, letters Bitstream Vera	right	4X 3
 1.5 on locknut-1400071-d0 at 204.8,373.3	sizes of DraftForge	1.5	main 0,0,1068,525 1.5	draftforge 25	DraftForge, test split, locknut-1400071-d0	CC-BY-4.0, letters Bitstream Vera	right	1.5
 Ø17 on locknut-1400071-d0 at 236.1,351.3	sizes of DraftForge	Ø17	main 0,0,1105,562 Ø17	draftforge 26	DraftForge, test split, locknut-1400071-d0	CC-BY-4.0, letters Bitstream Vera	right	Ø17
@@ -395,29 +395,37 @@ R0.4 on pin-1600092-d0 at 183.2,339.6	sizes of DraftForge	R0.4	main 0,0,1613,750
 4 ¦ 0 turned in Questrial, foot line	a lower limit of 0 on the foot line, turned	4 ¦ 0	main 0,635,662,1115 4|small 193,0,668,325 0	own 344	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right, marked	4 ¦ 0
 45° in RoutedGothicNarrow, sign 0.24 behind, 1.3 times as large	angle, its sign wide behind it	45°	main 0,0,1511,728 45°	own 345	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
 45° turned in RoutedGothicNarrow, sign 0.24 behind, 1.3 times as large	angle, its sign wide behind it, turned	45°	main 0,0,728,1511 45°	own 346	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
-45° in RoutedGothicNarrow, sign 0.26 behind	angle, its sign wide behind it	45°	main 0,0,1437,728 45°	own 347	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	45°
-45° turned in RoutedGothicNarrow, sign 0.26 behind	angle, its sign wide behind it, turned	45°	main 0,0,728,1437 45°	own 348	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	45°
-45° in RoutedGothicNarrow, sign 0.30 behind	angle, its sign wide behind it	45°	main 0,0,1466,728 45°	own 349	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	45°
-45° turned in RoutedGothicNarrow, sign 0.30 behind	angle, its sign wide behind it, turned	45°	main 0,0,728,1466 45°	own 350	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	45°
-45° in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it	45°	main 0,0,1488,728 45°	own 351	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	45°
-45° turned in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it, turned	45°	main 0,0,728,1488 45°	own 352	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	45°
-45° in RoutedGothicNarrow, sign 0.40 behind	angle, its sign wide behind it	45°	main 0,0,1538,728 45°	own 353	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	45°
-45° turned in RoutedGothicNarrow, sign 0.40 behind	angle, its sign wide behind it, turned	45°	main 0,0,728,1538 45°	own 354	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	45°
-30° in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it	30°	main 0,0,1516,736 30°	own 355	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	30°
-30° turned in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it, turned	30°	main 0,0,736,1516 30°	own 356	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	30°
-7.5° in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it	7.5°	main 0,0,1720,728 7.5°	own 357	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	7.5°
-7.5° turned in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it, turned	7.5°	main 0,0,728,1720 7.5°	own 358	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	7.5°
-118° in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it	118°	main 0,0,1472,736 118°	own 359	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	118°
-118° turned in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it, turned	118°	main 0,0,736,1472 118°	own 360	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right	118°
+45° in RoutedGothicNarrow, sign 0.26 behind	angle, its sign wide behind it	45°	main 0,0,1437,728 45°	own 347	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
+45° turned in RoutedGothicNarrow, sign 0.26 behind	angle, its sign wide behind it, turned	45°	main 0,0,728,1437 45°	own 348	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
+45° in RoutedGothicNarrow, sign 0.30 behind	angle, its sign wide behind it	45°	main 0,0,1466,728 45°	own 349	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
+45° turned in RoutedGothicNarrow, sign 0.30 behind	angle, its sign wide behind it, turned	45°	main 0,0,728,1466 45°	own 350	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
+45° in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it	45°	main 0,0,1488,728 45°	own 351	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
+45° turned in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it, turned	45°	main 0,0,728,1488 45°	own 352	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
+45° in RoutedGothicNarrow, sign 0.40 behind	angle, its sign wide behind it	45°	main 0,0,1538,728 45°	own 353	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
+45° turned in RoutedGothicNarrow, sign 0.40 behind	angle, its sign wide behind it, turned	45°	main 0,0,728,1538 45°	own 354	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
+30° in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it	30°	main 0,0,1516,736 30°	own 355	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	30°
+30° turned in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it, turned	30°	main 0,0,736,1516 30°	own 356	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	30°
+7.5° in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it	7.5°	main 0,0,1720,728 7.5°	own 357	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	7.5°
+7.5° turned in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it, turned	7.5°	main 0,0,728,1720 7.5°	own 358	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	7.5°
+118° in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it	118°	main 0,0,1472,736 118°	own 359	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	118°
+118° turned in RoutedGothicNarrow, sign 0.33 behind	angle, its sign wide behind it, turned	118°	main 0,0,736,1472 118°	own 360	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	118°
 30° in RoutedGothicNarrow, sign 0.33 behind, 1.6 times as large	angle, its sign wide behind it	30°	main 0,0,1692,736 30°	own 361	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	30°
 30° turned in RoutedGothicNarrow, sign 0.33 behind, 1.6 times as large	angle, its sign wide behind it, turned	30°	main 0,0,736,1692 30°	own 362	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	30°
-45° in PTSansNarrow, sign 0.33 behind, 1.3 times as large	angle, its sign wide behind it	45°	main 0,0,1379,745 45°	own 363	drawn by us in PTSansNarrow	Apache-2.0, font OFL-1.1	right	45°
-45° turned in PTSansNarrow, sign 0.33 behind, 1.3 times as large	angle, its sign wide behind it, turned	45°	main 0,0,745,1379 45°	own 364	drawn by us in PTSansNarrow	Apache-2.0, font OFL-1.1	right	45°
-118° in PTSansNarrow, sign 0.33 behind, 1.3 times as large	angle, its sign wide behind it	118°	main 0,0,1820,745 118°	own 365	drawn by us in PTSansNarrow	Apache-2.0, font OFL-1.1	right	118°
-118° turned in PTSansNarrow, sign 0.33 behind, 1.3 times as large	angle, its sign wide behind it, turned	118°	main 0,0,745,1820 118°	own 366	drawn by us in PTSansNarrow	Apache-2.0, font OFL-1.1	right	118°
+45° in PTSansNarrow, sign 0.33 behind, 1.3 times as large	angle, its sign wide behind it	45°	main 0,0,1379,745 45°	own 363	drawn by us in PTSansNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
+45° turned in PTSansNarrow, sign 0.33 behind, 1.3 times as large	angle, its sign wide behind it, turned	45°	main 0,0,745,1379 45°	own 364	drawn by us in PTSansNarrow	Apache-2.0, font OFL-1.1	right, marked	45°
+118° in PTSansNarrow, sign 0.33 behind, 1.3 times as large	angle, its sign wide behind it	118°	main 0,0,1820,745 118°	own 365	drawn by us in PTSansNarrow	Apache-2.0, font OFL-1.1	right, marked	118°
+118° turned in PTSansNarrow, sign 0.33 behind, 1.3 times as large	angle, its sign wide behind it, turned	118°	main 0,0,745,1820 118°	own 366	drawn by us in PTSansNarrow	Apache-2.0, font OFL-1.1	right, marked	118°
 30° in SairaExtraCondensed, sign 0.30 behind, 1.3 times as large	angle, its sign wide behind it	30°	main 0,0,1191,737 30°	own 367	drawn by us in SairaExtraCondensed	Apache-2.0, font OFL-1.1	right, marked	30 ¦ °
 30° turned in SairaExtraCondensed, sign 0.30 behind, 1.3 times as large	angle, its sign wide behind it, turned	30°	main 0,0,737,1191 30°	own 368	drawn by us in SairaExtraCondensed	Apache-2.0, font OFL-1.1	right, marked	30 ¦ °
 7.5° in SairaExtraCondensed, sign 0.33 behind, 1.3 times as large	angle, its sign wide behind it	7.5°	main 0,0,1358,737 7.5°	own 369	drawn by us in SairaExtraCondensed	Apache-2.0, font OFL-1.1	right, marked	7.5°
 7.5° turned in SairaExtraCondensed, sign 0.33 behind, 1.3 times as large	angle, its sign wide behind it, turned	7.5°	main 0,0,737,1358 7.5°	own 370	drawn by us in SairaExtraCondensed	Apache-2.0, font OFL-1.1	right, marked	7.5°
 45 ¦ 0 ¦ -0.2 in RoutedGothicNarrow, small digits	two limits, 0 above	45 ¦ 0 ¦ -0.2	main 0,44,957,772 45|small 1194,0,1435,368 0|small 1194,440,1960,808 -0.2	own 371	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45 ¦ 0 ¦ -0.2
 45 ¦ 0 ¦ -0.2 turned in RoutedGothicNarrow, small digits	two limits, 0 above, turned	45 ¦ 0 ¦ -0.2	main 44,1004,772,1960 45|small 0,525,368,766 0|small 440,0,808,766 -0.2	own 372	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	0 ¦ 45 ¦ -0.2
+45 ¦ 0 ¦ -0.2 in RoutedGothicNarrow, limits 1.0 behind	two limits, 0 above	45 ¦ 0 ¦ -0.2	main 0,149,957,877 45|small 1677,0,1966,441 0|small 1677,576,2596,1017 -0.2	own 373	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	45 ¦ 0 ¦ -0.2
+45 ¦ 0 ¦ -0.2 turned in RoutedGothicNarrow, limits 1.0 behind	two limits, 0 above, turned	45 ¦ 0 ¦ -0.2	main 149,1639,877,2596 45|small 0,630,441,919 0|small 576,0,1017,919 -0.2	own 374	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	right, marked	0 ¦ 45 ¦ -0.2
+45 ¦ 0 ¦ -1 in RoutedGothicNarrow, the 0 above the 1	two limits, 0 above	45 ¦ 0 ¦ -1	main 0,149,957,877 45|small 1158,0,1448,441 0|small 1151,581,1448,1013 -1	own 375	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	wrong, marked	45. ¦ 0 ¦ -
+45 ¦ 0 ¦ -1 turned in RoutedGothicNarrow, the 0 above the 1	two limits, 0 above, turned	45 ¦ 0 ¦ -1	main 149,491,877,1448 45|small 0,0,441,289 0|small 581,0,1013,296 -1	own 376	drawn by us in RoutedGothicNarrow	Apache-2.0, font OFL-1.1	wrong, marked	0 ¦ 45. ¦ -
+45° ¦ ±1 in SairaExtraCondensed, sign 0.35 behind, 1.3 times as large	angle with plus and minus	45° ¦ ±1	main 0,0,1238,737 45°|main 1454,8,2051,728 ±1	own 377	drawn by us in SairaExtraCondensed	Apache-2.0, font OFL-1.1	wrong, marked	45 ¦ 0 ± ¦ 1
+45° ¦ ±1 turned in SairaExtraCondensed, sign 0.35 behind, 1.3 times as large	angle with plus and minus, turned	45° ¦ ±1	main 0,813,737,2051 45°|main 8,0,728,597 ±1	own 378	drawn by us in SairaExtraCondensed	Apache-2.0, font OFL-1.1	wrong, marked	0 ± ¦ 1 ¦ 45
+45 ¦ 0 in PTSansNarrow, one 0 at the head, 1.0 behind	one limit of 0 at the head	45 ¦ 0	main 0,0,827,744 45|small 1547,6,1720,341 0	own 379	drawn by us in PTSansNarrow	Apache-2.0, font OFL-1.1	wrong, marked	45 °
+45 ¦ 0 turned in PTSansNarrow, one 0 at the head, 1.0 behind	one limit of 0 at the head, turned	45 ¦ 0	main 0,893,744,1720 45|small 6,0,341,173 0	own 380	drawn by us in PTSansNarrow	Apache-2.0, font OFL-1.1	wrong, marked	45 °

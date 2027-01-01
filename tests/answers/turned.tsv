@@ -398,26 +398,34 @@ R0.4 on pin-1600092-d0 at 183.2,339.6	170	right, marked	R0.4
 45° in RoutedGothicNarrow, sign 0.26 behind	245	wrong, marked	S� ¦ °
 45° turned in RoutedGothicNarrow, sign 0.26 behind	250	right	45°
 45° in RoutedGothicNarrow, sign 0.30 behind	255	right, marked	45 ¦ °
-45° turned in RoutedGothicNarrow, sign 0.30 behind	260	right	45°
+45° turned in RoutedGothicNarrow, sign 0.30 behind	260	right, marked	45°
 45° in RoutedGothicNarrow, sign 0.33 behind	265	right, marked	45°
-45° turned in RoutedGothicNarrow, sign 0.33 behind	270	right	45°
+45° turned in RoutedGothicNarrow, sign 0.33 behind	270	right, marked	45°
 45° in RoutedGothicNarrow, sign 0.40 behind	275	right, marked	45°
-45° turned in RoutedGothicNarrow, sign 0.40 behind	280	right	45°
+45° turned in RoutedGothicNarrow, sign 0.40 behind	280	right, marked	45°
 30° in RoutedGothicNarrow, sign 0.33 behind	285	right, marked	30°
 30° turned in RoutedGothicNarrow, sign 0.33 behind	290	wrong, marked	° ¦ �0
 7.5° in RoutedGothicNarrow, sign 0.33 behind	295	wrong, marked	9� ¦ . ¦ °
 7.5° turned in RoutedGothicNarrow, sign 0.33 behind	300	wrong, marked	° ¦ 1� ¦ .
 118° in RoutedGothicNarrow, sign 0.33 behind	305	right, marked	118°
-118° turned in RoutedGothicNarrow, sign 0.33 behind	310	right	118°
+118° turned in RoutedGothicNarrow, sign 0.33 behind	310	right, marked	118°
 30° in RoutedGothicNarrow, sign 0.33 behind, 1.6 times as large	315	wrong, marked	o ¦ °
 30° turned in RoutedGothicNarrow, sign 0.33 behind, 1.6 times as large	320	wrong, marked	° ¦ o
 45° in PTSansNarrow, sign 0.33 behind, 1.3 times as large	325	wrong, marked	°
 45° turned in PTSansNarrow, sign 0.33 behind, 1.3 times as large	330	wrong, marked	° ¦ �S
-118° in PTSansNarrow, sign 0.33 behind, 1.3 times as large	335	right	118°
-118° turned in PTSansNarrow, sign 0.33 behind, 1.3 times as large	340	right	118°
+118° in PTSansNarrow, sign 0.33 behind, 1.3 times as large	335	right, marked	118°
+118° turned in PTSansNarrow, sign 0.33 behind, 1.3 times as large	340	right, marked	118°
 30° in SairaExtraCondensed, sign 0.30 behind, 1.3 times as large	345	right, marked	30°
 30° turned in SairaExtraCondensed, sign 0.30 behind, 1.3 times as large	350	right, marked	30°
 7.5° in SairaExtraCondensed, sign 0.33 behind, 1.3 times as large	355	right, marked	7.5°
 7.5° turned in SairaExtraCondensed, sign 0.33 behind, 1.3 times as large	5	right, marked	7.5°
 45 ¦ 0 ¦ -0.2 in RoutedGothicNarrow, small digits	10	wrong, marked	45° ¦ -0.2
 45 ¦ 0 ¦ -0.2 turned in RoutedGothicNarrow, small digits	15	wrong, marked	° ¦ 45 ¦ -0.2
+45 ¦ 0 ¦ -0.2 in RoutedGothicNarrow, limits 1.0 behind	20	wrong, marked	�5 ¦ - ¦ o ¦ . ¦ 02
+45 ¦ 0 ¦ -0.2 turned in RoutedGothicNarrow, limits 1.0 behind	25	wrong, marked	o ¦ �b ¦ 02 ¦ .
+45 ¦ 0 ¦ -1 in RoutedGothicNarrow, the 0 above the 1	30	wrong, marked	�� ¦ - ¦ o ¦ '
+45 ¦ 0 ¦ -1 turned in RoutedGothicNarrow, the 0 above the 1	35	wrong, marked	o ¦ �� ¦ '
+45° ¦ ±1 in SairaExtraCondensed, sign 0.35 behind, 1.3 times as large	40	wrong, marked	�B ¦ ° ¦ X ¦ ��
+45° ¦ ±1 turned in SairaExtraCondensed, sign 0.35 behind, 1.3 times as large	45	wrong, marked	X ¦ S� ¦ ' ¦ ' °
+45 ¦ 0 in PTSansNarrow, one 0 at the head, 1.0 behind	50	wrong, marked	o
+45 ¦ 0 turned in PTSansNarrow, one 0 at the head, 1.0 behind	55	wrong, marked	o ¦ S�

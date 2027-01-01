@@ -36,7 +36,12 @@ const MOST_PAIRS: usize = 50_000_000;
 
 /// One more pair is looked at.
 pub fn count_pair(pairs: &mut usize) -> Result<(), Refusal> {
-    *pairs += 1;
+    count_pairs(pairs, 1)
+}
+
+/// So many more pairs are looked at.
+pub fn count_pairs(pairs: &mut usize, more: usize) -> Result<(), Refusal> {
+    *pairs = pairs.saturating_add(more);
     match *pairs > MOST_PAIRS {
         true => Err(Refusal::TooMuch),
         false => Ok(()),

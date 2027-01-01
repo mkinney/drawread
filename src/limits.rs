@@ -17,11 +17,13 @@ use crate::signs::digit_for;
 
 /// A limit is at most this part of the height of its size, and at least the other one. Digits by one hand differ by less.
 pub const LOWER: f64 = 0.82;
-const LEAST: f64 = 0.4;
+pub const LEAST: f64 = 0.4;
 /// The gap between a size and its limit, in heights of the size. In the widest one a sign of the limit has room.
-const GAP: [f64; 2] = [0.25, 1.3];
+pub const GAP: [f64; 2] = [0.25, 1.3];
 /// So far from its size all of a limit lies, in heights of the size.
-const REACH: f64 = 4.0;
+pub const REACH: f64 = 4.0;
+/// So far below the foot of its size the sign of a lower limit can stand.
+pub const BELOW: f64 = 0.5;
 /// A limit tilts the row of its size by fewer degrees than this.
 const TILT: f64 = 15.0;
 /// A ring hangs at the head of a number when its middle lies less than this part of the number's height below that head.
@@ -59,7 +61,7 @@ fn behind(last: &Span, limit: &Span) -> bool {
         && down > 0.0
 }
 
-fn lower(last: &Span, limit: &Span) -> bool {
+pub fn lower(last: &Span, limit: &Span) -> bool {
     (LEAST * last.high()..=LOWER * last.high()).contains(&limit.high())
 }
 
@@ -109,22 +111,27 @@ fn gathered(size: &Draft, loose: &[usize], span: SpanOf, reads: Reads) -> Vec<Dr
     rows.filter(|d| is_limit(d, reads)).collect()
 }
 
-/// This sign of the number whose sign `last` is hangs at its head, as the sign of a degree does.
-fn hangs(last: &Span, sign: &Span) -> bool {
-    lower(last, sign) && (sign.v0 + sign.v1) / 2.0 - last.v0 < HEAD * last.high()
+/// The middle of this sign lies at the head of the number whose sign `last` is, or above it.
+pub fn is_high(last: &Span, sign: &Span) -> bool {
+    (sign.v0 + sign.v1) / 2.0 - last.v0 < HEAD * last.high()
 }
 
-/// One ring at the head of the number, with no second limit below it. A lower limit can begin with a sign that is not put
-/// to it yet, so a gap along the row is allowed.
-fn degree(last: &Span, one: &Draft, others: &[(usize, Span)], own: &Span, reads: Reads) -> bool {
+/// This sign hangs at the head of the number, as the sign of a degree does, and is as high as a limit can be.
+fn hangs(last: &Span, sign: &Span) -> bool {
+    lower(last, sign) && is_high(last, sign)
+}
+
+/// One ring at the head of the number, with no small sign below it. What stands below can be a bar, or begin far behind,
+/// where its own sign is not put to it yet. `settled` says whether the choice is sure.
+fn degree(last: &Span, one: &Draft, own: &Span, small: &[Span], reads: Reads) -> bool {
     let [piece] = one.members.as_slice() else {
         return false;
     };
-    let below = |(_, o): &(usize, Span)| {
-        let [along, down] = own.shared(o);
-        o.v0 > own.v0 && down <= 0.1 * own.high() && -along <= GAP[0] * last.high()
+    let below = |o: &Span| {
+        let down = own.shared(o)[1];
+        o.v0 > own.v0 && down <= 0.1 * own.high() && o.v0 < last.v1 + BELOW * last.high()
     };
-    hangs(last, own) && ring(reads(*piece, &one.frame, &one.lines)) && !others.iter().any(below)
+    hangs(last, own) && ring(reads(*piece, &one.frame, &one.lines)) && !small.iter().any(below)
 }
 
 /// Parts each row in which a limit follows its size, and names for each limit its size.
@@ -153,7 +160,7 @@ pub fn apart(
             continue;
         };
         let (here, reach) = (&boxes[at], REACH * last.high());
-        let (mut rows, mut loose) = (Vec::new(), Vec::new());
+        let (mut rows, mut loose, mut beside) = (Vec::new(), Vec::new(), Vec::new());
         let from = order.partition_point(|i| boxes[*i].u0 < here.u0 - reach);
         let near = order[from..].iter().copied();
         for i in near.take_while(|i| boxes[*i].u0 <= here.u1 + reach) {
@@ -162,6 +169,7 @@ pub fn apart(
             if i == at || -here.shared(&boxes[i])[1] > reach {
                 continue;
             }
+            beside.push(i);
             let across = (d.frame.turned() - size.frame.turned()).abs() > TILT;
             match d.members.len() {
                 1 => loose.extend(&d.members),
@@ -178,16 +186,29 @@ pub fn apart(
         for piece in new.iter().flat_map(|d| &d.members) {
             drafts.iter_mut().for_each(|d| d.take_out(*piece));
         }
-        rows.extend(drafts.len()..drafts.len() + new.len());
+        let new_from = drafts.len();
+        rows.extend(new_from..drafts.len() + new.len());
         drafts.extend(new);
         // A ring that was parted from this size can be its degree sign, also where the gap is a hair too narrow level.
         let own = parted.get(at).copied().flatten();
         let own = own.filter(|i| !rows.contains(i) && !drafts[*i].members.is_empty());
         let frame = drafts[at].frame;
-        let placed = |i: &usize| (*i, span(&drafts[*i].members, &frame));
-        let all: Vec<(usize, Span)> = rows.iter().chain(&own).map(placed).collect();
-        let is_degree = |(i, own): &&(usize, Span)| degree(&last, &drafts[*i], &all, own, reads);
-        let degrees: Vec<(usize, Span)> = all.iter().filter(is_degree).copied().collect();
+        let small = |i: usize| {
+            let spans = drafts[i].members.iter().map(|p| span(&[*p], &frame));
+            let spans: Vec<Span> = spans.collect();
+            let low = spans.iter().all(|s| s.high() <= LOWER * last.high());
+            let behind = low && spans.iter().all(|s| s.u0 > last.u1);
+            if behind { spans } else { Vec::new() }
+        };
+        let mut degrees = Vec::new();
+        for i in rows.iter().copied().chain(own) {
+            let (one, own) = (&drafts[i], span(&drafts[i].members, &frame));
+            if degree(&last, one, &own, &[], reads) {
+                let all = beside.iter().copied().chain(new_from..drafts.len());
+                let all: Vec<Span> = all.flat_map(small).collect();
+                degrees.extend(degree(&last, one, &own, &all, reads).then_some((i, own)));
+            }
+        }
         for (i, own) in degrees {
             rows.retain(|row| *row != i);
             for piece in drafts[i].members.clone() {

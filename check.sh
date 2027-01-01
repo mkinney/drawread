@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # All that has to hold before a pull request goes in. The job `test` of the CI runs the same.
 #
-#     ./check.sh            format, clippy, tests, the judges of the signs, the traps and the sheets, and the count of the values
+#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the limits and the sheets, and the count of the values
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
 #     ./check.sh --daily    what is slow: the damaged sheets, the large set of signs, values by chance at each angle, the network taught again
 #
@@ -110,9 +110,10 @@ fi
 step tests tests &
 step signs signs &
 step sheets sheets &
+step limits judge limits $write &
 step page page &
 all_well
 echo
-grep -h '^doors:\|^alike:\|^traps:\|^sheets:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/sheets.log"
+grep -h '^doors:\|^alike:\|^traps:\|^limits:\|^sheets:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/limits.log" "$logs/sheets.log"
 grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned' "$logs/tests.log"
 echo "All is well, $SECONDS s"

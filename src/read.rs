@@ -378,6 +378,7 @@ impl Reader {
         caps.extend(more.iter().map(|_| 0.0));
         texts.extend(more);
         shapes.extend(not_read);
+        self.settled(&sheet, &mut texts)?;
         shapes.extend(texts.iter().flat_map(|t| t.unread.iter().copied()));
         left += rows_read + page.named.len() - texts.len();
         beside(&mut texts, &caps, &shapes);

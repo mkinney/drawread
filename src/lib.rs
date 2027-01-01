@@ -54,6 +54,7 @@ mod row;
 mod rows;
 mod seam;
 mod settle;
+mod settled;
 mod sheet;
 mod signs;
 mod stubs;
