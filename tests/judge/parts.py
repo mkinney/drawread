@@ -29,7 +29,7 @@ LEFT_OUT = "taught.left-out"  # daily.yml writes it
 TAUGHT_OF = (
     "src/*.bin", "src/net.rs", "src/kept.rs", "src/signs.rs", "src/look.rs", "src/frame.rs", "src/ink.rs", "src/paint.rs", "src/seam.rs", "src/doubt.rs",
     "examples/teach/**", "examples/pack/**", "Cargo.toml", "Cargo.lock",
-    "tests/judge/shapes.py", "tests/charts/**", "tests/signs/**", "tests/sheets/letters.py", "tests/sheets/styles.py", "tests/sheets/font.py",
+    "tests/judge/shapes.py", "tests/charts/**", "tests/fonts/**", "tests/signs/**", "tests/sheets/letters.py", "tests/sheets/styles.py", "tests/sheets/font.py",
     "check.sh", ".github/workflows/daily.yml", "tests/judge/parts.py",
 )
 
