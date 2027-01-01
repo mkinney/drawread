@@ -6,13 +6,12 @@ SIL Open Font License 1.1; no font file is part of the crate.
 
 These files are only for the tests, and are not ours:
 
-- tests/charts/fonts: ten typefaces under the SIL Open Font License 1.1. Each has its licence text with its copyright line
-  beside it; tests/charts/FONTS.md has their sources.
+- tests/fonts: 27 font files under the SIL Open Font License 1.1, unchanged. Each has its licence text with its copyright
+  line beside it; tests/fonts/FONTS.md links the source of each, at a fixed commit. They are in the repository
+  (https://github.com/mkinney/drawread) and not in the published crate.
 - tests/values/draftforge.tsv: 50 sizes cut out of DraftForge by Siddhartha Datta, Creative Commons Attribution 4.0
   International (https://creativecommons.org/licenses/by/4.0/), changed. tests/values/README.md has the source, the changes
   and the wish of the author that it is not used to teach a model. Its letters are outlines of DejaVu Sans: Copyright (c)
   2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc. DejaVu changes are in
   public domain.
 - tests/hand/sheets: letters cut out of plates in the public domain in the United States. tests/README.md names each book.
-
-Fonts that a test downloads and that are not kept here: tests/signs/FONTS.md.

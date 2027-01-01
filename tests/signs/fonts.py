@@ -1,6 +1,6 @@
-"""The fonts of the sign tests (#301): where each one comes from, its sum, and the outlines of its letters (FONTS.md says why these).
+"""The fonts of the sign tests (#301): the file of each one, its sum, and the outlines of its letters.
 
-The files are not kept here. A run downloads each one once from one commit of its public repository into target/, and takes it only with
+The files are in tests/fonts, each with its licence; FONTS.md there says where each one comes from and why these. A run takes a file only with
 the right SHA-256. The outlines are read after the OpenType specification (https://learn.microsoft.com/typography/opentype/spec/): the
 tables cmap (formats 4 and 12), glyf, loca, hmtx, head. Original code, no packages.
 """
@@ -11,82 +11,72 @@ import pathlib
 import struct
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from download import download  # noqa: E402
-
-GOOGLE = "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/"
-ROUTED = "https://raw.githubusercontent.com/dse/routed-gothic/365e340d64c55cb7c57940744773e6c833e3efd9/dist/ttf/"
-MOST = 4 * 1024 * 1024
-# The short name of a font: (what kind it is, its address, its SHA-256).
+FOLDER = pathlib.Path(__file__).resolve().parents[1] / "fonts"
+# The short name of a font: (what kind it is, its file in tests/fonts, its SHA-256).
 FONTS = {
-    "stencil-round": ("rounded letters of a lettering stencil, one stroke wide", ROUTED + "routed-gothic.ttf", 
+    "stencil-round": ("rounded letters of a lettering stencil, one stroke wide", "RoutedGothic.ttf",
      "11f90db97172043a955522b83a96ca7e459f490623da39e102f03ba0142a098e"),
-    "stencil-slanted": ("the same, slanted", ROUTED + "routed-gothic-italic.ttf", 
+    "stencil-slanted": ("the same, slanted", "RoutedGothic-Italic.ttf",
      "3fa6c2a2565db099a452dbf4fb7de50318131b0d1255c2a7290f4dfcd86d8be8"),
-    "stencil-narrow": ("the same, narrow", ROUTED + "routed-gothic-narrow.ttf", 
+    "stencil-narrow": ("the same, narrow", "RoutedGothic-Narrow.ttf",
      "0d44ecba5e4d238626f2f936f73e2cfd0c99444c3ac1ae633c936ae754349493"),
-    "mono": ("monospace", GOOGLE + "sharetechmono/ShareTechMono-Regular.ttf", 
+    "mono": ("monospace", "ShareTechMono.ttf",
      "9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677"),
-    "geometric": ("geometric sans", GOOGLE + "poiretone/PoiretOne-Regular.ttf", 
+    "geometric": ("geometric sans", "PoiretOne.ttf",
      "457f2d03263f58e5a6dbcc1b607b10dff6581e7cf9c4ebdf330ec3e6772a3558"),
-    "narrow": ("narrow sans", GOOGLE + "ptsansnarrow/PT_Sans-Narrow-Web-Regular.ttf", 
+    "narrow": ("narrow sans", "PTSansNarrow.ttf",
      "4102edda03059163771869d258df54ac8563c408fa6e9ef75b2ddc85eabea6f4"),
-    "serif": ("serif", GOOGLE + "ptserif/PT_Serif-Web-Regular.ttf", 
+    "serif": ("serif", "PTSerif.ttf",
      "a4951fade06ff8f09b7673aa81ffb65a8cd409e24d3289a6dc670bc4dda2557a"),
-    "typewriter": ("typewriter", GOOGLE + "courierprime/CourierPrime-Regular.ttf", 
+    "typewriter": ("typewriter", "CourierPrime.ttf",
      "72f793376f8e2841656bf21d77a5de010f2929bd6956a22ee848ad0c7eb978af"),
-    "stencil-cut": ("a stencil with bridges", GOOGLE + "allertastencil/AllertaStencil-Regular.ttf", 
+    "stencil-cut": ("a stencil with bridges", "AllertaStencil.ttf",
      "8c504d1be20768941ab04251a389ad82d5782d647fa1c4029c811dc5bc2abd59"),
-    "hand-1": ("looks like lettering by hand", GOOGLE + "architectsdaughter/ArchitectsDaughter-Regular.ttf", 
+    "hand-1": ("looks like lettering by hand", "ArchitectsDaughter.ttf",
      "6159718a08898e34bc1cb7354086141a5f9a70b73e54dbec27ead0d59a697359"),
-    "hand-2": ("looks like lettering by hand", GOOGLE + "patrickhand/PatrickHand-Regular.ttf", 
+    "hand-2": ("looks like lettering by hand", "PatrickHand.ttf",
      "0f173b3e6cb6d1af25babf7f0057c5ac4ee11f9992b0469bb817e967ef4ad0fc"),
-    "signs": ("has signs of GD&T", GOOGLE + "notosanssymbols/NotoSansSymbols%5Bwght%5D.ttf", 
+    "signs": ("has signs of GD&T", "NotoSansSymbols.ttf",
      "f7e7e04b4a24b6c78893d50cbfd2b2f6cae49617ab047bfef668d252adb128f7"),
-    "signs-2": ("has signs of GD&T", GOOGLE + "notosansmath/NotoSansMath-Regular.ttf", 
+    "signs-2": ("has signs of GD&T", "NotoSansMath.ttf",
      "3f495fe933c06786e4d5f6d86b8ee70b6753a68ee3b9d87528726de0f6e2c47d"),
-    "signs-3": ("has signs of GD&T", GOOGLE + "notosanssymbols2/NotoSansSymbols2-Regular.ttf", 
+    "signs-3": ("has signs of GD&T", "NotoSansSymbols2.ttf",
      "7d5fb73b7ca67a6798101741f5d280a3d016a56a197afcd4199dbb57b4b82a21"),
-    "plain": ("plain sans", "https://raw.githubusercontent.com/googlefonts/Arimo/22e482e2ce0ebb2e6f88ba49d029d60f558d5d67/fonts/ttf/Arimo-Regular.ttf", 
+    "plain": ("plain sans", "Arimo-Regular.ttf",
      "41b22bc8f0b51f932825d37bc55b5eb6ba67dfe599a626e4aff2b43b624f9f8c"),
 }
 # Only for whole dimension texts (text_fuzz.py): they differ much from those above. The tests of signs have no cases for them.
 MORE = {
-    "narrow-2": ("very narrow sans", GOOGLE + "sairaextracondensed/SairaExtraCondensed-Regular.ttf",
+    "narrow-2": ("very narrow sans", "SairaExtraCondensed.ttf",
      "5e9260f29b5ebaa3230df0937783a1b980d8f285fb4e982bd72e559ce990ec61"),
-    "typewriter-2": ("typewriter with thin strokes", GOOGLE + "cutivemono/CutiveMono-Regular.ttf",
+    "typewriter-2": ("typewriter with thin strokes", "CutiveMono.ttf",
      "96a36a00079058684982f61ee334323f8b501d7b68dcecd6049a4f9177e3a62c"),
-    "stencil-cut-2": ("a stencil with bridges and serifs", GOOGLE + "stardosstencil/StardosStencil-Regular.ttf",
+    "stencil-cut-2": ("a stencil with bridges and serifs", "StardosStencil.ttf",
      "208b13d15387c282a1c0c439a8e4c38809243d15c361b31da440b25a7e4f39ae"),
-    "slanted": ("slanted sans", GOOGLE + "barlow/Barlow-Italic.ttf",
+    "slanted": ("slanted sans", "Barlow-Italic.ttf",
      "70cf45c354af39e55082fd506e748cc6a0a1812949875f99ded3f76bf691e4ca"),
-    "hand-3": ("lettering by hand with a thick pen", GOOGLE + "gochihand/GochiHand-Regular.ttf",
+    "hand-3": ("lettering by hand with a thick pen", "GochiHand.ttf",
      "c46b029ab4846b2935e301af0b2cf85a1d74d2858e6a33636a3e64cf3cc4696b"),
-    "mono-dot": ("monospace, its 0 has a dot inside", GOOGLE + "ibmplexmono/IBMPlexMono-Regular.ttf",
+    "mono-dot": ("monospace, its 0 has a dot inside", "IBMPlexMono.ttf",
      "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"),
 }
 
 
-def fetched(name, folder=ROOT / "target/sign-fonts"):
-    """The bytes of a font, from the folder or once from the net, only with the right sum."""
-    _, url, expected = (FONTS | MORE)[name]
-    file = folder / f"{name}.ttf"
-    if not file.exists():
-        folder.mkdir(parents=True, exist_ok=True)
-        data = download(url, MOST)
-        if expected and hashlib.sha256(data).hexdigest() != expected:
-            sys.exit(f"{url}: not the file that this test expects (SHA-256)")
-        file.write_bytes(data)
-    data = file.read_bytes()
-    if expected and hashlib.sha256(data).hexdigest() != expected:
-        sys.exit(f"{file.name} is not the file that this test expects (SHA-256); delete it")
+def kept(name):
+    """The bytes of a font, only with the right sum."""
+    _, file, expected = (FONTS | MORE)[name]
+    try:
+        data = (FOLDER / file).read_bytes()
+    except OSError as fault:
+        sys.exit(f"tests/fonts/{file}: the font {name} cannot be read: {fault.strerror}")
+    if hashlib.sha256(data).hexdigest() != expected:
+        sys.exit(f"tests/fonts/{file} is not the file that this test expects (SHA-256)")
     return data
 
 
 class Font:
     def __init__(self, name):
-        self.name, self.data = name, fetched(name)
+        self.name, self.data = name, kept(name)
         n = struct.unpack_from(">H", self.data, 4)[0]
         self.tables = {}
         for i in range(n):
@@ -228,21 +218,18 @@ def font(name):
     return Font(name)
 
 
-def fetch():
-    """Each font into its folder, for the CI before the tests begin. A download that fails says which one and ends the job: no test runs without its font."""
-    for name, (_, url, _) in (FONTS | MORE).items():
-        try:
-            fetched(name)
-        except Exception as fault:  # the net, the server, or a file that is too long
-            sys.exit(f"::error::the font {name} was not fetched: {url}: {fault}")
+def check():
+    """Looks at each font before the tests begin: no test runs without its font."""
+    for name in FONTS | MORE:
+        kept(name)
     print(f"{len(FONTS | MORE)} fonts are there, each with the sum that the tests expect")
 
 
-if __name__ == "__main__" and sys.argv[1:] == ["--fetch"]:
-    fetch()
+if __name__ == "__main__" and sys.argv[1:] == ["--check"]:
+    check()
 elif __name__ == "__main__":  # the sums, and which signs each font has
     for name in FONTS | MORE:
-        data = fetched(name)
+        data = kept(name)
         one = font(name)
         there = "".join(c for c in "Ø⌀°±×⌴⌵↧□⏤⏥○⌭⌒⌓∠⟂⊥∥⌖◎⌯↗⌰⌱⌲⌳⌮ⓂⓁⓈⒺⒻⓅⓉⓊ′″℄▽∅" if one.has(c))
         print(name, hashlib.sha256(data).hexdigest(), there)

@@ -77,4 +77,4 @@ For drawings that must stay private there is `cargo run --release --example scor
 
 `./check.sh` runs format, clippy, tests and judges. [AGENTS.md](AGENTS.md) has the rules, [CHANGELOG.md](CHANGELOG.md) what has changed.
 
-Apache-2.0. What is in the tests and not ours has its source and licence in [tests/README.md](tests/README.md) and [NOTICE](NOTICE).
+Apache-2.0. What is in the tests and not ours has its source and licence in [tests/README.md](tests/README.md) and [NOTICE](NOTICE), and each font in [tests/fonts/FONTS.md](tests/fonts/FONTS.md).

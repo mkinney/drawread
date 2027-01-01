@@ -5,9 +5,10 @@
 | [values.tsv](values.tsv), [values](values/README.md) | one value, one test | our own in free fonts, and 50 sizes of DraftForge (CC BY 4.0, not for teaching): [values/README.md](values/README.md) |
 | [answers](answers) | each answer of today to the signs, the words, the sheets and the damaged sheets, one line for a page; `turned.tsv`: each value of `values.tsv` at one other angle; `limits.tsv`: counts of degree signs and limits by chance | made by `judge/answers.py`, the first ones with the crate in pdf2sc; `turned.tsv` by `values.rs`, `limits.tsv` by `judge/limits.py` |
 | [judge](judge) | makes the packs, asks the reader and judges. `judge/known*.txt` name what is wrong without a mark today | our own, Apache-2.0 |
-| [signs](signs) | the single signs: our own strokes, a hand, and fonts that are downloaded | our own, Apache-2.0; the fonts: [signs/FONTS.md](signs/FONTS.md), SIL Open Font License 1.1, none is kept here |
+| [signs](signs) | the single signs: our own strokes, a hand, and 15 of the fonts | our own, Apache-2.0 |
 | [sheets](sheets) | draws the made-up sheets | our own, Apache-2.0 |
-| [charts](charts) | ten fonts, and strokes of our own | [charts/FONTS.md](charts/FONTS.md): SIL Open Font License 1.1, each with its licence text |
+| [charts](charts) | strokes of our own, and the reader of a typeface | our own, Apache-2.0 |
+| [fonts](fonts) | all fonts of the tests, 27 files | [fonts/FONTS.md](fonts/FONTS.md) links the source of each: SIL Open Font License 1.1, each with its licence text |
 | [hand](hand/README.md) | real lettering by hand, cut out of old plates | public domain, below |
 | [pairs.pack](pairs.pack) | signs that are easily taken for each other | our own, Apache-2.0 |
 | [../docs/example.png](../docs/example.png) | the picture of the README | our own, Apache-2.0: a part of `python3 -I tests/sheets/make.py plate screenshot --seed 1` |

@@ -5,7 +5,7 @@
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
 #     ./check.sh --daily    what is slow: the damaged sheets, the large set of signs, values by chance at each angle, the network taught again
 #
-# The logs are in target/check. It needs Rust, Python 3 without packages, and the net once, for the fonts of the signs.
+# The logs are in target/check. It needs Rust and Python 3 without packages.
 set -u
 cd "$(dirname "$0")" || exit 1
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" PYTHONDONTWRITEBYTECODE=1
@@ -48,7 +48,7 @@ lint() {
 }
 build() { cargo build --locked --release --all-features --examples --tests; }
 page() { cargo build --locked --release --lib --target wasm32-unknown-unknown; }
-fonts() { python3 -I tests/signs/fonts.py --fetch; }
+fonts() { python3 -I tests/signs/fonts.py --check; }
 packs_of_signs() { fonts && judge doors pack; }
 tests() { cargo test --locked --release --all-features -- --nocapture; }
 signs() { judge run doors $write && judge alike $write && judge turned traps $write; }
