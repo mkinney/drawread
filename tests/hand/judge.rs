@@ -2,7 +2,7 @@
 //! Provenance: original code.
 
 use super::cuts::Cut;
-use pdf2sc_letters::{Found, Page, Reader};
+use drawread::{Page, Reader, Text};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Verdict {
@@ -21,16 +21,13 @@ pub struct Answer {
 }
 
 pub fn answer(reader: &Reader, page: &Page) -> Answer {
-    let mut texts: Vec<Found> = reader.read(page).expect("a small page is read").texts;
-    let left = |f: &Found| f.claim.value().area.left;
+    let mut texts: Vec<Text> = reader.read(page).expect("a small page is read").texts;
+    let left = |f: &Text| f.area.left;
     texts.sort_by(|a, b| left(a).total_cmp(&left(b)));
-    let letters = texts
-        .iter()
-        .map(|t| t.claim.value().letters.replace(' ', ""))
-        .collect();
+    let letters = texts.iter().map(|t| t.letters.replace(' ', "")).collect();
     Answer {
         letters,
-        sure: texts.iter().all(|t| t.claim.is_sure()),
+        sure: texts.iter().all(|t| t.is_sure()),
     }
 }
 

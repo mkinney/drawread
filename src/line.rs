@@ -1,5 +1,5 @@
 //! Where a word of a row ends, what its letters are as one text, and whether the row says anything at all.
-//! Provenance: original code. The gaps that part two words follow `reader/src/scan/text.rs` of pull request #275.
+//! Provenance: original code. The gaps that part two words follow `reader/src/scan/text.rs` of pull request #275 of pdf2sc.
 
 use crate::frame::{Lines, Span};
 use crate::judge::Sign;

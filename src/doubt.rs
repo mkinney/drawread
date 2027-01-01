@@ -1,31 +1,20 @@
-//! What can be doubtful about letters that were read by their shape. The list is this slice's own until it moves into the
-//! crate `sheet` (docs/decisions/301-slices.md, "the doubt is a parameter").
+//! What can be doubtful about letters that were read by their shape.
 //! Provenance: original code.
 
-use pdf2sc_sheet::{Claim, What};
-
-/// The doubts of this list that a claim has. Its narrow choices stand among `Claim::doubts` too, and `Claim::margin` tells them.
-pub fn named<T>(claim: &Claim<T, Doubt>) -> impl Iterator<Item = Doubt> + '_ {
-    claim.doubts().iter().filter_map(|d| match d.what {
-        What::Doubt(doubt) => Some(doubt),
-        What::Narrow => None,
-    })
-}
-
-/// A doubt about one text. That a sign has a second candidate which is nearly as good is no doubt of this list: it is the
-/// narrow margin of the claim, and the candidates are its `alts`.
+/// A doubt about one text. That a sign has a second candidate which is nearly as good is no doubt of this list: it is
+/// `Margin::Narrow`, and the candidates are the `alts` of the text.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Doubt {
     /// A sign of the text is not known: it stands as `�`, or no candidate for it is sure.
     Unknown,
     /// Only bars and rings: ink that a drawing has also where nothing is written.
     Bare,
-    /// The row reads from its other end too, or only from there. The other reading is among the others of the claim.
+    /// The row reads from its other end too, or only from there. The other reading is among the `others`.
     Turned,
     /// A picture in which a capital is lower than seven pixels.
     Coarse,
     /// A picture so coarse that a point is lost in it, and a gap in the text where one can have stood. The reading with
-    /// the point is among the others of the claim.
+    /// the point is among the `others`.
     Point,
     /// A ring or a box is drawn around a sign of the text: the two together can be a sign of their own.
     Framed,

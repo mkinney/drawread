@@ -3,9 +3,11 @@
 //! out as it came. The cases are those of tests/pairs.pack, which tests/pairs.py writes.
 //! Provenance: original code.
 
-use pdf2sc_letters::pack::{Case, read};
-use pdf2sc_letters::{Found, Named, Page, Reader};
-use pdf2sc_sheet::Area;
+#[path = "../examples/pack/mod.rs"]
+mod pack;
+
+use drawread::{Area, Named, Page, Reader, Text};
+use pack::{Case, read};
 
 const PACK: &str = include_str!("pairs.pack");
 
@@ -15,22 +17,13 @@ fn cases() -> Vec<Case> {
 
 /// (what was read, the texts from the left; whether all of it is sure)
 fn said(reader: &Reader, page: &Page) -> (String, bool) {
-    let mut texts: Vec<Found> = reader.read(page).expect("a small page is read").texts;
+    let mut texts: Vec<Text> = reader.read(page).expect("a small page is read").texts;
     texts.retain(|t| !t.named);
-    texts.sort_by(|a, b| {
-        a.claim
-            .value()
-            .area
-            .left
-            .total_cmp(&b.claim.value().area.left)
-    });
-    let letters: String = texts
-        .iter()
-        .map(|t| t.claim.value().letters.replace(' ', ""))
-        .collect();
+    texts.sort_by(|a, b| a.area.left.total_cmp(&b.area.left));
+    let letters: String = texts.iter().map(|t| t.letters.replace(' ', "")).collect();
     (
         letters,
-        !texts.is_empty() && texts.iter().all(|t| t.claim.is_sure()),
+        !texts.is_empty() && texts.iter().all(|t| t.is_sure()),
     )
 }
 
@@ -128,8 +121,8 @@ fn what_the_file_names_goes_out_as_it_came() {
         area: Area::of([300.0, 300.0, 312.0, 308.0]),
     }];
     let texts = reader.read(&page).expect("a small page is read").texts;
-    let named: Vec<&Found> = texts.iter().filter(|t| t.named).collect();
+    let named: Vec<&Text> = texts.iter().filter(|t| t.named).collect();
     assert_eq!(named.len(), 1);
-    assert_eq!(named[0].claim.value().letters, "25");
-    assert!(named[0].claim.is_sure() && named[0].claim.doubts().is_empty());
+    assert_eq!(named[0].letters, "25");
+    assert!(named[0].is_sure() && named[0].doubts.is_empty());
 }

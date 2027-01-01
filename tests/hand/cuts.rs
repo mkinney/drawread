@@ -1,7 +1,7 @@
-//! The cut-outs of hand lettering: the sheets and their tables, as pages for the reader of this slice.
+//! The cut-outs of hand lettering: the sheets and their tables, as pages for the reader.
 //! Provenance: original code.
 
-use pdf2sc_letters::{Page, Picture};
+use drawread::{Page, Picture};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 

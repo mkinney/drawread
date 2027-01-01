@@ -1,43 +1,99 @@
-//! Slice 2 of the way from a drawing to a part (#301, #309): which letter or sign is it, where the PDF does not name it?
-//! One reader for the three forms in which a letter can come: strokes of a pen, filled shapes, and pixels of a picture.
-//! Provenance: original code. Decision: docs/decisions/309-letters-slice.md.
+//! Reads the letters, digits and signs of technical drawings, where the file does not name them: from strokes of a pen, filled
+//! shapes, or pixels of a picture. What it is not sure of, it says.
+//!
+//! ```
+//! use drawread::{Page, Reader, Stroke};
+//!
+//! // A 7 and a 1, each with one stroke of a pen. Places are points from the top left corner, y down.
+//! let seven = vec![[20.0, 20.0], [26.0, 20.0], [22.0, 30.0]];
+//! let one = vec![[30.0, 22.0], [32.0, 20.0], [32.0, 30.0]];
+//! let page = Page {
+//!     width: 60.0,
+//!     height: 50.0,
+//!     strokes: [seven, one].map(|points| Stroke { points, pen: 0.8 }).to_vec(),
+//!     ..Page::default()
+//! };
+//! let reader = Reader::new().expect("the numbers that the crate was built with");
+//! for text in reader.read(&page).expect("a small page is never refused").texts {
+//!     println!("{} at {:?}, sure: {}", text.letters, text.area, text.is_sure());
+//!     println!("  or {:?}, because of {:?}", text.others, text.doubts);
+//! }
+//! ```
+//!
+//! Provenance: original code. How it reads: docs/letters.md.
 
-pub mod alike;
-pub mod alone;
-pub mod arcs;
-pub mod blobs;
-pub mod claim;
-pub mod decimal;
-pub mod doubt;
-pub mod draft;
-pub mod form;
-pub mod frame;
-pub mod heads;
-pub mod ink;
-pub mod joined;
-pub mod judge;
-pub mod kept;
-pub mod line;
-pub mod lines;
-pub mod look;
-pub mod mend;
-pub mod net;
-pub mod oneway;
-pub mod pack;
-pub mod paint;
-pub mod paper;
-pub mod pieces;
-pub mod read;
-pub mod rings;
-pub mod row;
-pub mod rows;
-pub mod settle;
-pub mod sheet;
-pub mod signs;
-pub mod stubs;
-pub mod through;
-pub mod turn;
+mod alike;
+mod alone;
+mod arcs;
+mod blobs;
+mod claim;
+mod decimal;
+mod door;
+mod doubt;
+mod draft;
+mod form;
+mod frame;
+mod heads;
+mod ink;
+mod joined;
+mod judge;
+mod kept;
+mod line;
+mod lines;
+mod look;
+mod mend;
+mod net;
+mod oneway;
+mod paint;
+mod paper;
+mod pieces;
+mod read;
+mod rings;
+mod row;
+mod rows;
+mod seam;
+mod settle;
+mod sheet;
+mod signs;
+mod stubs;
+mod through;
+mod turn;
 
+pub use door::{Answer, Text};
 pub use doubt::Doubt;
 pub use ink::{Fill, Named, Page, Picture, Refusal, Stroke};
-pub use read::{Found, Read, Reader};
+pub use read::Reader;
+pub use seam::{Alt, Area, Margin, Point};
+
+/// What the teaching of the network and `examples/trace` use. Not for others: it changes without a word.
+#[cfg(feature = "inside")]
+#[doc(hidden)]
+pub mod inside {
+    pub mod frame {
+        pub use crate::frame::*;
+    }
+    pub mod judge {
+        pub use crate::judge::*;
+    }
+    pub mod kept {
+        pub use crate::kept::*;
+    }
+    pub mod look {
+        pub use crate::look::*;
+    }
+    pub mod net {
+        pub use crate::net::*;
+    }
+    pub mod read {
+        pub use crate::read::*;
+    }
+    pub mod rows {
+        pub use crate::rows::*;
+    }
+    pub mod sheet {
+        pub use crate::sheet::*;
+    }
+    pub mod signs {
+        pub use crate::signs::*;
+    }
+}

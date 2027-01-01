@@ -1,11 +1,11 @@
 //! A row as it is read: `u` runs along it and `v` down from its letters' heads to their feet, whichever way the row lies on
 //! the page. And the small picture of one sign, with the numbers that say where the sign stands in its row.
 //! Provenance: original code. That the numbers beside the picture are the height, the width and the two distances to the
-//! lines of the row follows `reader/src/scan/net.rs` of pull request #275 of this repository.
+//! lines of the row follows `reader/src/scan/net.rs` of pull request #275 of pdf2sc.
 
 use crate::net::{EXTRA, INPUT, SIDE};
 use crate::paint::{Grid, Map};
-use pdf2sc_sheet::Point;
+use crate::seam::Point;
 
 /// The way in which a row is read, as a step of length 1 on the page, y down. Level text is `[1, 0]`.
 #[derive(Clone, Copy, Debug, PartialEq)]

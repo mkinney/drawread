@@ -7,13 +7,16 @@
 //!
 //! Provenance: original code.
 
-use pdf2sc_letters::frame::LEVEL;
-use pdf2sc_letters::judge::{Judge, Way};
-use pdf2sc_letters::kept::Kept;
-use pdf2sc_letters::net::Net;
-use pdf2sc_letters::read::lead;
-use pdf2sc_letters::rows::{Lead, rows};
-use pdf2sc_letters::sheet::Sheet;
+#[path = "pack/mod.rs"]
+mod pack;
+
+use drawread::inside::frame::LEVEL;
+use drawread::inside::judge::{Judge, Way};
+use drawread::inside::kept::Kept;
+use drawread::inside::net::Net;
+use drawread::inside::read::lead;
+use drawread::inside::rows::{Lead, rows};
+use drawread::inside::sheet::Sheet;
 
 fn main() -> Result<(), String> {
     let pack = std::env::args()
@@ -22,7 +25,7 @@ fn main() -> Result<(), String> {
     let shown = std::env::args().nth(2);
     let text = std::fs::read_to_string(&pack).map_err(|e| e.to_string())?;
     let pixels = std::fs::read(format!("{pack}.bin")).unwrap_or_default();
-    let cases = pdf2sc_letters::pack::read(&text, &pixels).map_err(|e| format!("{e:?}"))?;
+    let cases = crate::pack::read(&text, &pixels).map_err(|e| format!("{e:?}"))?;
     let net = Net::from_bytes(include_bytes!("../src/letters.bin")).ok_or("letters.bin")?;
     let kept = Kept::from_bytes(include_bytes!("../src/examples.bin")).ok_or("examples.bin")?;
     let judge = Judge {

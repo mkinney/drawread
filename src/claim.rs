@@ -1,14 +1,14 @@
-//! From the signs of a row as they were read to what the slice hands on: the letters, what else each sign can be, the other
+//! From the signs of a row as they were read to what is handed on: the letters, what else each sign can be, the other
 //! readings of the whole text, how clear the choice is, and each doubt. Nothing that was doubtful is left out here.
-//! Provenance: original code. The form of the claim is that of the crate `sheet` (docs/decisions/301-slices.md).
+//! Provenance: original code. The form of the claim is in `seam.rs`.
 
 use crate::doubt::Doubt;
 use crate::form::bar;
 use crate::judge::Sign;
 use crate::line::letters;
 use crate::net::NONE;
+use crate::seam::{Alt, Area, Claim, Margin, Written};
 use crate::signs::small;
-use pdf2sc_sheet::{Alt, Area, Claim, Margin, Slice, Text};
 
 /// A gap before a digit that is wider than this part of a capital has room for a point.
 const ROOM: f64 = 0.3;
@@ -82,7 +82,7 @@ fn with_b(said: &Said, text: &str, places: &[usize]) -> Option<String> {
     found.then(|| out.into_iter().collect())
 }
 
-pub fn claim(said: &Said) -> Claim<Text, Doubt> {
+pub fn claim(said: &Said) -> Claim {
     let (text, places) = letters(said.signs, said.breaks);
     let narrow = said.signs.iter().any(|s| !s.sure || s.open);
     let mut alts = Vec::new();
@@ -103,12 +103,12 @@ pub fn claim(said: &Said) -> Claim<Text, Doubt> {
     let whole = without_blanks(said, &text, &places);
     let cut = with_b(said, &text, &places);
     let area = said.area;
-    let as_text = |letters: String| Text {
+    let as_text = |letters: String| Written {
         letters,
         area,
         alts: Vec::new(),
     };
-    let mut others: Vec<Text> = Vec::new();
+    let mut others: Vec<Written> = Vec::new();
     others.extend(said.other.clone().map(as_text));
     others.extend(pointed.clone().map(as_text));
     others.extend(whole.clone().map(as_text));
@@ -123,12 +123,12 @@ pub fn claim(said: &Said) -> Claim<Text, Doubt> {
         true => Margin::Narrow,
         false => Margin::Clear,
     };
-    let value = Text {
+    let value = Written {
         letters: text,
         area,
         alts,
     };
-    let mut claim = Claim::among(Slice::Letters, value, others, margin);
+    let mut claim = Claim::among(value, others, margin);
     let doubts = [
         (lost, Doubt::Unknown),
         (bare, Doubt::Bare),
@@ -139,7 +139,7 @@ pub fn claim(said: &Said) -> Claim<Text, Doubt> {
         (said.crossed, Doubt::Crossed),
     ];
     for (_, doubt) in doubts.into_iter().filter(|(is, _)| *is) {
-        claim.doubt(Slice::Letters, doubt);
+        claim.doubt(doubt);
     }
     claim
 }
@@ -147,7 +147,6 @@ pub fn claim(said: &Said) -> Claim<Text, Doubt> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use pdf2sc_sheet::What;
 
     fn sign(letter: char, sure: bool, alts: &[char]) -> Sign {
         Sign {
@@ -199,11 +198,7 @@ mod tests {
         let signs = [sign('2', true, &[]), sign(NONE, false, &[])];
         let lost = claim(&said(&signs, &[false, false], &[0.0, 0.1]));
         assert_eq!(lost.value().letters, "2\u{fffd}");
-        assert!(
-            lost.doubts()
-                .iter()
-                .any(|d| d.what == What::Doubt(Doubt::Unknown))
-        );
+        assert!(lost.doubts().contains(&Doubt::Unknown));
     }
 
     #[test]
@@ -211,7 +206,7 @@ mod tests {
         let mut signs = [sign('A', true, &[]), sign('s', true, &[])];
         signs[1].open = true;
         let open = claim(&said(&signs, &[false, false], &[0.0, 0.1]));
-        assert!(!open.doubts().is_empty());
+        assert!(!open.is_sure());
     }
 
     #[test]
@@ -227,12 +222,7 @@ mod tests {
         assert_eq!(faint.value().letters, "R 25");
         assert_eq!(faint.others()[0].letters, "R.2.5");
         assert_eq!(faint.margin(), Margin::Narrow);
-        assert!(
-            faint
-                .doubts()
-                .iter()
-                .any(|d| d.what == What::Doubt(Doubt::Point))
-        );
+        assert!(faint.doubts().contains(&Doubt::Point));
         let signs: Vec<Sign> = "2.5".chars().map(|c| sign(c, true, &[])).collect();
         let mut row = said(&signs, &[false; 3], &[0.0, 0.1, 0.4]);
         row.faint = true;
@@ -266,7 +256,7 @@ mod tests {
         let mut row = said(&signs, &[false], &[0.0]);
         (row.framed, row.crossed, row.other) = (true, true, Some("W".to_string()));
         let all = claim(&row);
-        let has = |d: Doubt| all.doubts().iter().any(|x| x.what == What::Doubt(d));
+        let has = |d: Doubt| all.doubts().contains(&d);
         assert!(has(Doubt::Framed) && has(Doubt::Crossed) && has(Doubt::Turned));
         assert_eq!(all.others()[0].letters, "W");
     }

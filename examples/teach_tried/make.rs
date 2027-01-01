@@ -2,11 +2,11 @@
 //! a little off its line, often by a hand that wobbles (`pen`), and often as a scanner would give it (`wear`).
 //! Provenance: original code. The troubles are those that `tests/signs/hand.py` names, done here to the picture of one sign.
 
-use pdf2sc_letters::frame::{LEVEL, Lines};
-use pdf2sc_letters::ink::{Fill, Stroke};
-use pdf2sc_letters::look::Ink;
-use pdf2sc_letters::net::{INPUT, SIDE};
-use pdf2sc_letters::pack::Case;
+use crate::pack::Case;
+use drawread::inside::frame::{LEVEL, Lines};
+use drawread::inside::look::Ink;
+use drawread::inside::net::{INPUT, SIDE};
+use drawread::{Fill, Stroke};
 
 use crate::pen;
 use crate::wear::scanned;

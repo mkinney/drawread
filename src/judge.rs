@@ -24,6 +24,7 @@ const SLIM: f32 = 0.15;
 
 /// Which witnesses are asked: both, or one alone for the trial that chose the way.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(not(feature = "inside"), allow(dead_code))]
 pub enum Way {
     Both,
     Net,

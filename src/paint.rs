@@ -2,7 +2,7 @@
 //! Provenance: original code. A stroke is painted by the distance of each place to its line; a filled shape by counting the
 //! outlines that a ray crosses (nonzero winding, as the PDF operator `f`), four rays for each row: both are textbook ways.
 
-use pdf2sc_sheet::Point;
+use crate::seam::Point;
 
 /// A grey picture, row by row. 1 is ink.
 #[derive(Clone, Debug, PartialEq)]

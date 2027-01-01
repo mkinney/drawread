@@ -216,6 +216,7 @@ impl Blobs {
 
     /// The picture as it is read, for a person who looks for a fault: the ink of the blobs black, what was taken out
     /// as a line light grey, what was put back dark grey.
+    #[cfg_attr(not(feature = "inside"), allow(dead_code))]
     pub fn shown(&self, picture: &Picture) -> Vec<u8> {
         let mut out = vec![255_u8; picture.w * picture.h];
         for (i, place) in out.iter_mut().enumerate().take(self.plane.v.len()) {

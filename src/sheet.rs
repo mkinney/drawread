@@ -8,8 +8,8 @@ use crate::ink::{Page, Refusal};
 use crate::look::Ink;
 use crate::net::INPUT;
 use crate::pieces::{Piece, Pieces, largest, span};
+use crate::seam::Point;
 use crate::through::Through;
-use pdf2sc_sheet::Point;
 use std::collections::BTreeMap;
 
 /// So much of a row, in heights of a capital, may a line touch at its heads and feet without running through it.
@@ -44,6 +44,7 @@ impl<'a> Sheet<'a> {
     }
 
     /// The blobs of each picture of the page.
+    #[cfg_attr(not(feature = "inside"), allow(dead_code))]
     pub fn blobs(&self) -> &[Blobs] {
         &self.blobs
     }

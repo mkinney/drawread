@@ -3,9 +3,9 @@
 //! in one line with another bar is a dash of a line. And a text beside ink that was not read gets a mark.
 //! Provenance: original code.
 
-use crate::doubt::{Doubt, named};
+use crate::doubt::Doubt;
 use crate::read::Found;
-use pdf2sc_sheet::{Area, Slice, What};
+use crate::seam::Area;
 
 /// A sign alone is as high as the capitals of the page when it has between these parts of their usual height.
 const LIKE: [f64; 2] = [0.8, 1.25];
@@ -81,7 +81,7 @@ pub fn kept(alone: Vec<Alone>, usual: Option<f64>) -> (Vec<Found>, Vec<Area>) {
         let area = one.found.claim.value().area;
         let long = length(&area);
         let across = (area.right - area.left).min(area.bottom - area.top);
-        let crossed = named(&one.found.claim).any(|d| d == Doubt::Crossed);
+        let crossed = one.found.claim.doubts().contains(&Doubt::Crossed);
         let part = !crossed && long < DASH * across;
         let band = match (one.bar, part) {
             (true, _) => LIKE,
@@ -112,10 +112,9 @@ pub fn unlike(texts: &mut [Found], caps: &[f64], usual: Option<f64>, before: Opt
         let signs = text.claim.value().letters.chars();
         let few = signs.filter(|c| !c.is_whitespace()).count() <= 2;
         let fits = (UNLIKE[0] * usual..=most).contains(cap);
-        let bare = What::Doubt(Doubt::Bare);
-        let marked = text.claim.doubts().iter().any(|d| d.what == bare);
+        let marked = text.claim.doubts().contains(&Doubt::Bare);
         if few && !fits && *cap > 0.0 && !marked {
-            text.claim.doubt(Slice::Letters, Doubt::Bare);
+            text.claim.doubt(Doubt::Bare);
         }
     }
 }
@@ -136,7 +135,7 @@ pub fn beside(texts: &mut [Found], caps: &[f64], shapes: &[Area]) {
             size && !own_sign && apart.max(off) <= NEAR * cap
         };
         if shapes.iter().any(|s| at(&s)) {
-            text.claim.doubt(Slice::Letters, Doubt::Beside);
+            text.claim.doubt(Doubt::Beside);
         }
     }
 }
@@ -144,10 +143,10 @@ pub fn beside(texts: &mut [Found], caps: &[f64], shapes: &[Area]) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use pdf2sc_sheet::{Claim, Text};
+    use crate::seam::{Claim, Written};
 
     fn found(letters: &str, sides: [f64; 4]) -> Found {
-        let text = Text {
+        let text = Written {
             letters: letters.to_string(),
             area: Area::of(sides),
             alts: Vec::new(),
@@ -206,7 +205,7 @@ mod tests {
             one.bar = false;
             one.size = sides[3] - sides[1];
             if crossed {
-                one.found.claim.doubt(Slice::Letters, Doubt::Crossed);
+                one.found.claim.doubt(Doubt::Crossed);
             }
             one
         };

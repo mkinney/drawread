@@ -1,6 +1,6 @@
 //! A row seen another way, to try whether it reads better so: from its other end, a sign alone on each of its sides, and two
 //! pieces above each other as two signs of a row on its side.
-//! Provenance: original code. That a row is tried from its other end follows rule 10 of `docs/standards/RULES.md`:
+//! Provenance: original code. That a row is tried from its other end follows rule 10 of `docs/standards/RULES.md` of pdf2sc:
 //! level first, then from the right, and a mark where both read.
 
 use crate::frame::{Lines, Span};

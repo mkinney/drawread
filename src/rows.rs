@@ -1,7 +1,7 @@
 //! Which pieces of ink stand together as a row, and which way the row is read. Pieces of like height beside each other are
 //! a row, level or on its side; three or more can say that it lies aslant. Small marks are put to the row at which they
 //! stand. A sign alone is read as the text near it is read.
-//! Provenance: original code. The gaps follow `reader/src/scan/text.rs` of pull request #275.
+//! Provenance: original code. The gaps follow `reader/src/scan/text.rs` of pull request #275 of pdf2sc.
 
 use crate::draft::{Draft, Made};
 use crate::frame::{Frame, LEVEL, Lines, Span, UPRIGHT};

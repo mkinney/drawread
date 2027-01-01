@@ -2,7 +2,7 @@
 //! Provenance: original code. Going back through the layers with the chain rule, and the step with a running mean of the blame
 //! and of its square (the step that is known as Adam), are textbook ways; no source was copied.
 
-use pdf2sc_letters::net::{FIRST, HIDDEN, INPUT, Layer, Net, SECOND, SIDE, shape, soft};
+use drawread::inside::net::{FIRST, HIDDEN, INPUT, Layer, Net, SECOND, SIDE, shape, soft};
 
 pub type Blame = [Layer; 4];
 

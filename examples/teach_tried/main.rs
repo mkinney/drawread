@@ -3,7 +3,7 @@
 //! hangs on a digit and a line beside or through a digit (`make.rs`), and wear (`wear.rs`). Taught so with seed 1, its
 //! numbers read fewer made-up sheets right; the README has the counts ("The teaching that was tried and not taken").
 //!
-//!     python3 -I slices/02-letters/tests/shapes.py --out target/letters/shapes.pack     the shapes: fonts, strokes, hands
+//!     python3 -I tests/judge/shapes.py --out target/letters/shapes.pack     the shapes: fonts, strokes, hands
 //!     cargo run --release --example teach_tried -- target/letters/shapes.pack <folder> [--seed 1] [--steps 30000] [--without-way 1]
 //!     cargo run --release --example teach_tried -- - - --show target/letters/pen.pgm  our lettering by hand, to look at
 //!
@@ -15,14 +15,16 @@
 #[path = "../teach/learn.rs"]
 mod learn;
 mod make;
+#[path = "../pack/mod.rs"]
+mod pack;
 mod pen;
 mod wear;
 
+use drawread::inside::kept;
+use drawread::inside::net::{INPUT, Layer, NONE, Net, shape};
+use drawread::inside::signs::{SIGNS, twins};
 use learn::{Adam, Blame, add, blame, nothing};
 use make::{Dice, Shapes, plain, sample};
-use pdf2sc_letters::kept;
-use pdf2sc_letters::net::{INPUT, Layer, NONE, Net, shape};
-use pdf2sc_letters::signs::{SIGNS, twins};
 use std::path::Path;
 
 const PARTS: usize = 4;
@@ -56,9 +58,9 @@ fn part(net: &Net, shapes: &Shapes, mut dice: Dice) -> (Blame, f32, usize) {
 fn fresh(signs: Vec<char>, dice: &mut Dice) -> Net {
     let ins = [
         25,
-        9 * pdf2sc_letters::net::FIRST,
-        pdf2sc_letters::net::FLAT,
-        pdf2sc_letters::net::HIDDEN,
+        9 * drawread::inside::net::FIRST,
+        drawread::inside::net::FLAT,
+        drawread::inside::net::HIDDEN,
     ];
     let mut ins = ins.into_iter();
     let layers = shape(signs.len()).map(|[weights, sums]| {
@@ -133,7 +135,7 @@ fn main() -> Result<(), String> {
     {
         let signs: Vec<char> = SIGNS.chars().chain([NONE]).collect();
         let shapes = Shapes::new(Vec::new(), &signs, |_| true);
-        let (mut dice, side) = (made_up(seed, 0, 7), pdf2sc_letters::net::SIDE);
+        let (mut dice, side) = (made_up(seed, 0, 7), drawread::inside::net::SIDE);
         let mut grey = vec![255u8; 400 * side * side];
         let mut done = 0;
         while done < 400 {
@@ -153,10 +155,10 @@ fn main() -> Result<(), String> {
         return std::fs::write(file, [head.into_bytes(), grey].concat()).map_err(|e| e.to_string());
     }
     let text = std::fs::read_to_string(pack).map_err(|e| format!("{pack}: {e}"))?;
-    let cases = pdf2sc_letters::pack::read(&text, &[])
-        .map_err(|e| format!("{pack}: line {} is broken", e.0))?;
+    let cases =
+        crate::pack::read(&text, &[]).map_err(|e| format!("{pack}: line {} is broken", e.0))?;
     let signs: Vec<char> = SIGNS.chars().chain([NONE]).collect();
-    let left_out = |c: &pdf2sc_letters::pack::Case| {
+    let left_out = |c: &crate::pack::Case| {
         let from_signs = c.words.get(1).is_some_and(|s| s.starts_with("signs:"));
         from_signs && c.words.get(2).and_then(|w| w.parse::<u64>().ok()) == without
     };

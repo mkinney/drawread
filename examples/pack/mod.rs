@@ -1,9 +1,10 @@
 //! Pages as plain text, for the tests and the tools: what a test tool in Python writes and the examples of this crate read.
-//! The form is described in the README of the slice. A broken line ends the reading with its number; nothing is guessed.
+//! The form is described in docs/letters.md. A broken line ends the reading with its number; nothing is guessed.
 //! Provenance: original code.
 
-use crate::ink::{Fill, Named, Page, Picture, Stroke};
-use pdf2sc_sheet::{Area, Point};
+#![allow(dead_code)] // each example uses a part of it
+
+use drawread::{Area, Fill, Named, Page, Picture, Point, Stroke};
 
 /// One page of a pack, with the name that its first line gives it and what else that line says (for the teaching: the sign).
 #[derive(Clone, Debug, Default, PartialEq)]

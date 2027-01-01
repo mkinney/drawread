@@ -1,11 +1,10 @@
 //! From the ink of a page to its texts: pieces, rows, each sign by two witnesses, the rules of the row, and one claim for
-//! each row with what else it can say and what is doubtful about it. Texts that the PDF names go through as they are.
+//! each row with what else it can say and what is doubtful about it. Texts that the file names go through as they are.
 //! Provenance: original code. That a row is tried from its other end when it cannot be read follows rule 10 of
-//! `docs/standards/RULES.md`: level first, then from the right, and a mark where both read.
+//! `docs/standards/RULES.md` of pdf2sc: level first, then from the right, and a mark where both read.
 
 use crate::alone::{Alone, beside, kept, unlike, usual};
 use crate::claim::{Said, claim};
-use crate::doubt::Doubt;
 use crate::form::bar;
 use crate::frame::{LEVEL, Span, UPRIGHT};
 use crate::ink::{Named, Page, Refusal};
@@ -15,11 +14,11 @@ use crate::kept::Kept;
 use crate::line::says_nothing;
 use crate::net::{NONE, Net};
 use crate::rows::{Lead, Row, rows};
+use crate::seam::{Area, Claim, Written};
 use crate::sheet::Sheet;
 use crate::signs::{plain, small};
 use crate::stubs::{all_stubs, at_ends};
 use crate::turn::{as_two, on_its_head, on_its_side};
-use pdf2sc_sheet::{Area, Claim, Text};
 
 static LETTERS: &[u8] = include_bytes!("letters.bin");
 static EXAMPLES: &[u8] = include_bytes!("examples.bin");
@@ -47,10 +46,10 @@ pub struct Reader {
 /// One text with where it came from.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Found {
-    pub claim: Claim<Text, Doubt>,
+    pub claim: Claim,
     /// By how many degrees the row is turned against the clock: 0 is level, 90 is read from the right of the sheet.
     pub turned: f64,
-    /// The PDF named these letters: nothing was read.
+    /// The file named these letters: nothing was read.
     pub named: bool,
     /// Where signs of it stand that could not be read: another text beside them can go on in them.
     pub unread: Vec<Area>,
@@ -90,23 +89,20 @@ pub fn lead(named: &Named) -> Lead {
 impl Reader {
     /// With the numbers that this crate was built with. None: they are broken, which a test of this crate would have found.
     pub fn new() -> Option<Self> {
-        Some(Self::with(
-            Net::from_bytes(LETTERS)?,
-            Kept::from_bytes(EXAMPLES)?,
-            Way::Both,
-        ))
+        let (net, kept) = (Net::from_bytes(LETTERS)?, Kept::from_bytes(EXAMPLES)?);
+        let way = Way::Both;
+        Some(Self {
+            judge: Judge { net, kept, way },
+        })
     }
 
+    /// With the numbers of another teaching, or with one witness alone: for the trials of `examples/ask`.
+    #[cfg(feature = "inside")]
+    #[doc(hidden)]
     pub fn with(net: Net, kept: Kept, way: Way) -> Self {
         Self {
             judge: Judge { net, kept, way },
         }
-    }
-
-    /// The same reader with other witnesses: for the trial that chose the way.
-    pub fn on(mut self, way: Way) -> Self {
-        self.judge.way = way;
-        self
     }
 
     /// `asked`: the one who asks says that this is writing, and how high.
@@ -286,7 +282,8 @@ impl Reader {
         }
     }
 
-    pub fn read(&self, page: &Page) -> Result<Read, Refusal> {
+    /// All rows of a page as they were found: `door.rs` hands them on.
+    pub fn found(&self, page: &Page) -> Result<Read, Refusal> {
         let (sheet, large) = Sheet::of(page)?;
         let mut left = large;
         let leads: Vec<Lead> = page.named.iter().map(lead).collect();
@@ -298,7 +295,7 @@ impl Reader {
         )?;
         let mut texts: Vec<Found> = Vec::new();
         for named in &page.named {
-            let text = Text {
+            let text = Written {
                 letters: named.letters.clone(),
                 area: named.area,
                 alts: Vec::new(),

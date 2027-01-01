@@ -6,7 +6,7 @@
 //! looked at for it.
 
 use crate::make::{Dice, Shape};
-use pdf2sc_letters::ink::Stroke;
+use drawread::Stroke;
 
 type Line = Vec<[f64; 2]>;
 

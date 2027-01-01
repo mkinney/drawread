@@ -5,7 +5,7 @@
 
 use crate::frame::{Frame, Span};
 use crate::ink::Page;
-use pdf2sc_sheet::Point;
+use crate::seam::Point;
 
 /// A straight stroke that is longer than this many heights of a letter is a line of the drawing.
 const LONG: f64 = 3.0;

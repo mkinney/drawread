@@ -1,8 +1,8 @@
-//! What slice 1 hands to this slice: the ink of a page in the three forms in which a letter can come, and the texts that the PDF
-//! names. Places are points of 1/72 inch from the top left corner of the page, y down, as in the crate `sheet`.
-//! Provenance: original code. The limits follow `reader/src/page.rs` of this repository: a drawing is hostile input.
+//! What goes in: the ink of a page in the three forms in which a letter can come, and the texts that the file names itself.
+//! Places are points of 1/72 inch from the top left corner of the page, y down.
+//! Provenance: original code. The limits follow `reader/src/page.rs` of pdf2sc: a drawing is hostile input.
 
-use pdf2sc_sheet::{Area, Point};
+use crate::seam::{Area, Point};
 
 /// A page with more than this is no drawing of one part, or it is hostile.
 pub const MOST_MARKS: usize = 200_000;
@@ -34,15 +34,17 @@ pub struct Picture {
     pub to_page: [f64; 6],
 }
 
-/// Letters that the PDF names: they go through this slice as they are.
+/// Letters that the file names itself: they go through as they are, and help to read what stands beside them.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Named {
     pub letters: String,
     pub area: Area,
 }
 
+/// The ink of one page, or of a part of it. What is not known stays empty: `..Page::default()`.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Page {
+    /// In points, as all places are.
     pub width: f64,
     pub height: f64,
     pub strokes: Vec<Stroke>,
@@ -59,6 +61,7 @@ pub struct Page {
 /// Why a page is not read at all.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Refusal {
+    /// More marks, points or pixels than a drawing has.
     TooMuch,
     /// A picture has not as many pixels as its width and height say, or a number is no number.
     Broken,

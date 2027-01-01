@@ -1,7 +1,7 @@
 //! A small network that says how likely each sign is for a picture of 24 x 24 places and five numbers beside it. Its numbers
 //! are in `letters.bin`; `examples/teach` makes them from made-up letters alone, and the file names the signs that it knows.
 //! Provenance: original code; two convolutions and two full layers are common practice. That the weights are kept as one byte
-//! each with a step for the layer is taken over from `reader/src/scan/net.rs` of pull request #275 of this repository.
+//! each with a step for the layer is taken over from `reader/src/scan/net.rs` of pull request #275 of pdf2sc.
 
 /// Places along each side of the picture of a sign.
 pub const SIDE: usize = 24;
@@ -34,6 +34,7 @@ pub struct Net {
 }
 
 /// What each layer gives for one picture: the teaching needs all of them.
+#[cfg_attr(not(feature = "inside"), allow(dead_code))]
 pub struct Steps {
     pub first: Vec<f32>,
     /// With the numbers beside the picture at its end.
@@ -94,6 +95,7 @@ impl Net {
     }
 
     /// The same file again. A weight becomes the nearest of 255 steps: so what is written is what is read.
+    #[cfg_attr(not(feature = "inside"), allow(dead_code))]
     pub fn to_bytes(&self) -> Vec<u8> {
         let mut out = MAGIC.to_vec();
         out.extend((self.signs.len() as u32).to_le_bytes());

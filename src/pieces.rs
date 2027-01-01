@@ -8,8 +8,8 @@ use crate::blobs::Blobs;
 use crate::frame::{Frame, Span};
 use crate::heads::heads;
 use crate::ink::{Page, Refusal};
+use crate::seam::Point;
 use crate::through::{long, straight};
-use pdf2sc_sheet::Point;
 
 /// Points: ink that is higher and wider than this is no letter (25 mm), unless the one who asks says that capitals are
 /// higher than a third of it.

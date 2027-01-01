@@ -4,7 +4,7 @@
 //! and no notch, and stays.
 
 use crate::ink::Page;
-use pdf2sc_sheet::Point;
+use crate::seam::Point;
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Points: the side of a square of the grid in which corners are looked up.

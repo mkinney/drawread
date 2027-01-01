@@ -1,9 +1,10 @@
-//! The signs that this slice can name, and which of them are the same ink in many hands.
+//! The signs that this crate can name, and which of them are the same ink in many hands.
 //! Provenance: original code. The list of signs follows `tests/signs/SIGNS.tsv`: digits, letters,
 //! and the signs that stand beside a number as text. The twins are those of `tests/signs/answers.py` and of the list `TWINS`
-//! in `reader/src/scan/text.rs` of pull request #275, put together here.
+//! in `reader/src/scan/text.rs` of pull request #275 of pdf2sc, put together here.
 
 /// What the readers are taught, in this order. After them comes "no sign".
+#[cfg_attr(not(feature = "inside"), allow(dead_code))]
 pub const SIGNS: &str =
     "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,-+±/()°'\"#=:;Ø□⌴⌵↧[]&%";
 
@@ -41,6 +42,7 @@ pub fn capital_for(c: char) -> Option<char> {
 }
 
 /// One of these makes a size, or changes one: a wrong one without a mark is the worst fault.
+#[cfg_attr(not(feature = "inside"), allow(dead_code))]
 pub fn of_a_size(c: char) -> bool {
     c.is_ascii_digit() || ".,Ø±°R".contains(c)
 }

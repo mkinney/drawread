@@ -91,6 +91,7 @@ impl Example {
 }
 
 /// One example as it stands in the file: the sign, the numbers beside the picture in steps of 1/32, and a bit for each place.
+#[cfg_attr(not(feature = "inside"), allow(dead_code))]
 pub fn to_bytes(sign: char, input: &[f32; INPUT]) -> Vec<u8> {
     let mut out = u32::from(sign).to_le_bytes().to_vec();
     out.extend(
@@ -109,6 +110,7 @@ pub fn to_bytes(sign: char, input: &[f32; INPUT]) -> Vec<u8> {
 }
 
 /// The head of the file, before the examples.
+#[cfg_attr(not(feature = "inside"), allow(dead_code))]
 pub fn head(count: usize) -> Vec<u8> {
     [&MAGIC[..], &(count as u32).to_le_bytes()].concat()
 }
@@ -137,10 +139,12 @@ impl Kept {
         Some(Self { examples })
     }
 
+    #[cfg_attr(not(feature = "inside"), allow(dead_code))]
     pub fn len(&self) -> usize {
         self.examples.len()
     }
 
+    #[cfg_attr(not(feature = "inside"), allow(dead_code))]
     pub fn is_empty(&self) -> bool {
         self.examples.is_empty()
     }

@@ -1,8 +1,8 @@
-//! What the reader of this slice makes of real lettering by hand (#477): signs, pairs, words, rows and sizes, cut out of the old
-//! plates of this repository. tests/hand/README.md says what is what.
+//! What the reader makes of real lettering by hand (#477): signs, pairs, words, rows and sizes, cut out of the old
+//! plates. tests/hand/README.md says what is what.
 //!
-//!     cargo test -p pdf2sc-letters --test hand -- --nocapture            the score
-//!     HAND_WRITE=1 cargo test -p pdf2sc-letters --test hand              writes the lists of known faults and the score
+//!     cargo test --test hand -- --nocapture            the score
+//!     HAND_WRITE=1 cargo test --test hand              writes the lists of known faults and the score
 //!
 //! Red: a wrong answer without a mark that known.txt (open books) or known-test-only.txt does not name, one of these lists that
 //! went, and fewer right answers than score.tsv has.
@@ -14,8 +14,8 @@ mod cuts;
 mod judge;
 
 use cuts::{Cut, page, sheets, table, text};
+use drawread::Reader;
 use judge::{Answer, Verdict, answer, has_fraction, judge, nearest, steps};
-use pdf2sc_letters::Reader;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 

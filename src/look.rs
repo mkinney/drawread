@@ -6,7 +6,7 @@ use crate::frame::{Frame, Lines, Span, beside, input, window};
 use crate::ink::Stroke;
 use crate::net::{INPUT, SIDE};
 use crate::paint::{Grid, Map};
-use pdf2sc_sheet::Point;
+use crate::seam::Point;
 
 /// The thinnest line in the picture of a sign is one place wide: a hairline of a CAD program is still seen.
 const THINNEST: f64 = 0.5;

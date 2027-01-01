@@ -4,7 +4,6 @@
 
 use crate::doubt::Doubt;
 use crate::read::Found;
-use pdf2sc_sheet::Slice;
 use std::collections::BTreeMap;
 
 /// A sign is too wide from this many times the usual width on.
@@ -34,7 +33,7 @@ pub fn joined(texts: &mut [Found]) {
         |(letter, wide): &(char, f64)| usual.get(letter).is_some_and(|u| *wide > WIDER * u);
     for text in texts.iter_mut().filter(|t| !t.named) {
         if text.wide.iter().any(too_wide) {
-            text.claim.doubt(Slice::Letters, Doubt::Joined);
+            text.claim.doubt(Doubt::Joined);
         }
     }
 }
@@ -88,18 +87,18 @@ pub fn cut(texts: &mut [Found], caps: &[f64]) {
     both.sort_unstable();
     both.dedup();
     for i in both {
-        texts[i].claim.doubt(Slice::Letters, Doubt::Beside);
+        texts[i].claim.doubt(Doubt::Beside);
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use pdf2sc_sheet::{Area, Claim, Text};
+    use crate::seam::{Area, Claim, Written};
 
     fn found(letters: &str, wide: &[f64]) -> Found {
         Found {
-            claim: Claim::only(Text {
+            claim: Claim::only(Written {
                 letters: letters.to_string(),
                 area: Area::of([0.0, 0.0, 1.0, 1.0]),
                 alts: Vec::new(),
@@ -115,7 +114,7 @@ mod tests {
     fn a_number_that_came_apart_is_marked() {
         let at = |letters: &str, sides: [f64; 4]| {
             let mut one = found(letters, &[]);
-            one.claim = Claim::only(Text {
+            one.claim = Claim::only(Written {
                 letters: letters.to_string(),
                 area: Area::of(sides),
                 alts: Vec::new(),
