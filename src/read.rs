@@ -17,6 +17,7 @@ use crate::rows::{Lead, Row, rows};
 use crate::seam::{Area, Claim, Written};
 use crate::sheet::Sheet;
 use crate::signs::{plain, small};
+use crate::stands::marked;
 use crate::stubs::{all_stubs, at_ends};
 use crate::turn::{as_two, on_its_head, on_its_side};
 
@@ -55,6 +56,8 @@ pub struct Found {
     pub unread: Vec<Area>,
     /// Each sign that was read, with its width in heights of a capital: one that is wider than its like can be two.
     pub wide: Vec<(char, f64)>,
+    /// How it stands, where each of its signs is sure: `stands.rs` may try it from its other end.
+    pub row: Option<Row>,
     /// The pieces of ink that it was read from, and of a limit one piece of its size (`limits`).
     pub pieces: Vec<usize>,
     pub limit: Option<usize>,
@@ -171,6 +174,7 @@ impl Reader {
                 }
             }
         }
+        let stands = line.is_sure().then(|| row.clone());
         let (row, frame) = (&row, row.frame);
         let alone = row.signs.len() == 1 && !row.lines.placed;
         // Small marks were put to this row, and without them not more than half of its signs are sure: it can be lines
@@ -278,6 +282,7 @@ impl Reader {
             named: false,
             unread: lost.collect(),
             wide: wide.collect(),
+            row: stands,
             pieces: row.pieces(),
             limit: row.limit,
         };
@@ -316,6 +321,7 @@ impl Reader {
                 named: true,
                 unread: Vec::new(),
                 wide: Vec::new(),
+                row: None,
                 pieces: Vec::new(),
                 limit: None,
             });
@@ -381,6 +387,7 @@ impl Reader {
         self.settled(&sheet, &mut texts)?;
         shapes.extend(texts.iter().flat_map(|t| t.unread.iter().copied()));
         left += rows_read + page.named.len() - texts.len();
+        marked(&mut texts, &leads, &|row| self.back(&sheet, row));
         beside(&mut texts, &caps, &shapes);
         joined(&mut texts);
         cut(&mut texts, &caps);

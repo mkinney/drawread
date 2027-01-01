@@ -52,7 +52,7 @@ page() { cargo build --locked --release --lib --target wasm32-unknown-unknown; }
 fonts() { python3 -I tests/signs/fonts.py --check; }
 packs_of_signs() { fonts && judge doors pack; }
 tests() { cargo test --locked --release --all-features -- --nocapture; }
-signs() { judge run doors $write && judge alike $write && judge turned traps $write; }
+signs() { judge run doors $write && judge alike $write && judge turned traps $write && judge beside $write; }
 sheets() { judge test_score && judge test_parts && judge run sheets --known tests/judge/known.txt $write; }
 
 damaged() {
@@ -128,6 +128,6 @@ step limits judge limits $write &
 step page page &
 all_well
 echo
-grep -h '^doors:\|^alike:\|^traps:\|^limits:\|^sheets:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/limits.log" "$logs/sheets.log"
+grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^limits:\|^sheets:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/limits.log" "$logs/sheets.log"
 grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned' "$logs/tests.log"
 echo "All is well, $SECONDS s"

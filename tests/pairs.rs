@@ -6,7 +6,7 @@
 #[path = "../examples/pack/mod.rs"]
 mod pack;
 
-use drawread::{Area, Named, Page, Reader, Text};
+use drawread::{Area, Doubt, Named, Page, Reader, Text};
 use pack::{Case, read};
 
 const PACK: &str = include_str!("pairs.pack");
@@ -125,4 +125,52 @@ fn what_the_file_names_goes_out_as_it_came() {
     assert_eq!(named.len(), 1);
     assert_eq!(named[0].letters, "25");
     assert!(named[0].is_sure() && named[0].doubts.is_empty());
+}
+
+/// A 6 on a sheet with a size that reads one way only: that one says how the 6 stands.
+#[test]
+fn a_six_on_a_sheet_that_stands_on_its_head_is_asked() {
+    let reader = Reader::new().expect("the numbers of the crate are whole");
+    let all = cases();
+    let of = |name: &str| all.iter().find(|c| c.name == name).expect("it is there");
+    let (size, six) = (&of("1212").page, &of("26").page);
+    let (width, height) = (size.width.max(six.width), size.height + six.height);
+    let mut strokes = size.strokes.clone();
+    strokes.extend(six.strokes.iter().cloned().map(|mut s| {
+        s.points.iter_mut().for_each(|p| p[1] += size.height);
+        s
+    }));
+    let mut page = Page {
+        width,
+        height,
+        strokes,
+        ..Page::default()
+    };
+    let level = reader.read(&page).expect("a small page is read").texts;
+    let six = level.iter().find(|t| t.letters == "6").expect("a 6");
+    assert!(six.is_sure() && level.len() == 2, "{level:?}");
+    for p in page.strokes.iter_mut().flat_map(|s| &mut s.points) {
+        *p = [width - p[0], height - p[1]];
+    }
+    let over = reader.read(&page).expect("a small page is read").texts;
+    let nine = over.iter().find(|t| t.letters == "9").expect("a 9");
+    assert_eq!((over.len(), &nine.doubts[..]), (2, &[Doubt::Turned][..]));
+    assert_eq!(nine.others[0], "6");
+}
+
+/// 196 and 93 on their head beside a level 25, in the ink and named by the file: what comes out (`96↧`, `E6`) is no size, and that
+/// the 25 stands level does not make it one. The pages are those of tests/beside.pack, which tests/judge/beside.py writes.
+#[test]
+fn a_size_on_its_head_beside_a_level_one_is_asked() {
+    let reader = Reader::new().expect("the numbers of the crate are whole");
+    let pages = read(include_str!("beside.pack"), &[]).expect("the pack is well made");
+    assert_eq!(pages.len(), 4);
+    for case in &pages {
+        let texts = reader.read(&case.page).expect("a small page is read").texts;
+        let (level, over): (Vec<&Text>, Vec<&Text>) = texts.iter().partition(|t| t.letters == "25");
+        assert_eq!((level.len(), over.len()), (1, 1), "{}", case.name);
+        assert!(level[0].is_sure(), "{}", case.name);
+        assert_eq!(over[0].doubts, [Doubt::Turned], "{}", case.name);
+        assert_eq!(over[0].others[0], case.words[0], "{}", case.name);
+    }
 }
