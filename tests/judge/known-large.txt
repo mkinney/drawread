@@ -1,0 +1,231 @@
+# What is read wrong without a mark today in the large set of signs (doors.py pack --large). The aim is an empty list.
+# ./check.sh --daily is red when one is new, and when one went. Made new by: python3 -I tests/judge/run.py doors --large --write
+# A line: the door, the sign with its font, size, trouble and angle, what it is, what was read. One that stands twice counts twice.
+beside: beside: circled-E by hand, way 1 at 3.5 mm, out of proportion: wanted Ⓔ, got E
+beside: beside: circled-F by hand, way 1 at 3.5 mm, out of proportion: wanted Ⓕ, got F
+beside: beside: circled-F by hand, way 4 at 3.5 mm, out of proportion: wanted Ⓕ, got F
+beside: beside: circled-M by hand, way 2 at 3.5 mm, out of proportion: wanted Ⓜ, got M
+beside: beside: circled-M by hand, way 4 at 3.5 mm, out of proportion: wanted Ⓜ, got M
+beside: beside: circled-P by hand, way 4 at 3.5 mm, out of proportion: wanted Ⓟ, got P
+beside: beside: circled-S by hand, way 1 at 3.5 mm, out of proportion: wanted Ⓢ, got S
+beside: beside: circled-S by hand, way 4 at 3.5 mm, out of proportion: wanted Ⓢ, got S
+beside: beside: countersink by hand, way 3 at 3.5 mm, ends, on its side: wanted ⌵, got nothing
+beside: beside: countersink by hand, way 3 at 3.5 mm, ends: wanted ⌵, got nothing
+beside: beside: prime by hand, way 4 at 3.5 mm, ends, on its side: wanted ', got nothing
+beside: beside: prime by hand, way 4 at 3.5 mm, ends: wanted ', got nothing
+beside: beside: revision-triangle by hand, way 2 at 3.5 mm, out of proportion, on its side: wanted no size, got 2
+letters-filled: letters: C in the font hand-2 at 1.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font hand-2 at 1.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font hand-2 at 2.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font hand-2 at 2.7 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font hand-2 at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font mono at 1.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font mono at 1.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font mono at 2.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font mono at 2.7 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font mono at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font narrow at 1.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font narrow at 1.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font narrow at 2.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font narrow at 2.7 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font narrow at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs at 1.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs at 1.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs at 2.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs at 2.7 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs-2 at 1.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs-2 at 1.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs-2 at 2.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs-2 at 2.7 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs-2 at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs-3 at 1.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs-3 at 1.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs-3 at 2.0 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs-3 at 2.7 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: C in the font signs-3 at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters-filled: letters: L in the font narrow at 1.0 mm, clean, on its side: wanted L, got ⌴
+letters-filled: letters: L in the font narrow at 1.5 mm, clean, on its side: wanted L, got ⌴
+letters-filled: letters: L in the font narrow at 2.0 mm, clean, on its side: wanted L, got ⌴
+letters-filled: letters: L in the font narrow at 2.7 mm, clean, on its side: wanted L, got ⌴
+letters-filled: letters: L in the font narrow at 3.5 mm, clean, on its side: wanted L, got ⌴
+letters-filled: letters: W in the font plain at 1.0 mm, clean, on its side: wanted W, got B
+letters-filled: letters: W in the font plain at 1.5 mm, clean, on its side: wanted W, got B
+letters-filled: letters: W in the font plain at 2.0 mm, clean, on its side: wanted W, got B
+letters-filled: letters: W in the font plain at 2.7 mm, clean, on its side: wanted W, got B
+letters-filled: letters: W in the font plain at 3.5 mm, clean, on its side: wanted W, got B
+letters-filled: letters: W in the font stencil-round at 1.0 mm, clean, on its side: wanted W, got B
+letters-filled: letters: W in the font stencil-round at 1.5 mm, clean, on its side: wanted W, got B
+letters-filled: letters: W in the font stencil-round at 2.0 mm, clean, on its side: wanted W, got B
+letters-filled: letters: W in the font stencil-round at 2.7 mm, clean, on its side: wanted W, got B
+letters-filled: letters: W in the font stencil-round at 3.5 mm, clean, on its side: wanted W, got B
+letters-filled: letters: word-SEP-REQT in the font typewriter at 1.0 mm, clean, on its side: wanted no size, got REQTSEP
+letters-filled: letters: word-SEP-REQT in the font typewriter at 1.5 mm, clean, on its side: wanted no size, got REQTSEP
+letters-filled: letters: word-SEP-REQT in the font typewriter at 2.0 mm, clean, on its side: wanted no size, got REQTSEP
+letters-filled: letters: word-SEP-REQT in the font typewriter at 2.7 mm, clean, on its side: wanted no size, got REQTSEP
+letters-filled: letters: word-SEP-REQT in the font typewriter at 3.5 mm, clean, on its side: wanted no size, got REQTSEP
+letters-filled: words: ⌵82° in the font signs at 1.0 mm, clean, on its side: wanted ⌵82°, got 82°⌵
+letters-filled: words: ⌵82° in the font signs at 1.5 mm, clean, on its side: wanted ⌵82°, got 82°⌵
+letters-filled: words: ⌵82° in the font signs at 2.0 mm, clean, on its side: wanted ⌵82°, got 82°⌵
+letters-filled: words: ⌵82° in the font signs at 2.7 mm, clean, on its side: wanted ⌵82°, got 82°⌵
+letters-filled: words: ⌵82° in the font signs at 3.5 mm, clean, on its side: wanted ⌵82°, got 82°⌵
+letters-strokes: letters: L in the font cad at 1.0 mm, clean, on its side: wanted L, got ⌴
+letters-strokes: letters: L in the font cad at 1.5 mm, clean, on its side: wanted L, got ⌴
+letters-strokes: letters: L in the font cad at 2.0 mm, clean, on its side: wanted L, got ⌴
+letters-strokes: letters: L in the font cad at 2.7 mm, clean, on its side: wanted L, got ⌴
+letters-strokes: letters: L in the font cad at 3.5 mm, clean, on its side: wanted L, got ⌴
+letters-strokes: letters: any-length by hand, way 4, slanted: wanted no size, got 125
+letters-strokes: letters: datum-target by hand, way 4, round corners: wanted no size, got 3
+letters-strokes: letters: not-to-scale by hand, way 4, out of proportion: wanted 25, got &
+letters: letters: 0 in the font mono at 1.5 mm, rough: wanted 0, got 8
+letters: letters: 3 in the font mono at 1.0 mm, clean, on its side: wanted 3, got M
+letters: letters: 3 in the font signs-3 at 2.0 mm, clean, on its side: wanted 3, got M
+letters: letters: 3 in the font stencil-cut at 1.5 mm, clean, on its side: wanted 3, got M
+letters: letters: 4 by hand, way 2, dirt: wanted 4, got 4.
+letters: letters: 4 in the font signs-2 at 1.5 mm, rough: wanted 4, got .4
+letters: letters: 5 by hand, way 5, dirt: wanted 5, got 5.
+letters: letters: 9 by hand, way 3, pressure: wanted 9, got 9.
+letters: letters: A in the font stencil-cut at 3.5 mm, rough: wanted A, got A.
+letters: letters: C by hand, way 4, turned: wanted C, got ⌴
+letters: letters: C in the font cad-slanted at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font hand-2 at 2.0 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font hand-2 at 2.7 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font hand-2 at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font hand-2 at 3.5 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font mono at 1.0 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font mono at 1.5 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font mono at 2.0 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font mono at 2.0 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font mono at 2.7 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font mono at 2.7 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font mono at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font mono at 3.5 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font narrow at 1.0 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font narrow at 1.5 mm, rough: wanted C, got C.
+letters: letters: C in the font narrow at 2.0 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font narrow at 2.0 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font narrow at 2.7 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font narrow at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font narrow at 3.5 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font signs at 1.5 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font signs at 1.5 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font signs at 2.7 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font signs at 2.7 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font signs at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font signs at 3.5 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font signs-2 at 1.5 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font signs-2 at 1.5 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font signs-2 at 2.7 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font signs-2 at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font signs-2 at 3.5 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font signs-3 at 1.5 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font signs-3 at 2.7 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font signs-3 at 3.5 mm, clean, on its side: wanted C, got ⌴
+letters: letters: C in the font signs-3 at 3.5 mm, rough, on its side: wanted C, got ⌴
+letters: letters: C in the font stencil-cut at 3.5 mm, rough: wanted C, got C.
+letters: letters: D by hand, way 1, dirt: wanted D, got .D
+letters: letters: D by hand, way 2, dirt: wanted D, got .D..
+letters: letters: D in the font mono at 2.0 mm, rough: wanted D, got .D
+letters: letters: D in the font stencil-cut at 1.5 mm, rough: wanted D, got .D
+letters: letters: E by hand, way 3, dirt: wanted E, got E.
+letters: letters: E in the font cad-narrow at 3.5 mm, rough, on its side: wanted E, got ⌴
+letters: letters: E in the font geometric at 1.0 mm, clean, on its side: wanted E, got ⌴
+letters: letters: E in the font mono at 1.5 mm, rough: wanted E, got E.
+letters: letters: J in the font serif at 1.5 mm, rough: wanted J, got I
+letters: letters: L by hand, way 1, dirt: wanted L, got L.
+letters: letters: L by hand, way 2, pencil: wanted L, got L'
+letters: letters: L in the font cad at 1.5 mm, clean, on its side: wanted L, got ⌴
+letters: letters: L in the font cad at 2.0 mm, clean, on its side: wanted L, got ⌴
+letters: letters: L in the font cad at 2.7 mm, clean, on its side: wanted L, got ⌴
+letters: letters: L in the font cad at 3.5 mm, rough, on its side: wanted L, got ⌴
+letters: letters: M in the font hand-2 at 2.0 mm, rough: wanted M, got H
+letters: letters: Q in the font hand-1 at 1.5 mm, clean, on its side: wanted Q, got Ø
+letters: letters: Q in the font hand-1 at 2.0 mm, clean, on its side: wanted Q, got Ø
+letters: letters: Q in the font hand-1 at 2.0 mm, rough, on its side: wanted Q, got Ø
+letters: letters: Q in the font hand-1 at 2.7 mm, clean, on its side: wanted Q, got Ø
+letters: letters: Q in the font hand-1 at 3.5 mm, rough, on its side: wanted Q, got Ø
+letters: letters: R in the font cad-slanted at 1.5 mm, rough: wanted R, got .R
+letters: letters: U by hand, way 4, dirt: wanted U, got U.
+letters: letters: U in the font narrow at 1.5 mm, rough: wanted U, got 'J
+letters: letters: W in the font geometric at 3.5 mm, rough: wanted W, got W'
+letters: letters: W in the font plain at 2.0 mm, rough, on its side: wanted W, got B
+letters: letters: W in the font plain at 2.7 mm, clean, on its side: wanted W, got B
+letters: letters: W in the font plain at 2.7 mm, rough, on its side: wanted W, got B
+letters: letters: W in the font plain at 3.5 mm, clean, on its side: wanted W, got B
+letters: letters: W in the font plain at 3.5 mm, rough, on its side: wanted W, got B
+letters: letters: W in the font stencil-cut at 2.0 mm, rough, on its side: wanted W, got B
+letters: letters: W in the font stencil-cut at 2.7 mm, rough, on its side: wanted W, got B
+letters: letters: Y in the font cad-slanted at 2.7 mm, rough: wanted Y, got Y.
+letters: letters: any-length by hand, way 4, slanted: wanted no size, got 125
+letters: letters: countersink by hand, way 2, dirt: wanted ⌵, got ..⌵
+letters: letters: datum-target by hand, way 4, round corners: wanted no size, got 3
+letters: letters: diameter by hand, way 4, dirt: wanted Ø, got .Ø
+letters: letters: fraction-bar by hand, way 1, line through it: wanted 1/2, got Y
+letters: letters: number-sign by hand, way 2, dirt: wanted #, got .#..
+letters: letters: slanted-fraction-bar in the font signs at 1.5 mm, rough: wanted 1/2, got 112
+letters: letters: spotface by hand, way 3, slanted: wanted SF, got S
+letters: letters: square in the font hand-2 at 2.0 mm, rough: wanted □, got .□
+letters: letters: statistical by hand, way 4, ball pen: wanted ST, got (ST)
+letters: letters: times in the font cad at 1.5 mm, rough: wanted X, got X.
+letters: letters: weld-instruction by hand, way 3, ball pen: wanted no size, got 3
+letters: letters: word-CZR by hand, way 4, line through it: wanted no size, got R
+letters: letters: word-ERE by hand, way 3, dirt: wanted no size, got ERE.
+letters: letters: word-PD in the font signs-2 at 1.0 mm, rough, on its side: wanted no size, got 2
+letters: letters: word-SCS by hand, way 1, line through it: wanted no size, got SØ
+letters: letters: word-SEP-REQT in the font typewriter at 1.5 mm, clean, on its side: wanted no size, got REQTSEP
+letters: letters: word-SEP-REQT in the font typewriter at 2.0 mm, clean, on its side: wanted no size, got REQTSEP
+letters: letters: word-SEP-REQT in the font typewriter at 2.0 mm, rough, on its side: wanted no size, got REQTSEP
+letters: letters: word-SEP-REQT in the font typewriter at 2.7 mm, clean, on its side: wanted no size, got REQTSEP
+letters: letters: word-SEP-REQT in the font typewriter at 2.7 mm, rough, on its side: wanted no size, got REQTSEP
+letters: letters: word-SEP-REQT in the font typewriter at 3.5 mm, clean, on its side: wanted no size, got REQTSEP
+letters: letters: word-SEP-REQT in the font typewriter at 3.5 mm, rough, on its side: wanted no size, got REQTSEP
+symbol: symbol: perpendicularity in the font signs-3 at 2.7 mm, rough: wanted ⟂, got .T
+words: words: #10-32 in the font signs at 2.0 mm, rough: wanted #10-32, got #.10-32
+words: words: (25) by hand, way 4, unsteady: wanted (25), got 1251
+words: words: .250 in the font cad at 1.0 mm, clean, on its side: wanted .250, got 250
+words: words: .250 in the font cad at 1.0 mm, clean: wanted .250, got 250
+words: words: .250 in the font cad-slanted at 1.0 mm, clean, on its side: wanted .250, got 250
+words: words: .250 in the font cad-slanted at 1.0 mm, clean: wanted .250, got 250
+words: words: .250 in the font cad-slanted at 2.0 mm, rough, on its side: wanted .250, got 250
+words: words: .250 in the font cad-slanted at 2.0 mm, rough: wanted .250, got 250
+words: words: .250 in the font stencil-cut at 1.5 mm, rough: wanted .250, got .25FJ
+words: words: 1/4-20 by hand, way 2, slanted: wanted 1/4-20, got 114-20
+words: words: 1/4-20 by hand, way 4, out of proportion: wanted 1/4-20, got 114-20
+words: words: 12,5 by hand, way 1, dirt: wanted 12,5, got F2,5
+words: words: 12,5 by hand, way 2, dirt: wanted 12,5, got 12.,5
+words: words: 12,5 in the font stencil-cut at 1.5 mm, rough, on its side: wanted 12,5, got 12.5
+words: words: 12,5 in the font stencil-narrow at 2.0 mm, rough: wanted 12,5, got 12.5
+words: words: 25±.1 by hand, way 1, ball pen: wanted 25±.1, got 25±1
+words: words: 25±.1 by hand, way 1, dirt: wanted 25±.1, got 25±...1
+words: words: 25±.1 in the font cad-narrow at 2.0 mm, rough, on its side: wanted 25±.1, got 25±1
+words: words: 45° by hand, way 1, dirt: wanted 45°, got .45°.
+words: words: SR.25 by hand, way 4, too thick: wanted SR.25, got S
+words: words: SR.25 in the font cad at 2.0 mm, rough: wanted SR.25, got SR25
+words: words: SR.25 in the font cad-narrow at 2.0 mm, rough: wanted SR.25, got SR..25
+words: words: SR.25 in the font cad-slanted at 2.0 mm, rough: wanted SR.25, got SR25
+words: words: ±.005 in the font cad-slanted at 2.0 mm, rough, on its side: wanted ±.005, got ±005
+words: words: ±.005 in the font signs at 1.5 mm, rough: wanted ±.005, got .±.005.
+words: words: ±.005 in the font typewriter at 2.0 mm, rough, on its side: wanted ±.005, got +.-.005
+words: words: Ø.250 by hand, way 1, ball pen: wanted Ø.250, got Ø250
+words: words: Ø.250 by hand, way 1, too thick: wanted Ø.250, got Ø
+words: words: Ø.250 by hand, way 2, too thick: wanted Ø.250, got Ø
+words: words: Ø.250 in the font cad-narrow at 2.0 mm, rough, on its side: wanted Ø.250, got Ø250
+words: words: Ø12 by hand, way 3, dirt: wanted Ø12, got Ø12.
+words: words: Ø12 in the font narrow at 2.0 mm, rough: wanted Ø12, got 012
+words: words: ↧.25 by hand, way 1, dirt: wanted ↧.25, got ↧:25
+words: words: ↧.25 by hand, way 3, dirt: wanted ↧.25, got ↧.25.
+words: words: ↧.25 in the font cad-slanted at 1.5 mm, rough, on its side: wanted ↧.25, got 25
+words: words: ⌴Ø.5 by hand, way 1, too thick: wanted ⌴Ø.5, got .5
+words: words: ⌴Ø.5 by hand, way 4, turned: wanted ⌴Ø.5, got Ø.5⌴
+words: words: ⌴Ø.5 in the font cad at 1.5 mm, clean, on its side: wanted ⌴Ø.5, got Ø.5⌴
+words: words: ⌴Ø.5 in the font cad at 2.0 mm, rough: wanted ⌴Ø.5, got ⌴Ø5
+words: words: ⌴Ø.5 in the font cad-narrow at 1.5 mm, clean, on its side: wanted ⌴Ø.5, got Ø.5⌴
+words: words: ⌴Ø.5 in the font cad-narrow at 2.7 mm, clean, on its side: wanted ⌴Ø.5, got Ø.5⌴
+words: words: ⌵82° in the font cad-slanted at 2.0 mm, rough: wanted ⌵82°, got ⌵82.°
+words: words: ⌵82° in the font signs at 1.5 mm, clean, on its side: wanted ⌵82°, got 82°⌵
+words: words: ⌵82° in the font signs at 2.0 mm, clean, on its side: wanted ⌵82°, got 82°⌵
+words: words: ⌵82° in the font signs at 2.0 mm, rough, on its side: wanted ⌵82°, got 82°⌵
+words: words: ⌵82° in the font signs at 2.7 mm, clean, on its side: wanted ⌵82°, got 82°⌵
+words: words: ⌵82° in the font signs at 2.7 mm, rough, on its side: wanted ⌵82°, got 82°⌵
+words: words: ⌵82° in the font signs at 3.5 mm, clean, on its side: wanted ⌵82°, got 82°⌵
+words: words: ⌵82° in the font signs at 3.5 mm, rough, on its side: wanted ⌵82°, got 82°⌵

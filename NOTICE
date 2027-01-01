@@ -1,0 +1,18 @@
+drawread
+
+The crate (src/) is original code under the Apache License 2.0: the file LICENSE. It has no dependency. Its network and
+its kept examples (src/letters.bin, src/examples.bin) were made from our own strokes and from ten open fonts, all under the
+SIL Open Font License 1.1; no font file is part of the crate.
+
+These files are only for the tests, and are not ours:
+
+- tests/charts/fonts: ten typefaces under the SIL Open Font License 1.1. Each has its licence text with its copyright line
+  beside it; tests/charts/FONTS.md has their sources.
+- tests/values/draftforge.tsv: 50 sizes cut out of DraftForge by Siddhartha Datta, Creative Commons Attribution 4.0
+  International (https://creativecommons.org/licenses/by/4.0/), changed. tests/values/README.md has the source, the changes
+  and the wish of the author that it is not used to teach a model. Its letters are outlines of DejaVu Sans: Copyright (c)
+  2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc. DejaVu changes are in
+  public domain.
+- tests/hand/sheets: letters cut out of plates in the public domain in the United States. tests/README.md names each book.
+
+Fonts that a test downloads and that are not kept here: tests/signs/FONTS.md.

@@ -1,0 +1,42 @@
+# What has to hold before a pull request goes in: ./check.sh, the same as by hand. What is slow is in daily.yml.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions: {contents: read}
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Install Rust
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
+          rustup default 1.99.1
+      - name: The open fonts of the signs, each at a fixed commit
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: {path: target/sign-fonts, key: "sign-fonts-${{ hashFiles('tests/signs/fonts.py') }}"}
+      - name: The made-up sheets, made again when something that makes them has changed
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            target/letters/sheets/*.pack
+            target/letters/sheets/*.pack.bin
+            target/letters/sheets/truth.json
+            target/letters/sheets/made-by
+          key: sheets-${{ hashFiles('tests/sheets/*.py', 'tests/charts/**', 'tests/judge/sheets.py', 'tests/judge/truepage.py') }}
+      - name: What cargo built of the crates of others
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            target/release
+            target/wasm32-unknown-unknown
+          key: cargo-1.99.1-${{ hashFiles('Cargo.toml', 'Cargo.lock') }}
+      - run: ./check.sh

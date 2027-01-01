@@ -1,0 +1,47 @@
+[package]
+name = "drawread"
+description = "Reads the letters, signs and numbers of technical drawings: from strokes, filled shapes or pixels"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+repository = "https://github.com/mkinney/drawread"
+publish = false
+
+# No dependency at run time, and none is wanted: the crate runs as WebAssembly inside other programs.
+[dependencies]
+
+# Only the examples and the tests open files: png (MIT or Apache-2.0) unpacks a PNG.
+[dev-dependencies]
+png = "0.18"
+
+[features]
+# The inside of the crate, for the teaching of the network and for examples/trace. Nobody else should use it.
+inside = []
+
+# One profile for all that ./check.sh builds, so that the crate is compiled once. It looks at each sign with a net and 3,994
+# examples: without optimization that takes minutes. The checks for overflow stay on in the tests and the tools.
+[profile.release]
+opt-level = 3
+overflow-checks = true
+
+[[example]]
+name = "teach"
+required-features = ["inside"]
+
+[[example]]
+name = "teach_tried"
+required-features = ["inside"]
+
+[[example]]
+name = "trace"
+required-features = ["inside"]
+
+# The examples that have tests of their own.
+[[example]]
+name = "read"
+test = true
+
+[[example]]
+name = "score"
+test = true
