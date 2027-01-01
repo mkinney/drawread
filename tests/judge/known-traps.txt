@@ -1,0 +1,57 @@
+# Values that are another value on their head (6 and 9, 0.9 and 6.0, 66 and 99, 1, 7), read wrong without a mark today at a quarter turn.
+# The aim is an empty list. ./check.sh is red when one is new, and when one went; ./check.sh --write makes it new.
+# A line: the value, its font, its angle against the clock, what was read, and how it is read level.
+1 in the font typewriter at 180 degrees: got ↧, level it is right, marked
+6 in the font cad at 180 degrees: got 9, level it is right
+6 in the font cad-narrow at 180 degrees: got 9, level it is right
+6 in the font cad-slanted at 180 degrees: got 9, level it is right
+6 in the font hand-2 at 180 degrees: got 9, level it is right
+6 in the font narrow at 180 degrees: got 9, level it is right
+6 in the font plain at 180 degrees: got 9, level it is right
+6 in the font serif at 180 degrees: got 9, level it is right
+6 in the font signs at 180 degrees: got 9, level it is right
+6 in the font signs-2 at 180 degrees: got 9, level it is right
+6 in the font stencil-narrow at 180 degrees: got 9, level it is right
+6 in the font stencil-round at 180 degrees: got 9, level it is right
+6 in the font stencil-slanted at 180 degrees: got 9, level it is right
+6 in the font typewriter at 180 degrees: got 9, level it is right
+66 in the font cad at 180 degrees: got 99, level it is right
+66 in the font cad-narrow at 180 degrees: got 99, level it is right
+66 in the font cad-slanted at 180 degrees: got 99, level it is right
+66 in the font mono at 180 degrees: got 99, level it is right
+66 in the font narrow at 180 degrees: got 99, level it is right
+66 in the font plain at 180 degrees: got 99, level it is right
+66 in the font serif at 180 degrees: got 99, level it is right
+66 in the font signs at 180 degrees: got 99, level it is right
+66 in the font signs-2 at 180 degrees: got 99, level it is right
+66 in the font stencil-narrow at 180 degrees: got 99, level it is right
+66 in the font stencil-round at 180 degrees: got 99, level it is right
+66 in the font stencil-slanted at 180 degrees: got 99, level it is right
+66 in the font typewriter at 180 degrees: got 99, level it is right
+9 in the font cad at 180 degrees: got 6, level it is right
+9 in the font cad-narrow at 180 degrees: got 6, level it is right
+9 in the font cad-slanted at 180 degrees: got 6, level it is right
+9 in the font hand-1 at 180 degrees: got 6, level it is right
+9 in the font mono at 180 degrees: got 6, level it is wrong, marked
+9 in the font narrow at 180 degrees: got 6, level it is right
+9 in the font plain at 180 degrees: got 6, level it is right
+9 in the font serif at 180 degrees: got 6, level it is right
+9 in the font signs at 180 degrees: got 6, level it is right
+9 in the font signs-2 at 180 degrees: got 6, level it is right
+9 in the font stencil-narrow at 180 degrees: got 6, level it is right
+9 in the font stencil-round at 180 degrees: got 6, level it is right
+9 in the font stencil-slanted at 180 degrees: got 6, level it is right
+9 in the font typewriter at 180 degrees: got 6, level it is right
+99 in the font cad at 180 degrees: got 66, level it is right
+99 in the font cad-narrow at 180 degrees: got 66, level it is right
+99 in the font cad-slanted at 180 degrees: got 66, level it is right
+99 in the font mono at 180 degrees: got 66, level it is right
+99 in the font narrow at 180 degrees: got 66, level it is right
+99 in the font plain at 180 degrees: got 66, level it is right
+99 in the font serif at 180 degrees: got 66, level it is right
+99 in the font signs at 180 degrees: got 66, level it is right
+99 in the font signs-2 at 180 degrees: got 66, level it is right
+99 in the font stencil-narrow at 180 degrees: got 66, level it is right
+99 in the font stencil-round at 180 degrees: got 66, level it is right
+99 in the font stencil-slanted at 180 degrees: got 66, level it is right
+99 in the font typewriter at 180 degrees: got 66, level it is right
