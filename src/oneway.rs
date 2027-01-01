@@ -2,7 +2,7 @@
 //! Provenance: original code.
 
 use crate::judge::{Sign, slim};
-use crate::limits::as_limit;
+use crate::limits::{as_limit, at_head};
 use crate::line::{breaks, letters};
 use crate::net::NONE;
 use crate::read::Reader;
@@ -85,6 +85,7 @@ impl Reader {
         if row.limit.is_some() {
             as_limit(&mut signs);
         }
+        at_head(&mut signs, row);
         // A dash behind the last digit of a row is what is left of a dimension line: no number ends so. In a picture a
         // dash before the first digit can be the same, and a minus is too much worth to guess it.
         if let [.., before, last] = signs.as_mut_slice() {

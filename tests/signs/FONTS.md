@@ -1,6 +1,6 @@
 # The fonts of the sign tests
 
-No font file is in this repository. A run downloads each one once from one commit of its public repository into `target/sign-fonts`, and takes it only with the SHA-256 that stands in [fonts.py](fonts.py). Pictures made with them are not kept here either.
+No font file is in this repository. A run downloads each one once from one commit of its public repository into `target/sign-fonts`, and takes it only with the SHA-256 that stands in [fonts.py](fonts.py). Pictures made with them are not kept here either; only the outlines of 28 values in [own.tsv](../values/own.tsv) (from number 345 on) are drawn with three of them.
 
 **All are under the SIL Open Font License 1.1.** The licence file of each font was read at that commit, on 2026-12-29.
 

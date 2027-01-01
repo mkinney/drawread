@@ -12,7 +12,7 @@ Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters
 
 1. `pieces.rs`, `blobs.rs`, `heads.rs`: ink that hangs together is a piece. What is larger than a letter can be is a line of the drawing. A filled triangle on a line is the head of an arrow.
 2. `rows.rs`, `draft.rs`: pieces of like height beside each other are a row, level, on its side or aslant. Small marks go to the row at which they stand. Pieces above each other are one sign; a ring or box around a sign is set apart.
-   `limits.rs`: digits at most 0.82 as high as those of the number before them, with a gap of a quarter of its height or more, are a limit of that number and a row of their own. Its rings are zeros, and it is read by its own height. Without the gap they stay in the number, with a mark and the other reading.
+   `limits.rs`: digits at most 0.82 as high as those of the number before them, with a gap of a quarter of its height or more, are a limit of that number and a row of their own. Its rings are zeros, and it is read by its own height. One ring alone whose middle lies in the upper 0.4 of the number, with no second limit below it, is no limit but the degree sign of that number, in each font. When it is 0.55 as high as the number or more, as a small digit is, or when its shape says a digit, it has a mark and the other one as a candidate. Without the gap they stay in the number, with a mark and the other reading.
 3. `look.rs`, `paint.rs`, `frame.rs`: each sign becomes a picture of 24 × 24 places and five numbers that say how high and wide it is and where it stands in its row. From here on the three kinds of ink are the same.
 4. `judge.rs`, `net.rs`, `kept.rs`: two witnesses. A small network (165,664 bytes) and 3,994 kept examples with a distance map (323,522 bytes). A sign is sure only when both name it.
 5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)).
@@ -170,7 +170,7 @@ A font that was never seen is read as often as one that was taught (34 % and 35 
 - **On its head** a row that reads as something else has no mark: the other 44 ([#13](https://github.com/mkinney/drawread/issues/13)). `turned.py traps` asks for 6, 9, 0.9, 6.0, 66, 99, 1 and 7 in each font at each quarter: 54 of 576 are wrong without a mark, all at 180 degrees ([known-traps.txt](../tests/judge/known-traps.txt)).
 - The judge does not look at the angle that the reader gives.
 
-The 352 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 102 that are right level, with or without a mark, are not right there; 2 are wrong without a mark.
+The 422 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 157 that are right level, with or without a mark, are not right there; 2 are wrong without a mark.
 
 ## Text that hangs together with a line
 
@@ -224,6 +224,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
 
 - A text whose ink hangs together with a line is marked, and often not read.
 - A limit that is more than 0.82 as high as its size, and less than about half a capital behind it, is read into its number without a mark: digits by one hand differ as much.
+- A limit of 0 that stands alone at the head of its size, with no second limit, is read as a degree sign. It has a mark when it is 0.55 as high as its size or more; a lower one looks the same as the sign and can be sure.
 - A text that lost a whole stroke and still reads as a text: see above.
 - Letters that touch each other come out as `�`, and once as a sure wrong letter (above).
 - **On real scans it is not good yet.** At 100 pixels to the inch it loses decimal points, with a mark nearly each time.

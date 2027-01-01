@@ -11,7 +11,7 @@ use crate::pieces::LARGEST;
 pub use crate::row::{Lead, Row};
 
 /// Two pieces are of like height when the lower one has this part of the higher one.
-const LIKE: f64 = 0.55;
+pub const LIKE: f64 = 0.55;
 /// So much of the higher one they share down the row.
 const SHARED: f64 = 0.5;
 /// So far apart they may stand, in heights of the higher one.

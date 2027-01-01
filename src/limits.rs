@@ -1,16 +1,17 @@
 //! The limits of a size: digits that are clearly lower than those of the number before them, with a gap between the two, are
 //! no part of that number. They are a row of their own, which is read by its own height: a 4 with a lower limit of 0 is
-//! not 40, and that 0 is no small o. Provenance: original code. The bounds are measured on our own values and sheets.
+//! not 40, and that 0 is no small o. One ring alone at the head of a number is no limit: it is the sign of its degrees.
+//! Provenance: original code. The bounds are measured on our own values and sheets.
 
 use crate::alike::doubtful;
 use crate::draft::Draft;
-use crate::form::{bar, digit_like, letter, plain_digit};
+use crate::form::{bar, digit_like, letter, plain_digit, ring};
 use crate::frame::{Frame, LEVEL, Lines, Span};
 use crate::ink::Refusal;
 use crate::judge::Sign;
 use crate::net::NONE;
 use crate::read::{Found, Reader};
-use crate::rows::{SpanOf, count_pair};
+use crate::rows::{LIKE, Row, SpanOf, count_pair};
 use crate::sheet::Sheet;
 use crate::signs::digit_for;
 
@@ -23,6 +24,8 @@ const GAP: [f64; 2] = [0.25, 1.3];
 const REACH: f64 = 4.0;
 /// A limit tilts the row of its size by fewer degrees than this.
 const TILT: f64 = 15.0;
+/// A ring hangs at the head of a number when its middle lies less than this part of the number's height below that head.
+const HEAD: f64 = 0.4;
 
 /// What a piece says when it is read by itself in a row with these lines: `Judge::says`.
 pub type Reads<'a> = &'a dyn Fn(usize, &Frame, &Lines) -> char;
@@ -106,6 +109,24 @@ fn gathered(size: &Draft, loose: &[usize], span: SpanOf, reads: Reads) -> Vec<Dr
     rows.filter(|d| is_limit(d, reads)).collect()
 }
 
+/// This sign of the number whose sign `last` is hangs at its head, as the sign of a degree does.
+fn hangs(last: &Span, sign: &Span) -> bool {
+    lower(last, sign) && (sign.v0 + sign.v1) / 2.0 - last.v0 < HEAD * last.high()
+}
+
+/// One ring at the head of the number, with no second limit below it. A lower limit can begin with a sign that is not put
+/// to it yet, so a gap along the row is allowed.
+fn degree(last: &Span, one: &Draft, others: &[(usize, Span)], own: &Span, reads: Reads) -> bool {
+    let [piece] = one.members.as_slice() else {
+        return false;
+    };
+    let below = |(_, o): &(usize, Span)| {
+        let [along, down] = own.shared(o);
+        o.v0 > own.v0 && down <= 0.1 * own.high() && -along <= GAP[0] * last.high()
+    };
+    hangs(last, own) && ring(reads(*piece, &one.frame, &one.lines)) && !others.iter().any(below)
+}
+
 /// Parts each row in which a limit follows its size, and names for each limit its size.
 pub fn apart(
     drafts: &mut Vec<Draft>,
@@ -113,9 +134,11 @@ pub fn apart(
     reads: Reads,
     pairs: &mut usize,
 ) -> Result<(), Refusal> {
-    for at in 0..drafts.len() {
+    let mut parted: Vec<Option<usize>> = vec![None; drafts.len()];
+    for (at, part) in parted.iter_mut().enumerate() {
         if let Some([size, limit]) = in_two(&drafts[at], span, reads) {
             drafts[at] = size;
+            *part = Some(drafts.len());
             drafts.push(limit);
         }
     }
@@ -125,7 +148,8 @@ pub fn apart(
     order.sort_by(|a, b| boxes[*a].u0.total_cmp(&boxes[*b].u0));
     for at in 0..boxes.len() {
         let size = &drafts[at];
-        let (Some(last), Some(first)) = (size.spans.last(), size.members.first().copied()) else {
+        let (Some(last), Some(first)) = (size.spans.last().copied(), size.members.first().copied())
+        else {
             continue;
         };
         let (here, reach) = (&boxes[at], REACH * last.high());
@@ -142,7 +166,7 @@ pub fn apart(
             match d.members.len() {
                 1 => loose.extend(&d.members),
                 2 if across => loose.extend(&d.members),
-                _ if !across && behind(last, &span(&d.members, &size.frame)) => rows.push(i),
+                _ if !across && behind(&last, &span(&d.members, &size.frame)) => rows.push(i),
                 _ => {}
             }
         }
@@ -156,6 +180,21 @@ pub fn apart(
         }
         rows.extend(drafts.len()..drafts.len() + new.len());
         drafts.extend(new);
+        // A ring that was parted from this size can be its degree sign, also where the gap is a hair too narrow level.
+        let own = parted.get(at).copied().flatten();
+        let own = own.filter(|i| !rows.contains(i) && !drafts[*i].members.is_empty());
+        let frame = drafts[at].frame;
+        let placed = |i: &usize| (*i, span(&drafts[*i].members, &frame));
+        let all: Vec<(usize, Span)> = rows.iter().chain(&own).map(placed).collect();
+        let is_degree = |(i, own): &&(usize, Span)| degree(&last, &drafts[*i], &all, own, reads);
+        let degrees: Vec<(usize, Span)> = all.iter().filter(is_degree).copied().collect();
+        for (i, own) in degrees {
+            rows.retain(|row| *row != i);
+            for piece in drafts[i].members.clone() {
+                drafts[i].take_out(piece);
+                drafts[at].put_in(piece, own);
+            }
+        }
         drafts[at].paired |= !rows.is_empty();
         for limit in rows {
             (drafts[limit].limit, drafts[limit].paired) = (Some(first), true);
@@ -174,6 +213,23 @@ pub fn as_limit(signs: &mut [Sign]) {
         };
         sign.take(digit);
         doubtful(sign, if digit == '0' { 'O' } else { 'I' });
+    }
+}
+
+/// A ring that was put to the head of a number is the sign of its degrees. Where its shape says a digit, or where it is as
+/// high as a limit can be, it is not sure, and the other one is its candidate.
+pub fn at_head(signs: &mut [Sign], row: &Row) {
+    for i in 1..signs.len() {
+        let (before, own) = (&row.spans[i - 1], &row.spans[i]);
+        let put = row.signs[i].iter().any(|piece| row.guests.contains(piece));
+        if !put || !digit_like(signs[i - 1].letter) || !hangs(before, own) {
+            continue;
+        }
+        if ring(signs[i].letter) {
+            doubtful(&mut signs[i], '°');
+        } else if signs[i].letter == '°' && own.high() >= LIKE * before.high() {
+            doubtful(&mut signs[i], '0');
+        }
     }
 }
 
