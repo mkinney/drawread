@@ -4,6 +4,7 @@
 #     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the limits and the sheets, and the count of the values
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
 #     ./check.sh --daily    what is slow: the damaged sheets, the large set of signs, values by chance at each angle, the network taught again
+#     ./check.sh --daily NAME...    only these parts of it, as the jobs of the CI do: damaged, chance, large-1 to large-4, taught
 #
 # The logs are in target/check. It needs Rust, Python 3 without packages, and the net once, for the fonts of the signs.
 set -u
@@ -11,7 +12,7 @@ cd "$(dirname "$0")" || exit 1
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" PYTHONDONTWRITEBYTECODE=1
 logs=target/check
 mkdir -p "$logs"
-rm -f "$logs"/*.failed
+rm -f "$logs"/*.failed "$logs"/large-*.json
 
 judge() { python3 -I "tests/judge/$1.py" "${@:2}"; }
 
@@ -52,13 +53,13 @@ fonts() { python3 -I tests/signs/fonts.py --fetch; }
 packs_of_signs() { fonts && judge doors pack; }
 tests() { cargo test --locked --release --all-features -- --nocapture; }
 signs() { judge run doors $write && judge alike $write && judge turned traps $write && judge beside $write; }
-sheets() { judge test_score && judge run sheets --known tests/judge/known.txt $write; }
+sheets() { judge test_score && judge test_parts && judge run sheets --known tests/judge/known.txt $write; }
 
 damaged() {
   judge damage --seed 1 && judge run sheets --damaged 1 --known tests/judge/known.txt $write
 }
 large() {
-  judge doors pack --large --out target/letters/doors-large && judge run doors --large
+  judge doors pack --large --part "$1" --out "target/letters/doors-large/part-$1" && judge run doors --large --part "$1"
 }
 chance() { judge turned chance --seed 1; }
 # The same numbers come out again, byte for byte, on Linux x86-64 (docs/letters.md).
@@ -69,21 +70,34 @@ taught() {
     cmp target/taught/letters.bin src/letters.bin &&
     cmp target/taught/examples.bin src/examples.bin
 }
+part() {
+  case "$1" in
+    large-*) large "${1#large-}" ;;
+    *) "$1" ;;
+  esac
+}
 
 write=
 daily=
 case "${1:-}" in
   "") ;;
   --write) write=--write ;;
-  --daily) daily=1 ;;
+  --daily)
+    shift
+    parts=$(judge parts names) || exit 1
+    daily=${*:-$parts}
+    for name in $daily; do
+      case " $parts " in *" $name "*) ;; *) echo "the parts are: $parts" && exit 2 ;; esac
+    done
+    ;;
   *)
-    sed -n '4,6p' "$0"
+    sed -n '4,7p' "$0"
     exit 2
     ;;
 esac
 
 step packs-of-signs packs_of_signs &
-step packs-of-sheets judge sheets pack &
+case " $daily " in "  " | *" damaged "*) step packs-of-sheets judge sheets pack & ;; esac
 if [ -z "$daily" ]; then
   step lint lint &
 fi
@@ -91,15 +105,15 @@ step build build
 all_well
 
 if [ -n "$daily" ]; then
-  step damaged damaged &
-  step signs-large large &
-  step chance chance &
+  for name in $daily; do
+    [ "$name" = taught ] || step "$name" part "$name" &
+  done
   wait
-  step taught taught
+  [ "$daily" != "$parts" ] || step signs-large judge parts sum "$logs"
+  case " $daily " in *" taught "*) step taught taught ;; esac
   all_well
-  grep -h '^WRONG without' "$logs/signs-large.log"
-  tail -n 2 "$logs/damaged.log"
-  grep -h '^chance:' "$logs/chance.log"
+  [ "$daily" != "$parts" ] || grep -h '^WRONG without' "$logs/signs-large.log"
+  for name in $daily; do tail -n 2 "$logs/$name.log"; done
   echo "All is well, $SECONDS s"
   exit
 fi

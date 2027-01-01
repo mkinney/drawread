@@ -28,7 +28,7 @@ Rules for each contributor, human or agent.
 
 ## Work
 
-- Before a pull request: `./check.sh`. The job `test` of the CI runs the same. What is slow runs each day: `./check.sh --daily`.
+- Before a pull request: `./check.sh`. The job `test` of the CI runs the same. What is slow runs each day, and on a pull request that changes what it is made of: `./check.sh --daily`, or parts of it, `./check.sh --daily NAME...`. The CI runs the parts side by side, and its last job `daily` is red when one is red or missing. On a pull request only `taught` may be left out, when nothing has changed that the network is made of (`TAUGHT_OF` in `tests/judge/parts.py`).
 - `main` stays green. Each pull request gets a review by someone who did not write it. No force, no rebase of a pushed branch.
 - `Fixes #N` when the pull request completes the issue, else `Refs #N` and what remains.
 - A change that a user of the crate sees gets a line in [CHANGELOG.md](CHANGELOG.md).

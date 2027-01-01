@@ -1,7 +1,7 @@
 """The single signs of tests/signs through the doors of the reader (#309), judged by the judge of tests/signs.
 
-    python3 -I tests/judge/doors.py pack [--large] [--signs DIR] --out target/letters/doors
-    python3 -I tests/judge/doors.py score target/letters/doors letters=<answers.jsonl> words=... [--signs DIR]
+    python3 -I tests/judge/doors.py pack [--large [--part 1]] [--signs DIR] --out target/letters/doors
+    python3 -I tests/judge/doors.py score target/letters/doors letters=<answers.jsonl> words=... [--signs DIR] [--tell FILE]
 
 `pack` writes one pack for each door (docs/letters.md has the form) and `cases.json`, which has each case of
 tests/signs/cases.py under its number. A case has the same number at each door. The doors of tests/signs: `letters`, `words` and
@@ -12,6 +12,8 @@ through truepage.py. Two doors are our own, because the crate reads strokes and 
 
 `score` judges what the example `ask` printed with tests/signs/answers.py, which shares no code with the reader. For `beside`
 and `filled` the judge here follows `answers.of_shape` line by line, with the letters that the reader found beside the number.
+`--part`: one of the PARTS of the large set, by `part_of`; `--tell` writes its counts for parts.py, which adds the parts up and
+compares them with the list.
 The fonts are downloaded once by tests/signs/fonts.py, into
 target/sign-fonts of this repository. Original code, no packages.
 """
@@ -21,6 +23,7 @@ import collections
 import json
 import pathlib
 import sys
+import zlib
 
 sys.dont_write_bytecode = True
 HERE = pathlib.Path(__file__).resolve().parent
@@ -32,6 +35,7 @@ CAP, ROOM = 20.0, 14.0  # points of a capital at our own doors, and the paper ar
 OWN = ("letters-strokes", "letters-filled")
 DOORS = ("letters", "words", "symbol", "strokes", "beside", "filled", *OWN)
 GRADES = ("right", "unsure", "none", "wrong")
+PARTS = 4  # of the large set
 
 
 class Signs:
@@ -125,8 +129,9 @@ def drawn(number, strokes=(), shapes=(), turned=False, half=0.05):
     if not places:
         return [f"case {number}", "size 1 1", f"cap {CAP:g}", "end"]
     xs, ys = zip(*places)
-    w, h = (max(xs) - min(xs)) * CAP + 2 * ROOM, (max(ys) - min(ys)) * CAP + 2 * ROOM
-    level = lambda p: ((p[0] - min(xs)) * CAP + ROOM, (max(ys) - p[1]) * CAP + ROOM)
+    left, top = min(xs), max(ys)
+    w, h = (max(xs) - left) * CAP + 2 * ROOM, (top - min(ys)) * CAP + 2 * ROOM
+    level = lambda p: ((p[0] - left) * CAP + ROOM, (top - p[1]) * CAP + ROOM)
     # on its left side, as paint.quarter lays a picture: what was at x, y is at y, w - x, and the row is read from below
     at = (lambda p: (level(p)[1], w - level(p)[0])) if turned else level
     say = lambda points: " ".join(f"{x:.3f},{y:.3f}" for x, y in map(at, points))
@@ -143,11 +148,17 @@ def pictured(number, p, pixels):
     return out
 
 
-def pack(s, out, large):
+def part_of(number):
+    """The part of the large set that a case is in, from 1: by its number alone, and mixed, because those that take long stand in a beat."""
+    return zlib.crc32(str(number).encode()) % PARTS + 1
+
+
+def pack(s, out, large, part=None):
     out.mkdir(parents=True, exist_ok=True)
-    chosen = list(s.cases.large() if large else s.cases.small())
+    every = list(s.cases.large() if large else s.cases.small())
+    chosen = {i: c for i, c in enumerate(every) if part in (None, part_of(i))}
     lines, pixels = {d: [] for d in DOORS}, {d: bytearray() for d in DOORS}
-    for number, c in enumerate(chosen):
+    for number, c in chosen.items():
         door = c["door"]
         if door in ("letters", "words", "symbol"):
             lines[door] += pictured(number, s.cases.picture(c), pixels[door])
@@ -166,7 +177,7 @@ def pack(s, out, large):
         (out / f"{door}.pack").write_text("\n".join(lines[door]) + "\n", encoding="utf-8")
         (out / f"{door}.pack.bin").write_bytes(pixels[door])
         print(f"{door}: {sum(1 for row in lines[door] if row.startswith('case '))} cases")
-    kept = {"large": large, "cases": {str(i): c for i, c in enumerate(chosen)}}
+    kept = {"large": large, "all": len(every), "part": part, "cases": {str(i): c for i, c in chosen.items()}}
     (out / "cases.json").write_text(json.dumps(kept, ensure_ascii=False, sort_keys=True), encoding="utf-8")
 
 
@@ -259,8 +270,9 @@ def against(known, wrong, write):
     return [f"new: {one}" for one in (now - old).elements()] + [f"not wrong any more, take it out of the list: {one}" for one in (old - now).elements()]
 
 
-def score(s, folder, given, known=None, write=False):
-    kept = json.loads((folder / "cases.json").read_text(encoding="utf-8"))["cases"]
+def score(s, folder, given, known=None, write=False, tell=None):
+    made = json.loads((folder / "cases.json").read_text(encoding="utf-8"))
+    kept = made["cases"]
     counts, faces, wrong = {}, {}, []
     for door, path in given:
         rows = []
@@ -275,6 +287,17 @@ def score(s, folder, given, known=None, write=False):
             if grade == "wrong":
                 wrong.append(f"{door}: {s.cases.title(case)}: wanted {wanted_of(s, case)}, got {taken}")
         (folder / f"{door}.judged.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
+    if tell:
+        told = {"all": made["all"], "part": made["part"], "cases": len(kept), "wrong": wrong,
+                "counts": [[*key, n] for key, n in counts.items()], "faces": [[*key, n] for key, n in faces.items()]}
+        tell.write_text(json.dumps(told, ensure_ascii=False), encoding="utf-8")
+        print(f"part {made['part']}: {len(kept)} of {made['all']} cases, {len(wrong)} WRONG without a mark; the sum is compared with the list")
+        return 0
+    return report(counts, faces, wrong, known, write)
+
+
+def report(counts, faces, wrong, known=None, write=False):
+    """Prints the tables. 1 when what is wrong is not what the list says."""
     print(table(counts))
     print("\nBy where the letters are from: a typeface that the teaching had, one that it never saw, strokes of our own, a hand")
     print(table(faces))
@@ -294,12 +317,14 @@ def main():
     ask.add_argument("--signs", default=str(ROOT / "tests/signs"))
     ask.add_argument("--out", default=str(ROOT / "target/letters/doors"))
     ask.add_argument("--large", action="store_true")
+    ask.add_argument("--part", type=int, choices=range(1, PARTS + 1), help="only this part of the cases")
+    ask.add_argument("--tell", type=pathlib.Path, help="write the counts there, and compare them with no list")
     ask.add_argument("--known", type=pathlib.Path, help="the list of what is wrong without a mark today")
     ask.add_argument("--write", action="store_true", help="make the list of --known new")
     given = ask.parse_args()
     s = Signs(given.signs)
     if given.what == "pack":
-        pack(s, pathlib.Path(given.out), given.large)
+        pack(s, pathlib.Path(given.out), given.large, given.part)
         return
     if not given.more:
         sys.exit("score <folder> [<door>=<answers.jsonl> ...]")
@@ -308,7 +333,7 @@ def main():
     if any(len(p) != 2 or p[0] not in DOORS for p in pairs):
         sys.exit(f"a door is one of {', '.join(DOORS)}, as <door>=<answers.jsonl>")
     if pairs:
-        sys.exit(score(s, folder, pairs, given.known, given.write))
+        sys.exit(score(s, folder, pairs, given.known, given.write, given.tell))
 
 
 if __name__ == "__main__":
