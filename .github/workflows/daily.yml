@@ -15,60 +15,51 @@ concurrency:
   group: daily-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  what:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      parts: ${{ steps.choose.outputs.parts }}
-    steps:
-      # A pull request is checked out as its merge into the base: what it changes is the difference to the first parent.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {persist-credentials: false, fetch-depth: 2}
-      - id: choose
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            git diff --name-only --no-renames HEAD^1 HEAD >"$RUNNER_TEMP/changed"
-            parts=$(python3 -I tests/judge/parts.py choose "$RUNNER_TEMP/changed")
-          else
-            parts=$(python3 -I tests/judge/parts.py choose)
-          fi
-          echo "$parts"
-          echo "parts=$parts" >>"$GITHUB_OUTPUT"
-  oldest:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {persist-credentials: false}
-      - name: The oldest Rust that Cargo.toml promises
-        run: |
-          rustup toolchain install 1.95.0 --profile minimal
-          cargo +1.95.0 check --locked --lib --target-dir target/oldest
-  part:
-    needs: what
+  parts:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        part: ${{ fromJSON(needs.what.outputs.parts) }}
+        # Each part once. Few jobs, because each one waits for a machine; two parts of the large set fit on one.
+        parts: [large-1 large-2, large-3 large-4, chance damaged, taught]
     steps:
+      # A pull request is checked out as its merge into the base: what it changes is the difference to the first parent.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, fetch-depth: 2}
+      - name: The oldest Rust that Cargo.toml promises
+        if: matrix.parts == 'taught'
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 check --locked --lib --target-dir target/oldest
+      - name: Can the network have changed?
+        id: network
+        if: matrix.parts == 'taught' && github.event_name == 'pull_request'
+        run: |
+          git diff --name-only --no-renames HEAD^1 HEAD >"$RUNNER_TEMP/changed"
+          made_of=$(python3 -I tests/judge/parts.py made_of "$RUNNER_TEMP/changed")
+          echo "${made_of:-Nothing that the network is made of has changed: taught is left out.}"
+          if [ -z "$made_of" ]; then
+            mkdir -p target/check
+            touch target/check/taught.left-out
+            echo "same=yes" >>"$GITHUB_OUTPUT"
+          fi
       - name: Install Rust
+        if: steps.network.outputs.same != 'yes'
         run: |
           rustup toolchain install 1.99.1 --profile minimal
           rustup default 1.99.1
       - name: The open fonts of the signs, each at a fixed commit
+        if: steps.network.outputs.same != 'yes'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with: {path: target/sign-fonts, key: "sign-fonts-${{ hashFiles('tests/signs/fonts.py') }}"}
-      - run: ./check.sh --daily "$PART"
-        env: {PART: "${{ matrix.part }}"}
-      # Only a part that is well leaves something: the last job looks for it.
+      - if: steps.network.outputs.same != 'yes'
+        run: ./check.sh --daily ${{ matrix.parts }}
+      # Only a job whose parts are well leaves something: the last job looks for it.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: {name: "part-${{ matrix.part }}", path: target/check, if-no-files-found: error, overwrite: true, retention-days: 7}
+        with: {name: "parts-${{ strategy.job-index }}", path: target/check, if-no-files-found: error, overwrite: true, retention-days: 7}
   daily:
-    needs: [what, oldest, part]
+    needs: parts
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -76,7 +67,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with: {pattern: part-*, path: target/parts}
+        with: {pattern: parts-*, path: target/parts}
       - name: Is each part well, and the sum of the large set as its list says?
         run: python3 -I tests/judge/parts.py ended target/parts
         env: {NEEDS: "${{ toJSON(needs) }}"}

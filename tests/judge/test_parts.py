@@ -38,18 +38,14 @@ def sums(change=lambda told: None):
     return red, said.getvalue()
 
 
-def ended(event="pull_request", without=(), chosen=None, **results):
-    """How many faults the last job finds: all is well but for the parts `without` and the `results` of the jobs."""
-    chosen = parts.NAMES if chosen is None else chosen
-    needs = {job: {"result": results.get(job, "success"), "outputs": {}} for job in parts.JOBS if results.get(job) != "missing"}
-    if "what" in needs:
-        needs["what"]["outputs"]["parts"] = json.dumps(chosen)
+def ended(event="pull_request", without=(), left_out=False, result="success"):
+    """How many faults the last job finds: all is well but for the parts `without` and the `result` of the jobs."""
     with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
-        for name in parts.NAMES:
-            if name not in without:
-                (pathlib.Path(folder) / f"part-{name}").mkdir()
-                (pathlib.Path(folder) / f"part-{name}" / f"{name}.log").touch()
-        return len(parts.faults(needs, folder, event))
+        for file in [f"{name}.log" for name in parts.NAMES if name not in without] + [parts.LEFT_OUT] * left_out:
+            home = pathlib.Path(folder) / f"of-{file}"
+            home.mkdir()
+            (home / file).touch()
+        return len(parts.faults({"parts": {"result": result}} if result else {}, folder, event))
 
 
 def read_by(start, pattern, file):
@@ -67,10 +63,11 @@ def main():
     last = parts.LARGE[-1]
     one_more = lambda told: told[last]["wrong"].append("letters: made up: wanted 1, got 7")
     one_less = lambda told: told[last]["wrong"].pop()
-    no_taught = [name for name in parts.NAMES if name != "taught"]
     rust = read_by([str(p.relative_to(ROOT)) for p in (ROOT / "examples/teach").glob("*.rs")], r"\b(?:crate|inside)::(\w+)", "src/{}.rs")
     python = read_by(["tests/sheets/letters.py"], r"^ *(?:from|import) (\w+)", "tests/sheets/{}.py")
-    started = re.search(r"^    paths: \[(.*)\]$", (ROOT / ".github/workflows/daily.yml").read_text(encoding="utf-8"), re.M)
+    daily = (ROOT / ".github/workflows/daily.yml").read_text(encoding="utf-8")
+    jobs = re.search(r"^ +parts: \[(.*)\]$", daily, re.M)
+    started = re.search(r"^ +paths: \[(.*)\]$", daily, re.M)
     started = re.findall(r'"([^"]+)"', started[1]) if started else []
     checks = {
         "the sum is as the list says": sums()[0] == 0,
@@ -82,19 +79,17 @@ def main():
         "the counts are added up": "WRONG without a mark: " in sums()[1] and re.search(r"^letters +font +40 +20 +4 ", sums()[1], re.M) is not None,
         "each case is in one part, and the parts are alike": all(6000 < [doors.part_of(i) for i in range(27000)].count(p) < 7500 for p in range(1, 5)),
         "all is well": ended() == 0,
-        "taught is left out on purpose": ended(without=["taught"], chosen=no_taught) == 0,
-        "taught was to run and is missing": ended(without=["taught"]) == 1,
-        "by the clock and by hand nothing is left out": ended("schedule", ["taught"], no_taught) == 1 == ended("workflow_dispatch", ["taught"], no_taught),
-        "no other part is left out": all(ended(without=[name], chosen=[n for n in parts.NAMES if n != name]) == 1 for name in no_taught),
-        "a part is red": ended(without=["chance"], part="failure") == 2,
-        "a part was cancelled": ended(without=["chance"], part="cancelled") == 2,
-        "a job is red, cancelled, skipped or missing": all(ended(oldest=how) == 1 for how in ("failure", "cancelled", "skipped", "missing")),
-        "nothing was chosen": ended(what="failure", part="skipped") == 2 and ended(what="missing") == 2,
-        "by the clock all parts run": parts.choose() == parts.NAMES,
-        "a change of the reader alone does not teach": parts.choose(["src/rows.rs", "src/lib.rs", "tests/judge/known-large.txt"]) == no_taught,
-        "a change of what it is made of teaches": all(parts.choose(["README.md", name]) == parts.NAMES for name in
+        "taught is left out on purpose": ended(without=["taught"], left_out=True) == 0,
+        "by the clock and by hand nothing is left out": ended("schedule", ["taught"], True) == 1 == ended("workflow_dispatch", ["taught"], True),
+        "a part is missing": all(ended(without=[name]) == 1 for name in parts.NAMES),
+        "no other part is left out": all(ended(without=[name], left_out=True) == 1 for name in parts.NAMES if name != "taught"),
+        "a job is red, cancelled, skipped or missing": all(ended(result=how) == 1 for how in ("failure", "cancelled", "skipped", None)),
+        "a job is red and left nothing": ended(without=["chance", "damaged"], result="failure") == 3,
+        "a change of the reader alone does not teach": parts.made_of(["src/rows.rs", "src/lib.rs", "tests/judge/known-large.txt"]) == [],
+        "a change of what it is made of teaches": all(parts.made_of(["README.md", name]) == [name] for name in
                                                       ("src/letters.bin", "src/net.rs", "examples/teach/learn.rs", "tests/charts/fonts/Arimo.ttf", "check.sh")),
-        "all that the teaching reads is in the list": len(rust) > 8 and len(python) > 1 and all("taught" in parts.choose([name]) for name in rust | python),
+        "all that the teaching reads is in the list": len(rust) > 8 and len(python) > 1 and len(parts.made_of(rust | python)) == len(rust | python),
+        "the jobs have each part once": jobs is not None and sorted(re.findall(r"[\w-]+", jobs[1])) == sorted(parts.NAMES),
         "the workflow starts for all that is in the list": set(parts.TAUGHT_OF) <= set(started),
     }
     off = [name for name, good in checks.items() if not good]

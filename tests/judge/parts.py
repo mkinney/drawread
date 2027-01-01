@@ -1,12 +1,12 @@
 """The parts of the long check, `./check.sh --daily`, which the CI runs as jobs side by side (.github/workflows/daily.yml).
 
     python3 -I tests/judge/parts.py names                       all parts
-    python3 -I tests/judge/parts.py choose [CHANGED]            those to run, as JSON; CHANGED: a file with the names that a pull request changes
+    python3 -I tests/judge/parts.py made_of CHANGED             which of the changed files the network is made of; CHANGED: a file with their names
     python3 -I tests/judge/parts.py sum target/check            adds up the parts of the large set, and compares them with known-large.txt
     python3 -I tests/judge/parts.py ended target/parts          the last job: red when a part is red, was cancelled or is missing
 
-Only `taught` is ever left out, and only on a pull request that changes nothing of TAUGHT_OF. Each part that is well leaves its logs in
-target/parts/part-<name>; `ended` looks for each of them, and at the results of the jobs, which are in the variable NEEDS.
+Only `taught` is ever left out, and only on a pull request that changes nothing of TAUGHT_OF; then its job leaves LEFT_OUT. A job whose
+parts are well leaves their logs in a folder of target/parts; `ended` looks for each of them, and at the result of the jobs in NEEDS.
 test_parts.py checks all this with parts that are put in by hand. Original code, no packages.
 """
 
@@ -23,7 +23,7 @@ import doors  # noqa: E402
 
 LARGE = [f"large-{i}" for i in range(1, doors.PARTS + 1)]
 NAMES = ["damaged", "chance", *LARGE, "taught"]
-JOBS = ("what", "oldest", "part")  # of daily.yml, before the last one
+LEFT_OUT = "taught.left-out"  # daily.yml writes it
 # What the network is made of: the program that teaches it with the modules that it reads, the shapes with all that draws them, and what
 # says how it is built and run. test_parts.py follows the imports, so that none is forgotten. src/lib.rs only names the modules.
 TAUGHT_OF = (
@@ -34,10 +34,9 @@ TAUGHT_OF = (
 )
 
 
-def choose(changed=None):
-    """The parts to run; `changed`: the names of a pull request, or None by the clock and by hand."""
-    made_of = changed is None or any(fnmatch.fnmatchcase(name, of) for name in changed for of in TAUGHT_OF)
-    return [name for name in NAMES if name != "taught" or made_of]
+def made_of(changed):
+    """Those of the changed files that the network is made of."""
+    return [name for name in changed if any(fnmatch.fnmatchcase(name, of) for of in TAUGHT_OF)]
 
 
 def add_up(folder, known=doors.HERE / "known-large.txt"):
@@ -66,15 +65,12 @@ def add_up(folder, known=doors.HERE / "known-large.txt"):
 
 def faults(needs, folder, event):
     """What is not well with the jobs and the parts, a line for each. What was left out on purpose is only said."""
-    out = [f"the job {job}: {needs.get(job, {}).get('result', 'missing')}" for job in JOBS if needs.get(job, {}).get("result") != "success"]
-    try:
-        chosen = json.loads(needs["what"]["outputs"]["parts"])
-    except (KeyError, TypeError, ValueError):
-        return [*out, "nothing says which parts had to run"]
+    result = needs.get("parts", {}).get("result", "missing")
+    out = [] if result == "success" else [f"the jobs of the parts: {result}"]
     for name in NAMES:
-        if (pathlib.Path(folder) / f"part-{name}" / f"{name}.log").is_file():
+        if list(pathlib.Path(folder).glob(f"*/{name}.log")):
             print(f"well      {name}")
-        elif name == "taught" and name not in chosen and event == "pull_request":
+        elif name == "taught" and event == "pull_request" and list(pathlib.Path(folder).glob(f"*/{LEFT_OUT}")):
             print(f"left out  {name}, on purpose: nothing that the network is made of has changed")
         else:
             out.append(f"the part {name} is red, was cancelled or is missing")
@@ -85,8 +81,8 @@ def main():
     what, more = (sys.argv[1:] or [""])[0], sys.argv[2:]
     if what == "names":
         print(*NAMES)
-    elif what == "choose":
-        print(json.dumps(choose(pathlib.Path(more[0]).read_text(encoding="utf-8").splitlines() if more else None)))
+    elif what == "made_of" and more:
+        print("\n".join(made_of(pathlib.Path(more[0]).read_text(encoding="utf-8").splitlines())))
     elif what == "sum" and more:
         sys.exit(add_up(more[0]))
     elif what == "ended" and more:

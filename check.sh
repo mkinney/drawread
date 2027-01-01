@@ -4,7 +4,7 @@
 #     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the limits and the sheets, and the count of the values
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
 #     ./check.sh --daily    what is slow: the damaged sheets, the large set of signs, values by chance at each angle, the network taught again
-#     ./check.sh --daily NAME    one part of that, as the CI runs them side by side: damaged, chance, large-1 to large-4, taught
+#     ./check.sh --daily NAME...    only these parts of it, as the jobs of the CI do: damaged, chance, large-1 to large-4, taught
 #
 # The logs are in target/check. It needs Rust, Python 3 without packages, and the net once, for the fonts of the signs.
 set -u
@@ -83,9 +83,12 @@ case "${1:-}" in
   "") ;;
   --write) write=--write ;;
   --daily)
-    daily=${2:-all}
+    shift
     parts=$(judge parts names) || exit 1
-    case " all $parts " in *" $daily "*) ;; *) echo "a part is one of: $parts" && exit 2 ;; esac
+    daily=${*:-$parts}
+    for name in $daily; do
+      case " $parts " in *" $name "*) ;; *) echo "the parts are: $parts" && exit 2 ;; esac
+    done
     ;;
   *)
     sed -n '4,7p' "$0"
@@ -94,31 +97,23 @@ case "${1:-}" in
 esac
 
 step packs-of-signs packs_of_signs &
-case "$daily" in "" | all | damaged) step packs-of-sheets judge sheets pack & ;; esac
+case " $daily " in "  " | *" damaged "*) step packs-of-sheets judge sheets pack & ;; esac
 if [ -z "$daily" ]; then
   step lint lint &
 fi
 step build build
 all_well
 
-if [ -n "$daily" ] && [ "$daily" != all ]; then
-  step "$daily" part "$daily"
-  all_well
-  tail -n 2 "$logs/$daily.log"
-  echo "All is well, $SECONDS s"
-  exit
-fi
 if [ -n "$daily" ]; then
-  for name in $parts; do
+  for name in $daily; do
     [ "$name" = taught ] || step "$name" part "$name" &
   done
   wait
-  step signs-large judge parts sum "$logs"
-  step taught taught
+  [ "$daily" != "$parts" ] || step signs-large judge parts sum "$logs"
+  case " $daily " in *" taught "*) step taught taught ;; esac
   all_well
-  grep -h '^WRONG without' "$logs/signs-large.log"
-  tail -n 2 "$logs/damaged.log"
-  grep -h '^chance:' "$logs/chance.log"
+  [ "$daily" != "$parts" ] || grep -h '^WRONG without' "$logs/signs-large.log"
+  for name in $daily; do tail -n 2 "$logs/$name.log"; done
   echo "All is well, $SECONDS s"
   exit
 fi

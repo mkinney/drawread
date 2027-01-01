@@ -129,8 +129,9 @@ def drawn(number, strokes=(), shapes=(), turned=False, half=0.05):
     if not places:
         return [f"case {number}", "size 1 1", f"cap {CAP:g}", "end"]
     xs, ys = zip(*places)
-    w, h = (max(xs) - min(xs)) * CAP + 2 * ROOM, (max(ys) - min(ys)) * CAP + 2 * ROOM
-    level = lambda p: ((p[0] - min(xs)) * CAP + ROOM, (max(ys) - p[1]) * CAP + ROOM)
+    left, top = min(xs), max(ys)
+    w, h = (max(xs) - left) * CAP + 2 * ROOM, (top - min(ys)) * CAP + 2 * ROOM
+    level = lambda p: ((p[0] - left) * CAP + ROOM, (top - p[1]) * CAP + ROOM)
     # on its left side, as paint.quarter lays a picture: what was at x, y is at y, w - x, and the row is read from below
     at = (lambda p: (level(p)[1], w - level(p)[0])) if turned else level
     say = lambda points: " ".join(f"{x:.3f},{y:.3f}" for x, y in map(at, points))
