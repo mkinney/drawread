@@ -53,7 +53,6 @@
 160.260 in the font serif at 30 degrees: got 160. 260, level it is right
 160.260 in the font serif at 335 degrees: got 160. 260, level it is right
 160.260 in the font serif at 65 degrees: got 160. 260, level it is right
-166 in the font signs at 175 degrees: got 99L, level it is right
 170.57 in the font stencil-narrow at 125 degrees: got 170. 5 7, level it is right
 170.57 in the font stencil-narrow at 35 degrees: got 170. 5 7, level it is right
 182.58±0.4 in the font hand-1 at 105 degrees: got 182 .58±0.4, level it is right
@@ -74,14 +73,6 @@
 192.3 in the font hand-1 at 25 degrees: got 192. 3, level it is right
 192.3 in the font hand-1 at 340 degrees: got 192. 3, level it is right
 192.3 in the font hand-1 at 70 degrees: got 192. 3, level it is right
-196 in the font typewriter at 160 degrees: got 96↧, level it is right
-196 in the font typewriter at 165 degrees: got 96↧, level it is right
-196 in the font typewriter at 170 degrees: got 96↧, level it is right
-196 in the font typewriter at 180 degrees: got 96↧, level it is right
-196 in the font typewriter at 185 degrees: got 96↧, level it is right
-196 in the font typewriter at 190 degrees: got 96↧, level it is right
-196 in the font typewriter at 195 degrees: got 96↧, level it is right
-196 in the font typewriter at 200 degrees: got 96↧, level it is right
 3XØ129.0 in the font stencil-narrow at 35 degrees: got 3XØ12 9 0., level it is right
 51 in the font signs at 170 degrees: got LS, level it is right
 51 in the font signs at 175 degrees: got LS, level it is right
@@ -90,15 +81,12 @@
 64.327 in the font stencil-round at 115 degrees: got 6 4 .327, level it is right
 64.327 in the font stencil-round at 25 degrees: got 6 4 .327, level it is right
 68° in the font cad-narrow at 155 degrees: got °89, level it is right
-68° in the font cad-narrow at 160 degrees: got °89, level it is right
 68° in the font cad-narrow at 245 degrees: got °89, level it is right
 73 in the font hand-1 at 245 degrees: got ⌵W, level it is right
 74.098 in the font signs-2 at 335 degrees: got 7 4 .098, level it is right
 74.098 in the font signs-2 at 65 degrees: got 7 4 .098, level it is right
 7XØ132.6 in the font typewriter at 335 degrees: got 7XØ132. 6, level it is right
 7XØ132.6 in the font typewriter at 65 degrees: got 7XØ132. 6, level it is right
-93 in the font stencil-round at 170 degrees: got E6, level it is right
-93 in the font stencil-round at 175 degrees: got E6, level it is right
 95 in the font signs-3 at 325 degrees: got SS, level it is right, marked
 98° in the font stencil-slanted at 185 degrees: got 086, level it is right
 98° in the font stencil-slanted at 275 degrees: got 086, level it is right
@@ -106,20 +94,17 @@
 9XØ127.121 in the font typewriter at 340 degrees: got 9XØ127. 121, level it is right
 9XØ127.121 in the font typewriter at 65 degrees: got 9XØ127. 121, level it is right
 9XØ127.121 in the font typewriter at 70 degrees: got 9XØ127. 121, level it is right
-M161 in the font typewriter at 185 degrees: got ↧9↧W, level it is right
 M165 in the font cad at 185 degrees: got S91W, level it is wrong, marked
 M165 in the font cad at 215 degrees: got 91WS, level it is wrong, marked
 M165 in the font cad at 220 degrees: got 91WS, level it is wrong, marked
 M165 in the font cad at 275 degrees: got S91W, level it is wrong, marked
 M165 in the font cad at 305 degrees: got 91WS, level it is wrong, marked
 M165 in the font cad at 310 degrees: got 91WS, level it is wrong, marked
-M191 in the font typewriter at 185 degrees: got ↧6↧W, level it is right
 M42X1.3 in the font plain at 115 degrees: got M42X1. 3, level it is right
 M42X1.3 in the font plain at 120 degrees: got M42X1. 3, level it is right
 M42X1.3 in the font plain at 25 degrees: got M42X1. 3, level it is right
 M42X1.3 in the font plain at 30 degrees: got M42X1. 3, level it is right
 M5 in the font typewriter at 175 degrees: got SW, level it is right
-M67 in the font narrow at 185 degrees: got L9W, level it is right
 M7X1.5 in the font typewriter at 115 degrees: got M7X1. 5, level it is right
 M7X1.5 in the font typewriter at 120 degrees: got M7X1. 5, level it is right
 M7X1.5 in the font typewriter at 25 degrees: got M7X1. 5, level it is right
@@ -206,22 +191,10 @@ R89.4 in the font signs at 70 degrees: got R89. 4, level it is right
 Ø146.84 in the font cad at 130 degrees: got Ø146. 8 4, level it is right
 Ø146.84 in the font cad at 35 degrees: got Ø146. 8 4, level it is right
 Ø146.84 in the font cad at 40 degrees: got Ø146. 8 4, level it is right
-Ø21 in the font typewriter at 155 degrees: got ↧ZØ, level it is right
-Ø21 in the font typewriter at 185 degrees: got ↧ZØ, level it is right
 Ø47.453 in the font cad-narrow at 125 degrees: got Ø47. 453, level it is right
 Ø47.453 in the font cad-narrow at 330 degrees: got Ø47. 453, level it is right
 Ø47.453 in the font cad-narrow at 35 degrees: got Ø47. 453, level it is right
 Ø47.453 in the font cad-narrow at 60 degrees: got Ø47. 453, level it is right
-Ø53 in the font mono at 185 degrees: got ESØ, level it is right
-Ø53 in the font mono at 190 degrees: got ESØ, level it is right
-Ø53 in the font mono at 195 degrees: got ESØ, level it is right
-Ø53 in the font mono at 200 degrees: got ESØ, level it is right
-Ø53 in the font mono at 205 degrees: got ESØ, level it is right
-Ø53 in the font mono at 210 degrees: got ESØ, level it is right
-Ø53 in the font mono at 215 degrees: got ESØ, level it is right
-Ø53 in the font mono at 220 degrees: got ESØ, level it is right
-Ø77 in the font stencil-narrow at 180 degrees: got LLØ, level it is right
-Ø77 in the font stencil-narrow at 185 degrees: got LLØ, level it is right
 Ø84.569 in the font cad-slanted at 125 degrees: got Ø8 4 .569, level it is right
 Ø84.569 in the font cad-slanted at 130 degrees: got Ø8 4 .569, level it is right
 Ø84.569 in the font cad-slanted at 35 degrees: got Ø8 4 .569, level it is right
