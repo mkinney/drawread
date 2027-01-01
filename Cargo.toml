@@ -36,3 +36,12 @@ required-features = ["inside"]
 [[example]]
 name = "trace"
 required-features = ["inside"]
+
+# The examples that have tests of their own.
+[[example]]
+name = "read"
+test = true
+
+[[example]]
+name = "score"
+test = true
