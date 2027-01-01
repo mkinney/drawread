@@ -25,8 +25,6 @@ const ALIKE: f64 = 0.15;
 const POINT: f64 = 0.35;
 /// Two rows run the same way when they differ by fewer degrees.
 const ONE_WAY: f64 = 10.0;
-/// Another text on the same line is at most this many capitals away.
-const NEAR: f64 = 2.0;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Room {
@@ -93,17 +91,18 @@ pub fn at_points(signs: &[Sign], spans: &[Span], lines: &Lines, breaks: &mut [bo
         let at = [&spans[i - 1], &spans[i], &spans[i + 1]];
         let (left, right) = (at[1].u0 - at[0].u1, at[2].u0 - at[1].u1);
         let behind = right > left;
-        let gap = i + usize::from(behind);
         // A 1 is slim and leaves more room around it: where the row has no blank, that room is no sign of one.
-        let beside = if behind { at[2] } else { at[0] };
-        let slim = (wide - beside.wide()).max(0.0) / 2.0;
-        let uneven = (left - right).abs() - slim > EVEN * wide;
-        let words = (1..breaks.len()).any(|k| breaks[k] && k != i && k != i + 1);
+        let slim = (wide - at[0].wide()).max(0.0) / 2.0;
         match room(at, wide, own) {
             Room::Two => {}
+            Room::One => (breaks[i], breaks[i + 1]) = (false, false),
             // A font sets its point in the middle of its room or at the head of it, never at the end.
-            Room::Either if words || !behind => open[gap] = breaks[gap] || uneven,
-            Room::One | Room::Either => (breaks[i], breaks[i + 1]) = (false, false),
+            Room::Either if !behind => open[i] = breaks[i] || left - right - slim > EVEN * wide,
+            // One number, but never a sure one, whatever else stands on the line: the same ink can be two.
+            Room::Either => {
+                (breaks[i], breaks[i + 1]) = (false, false);
+                open[i + 1] = true;
+            }
         }
     }
     open
@@ -174,7 +173,7 @@ impl Reader {
                     continue;
                 };
                 let row = joined(sheet, [&rows[a.row], &rows[b.row]], point, frame);
-                if self.is_one(sheet, &row, point, beside(a, b, &ends)) {
+                if self.is_one(sheet, &row, point) {
                     found.push(Whole {
                         two: [a.row, b.row],
                         point: point.to_vec(),
@@ -186,8 +185,8 @@ impl Reader {
         found
     }
 
-    /// Is this row one number at the point? `beside`: other texts stand on its line.
-    fn is_one(&self, sheet: &Sheet, row: &Row, point: &[usize], beside: bool) -> bool {
+    /// Is this row one number at the point, sure or with a mark?
+    fn is_one(&self, sheet: &Sheet, row: &Row, point: &[usize]) -> bool {
         let line = self.line(sheet, row);
         let Some(at) = row.signs.iter().position(|s| s == point) else {
             return false;
@@ -199,11 +198,11 @@ impl Reader {
         let written = line.signs.iter().any(|s| !s.bare);
         let digit = |i: usize| digit_like(line.signs[i].letter);
         let number = ".,".contains(line.signs[at].letter) && digit(at - 1) && digit(at + 1);
-        let blank = line.breaks[at] || line.breaks[at + 1] || line.open.contains(&true);
+        // An open gap behind the point is no reason against it: the number has a mark then.
+        let blank = line.breaks[at] || line.breaks[at + 1] || line.open[at];
         let (wide, own) = digits(&line.signs, &row.spans, row.lines.cap(), at);
         let three = [&row.spans[at - 1], &row.spans[at], &row.spans[at + 1]];
-        let even = room(three, wide, own) == Room::One;
-        written && number && !blank && (even || !beside)
+        written && number && !blank && room(three, wide, own) != Room::Two
     }
 }
 
@@ -243,18 +242,6 @@ fn seen<'a>(
     ends.sort_by(|a, b| a.first.u0.total_cmp(&b.first.u0));
     all.sort_by(|a, b| a.1.u0.total_cmp(&b.1.u0));
     (ends, all)
-}
-
-/// Another text stands on the line of these two, before or behind them.
-fn beside(a: &Ends, b: &Ends, all: &[Ends]) -> bool {
-    let cap = a.last.high().max(b.first.high());
-    let other = all.iter().filter(|o| o.row != a.row && o.row != b.row);
-    let mut other = other.filter(|o| o.first.high() > POINT * cap);
-    other.any(|o| {
-        let [_, down] = o.first.shared(&a.last);
-        let apart = (o.first.u0 - b.last.u1).max(a.first.u0 - o.last.u1);
-        down > SLIM * o.first.high().min(cap) && apart <= NEAR * cap
-    })
 }
 
 /// The row without this point; nothing, when it was only the point.
@@ -358,7 +345,7 @@ mod tests {
     }
 
     #[test]
-    fn a_gap_that_can_be_a_blank_is_none_in_a_number_alone_and_open_beside_words() {
+    fn a_gap_that_can_be_a_blank_is_open_alone_and_beside_words() {
         let sign = |letter: char| Sign {
             letter,
             alts: Vec::new(),
@@ -381,11 +368,15 @@ mod tests {
         ];
         let mut breaks = [false, false, true];
         let open = at_points(&signs[..3], &spans[..3], &lines, &mut breaks);
-        assert_eq!((open, breaks), (vec![false; 3], [false; 3]), "1.6");
+        assert_eq!(open, [false, false, true], "1.6 or 1. 6");
+        assert_eq!(breaks, [false; 3], "one number");
         let mut breaks = [false, false, true, true];
         let open = at_points(&signs, &spans, &lines, &mut breaks);
-        assert_eq!(open, [false, false, true, false], "1. 6 H");
-        assert!(breaks[2], "the text stays as it was");
+        assert_eq!(open, [false, false, true, false], "1.6 H or 1. 6 H");
+        assert_eq!(breaks, [false, false, false, true], "one number here too");
+        let even = [spans[0], span(11.0, 12.4, 1.4), spans[2]];
+        let open = at_points(&signs[..3], &even, &lines, &mut [false, true, true]);
+        assert_eq!(open, [false; 3], "a typewriter stays sure");
         let signs: Vec<Sign> = "1.7".chars().map(sign).collect();
         let slim = [
             span(3.0, 4.5, 10.0),

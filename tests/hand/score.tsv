@@ -5,8 +5,8 @@ open	near	145
 open	fraction	3
 open	word	38
 open	row	2
-open	number	30
-open	size	14
+open	number	31
+open	size	15
 test only	sign	329
 test only	touch	0
 test only	near	104

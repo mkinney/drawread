@@ -79,9 +79,9 @@ One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at tw
 
 | | right | right, marked | asked | wrong, marked | WRONG without a mark | texts |
 |---|---|---|---|---|---|---|
-| **the reader** | 3,790 read + 3,014 named = **6,804** | 1,020 | 1,498 | 179 | **1** | 9,502 |
+| **the reader** | 3,780 read + 3,014 named = **6,794** | 1,030 | 1,498 | 179 | **1** | 9,502 |
 
-By style (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 836 / 252 / 224 / 35 / 1; lines, by hand 225 / 78 / 145 / 28 / 0 and 186 named; lines, plain 392 / 62 / 2 / 5 / 0 and 214 named; no-table, by hand 334 / 61 / 44 / 15 / 0; no-table, plain 762 / 124 / 7 / 12 / 0; scan, by hand 136 / 50 / 177 / 9 / 0; scan, plain 464 / 157 / 343 / 23 / 0; screenshot, by hand 128 / 47 / 174 / 23 / 0; screenshot, plain 396 / 180 / 382 / 29 / 0; strokes 60 / 5 / 0 / 0 / 0 and 1,314 named; tidy 57 / 4 / 0 / 0 / 0 and 1,300 named.
+By style (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 828 / 260 / 224 / 35 / 1; lines, by hand 225 / 78 / 145 / 28 / 0 and 186 named; lines, plain 392 / 62 / 2 / 5 / 0 and 214 named; no-table, by hand 333 / 62 / 44 / 15 / 0; no-table, plain 762 / 124 / 7 / 12 / 0; scan, by hand 136 / 50 / 177 / 9 / 0; scan, plain 464 / 157 / 343 / 23 / 0; screenshot, by hand 127 / 48 / 174 / 23 / 0; screenshot, plain 396 / 180 / 382 / 29 / 0; strokes 60 / 5 / 0 / 0 / 0 and 1,314 named; tidy 57 / 4 / 0 / 0 / 0 and 1,300 named.
 
 **The one that is left, and is not solved:** `STEPPED PIN` by hand, where I and N touch and are read as one sure N. It is 1.13 times as wide as an N of that hand, and hands vary by as much: a bound of 1.12 takes "sure" from 176 right texts and still does not find it. It needs signs that touch in the teaching; the teaching that has them was tried and not taken (above). It stands by name in [known.txt](../tests/judge/known.txt).
 
@@ -91,9 +91,9 @@ How the rounds of the work compare was counted on the 36 sheets for each style t
 
 ### Lettering by hand, counted apart
 
-Texts of the sheets whose letters are by hand (3,208; the 186 of them that the PDF names are left out of "right"): **1,659** right, 1 wrong without a mark (above). In the doors, signs by a hand: 530 right, 712 unsure, 67 none, 0 wrong of 1,309. The second round did not make lettering by hand better: what it built for it is in the teaching that was not taken. Fractions with a slanted or level bar and degree signs are not in the made-up sheets, so nothing is measured for them.
+Texts of the sheets whose letters are by hand (3,208; the 186 of them that the PDF names are left out of "right"): **1,649** right, 1 wrong without a mark (above). In the doors, signs by a hand: 530 right, 712 unsure, 67 none, 0 wrong of 1,309. The second round did not make lettering by hand better: what it built for it is in the teaching that was not taken. Fractions with a slanted or level bar and degree signs are not in the made-up sheets, so nothing is measured for them.
 
-**Real lettering by hand** is measured since [#477](https://github.com/mkinney/pdf2sc/issues/477), on 2,511 signs and 1,484 pairs, fractions, words, rows, numbers and sizes cut out of the public plates of 16 books, six of them for the test only. Of the signs 463 are right, 958 right with a mark, 640 wrong with a mark, **64 WRONG without a mark**, and for 386 nothing is read. Of 285 whole sizes 17 are right. [tests/hand/README.md](../tests/hand/README.md) has the tables, and what they do not say.
+**Real lettering by hand** is measured since [#477](https://github.com/mkinney/pdf2sc/issues/477), on 2,511 signs and 1,484 pairs, fractions, words, rows, numbers and sizes cut out of the public plates of 16 books, six of them for the test only. Of the signs 463 are right, 958 right with a mark, 640 wrong with a mark, **64 WRONG without a mark**, and for 386 nothing is read. Of 285 whole sizes 18 are right. [tests/hand/README.md](../tests/hand/README.md) has the tables, and what they do not say.
 
 ### The signs of a size, one by one
 
@@ -101,10 +101,10 @@ A number is worth more than a word. For each text that is a size, the judge coun
 
 | sign | plain: right | right, marked | marked | WRONG | all | by hand: right | right, marked | marked | WRONG | all |
 |---|---|---|---|---|---|---|---|---|---|---|
-| digits | 3,133 | 1,244 | 122 | 0 | 4,499 | 2,527 | 1,083 | 186 | 0 | 3,796 |
-| points | 398 | 124 | 21 | 0 | 543 | 281 | 138 | 41 | 0 | 460 |
-| diameter signs | 252 | 58 | 3 | 0 | 313 | 90 | 116 | 5 | 0 | 211 |
-| plus-minus signs | 63 | 3 | 4 | 0 | 70 | 41 | 4 | 5 | 0 | 50 |
+| digits | 3,133 | 1,244 | 122 | 0 | 4,499 | 2,494 | 1,116 | 186 | 0 | 3,796 |
+| points | 398 | 124 | 21 | 0 | 543 | 271 | 148 | 41 | 0 | 460 |
+| diameter signs | 252 | 58 | 3 | 0 | 313 | 87 | 119 | 5 | 0 | 211 |
+| plus-minus signs | 63 | 3 | 4 | 0 | 70 | 38 | 7 | 5 | 0 | 50 |
 | fraction bars, degree signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 In a number with a point a ring is a zero and a bar is a one, whatever the shape said (`decimal.rs`): no word is written so. Behind a letter that stands before no size (`NO.10`) that holds only behind the point. A dash behind the last digit of a row is never sure, and in a picture a dash before the first digit is not sure either: it can be what is left of a dimension line, and a minus is worth too much to guess it.
@@ -131,10 +131,10 @@ O and 0, I or l and 1 are the same ink in many hands; S and 5, B and 8, Z and 2,
 Some fonts give the point as much room as a digit. `gap.rs` looks at a point between two digits of one height that stand on one line, in one row or in two:
 
 - **The gaps on its two sides are even:** one number. A blank stands on one side only.
-- **The wider gap is behind the point, and the point with its gaps takes the room of one digit of this text:** one number where nothing else stands on the line. Beside other words it can be a list too (`1. 6 HOLES`): the letters stay as they are, with a mark.
+- **The wider gap is behind the point, and the point with its gaps takes the room of one digit of this text:** the same ink can be one number or two, `1.6` of a wide point or `1. 6` of a narrow point and a blank. It is read as one number, always with a mark and with `1. 6` as its other reading, whatever else stands on the line.
 - **More room than that:** two texts, with a mark where less than 0.8 of a capital lies between them.
 
-Not solved: `1. 6` of a narrow point and a blank is the same ink as `1.6` of a wide point. With nothing beside it, it is read as the number, and sure. And a number that lies far aslant can still be cut in two sure texts: `125.375` in Arimo at 60 degrees.
+The price: a right number with a wide gap behind its point is never sure (ten texts by hand of the made-up sheets, such as `1.125` and `±0.1`), and a number of a list before a digit (`1. 6 HOLES`) can come out as `1.6 HOLES`, with a mark. Not solved: a number that lies far aslant can still be cut in two sure texts: `125.375` in Arimo at 60 degrees.
 
 ### Fonts that the teaching never saw
 
@@ -156,7 +156,7 @@ In a picture, ink that is much longer than a letter is high goes through three s
 
 ## Input that is damaged on purpose
 
-`tests/judge/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 960 damaged texts (703 of them named, where the damage does not reach the letters) 54 are right, 82 right with a mark, 73 asked, 44 wrong with a mark and **4 WRONG without a mark**. On the sheets of 2026-12-29 (860 texts) the first round had 49, the second 10.
+`tests/judge/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 960 damaged texts (703 of them named, where the damage does not reach the letters) 53 are right, 83 right with a mark, 73 asked, 44 wrong with a mark and **4 WRONG without a mark**. On the sheets of 2026-12-29 (860 texts) the first round had 49, the second 10.
 
 **What is left of a sign** that was erased by half is handed on as `�` now, from a quarter of the usual height on, where no line of the drawing touches it and it is no dash (`alone.rs`). That gave 6 texts their mark and took none from a right one. Its price: 410 more scraps of the 273 whole sheets are handed on with a mark where no text stands, 353 of them on the 78 sheets that are pictures, four or five on each. The tables above do not count them.
 

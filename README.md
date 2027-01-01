@@ -50,8 +50,8 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 
 | what is read | right | right, with a mark | wrong, with a mark | nothing, or "I do not know" | **WRONG without a mark** |
 |---|---|---|---|---|---|
-| 403 values alone, one by one | 178 | 57 | 136 | 0 | **32** |
-| 6,488 texts on 273 made-up sheets | 3,790 | 1,020 | 179 | 1,498 | **1** |
+| 413 values alone, one by one | 162 | 73 | 146 | 0 | **32** |
+| 6,488 texts on 273 made-up sheets | 3,780 | 1,030 | 179 | 1,498 | **1** |
 | 1,728 words with signs that look alike (0 and O, 1 and I) | 654 | 681 | 393 | – | **0** |
 | 1,916 single signs | 724 | 1,103, right or wrong | | 89 | **0** |
 | 108,441 signs, the same at each size, angle and trouble | 36,938 | 64,712, right or wrong | | 6,563 | **228** |
