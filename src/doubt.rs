@@ -26,6 +26,9 @@ pub enum Doubt {
     Joined,
     /// A row stands aslant here or beside it, and a sign can belong to the one or to the other.
     Aslant,
+    /// A small ring stands at the head of a number, and it is not settled whether it is the sign of its degrees or a limit
+    /// of 0. Each text of the group has this doubt: the number, the ring, and the small signs that stand with them.
+    Limit,
 }
 
 impl Doubt {
@@ -54,6 +57,9 @@ impl Doubt {
             }
             Self::Aslant => {
                 "Signs of this text can belong to another row, which stands at another angle. Compare it with the drawing."
+            }
+            Self::Limit => {
+                "A small ring beside this number can be its degree sign or a limit of 0. Compare it with the drawing."
             }
             Self::Crossed => {
                 "A line runs through this text, and a sign can be hidden in it. Compare it with the drawing."

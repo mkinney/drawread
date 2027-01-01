@@ -1,29 +1,73 @@
-# What is too slow for each pull request: ./check.sh --daily. The damaged sheets, the large set of signs, values by
-# chance at each angle, and the network taught again, which has to give the bytes of src/letters.bin and src/examples.bin. It also
-# runs for a change of what it is made of.
+# What is too slow for each pull request: the parts of ./check.sh --daily, side by side. The damaged sheets, the large set of signs in
+# four parts, values by chance at each angle, sizes with their limits by chance, and the network taught again, which has to give the bytes of src/letters.bin and
+# src/examples.bin. It also runs for a change of what it is made of; then the network is taught only when something has changed that the
+# network is made of (TAUGHT_OF in tests/judge/parts.py). By the clock and by hand all parts run. The last job, `daily`, says how it ended.
 name: Daily
 on:
   schedule:
     - cron: "23 3 * * *"
   workflow_dispatch:
   pull_request:
-    paths: [".github/workflows/daily.yml", "check.sh", "src/*.bin", "src/net.rs", "src/kept.rs", "tests/judge/known*.txt", "examples/teach/**", "tests/judge/damage.py", "tests/judge/turned.py", "tests/judge/shapes.py"]
+    # All of TAUGHT_OF has to be here, on one line: tests/judge/test_parts.py reads it.
+    paths: [".github/workflows/daily.yml", "check.sh", "Cargo.toml", "Cargo.lock", "src/*.bin", "src/net.rs", "src/kept.rs", "src/signs.rs", "src/look.rs", "src/frame.rs", "src/ink.rs", "src/paint.rs", "src/seam.rs", "src/doubt.rs", "examples/teach/**", "examples/pack/**", "tests/judge/known*.txt", "tests/judge/damage.py", "tests/judge/doors.py", "tests/judge/parts.py", "tests/judge/run.py", "tests/judge/shapes.py", "tests/judge/sizes.py", "tests/judge/turned.py", "tests/charts/**", "tests/signs/**", "tests/sheets/letters.py", "tests/sheets/styles.py", "tests/sheets/font.py"]
 permissions: {contents: read}
 concurrency:
   group: daily-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  daily:
+  parts:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each part once. Few jobs, because each one waits for a machine; two parts of the large set fit on one.
+        parts: [large-1 large-2, large-3 large-4, chance damaged sizes, taught]
+    steps:
+      # A pull request is checked out as its merge into the base: what it changes is the difference to the first parent.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, fetch-depth: 2}
+      - name: The oldest Rust that Cargo.toml promises
+        if: matrix.parts == 'taught'
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 check --locked --lib --target-dir target/oldest
+      - name: Can the network have changed?
+        id: network
+        if: matrix.parts == 'taught' && github.event_name == 'pull_request'
+        run: |
+          git diff --name-only --no-renames HEAD^1 HEAD >"$RUNNER_TEMP/changed"
+          made_of=$(python3 -I tests/judge/parts.py made_of "$RUNNER_TEMP/changed")
+          echo "${made_of:-Nothing that the network is made of has changed: taught is left out.}"
+          if [ -z "$made_of" ]; then
+            mkdir -p target/check
+            touch target/check/taught.left-out
+            echo "same=yes" >>"$GITHUB_OUTPUT"
+          fi
+      - name: Install Rust
+        if: steps.network.outputs.same != 'yes'
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal
+          rustup default 1.99.1
+      - name: The open fonts of the signs, each at a fixed commit
+        if: steps.network.outputs.same != 'yes'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: {path: target/sign-fonts, key: "sign-fonts-${{ hashFiles('tests/signs/fonts.py') }}"}
+      - if: steps.network.outputs.same != 'yes'
+        run: ./check.sh --daily ${{ matrix.parts }}
+      # Only a job whose parts are well leaves something: the last job looks for it.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "parts-${{ strategy.job-index }}", path: target/check, if-no-files-found: error, overwrite: true, retention-days: 7}
+  daily:
+    needs: parts
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
-      - name: Install Rust
-        run: |
-          rustup toolchain install 1.99.1 --profile minimal
-          rustup toolchain install 1.95.0 --profile minimal
-          rustup default 1.99.1
-      - name: The oldest Rust that Cargo.toml promises
-        run: cargo +1.95.0 check --locked --lib --target-dir target/oldest
-      - run: ./check.sh --daily
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {pattern: parts-*, path: target/parts}
+      - name: Is each part well, and the sum of the large set as its list says?
+        run: python3 -I tests/judge/parts.py ended target/parts
+        env: {NEEDS: "${{ toJSON(needs) }}"}

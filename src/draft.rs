@@ -15,6 +15,8 @@ const AROUND: f64 = 3.0;
 
 pub struct Draft {
     pub frame: Frame,
+    /// The way it was read before its pieces said that it lies aslant.
+    pub base: Frame,
     pub lines: Lines,
     pub members: Vec<usize>,
     pub spans: Vec<Span>,
@@ -24,6 +26,10 @@ pub struct Draft {
     pub aslant: bool,
     /// Signs of it can belong to another row, or signs of another row to it, as one of the two stands aslant.
     pub torn: bool,
+    /// The limit of a size: a piece of that size.
+    pub limit: Option<usize>,
+    /// Its lines are known though it can be one piece alone: a size or its limit, by which the other is judged.
+    pub paired: bool,
 }
 
 /// One sign of a row: the pieces that are read, the pieces of a ring or box around them, and the box of all of them.
@@ -91,7 +97,7 @@ impl Draft {
         };
         let mut spans = of(&frame);
         let turn = slope(&spans);
-        let mut frame = frame;
+        let (base, mut frame) = (frame, frame);
         if turn.abs() > ASLANT {
             frame = frame.turn(turn);
             spans = of(&frame);
@@ -101,12 +107,15 @@ impl Draft {
         let lines = lines(&spans, members.len() > 1);
         Self {
             frame,
+            base,
             lines,
             members: order.iter().map(|i| members[*i]).collect(),
             spans: order.iter().map(|i| spans[*i]).collect(),
             guests: Vec::new(),
             aslant: false,
             torn: false,
+            limit: None,
+            paired: false,
         }
     }
 

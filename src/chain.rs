@@ -3,7 +3,7 @@
 
 use crate::frame::{Frame, Span};
 use crate::ink::Refusal;
-use crate::rows::{MOST_PAIRS, SpanOf, linked};
+use crate::rows::{SpanOf, count_pairs, linked};
 use crate::slope::{ROUNDS, straight};
 
 /// Two pieces, and the direction that they show.
@@ -18,15 +18,6 @@ pub struct Found {
     pub high: f64,
     /// How little room is between its signs, from 0 to 1.
     pub tight: f64,
-}
-
-/// So many more pairs were looked at, or what costs as much.
-pub fn looked(pairs: &mut usize, more: usize) -> Result<(), Refusal> {
-    *pairs += more;
-    match *pairs > MOST_PAIRS {
-        true => Err(Refusal::TooMuch),
-        false => Ok(()),
-    }
 }
 
 /// The row that goes on from a pair to both of its ends.
@@ -61,7 +52,7 @@ fn follow(
             if let Some((i, _)) = next {
                 members.insert(if side == 0 { 0 } else { members.len() }, i);
                 frame = straight(&members, frame, span).0;
-                looked(pairs, ROUNDS * members.len() + near[end].len())?;
+                count_pairs(pairs, ROUNDS * members.len() + near[end].len())?;
             }
         }
     }

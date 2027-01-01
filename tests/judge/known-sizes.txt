@@ -1,0 +1,39 @@
+# What is read wrong without a mark today of sizes with two limits by chance (seed 1), level, on their side and aslant. The aim is an empty list.
+# ./check.sh --daily is red when one is new, and when one went. Made new by: python3 -I tests/judge/sizes.py --write
+# A line: the size with its limits, how high they are beside it, the font, the angle against the clock, and each sure text that is none of the three.
+1 with -0.1 / -0.3, 0.7 as high, in the font stencil-round at 0 degrees: got 3
+1 with -0.1 / -0.3, 0.7 as high, in the font stencil-round at 90 degrees: got 3
+10 with 10 / 22, 0.8 as high, in the font stencil-round at 90 degrees: got 9
+14 with -0.4 / -0.6, 0.8 as high, in the font signs at 0 degrees: got 4
+14 with -0.4 / -0.6, 0.8 as high, in the font signs at 90 degrees: got 4
+145 with +0.5 / -0.4, 0.8 as high, in the font typewriter at 0 degrees: got 4
+145 with +0.5 / -0.4, 0.8 as high, in the font typewriter at 90 degrees: got 4
+19 with +0.3 / -0.3, 0.8 as high, in the font cad at 0 degrees: got +03
+19 with +0.3 / -0.3, 0.8 as high, in the font cad at 90 degrees: got +03
+20 with 0.01 / 0.06, 0.8 as high, in the font typewriter at 100 degrees: got 200.06
+20 with 20 / 33, 0.75 as high, in the font signs at 30 degrees: got 2
+29 with +0.5 / -0.7, 0.8 as high, in the font typewriter at 0 degrees: got 7
+29 with +0.5 / -0.7, 0.8 as high, in the font typewriter at 90 degrees: got 7
+499 with +0.9 / 0, 0.8 as high, in the font cad at 0 degrees: got 499+0.9
+499 with +0.9 / 0, 0.8 as high, in the font cad at 90 degrees: got 499+0.9
+56 with 0.05 / 0.06, 0.8 as high, in the font cad at 0 degrees: got 56005
+56 with 0.05 / 0.06, 0.8 as high, in the font cad at 90 degrees: got 56005
+57 with +0.7 / -0.7, 0.8 as high, in the font signs at 0 degrees: got 7
+57 with +0.7 / -0.7, 0.8 as high, in the font signs at 90 degrees: got 7
+79 with +0.3 / -0.1, 0.8 as high, in the font cad at 0 degrees: got +03
+9 with -0.9 / -0.1, 0.8 as high, in the font stencil-round at 0 degrees: got .9
+9 with -0.9 / -0.1, 0.8 as high, in the font stencil-round at 90 degrees: got .9
+R6 with +0.6 / -0.7, 0.8 as high, in the font cad at 0 degrees: got 7
+R6 with +0.6 / -0.7, 0.8 as high, in the font cad at 90 degrees: got 7
+R6 with 0.06 / 0.06, 0.8 as high, in the font cad at 0 degrees: got 006
+R7 with +0.7 / -0.1, 0.8 as high, in the font signs at 0 degrees: got .1
+R7 with +0.7 / -0.1, 0.8 as high, in the font signs at 90 degrees: got .1
+R9 with +0.9 / -0.2, 0.8 as high, in the font cad at 0 degrees: got 2
+R9 with +0.9 / -0.2, 0.8 as high, in the font cad at 90 degrees: got 2
+R9 with 0.09 / 0.04, 0.8 as high, in the font cad at 0 degrees: got 009
+Ø1 with +0.1 / -0.4, 0.8 as high, in the font signs at 0 degrees: got .4
+Ø1 with +0.1 / -0.4, 0.8 as high, in the font signs at 90 degrees: got .4
+Ø2 with +0.2 / -0.7, 0.8 as high, in the font typewriter at 0 degrees: got 7
+Ø2 with +0.2 / -0.7, 0.8 as high, in the font typewriter at 90 degrees: got 7
+Ø5 with +0.5 / -0.4, 0.8 as high, in the font plain at 0 degrees: got 4
+Ø5 with +0.5 / -0.4, 0.8 as high, in the font plain at 90 degrees: got 4

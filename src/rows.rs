@@ -3,16 +3,17 @@
 //! stand. A sign alone is read as the text near it is read.
 //! Provenance: original code. The gaps follow `reader/src/scan/text.rs` of pull request #275 of pdf2sc.
 
-use crate::aslant::{Reads, aslant};
+use crate::aslant::aslant;
 use crate::draft::{Draft, Made};
 use crate::frame::{Frame, LEVEL, Lines, Span, UPRIGHT};
 use crate::ink::Refusal;
+use crate::limits::{Reads, apart};
 use crate::pieces::LARGEST;
 pub use crate::row::{Lead, Row};
 use crate::torn::torn;
 
 /// Two pieces are of like height when the lower one has this part of the higher one.
-const LIKE: f64 = 0.55;
+pub const LIKE: f64 = 0.55;
 /// So much of the higher one they share down the row.
 const SHARED: f64 = 0.5;
 /// So far apart they may stand, in heights of the higher one.
@@ -33,7 +34,21 @@ const LEAST: f64 = 0.45;
 const LONGER: f64 = 2.2;
 const SLIM: f64 = 0.25;
 /// So many pairs are looked at, then the page is too much.
-pub const MOST_PAIRS: usize = 50_000_000;
+const MOST_PAIRS: usize = 50_000_000;
+
+/// One more pair is looked at.
+pub fn count_pair(pairs: &mut usize) -> Result<(), Refusal> {
+    count_pairs(pairs, 1)
+}
+
+/// So many more pairs are looked at.
+pub fn count_pairs(pairs: &mut usize, more: usize) -> Result<(), Refusal> {
+    *pairs = pairs.saturating_add(more);
+    match *pairs > MOST_PAIRS {
+        true => Err(Refusal::TooMuch),
+        false => Ok(()),
+    }
+}
 
 struct Link {
     a: usize,
@@ -60,10 +75,7 @@ fn links(spans: &[Span], pairs: &mut usize) -> Result<Vec<Link>, Refusal> {
             if b.u0 > a.u1 + GAP * LARGEST {
                 break;
             }
-            *pairs += 1;
-            if *pairs > MOST_PAIRS {
-                return Err(Refusal::TooMuch);
-            }
+            count_pair(pairs)?;
             out.extend(linked(a, b).map(|tight| Link {
                 a: *i,
                 b: *j,
@@ -184,21 +196,18 @@ fn marks(
     let few = drafts
         .iter()
         .enumerate()
-        .filter(|(_, d)| d.members.len() <= 2);
+        .filter(|(_, d)| d.members.len() <= 2 && !d.paired);
     for (from, small) in few {
         for piece in &small.members {
             let here = span(&[*piece], &LEVEL);
             let mut best: Option<(f64, usize)> = None;
             for (to, host) in drafts.iter().enumerate().filter(|(to, _)| *to != from) {
-                *pairs += 1;
-                if *pairs > MOST_PAIRS {
-                    return Err(Refusal::TooMuch);
-                }
+                count_pair(pairs)?;
                 let cap = host.high();
                 let [x, y] = here.shared(&on_page[to]);
                 // What is much larger than the capitals of a text near the mark is a line of the drawing, and no host.
                 let size = on_page[to].high().max(on_page[to].wide());
-                let lone = host.members.len() == 1;
+                let lone = host.members.len() == 1 && !host.paired;
                 if lone && near(&here, named).is_some_and(|l| size > HIGHEST * l.cap) {
                     continue;
                 }
@@ -209,7 +218,7 @@ fn marks(
                     continue;
                 }
                 let (own, all) = (span(&[*piece], &host.frame), host.all());
-                let [along, _] = own.shared(&all);
+                let [along, down] = own.shared(&all);
                 let mid = (own.v0 + own.v1) / 2.0;
                 let (top, base) = match lone {
                     false => (host.lines.top, host.lines.base),
@@ -221,9 +230,12 @@ fn marks(
                     && mid >= top - ABOVE * cap
                     && mid <= base + ABOVE * cap;
                 // Of the rows at which it can stand, the one with the smallest letters: the nearest in its own measure.
+                // Of two limits above each other it is the one beside which it stands.
                 // A row before a piece alone, which can be a mark itself that goes elsewhere.
-                let far =
-                    (-along).max(0.0) / cap + cap / LARGEST + f64::from(u8::from(lone)) * 10.0;
+                let off = if host.paired { (-down).max(0.0) } else { 0.0 };
+                let far = ((-along).max(0.0) + off) / cap
+                    + cap / LARGEST
+                    + f64::from(u8::from(lone)) * 10.0;
                 if fits && best.is_none_or(|(least, _)| far < least) {
                     best = Some((far, to));
                 }
@@ -252,6 +264,7 @@ pub fn rows(
     let mut pairs = 0;
     let mut drafts = drafts(count, span, named, &mut pairs)?;
     aslant(count, &mut drafts, span, reads, &mut pairs)?;
+    apart(&mut drafts, span, reads, &mut pairs)?;
     marks(&mut drafts, span, named, &mut pairs)?;
     torn(&mut drafts, span, &mut pairs)?;
     // A sign alone does not say how high a capital is, nor which way it is read: the one who asks does, or what is near.
@@ -296,7 +309,7 @@ pub fn rows(
         let Some(first) = signs.first() else {
             continue;
         };
-        lines.placed = signs.len() > 1;
+        lines.placed = signs.len() > 1 || d.paired;
         // A row stands beside a named text when its capitals are not much higher; a sign alone, when that text leads it.
         let like: Vec<Lead> = named
             .iter()
@@ -333,7 +346,7 @@ pub fn rows(
             };
             let whole: Vec<usize> = first.read.iter().chain(&first.ring).copied().collect();
             signs[0].span = span(&whole, &frame);
-        } else if let Some(cap) = cap.filter(|cap| lines.cap() < 0.85 * cap) {
+        } else if let Some(cap) = cap.filter(|cap| d.limit.is_none() && lines.cap() < 0.85 * cap) {
             lines.top = lines.base - cap;
         }
         out.push(Row {
@@ -348,6 +361,8 @@ pub fn rows(
             guests: d.guests.clone(),
             aslant: d.aslant,
             torn: d.torn,
+            limit: d.limit,
+            paired: d.paired,
         });
     }
     Ok(out)

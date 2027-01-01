@@ -175,6 +175,41 @@ fn each_value_gives_what_the_lists_say() {
     );
 }
 
+/// Size, upper and lower limit are three texts, and each limit says which of them is its size.
+#[test]
+fn each_limit_names_its_size() {
+    let packs = packs();
+    let reader = Reader::new().expect("the numbers of the crate are whole");
+    let list = labels::table(&folder().join("values.tsv")).expect("the list");
+    let rows = list.columns(HEAD).expect("the columns of the list");
+    let mut seen = 0;
+    for row in rows {
+        let parts: Vec<&str> = row[2].split(judge::LIMITS).collect();
+        let [size, limits @ ..] = parts.as_slice() else {
+            continue;
+        };
+        // What is not read right is counted by the list.
+        if !row[0].ends_with("small digits") || limits.len() != 2 || !row[7].starts_with("right") {
+            continue;
+        }
+        let (page, _) = drawn(row[4], &packs).expect("the case is drawn");
+        let texts = reader.read(&page).expect("a small page is read").texts;
+        let of = |t: &drawread::Text| t.limit_of.map(|i| texts[i].letters.as_str());
+        let mut said: Vec<&str> = texts
+            .iter()
+            .filter(|t| of(t) == Some(size))
+            .map(|t| t.letters.as_str())
+            .collect();
+        let mut wanted = limits.to_vec();
+        said.sort_unstable();
+        wanted.sort_unstable();
+        assert_eq!(said, wanted, "{}", row[0]);
+        assert_eq!(texts.iter().filter(|t| of(t).is_none()).count(), 1);
+        seen += 1;
+    }
+    assert!(seen > 20, "{seen}");
+}
+
 #[test]
 fn each_value_has_a_name_of_its_own_a_source_and_a_licence() {
     let list = labels::table(&folder().join("values.tsv")).expect("the list");
@@ -185,4 +220,25 @@ fn each_value_has_a_name_of_its_own_a_source_and_a_licence() {
         let whole = [0, 1, 2, 4, 5, 6].iter().all(|i| !row[*i].is_empty());
         assert!(whole, "{}: a cell is empty", row[0]);
     }
+}
+
+/// A ring at the head of a number that can be its degree sign or a limit of 0: no text of the group is sure, and each says why.
+#[test]
+fn no_text_is_sure_where_a_ring_can_be_a_degree_sign_or_a_limit() {
+    let (packs, mut seen) = (packs(), 0);
+    let reader = Reader::new().expect("the numbers of the crate are whole");
+    let list = labels::table(&folder().join("values.tsv")).expect("the list");
+    for row in list.columns(HEAD).expect("the columns of the list") {
+        let kinds = ["the 0 above the 1", "sign 0.35 behind", "one 0 at the head"];
+        if !kinds.iter().any(|kind| row[0].contains(kind)) {
+            continue;
+        }
+        let (page, _) = drawn(row[4], &packs).expect("the case is drawn");
+        for text in reader.read(&page).expect("a small page is read").texts {
+            let why = text.doubts.contains(&drawread::Doubt::Limit);
+            assert!(why && !text.is_sure(), "{}: {}", row[0], text.letters);
+        }
+        seen += 1;
+    }
+    assert_eq!(seen, 6);
 }

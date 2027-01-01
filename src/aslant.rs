@@ -3,15 +3,14 @@
 //! asked along and across this direction.
 //! Provenance: original code.
 
-use crate::chain::{Seed, chains, looked};
+use crate::chain::{Seed, chains};
 use crate::draft::Draft;
 use crate::frame::{Frame, LEVEL, Lines, Span};
 use crate::ink::Refusal;
-use crate::judge::Judge;
+use crate::limits::Reads;
 use crate::net::NONE;
 use crate::pieces::LARGEST;
-use crate::rows::{FLAT, GAP, SpanOf};
-use crate::sheet::Sheet;
+use crate::rows::{FLAT, GAP, SpanOf, count_pair, count_pairs};
 use crate::signs::plain;
 use crate::slope::{STEEP, flush, on_lines, pair, quarter};
 
@@ -25,9 +24,6 @@ const EXACT: f64 = 0.06;
 const UNKNOWN: usize = 3;
 /// To find the direction of a pair costs as much as so many looks at a pair.
 const COST: usize = 50;
-
-/// What one piece says by itself in a row with these lines.
-pub type Reads<'a> = &'a dyn Fn(usize, &Frame, &Lines) -> char;
 
 /// Do all signs of this row stand on both of its lines?
 fn exact(row: &Draft) -> bool {
@@ -97,10 +93,7 @@ fn put(drafts: &mut Vec<Draft>, home: &[usize], row: Draft, span: SpanOf) {
             };
         }
     }
-    drafts.push(Draft {
-        aslant: true,
-        ..row
-    });
+    drafts.push(row);
 }
 
 /// Finds the rows that stand aslant among the pieces that stand in no level or upright row, or in one whose signs climb or
@@ -139,14 +132,14 @@ pub fn aslant(
             if boxes[*b].u0 > boxes[*a].u1 + GAP * LARGEST {
                 break;
             }
-            looked(pairs, 1)?;
+            count_pair(pairs)?;
             let size = |s: &Span| s.wide().max(s.high());
             let (size, gaps) = (
                 size(&boxes[*a]).max(size(&boxes[*b])),
                 boxes[*a].shared(&boxes[*b]),
             );
             if gaps.iter().all(|g| -g <= GAP * size) {
-                looked(pairs, COST)?;
+                count_pairs(pairs, COST)?;
                 near[*a].push(*b);
                 near[*b].push(*a);
                 seeds.extend(pair(*a, *b, &boxes, span).map(|frame| ([*a, *b], frame)));
@@ -157,7 +150,7 @@ pub fn aslant(
     let mut firm = vec![false; count];
     for a in &order {
         for b in near[*a].iter().filter(|b| *b > a) {
-            looked(pairs, 1)?;
+            count_pair(pairs)?;
             if on_lines(*a, *b, span) {
                 (firm[*a], firm[*b]) = (true, true);
             }
@@ -221,8 +214,12 @@ pub fn aslant(
         let draft = Draft::along(row.members.clone(), row.frame, span);
         // Nothing but their height says that two signs alone are of one row: a limit beside a digit is lower.
         // The bar of a Ø stands out of its row.
-        let barred = |i: &usize| reads(*i, &draft.frame, &draft.lines) == 'Ø';
-        if row.members.len() == 2 && !alike(&draft) && !row.members.iter().any(barred) {
+        // And a slash beside one sign is a line of the drawing.
+        let says = |c: char| {
+            let one = |i: &usize| reads(*i, &draft.frame, &draft.lines) == c;
+            row.members.iter().any(one)
+        };
+        if row.members.len() == 2 && (!alike(&draft) && !says('Ø') || says('/')) {
             continue;
         }
         if leaves_a_gap(&draft, drafts, &home, span)
@@ -233,9 +230,14 @@ pub fn aslant(
         }
         row.members.iter().for_each(|i| taken[*i] = true);
         stands[at] = true;
+        let draft = Draft {
+            aslant: true,
+            ..draft
+        };
         put(drafts, &home, draft, span);
     }
-    // And two pieces above each other, of which one lies flat, are one sign of the row beside them (±).
+    // And two pieces above each other, of which one lies flat, are one sign of the row beside them (±). Where it does not
+    // come into that row, it is no row aslant but left beside one (`torn`).
     for a in &order {
         for b in near[*a].iter().filter(|b| *b > a) {
             if taken[*a] || taken[*b] {
@@ -256,14 +258,6 @@ pub fn aslant(
     }
     drafts.retain(|d| !d.members.is_empty());
     Ok(())
-}
-
-impl Judge {
-    /// What one piece says by itself in a row with these lines.
-    pub fn alone(&self, sheet: &Sheet, piece: usize, frame: &Frame, lines: &Lines) -> char {
-        let seen = sheet.seen(&[piece], frame, lines);
-        seen.map_or(NONE, |(input, _)| self.sign(&input).letter)
-    }
 }
 
 #[cfg(test)]
