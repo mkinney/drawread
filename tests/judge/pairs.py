@@ -1,10 +1,10 @@
 """Writes tests/pairs.pack: the cases of the door `letters-strokes` that hold a sign of a pair which is easily taken for the
 other one (#309): the point and the comma, 1 and 7, 6 and 8, 0 and O and Ø, ± and +. tests/pairs.rs reads it.
 
-    python3 -I tests/judge/doors.py pack --signs tests/signs      first: the doors, into target/letters/doors
+    python3 -I tests/judge/doors.py pack      first: the doors, into target/letters/doors
     python3 -I tests/judge/pairs.py
 
-Each case gets its number in tests/signs and, as its second word, what is written. The strokes are those that
+The pack stands as it was first made: tests/signs has more signs since, and two more cases would come in. Each case gets its number in tests/signs and, as its second word, what is written. The strokes are those that
 tests/signs draws: made-up letters by a program, no drawing of a person. Original code, no packages.
 """
 
@@ -33,7 +33,7 @@ def main():
             continue
         by = "hand" if case["by"] == "hand" else "font"
         out.append(f"case {found[1]} {wanted} {by}\n" + part[found.end():] + "end\n")
-    (HERE / "pairs.pack").write_text("".join(out), encoding="utf-8")
+    (HERE.parent / "pairs.pack").write_text("".join(out), encoding="utf-8")
     print(f"{len(out)} cases in tests/pairs.pack", file=sys.stderr)
 
 

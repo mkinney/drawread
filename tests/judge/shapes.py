@@ -1,10 +1,12 @@
 """The shapes that the reader is taught with (#309), as one pack: the text form that examples/pack reads.
 
     python3 -I tests/judge/shapes.py [--signs DIR] [--charts DIR] [--sheets DIR] [--out target/letters/shapes.pack]
+    python3 -I tests/judge/shapes.py --taught
 
 All of it is made up or comes from open fonts: the ten typefaces of tests/charts/fonts (their licences are in tests/charts/FONTS.md), our
 own strokes of tests/signs (plain and by its hand), of tests/sheets/letters.py and of tests/charts/alphabet.py. Nothing of a real
-drawing has a part in it. The same folders give the same bytes. The three folders are read only; their own modules read the fonts and
+drawing has a part in it. The same folders give the same bytes. `--taught`: without
+the signs that came into tests/signs after the network of `src` was taught, and only with the sum that its shapes had. The three folders are read only; their own modules read the fonts and
 make the hands, so that there is one reader of a font and one hand in this repository.
 
 A shape: `case <number> <sign> <source> <way>`, `cap 10`, then its strokes (`s <pen> x,y ...`) and filled outlines (`f x,y ...`), `end`.
@@ -14,6 +16,7 @@ that is no letter and no sign of a size. Original code, no packages.
 
 import argparse
 import collections
+import hashlib
 import importlib
 import pathlib
 import sys
@@ -27,6 +30,13 @@ SAME = {"\u2300": "Ø", "\u2205": "Ø", "\u2212": "-", "\u2032": "'", "\u2033": 
 IN_FONT = {c: [c] for c in CLASSES} | {"Ø": ["\u00d8", "\u2300"], "-": ["-", "\u2212"], "'": ["'", "\u2032"], '"': ['"', "\u2033"]}
 CAP = 10.0
 HANDS = (100, 101, 102, 103)  # the hands of tests/sheets that the shapes are written by
+TAUGHT = "88723f49cca9d77aee9eaf14567c7064fd3afe08bb8a115d98af9c9e73d701b3"  # the shapes of 2026-12-29: SHA-256
+# The signs that tests/signs did not have then.
+LATER = """any-length circled-A circled-C circled-G circled-N circled-R circled-X counterdrill criterion-CA criterion-CC criterion-CV criterion-GC
+criterion-GG criterion-GN criterion-GX criterion-LP criterion-LS criterion-SA criterion-SD criterion-SM criterion-SN criterion-SQ criterion-SR criterion-SX
+datum-freedom datum-orientation-only end-arrow end-box end-dot end-open-arrow end-slash indicator-collection indicator-direction indicator-intersection
+indicator-orientation thickness word-ACS word-ALS word-CT word-CZR word-DV word-EE word-ERE word-LD word-LE word-MD word-NC word-OZ word-PD word-PL word-PT
+word-SCS word-SEP-REQT word-SL word-STK word-SZ word-UF word-VA""".split()
 SHEET_PEN = 0.09  # sizes: the middle of what a sheet takes (styles.py)
 
 
@@ -107,11 +117,13 @@ def sign_of(signs, answers, name, way):
     return None
 
 
-def of_signs(pack, folder):
+def of_signs(pack, folder, without=()):
     """Sources 2 and 3: our own strokes of tests/signs, plain and by its hand, and the signs that are no letter as `none`."""
     signs, hand, answers, cases = load(folder, "signs", "hand", "answers", "cases")
     flip = lambda shapes: [(2 * 0.05 * nib * CAP, [(x * CAP, CAP * (1 - y)) for x, y in some]) for nib, some in shapes]
     for name, ways in signs.ways().items():
+        if name in without:
+            continue
         for way in range(len(ways)):
             sign = sign_of(signs, answers, name, way)
             if sign is None:
@@ -162,17 +174,21 @@ def main():
     ask.add_argument("--charts", type=pathlib.Path, default=ROOT / "tests/charts")
     ask.add_argument("--sheets", type=pathlib.Path, default=ROOT / "tests/sheets")
     ask.add_argument("--out", type=pathlib.Path, default=ROOT / "target/letters/shapes.pack")
+    ask.add_argument("--taught", action="store_true")
     given = ask.parse_args()
+    given.out.parent.mkdir(parents=True, exist_ok=True)
     for folder in (given.signs, given.charts, given.sheets):
         if not folder.is_dir():
             sys.exit(f"{folder.name}: this folder of tests is not there; give it by name")
     pack = Pack()
     skipped = of_fonts(pack, given.charts.resolve())
-    of_signs(pack, given.signs.resolve())
+    of_signs(pack, given.signs.resolve(), LATER if given.taught else ())
     of_sheets(pack, given.sheets.resolve())
     of_charts(pack, given.charts.resolve())
-    given.out.parent.mkdir(parents=True, exist_ok=True)
-    given.out.write_bytes(("\n".join(pack.lines) + "\n").encode("utf-8"))
+    data = ("\n".join(pack.lines) + "\n").encode("utf-8")
+    if given.taught and hashlib.sha256(data).hexdigest() != TAUGHT:
+        sys.exit("these are not the shapes that the network was taught with")
+    given.out.write_bytes(data)
     say = lambda *words: print(*words, file=sys.stderr)
     say(f"{pack.count} shapes in {given.out.name}")
     for source, n in sorted(pack.by_source.items()):

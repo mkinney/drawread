@@ -1,11 +1,12 @@
-"""Cuts the hand letters out of the old plates of this repository (#477): for each book one sheet
+"""Cuts the hand letters out of old plates (#477): for each book one sheet
 of cut-outs and one table.
 
-    python3 -I tests/hand/cut.py            makes sheets/*.png and sheets/*.tsv again, in some seconds
-    python3 -I tests/hand/cut.py --check    ends with 1 when they are not what this makes
-    python3 -I tests/hand/cut.py --count    how many of each there are
+    python3 -I tests/hand/cut.py PLATES            makes sheets/*.png and sheets/*.tsv again, in some seconds
+    python3 -I tests/hand/cut.py PLATES --check    ends with 1 when they are not what this makes
+    python3 -I tests/hand/cut.py PLATES --count    how many of each there are
 
-In: the plates of tests/scans, tests/public and tests/old-books, and places/BOOK.tsv: where a text stands and what it says, read by
+PLATES is a clone of https://github.com/mkinney/pdf2sc: the whole plates stay there, here are only the cut-outs.
+In: its folders tests/scans, tests/public and tests/old-books, and places/BOOK.tsv: where a text stands and what it says, read by
 eye and from the truth.json of these folders. No answer of a reader is used. What is cut is in README.md beside this file.
 Provenance: original code, no packages.
 """
@@ -22,7 +23,6 @@ sys.path.insert(0, str(HERE))
 import match  # noqa: E402
 import picture  # noqa: E402
 
-ROOT = HERE.parents[3]
 FOLDERS = ("tests/scans", "tests/public", "tests/old-books")
 # Never used to teach the reader or to choose a limit: README.md says why these six.
 TEST_ONLY = ("griffin", "johnston", "newyork", "rasmusen", "thorne", "wallis")
@@ -114,8 +114,8 @@ def cuts_of_text(plate, box, turn, cap, kind, flags, text):
 
 def of_drawing(job):
     """The cut-outs of one plate: [(level, says, drawing, place, turn, cap, high, (w, h, grey))]"""
-    drawing, rows = job
-    file = next(f for folder in FOLDERS if (f := ROOT / folder / f"{drawing}.png").exists())
+    plates, drawing, rows = job
+    file = next(f for folder in FOLDERS if (f := plates / folder / f"{drawing}.png").exists())
     plate, out, bad = picture.Plate(file.read_bytes()), [], left_out()
     for box, turn, cap, kind, flags, text in rows:
         if flags and flags[0].startswith("left:"):
@@ -160,10 +160,10 @@ def sheet_of(cuts):
     return picture.write_png(wide, full, bytes(grey)), ["\t".join((*k, "; ".join(v))) for k, v in lines.items()]
 
 
-def made():
+def made(plates):
     """{file name: bytes}"""
     with concurrent.futures.ProcessPoolExecutor(4, multiprocessing.get_context("spawn")) as pool:
-        cuts = [c for some in pool.map(of_drawing, sorted(places().items())) for c in some]
+        cuts = [c for some in pool.map(of_drawing, [(plates, *p) for p in sorted(places().items())]) for c in some]
         books = collections.defaultdict(list)
         for c in cuts:
             books[book_of(c[2])].append(c)
@@ -191,7 +191,10 @@ def count(tables):
 
 
 def main():
-    files = made()
+    plates = next((pathlib.Path(a) for a in sys.argv[1:] if not a.startswith("--")), None)
+    if not plates or not all((plates / f).is_dir() for f in FOLDERS):
+        sys.exit("cut.py PLATES [--check] [--count]: PLATES is a clone of pdf2sc")
+    files = made(plates)
     if "--check" in sys.argv:
         # The pixels, not the bytes: another zlib packs them in another way.
         seen = lambda name, data: picture.read_png(data) if name.endswith(".png") else data

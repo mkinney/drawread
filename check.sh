@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+# All that has to hold before a pull request goes in. The job `test` of the CI runs the same.
+#
+#     ./check.sh            format, clippy, tests, the judges of the signs and of the sheets, and the count of the values
+#     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
+#     ./check.sh --daily    what is slow: the damaged sheets, the large set of signs, the network taught again
+#
+# The logs are in target/check. It needs Rust, Python 3 without packages, and the net once, for the fonts of the signs.
+set -u
+cd "$(dirname "$0")" || exit 1
+export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" PYTHONDONTWRITEBYTECODE=1
+logs=target/check
+mkdir -p "$logs"
+rm -f "$logs"/*.failed
+
+judge() { python3 -I "tests/judge/$1.py" "${@:2}"; }
+
+# step NAME COMMAND...: runs it with its log, and says how long it took.
+step() {
+  local name=$1 start=$SECONDS
+  shift
+  if "$@" >"$logs/$name.log" 2>&1; then
+    echo "ok      $name, $((SECONDS - start)) s"
+  else
+    touch "$logs/$name.failed"
+    echo "FAILED  $name, $((SECONDS - start)) s: $logs/$name.log"
+  fi
+}
+
+# Waits for the steps before, and ends with the logs of those that failed.
+all_well() {
+  wait
+  local failed=0 file
+  for file in "$logs"/*.failed; do
+    [ -e "$file" ] || continue
+    failed=1
+    echo
+    echo "== $(basename "$file" .failed)"
+    grep -v '^ *\(Compiling\|Checking\|Running\|Finished\)\|^test .* ok$\|^$' "${file%.failed}.log" | tail -n 60
+  done
+  [ "$failed" = 0 ] || exit 1
+}
+
+lint() {
+  cargo fmt --check &&
+    cargo clippy --locked --release --all-targets --all-features -- -D warnings &&
+    cargo clippy --locked --release --lib -- -D warnings
+}
+build() { cargo build --locked --release --all-features --examples --tests; }
+page() { cargo build --locked --release --lib --target wasm32-unknown-unknown; }
+fonts() { python3 -I tests/signs/fonts.py --fetch; }
+packs_of_signs() { fonts && judge doors pack; }
+tests() { cargo test --locked --release --all-features -- --nocapture; }
+signs() { judge run doors $write && judge alike $write; }
+sheets() { judge test_score && judge run sheets --known tests/judge/known.txt $write; }
+
+damaged() {
+  judge damage --seed 1 && judge run sheets --damaged 1 --known tests/judge/known.txt $write
+}
+large() {
+  judge doors pack --large --out target/letters/doors-large && judge run doors --large
+}
+# The same numbers come out again, byte for byte, on Linux x86-64 (docs/letters.md).
+taught() {
+  python3 -I tests/judge/shapes.py --taught &&
+    mkdir -p target/taught &&
+    target/release/examples/teach target/letters/shapes.pack target/taught --seed 1 --steps 40000 &&
+    cmp target/taught/letters.bin src/letters.bin &&
+    cmp target/taught/examples.bin src/examples.bin
+}
+
+write=
+daily=
+case "${1:-}" in
+  "") ;;
+  --write) write=--write ;;
+  --daily) daily=1 ;;
+  *)
+    sed -n '4,6p' "$0"
+    exit 2
+    ;;
+esac
+
+step packs-of-signs packs_of_signs &
+step packs-of-sheets judge sheets pack &
+if [ -z "$daily" ]; then
+  step lint lint &
+fi
+step build build
+all_well
+
+if [ -n "$daily" ]; then
+  step damaged damaged
+  step signs-large large
+  step taught taught
+  all_well
+  tail -n 2 "$logs/damaged.log"
+  echo "All is well, $SECONDS s"
+  exit
+fi
+
+if [ -n "$write" ]; then
+  VALUES_WRITE=1 HAND_WRITE=1 step written cargo test --locked --release --test values --test hand --all-features
+fi
+step tests tests &
+step signs signs &
+step sheets sheets &
+step page page &
+all_well
+echo
+grep -h '^doors:\|^alike:\|^sheets:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/sheets.log"
+grep -h '^[0-9]* values: ' "$logs/tests.log"
+echo "All is well, $SECONDS s"
