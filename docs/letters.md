@@ -21,7 +21,7 @@ Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters
 
 ## The numbers of the network: how they are made again
 
-Only made-up letters: the ten open fonts of `tests/charts`, and the strokes of `tests/signs`, `tests/charts` and `tests/sheets`. No drawing of a person. All ten fonts are under the SIL Open Font License 1.1, each with its licence beside it, and [FONTS.md](../tests/charts/FONTS.md) has their sources: Old Standard, Arimo, Questrial, Pathway Gothic One, Cousine, Courier Prime, Stardos Stencil, Routed Gothic, Architects Daughter and Reenie Beanie (the last two look like lettering by hand).
+Only made-up letters: ten open fonts of `tests/fonts`, and the strokes of `tests/signs`, `tests/charts` and `tests/sheets`. No drawing of a person. All ten fonts are under the SIL Open Font License 1.1, each with its licence beside it, and [FONTS.md](../tests/fonts/FONTS.md) has their sources: Old Standard, Arimo, Questrial, Pathway Gothic One, Cousine, Courier Prime, Stardos Stencil, Routed Gothic, Architects Daughter and Reenie Beanie (the last two look like lettering by hand).
 
 **The shapes are those of the tests as they were on 2026-12-29.** `tests/signs` got more signs after that; `--taught` leaves them out and looks at the sum of the rest (11,074 shapes, SHA-256 begins 88723f49).
 

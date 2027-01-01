@@ -14,8 +14,7 @@ through truepage.py. Two doors are our own, because the crate reads strokes and 
 and `filled` the judge here follows `answers.of_shape` line by line, with the letters that the reader found beside the number.
 `--part`: one of the PARTS of the large set, by `part_of`; `--tell` writes its counts for parts.py, which adds the parts up and
 compares them with the list.
-The fonts are downloaded once by tests/signs/fonts.py, into
-target/sign-fonts of this repository. Original code, no packages.
+The fonts are in tests/fonts; tests/signs/fonts.py reads them. Original code, no packages.
 """
 
 import argparse
@@ -46,8 +45,7 @@ class Signs:
         if not (folder / "cases.py").exists():
             sys.exit(f"{folder}: tests/signs is not there; name it with --signs")
         sys.path.insert(0, str(folder))
-        import answers, cases, faces, fonts, hand, signs  # noqa: E401
-        fonts.fetched.__defaults__ = (ROOT / "target/sign-fonts",)  # never into the folder of the tests
+        import answers, cases, faces, hand, signs  # noqa: E401
         self.folder, self.answers, self.cases, self.faces, self.hand, self.signs = folder, answers, cases, faces, hand, signs
 
 
@@ -245,7 +243,7 @@ def wanted_of(s, case):
     return s.answers.LETTERS.get(case["sign"]) or s.signs.says(case["sign"], case["way"]) or "no size"
 
 
-# The faces of tests/signs whose font the teaching has among its shapes (tests/charts/fonts): Routed Gothic, Arimo, Courier Prime,
+# The faces of tests/signs whose font the teaching has among its shapes (TAUGHT_FONTS of shapes.py): Routed Gothic, Arimo, Courier Prime,
 # Architects Daughter. The other fonts (Share Tech Mono, Poiret One, PT Sans Narrow, PT Serif, Allerta Stencil, Patrick Hand and
 # the three Noto fonts of signs) it never saw.
 TAUGHT = ("stencil-round", "stencil-slanted", "stencil-narrow", "plain", "typewriter", "hand-1")
