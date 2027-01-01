@@ -14,7 +14,7 @@ Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters
 2. `rows.rs`, `draft.rs`: pieces of like height beside each other are a row, level, on its side or aslant. Small marks go to the row at which they stand. Pieces above each other are one sign; a ring or box around a sign is set apart.
 3. `look.rs`, `paint.rs`, `frame.rs`: each sign becomes a picture of 24 × 24 places and five numbers that say how high and wide it is and where it stands in its row. From here on the three kinds of ink are the same.
 4. `judge.rs`, `net.rs`, `kept.rs`: two witnesses. A small network (165,664 bytes) and 3,994 kept examples with a distance map (323,522 bytes). A sign is sure only when both name it.
-5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. `gap.rs`: whether the gap at a decimal point is a blank ([below](#the-room-at-a-decimal-point)). A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)).
+5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. `gap.rs`, `whole.rs`: whether the gap at a decimal point is a blank ([below](#the-room-at-a-decimal-point)). A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)).
 6. `read.rs`, `turn.rs`, `alone.rs`, `claim.rs`: a row that does not read is tried from its other end; what stands alone is judged by the whole page; `joined.rs`: a sign that is wider than its like can be two, and two texts can be one number; each doubt is put into the claim.
 
 ## The numbers of the network: how they are made again
@@ -67,11 +67,11 @@ The signs of `tests/signs` as they were on 2026-12-29 (1,581 cases with our two 
 
 The examples alone are nearly never sure. The network alone is right most often and wrong in silence three times. Both together lose 11 right answers and no wrong one is left. The zones stay in the code for this trial only (`--way zones`).
 
-**Today `tests/signs` has more signs: 1,916 cases, 724 right, 1,103 unsure, 89 none, 0 WRONG.** Right by door (font / by hand): letters 87 of 216 / 275 of 610; words 3 of 18 / 24 of 52; symbol 0 of 20 / 12 of 77; strokes 14 of 81 / 18 of 97; beside 32 of 111 / 30 of 132; filled 9 of 37; our door letters-strokes 9 of 21 / 171 of 341; letters-filled 40 of 103.
+**Today `tests/signs` has more signs: 1,916 cases, 722 right, 1,105 unsure, 89 none, 0 WRONG.** Right by door (font / by hand): letters 87 of 216 / 275 of 610; words 3 of 18 / 23 of 52; symbol 0 of 20 / 12 of 77; strokes 14 of 81 / 18 of 97; beside 32 of 111 / 30 of 132; filled 9 of 37; our door letters-strokes 9 of 21 / 170 of 341; letters-filled 40 of 103.
 
 One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at two doors. A zero among such letters is not sure now, and an O is a candidate. No other answer changed by it.
 
-**The large set,** each sign at each size, angle and trouble, is counted in the daily run. Of 108,441 cases 36,938 are right, 64,712 unsure, 6,563 none and **228 WRONG**. They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
+**The large set,** each sign at each size, angle and trouble, is counted in the daily run. Of 108,441 cases 36,794 are right, 64,856 unsure, 6,563 none and **228 WRONG**. They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
 
 ## The made-up sheets, with the true input
 
@@ -79,9 +79,9 @@ One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at tw
 
 | | right | right, marked | asked | wrong, marked | WRONG without a mark | texts |
 |---|---|---|---|---|---|---|
-| **the reader** | 3,780 read + 3,014 named = **6,794** | 1,030 | 1,498 | 179 | **1** | 9,502 |
+| **the reader** | 3,724 read + 3,014 named = **6,738** | 1,086 | 1,498 | 179 | **1** | 9,502 |
 
-By style (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 828 / 260 / 224 / 35 / 1; lines, by hand 225 / 78 / 145 / 28 / 0 and 186 named; lines, plain 392 / 62 / 2 / 5 / 0 and 214 named; no-table, by hand 333 / 62 / 44 / 15 / 0; no-table, plain 762 / 124 / 7 / 12 / 0; scan, by hand 136 / 50 / 177 / 9 / 0; scan, plain 464 / 157 / 343 / 23 / 0; screenshot, by hand 127 / 48 / 174 / 23 / 0; screenshot, plain 396 / 180 / 382 / 29 / 0; strokes 60 / 5 / 0 / 0 / 0 and 1,314 named; tidy 57 / 4 / 0 / 0 / 0 and 1,300 named.
+By style (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 803 / 285 / 224 / 35 / 1; lines, by hand 223 / 80 / 145 / 28 / 0 and 186 named; lines, plain 392 / 62 / 2 / 5 / 0 and 214 named; no-table, by hand 317 / 78 / 44 / 15 / 0; no-table, plain 762 / 124 / 7 / 12 / 0; scan, by hand 127 / 59 / 177 / 9 / 0; scan, plain 464 / 157 / 343 / 23 / 0; screenshot, by hand 123 / 52 / 174 / 23 / 0; screenshot, plain 396 / 180 / 382 / 29 / 0; strokes 60 / 5 / 0 / 0 / 0 and 1,314 named; tidy 57 / 4 / 0 / 0 / 0 and 1,300 named.
 
 **The one that is left, and is not solved:** `STEPPED PIN` by hand, where I and N touch and are read as one sure N. It is 1.13 times as wide as an N of that hand, and hands vary by as much: a bound of 1.12 takes "sure" from 176 right texts and still does not find it. It needs signs that touch in the teaching; the teaching that has them was tried and not taken (above). It stands by name in [known.txt](../tests/judge/known.txt).
 
@@ -91,7 +91,7 @@ How the rounds of the work compare was counted on the 36 sheets for each style t
 
 ### Lettering by hand, counted apart
 
-Texts of the sheets whose letters are by hand (3,208; the 186 of them that the PDF names are left out of "right"): **1,649** right, 1 wrong without a mark (above). In the doors, signs by a hand: 530 right, 712 unsure, 67 none, 0 wrong of 1,309. The second round did not make lettering by hand better: what it built for it is in the teaching that was not taken. Fractions with a slanted or level bar and degree signs are not in the made-up sheets, so nothing is measured for them.
+Texts of the sheets whose letters are by hand (3,208; the 186 of them that the PDF names are left out of "right"): **1,593** right, 1 wrong without a mark (above). In the doors, signs by a hand: 528 right, 714 unsure, 67 none, 0 wrong of 1,309. The second round did not make lettering by hand better: what it built for it is in the teaching that was not taken. Fractions with a slanted or level bar and degree signs are not in the made-up sheets, so nothing is measured for them.
 
 **Real lettering by hand** is measured since [#477](https://github.com/mkinney/pdf2sc/issues/477), on 2,511 signs and 1,484 pairs, fractions, words, rows, numbers and sizes cut out of the public plates of 16 books, six of them for the test only. Of the signs 463 are right, 958 right with a mark, 640 wrong with a mark, **64 WRONG without a mark**, and for 386 nothing is read. Of 285 whole sizes 18 are right. [tests/hand/README.md](../tests/hand/README.md) has the tables, and what they do not say.
 
@@ -101,10 +101,10 @@ A number is worth more than a word. For each text that is a size, the judge coun
 
 | sign | plain: right | right, marked | marked | WRONG | all | by hand: right | right, marked | marked | WRONG | all |
 |---|---|---|---|---|---|---|---|---|---|---|
-| digits | 3,133 | 1,244 | 122 | 0 | 4,499 | 2,494 | 1,116 | 186 | 0 | 3,796 |
-| points | 398 | 124 | 21 | 0 | 543 | 271 | 148 | 41 | 0 | 460 |
-| diameter signs | 252 | 58 | 3 | 0 | 313 | 87 | 119 | 5 | 0 | 211 |
-| plus-minus signs | 63 | 3 | 4 | 0 | 70 | 38 | 7 | 5 | 0 | 50 |
+| digits | 3,133 | 1,244 | 122 | 0 | 4,499 | 2,282 | 1,328 | 186 | 0 | 3,796 |
+| points | 398 | 124 | 21 | 0 | 543 | 215 | 204 | 41 | 0 | 460 |
+| diameter signs | 252 | 58 | 3 | 0 | 313 | 71 | 135 | 5 | 0 | 211 |
+| plus-minus signs | 63 | 3 | 4 | 0 | 70 | 33 | 12 | 5 | 0 | 50 |
 | fraction bars, degree signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 In a number with a point a ring is a zero and a bar is a one, whatever the shape said (`decimal.rs`): no word is written so. Behind a letter that stands before no size (`NO.10`) that holds only behind the point. A dash behind the last digit of a row is never sure, and in a picture a dash before the first digit is not sure either: it can be what is left of a dimension line, and a minus is worth too much to guess it.
@@ -125,16 +125,19 @@ O and 0, I or l and 1 are the same ink in many hands; S and 5, B and 8, Z and 2,
 |---|---|---|---|---|
 | before these rules | 691 | 373 | 533 | **131** |
 | with them | 654 | 681 | 393 | **0** |
+| and with [the room at a point](#the-room-at-a-decimal-point) | 630 | 705 | 393 | **0** |
 
 ### The room at a decimal point
 
-Some fonts give the point as much room as a digit. `gap.rs` looks at a point between two digits of one height that stand on one line, in one row or in two:
+Some fonts give the point as much room as a digit. `gap.rs` looks at a point between two digits of one height that stand on one line; `whole.rs` does so where they came out as two rows:
 
-- **The gaps on its two sides are even:** one number. A blank stands on one side only.
-- **The wider gap is behind the point, and the point with its gaps takes the room of one digit of this text:** the same ink can be one number or two, `1.6` of a wide point or `1. 6` of a narrow point and a blank. It is read as one number, always with a mark and with `1. 6` as its other reading, whatever else stands on the line.
+- **The gaps on its two sides are even,** but for a quarter of a digit: one number. A blank stands on one side only. Before the point, the room that a slim 1 brings along does not count: it would hide a blank behind the point. Where a slanted digit leans over its point, the gap there is none.
+- **The wider gap is behind the point, and the point with its gaps takes the room of one digit of this text:** the same ink can be one number or two, `1.6` of a wide point or `1. 6` of a narrow point and a blank. It is read as one number, always with a mark and with `1. 6` as the other reading of its signs, whatever else stands on the line.
 - **More room than that:** two texts, with a mark where less than 0.8 of a capital lies between them.
 
-The price: a right number with a wide gap behind its point is never sure (ten texts by hand of the made-up sheets, such as `1.125` and `±0.1`), and a number of a list before a digit (`1. 6 HOLES`) can come out as `1.6 HOLES`, with a mark. Not solved: a number that lies far aslant can still be cut in two sure texts: `125.375` in Arimo at 60 degrees.
+`tests/judge/gaps.py` tests this by chance: 25 open fonts, each digit before and behind the point, blanks of 0 to 1 digit, alone and beside a second text, level and read from the right of the sheet. Where the ink can be `1.6` and `1. 6`, but for a tenth of a digit, the answer needs a mark and both readings. Of 500 pages (seed 1, in `./check.sh`) 106 can be both, and none of them is sure; 2 have a mark but lack the one number ([known-gaps.txt](../tests/judge/known-gaps.txt)). Of 8,000 pages with the seeds 2 and 3 1,928 can be both, and 5 are sure: a 1 that is a plain bar is lost before this rule sees it ([#14](https://github.com/mkinney/drawread/issues/14)). On 548 of the 1,928 a sign is not read right, with a mark, and on 7 nothing is read; whether both readings are there is not asked of them.
+
+**The price:** a right number with more room behind its point than before it is not sure. That is 66 texts by hand of the made-up sheets, such as `1.125` and `±0.1`, 24 of the 1,728 words above, such as `R1.5` and `1.01`, and most decimals of a slanted font. A number of a list before a digit (`1. 6 HOLES`) can come out as `1.6 HOLES`, with a mark. Not solved: a number that lies far aslant can still be cut in two sure texts: `125.375` in Arimo at 60 degrees.
 
 ### Fonts that the teaching never saw
 
@@ -144,42 +147,42 @@ The doors (1,916 signs), by where the letters are from:
 |---|---|---|---|---|---|
 | a font that the teaching never saw (9 fonts) | 71 | 121 | 14 | 0 | 206 |
 | a font that the teaching has (4 fonts) | 51 | 89 | 7 | 0 | 147 |
-| a hand | 530 | 712 | 67 | 0 | 1,309 |
+| a hand | 528 | 714 | 67 | 0 | 1,309 |
 | our own strokes | 72 | 181 | 1 | 0 | 254 |
-| all | 724 | 1,103 | 89 | 0 | 1,916 |
+| all | 722 | 1,105 | 89 | 0 | 1,916 |
 
 A font that was never seen is read as often as one that was taught (34 % and 35 %), and never wrong in silence.
 
 ## At any angle
 
-`tests/judge/turned.py chance --seed 1` makes 300 values by chance (sizes, diameters, radii, angles, threads, counts), each in one of 18 fonts and faces, and turns each by every 5 degrees against the clock: 21,600 readings. **225 are wrong without a mark**, by name, font and angle in [known-turned.txt](../tests/judge/known-turned.txt). Counted on 2027-01-01, for each angle right + right with a mark, **WRONG without a mark**, of 300:
+`tests/judge/turned.py chance --seed 1` makes 300 values by chance (sizes, diameters, radii, angles, threads, counts), each in one of 18 fonts and faces, and turns each by every 5 degrees against the clock: 21,600 readings. **85 are wrong without a mark**, by name, font and angle in [known-turned.txt](../tests/judge/known-turned.txt). Counted on 2027-01-01, for each angle right + right with a mark, **WRONG without a mark**, of 300:
 
 | turned on by | from level (0) | from 90 | from 180 | from 270 |
 |---|---|---|---|---|
-| 0° | 163 + 64, **0** | 157 + 68, **0** | 0 + 172, **2** | 0 + 169, **0** |
+| 0° | 159 + 68, **0** | 153 + 72, **0** | 0 + 172, **2** | 0 + 169, **0** |
 | 5° | 154 + 79, **0** | 143 + 89, **0** | 2 + 145, **10** | 2 + 143, **2** |
-| 10° | 163 + 59, **0** | 159 + 63, **0** | 0 + 170, **2** | 0 + 169, **0** |
-| 15° | 154 + 63, **1** | 151 + 65, **1** | 0 + 160, **2** | 0 + 160, **0** |
-| 20° | 134 + 57, **4** | 132 + 59, **4** | 0 + 144, **2** | 0 + 144, **0** |
-| 25° | 95 + 41, **15** | 94 + 42, **15** | 0 + 96, **1** | 0 + 96, **0** |
-| 30° | 53 + 22, **11** | 52 + 23, **11** | 0 + 55, **2** | 0 + 55, **1** |
-| 35° | 21 + 9, **11** | 20 + 10, **8** | 0 + 21, **2** | 0 + 21, **1** |
-| 40° | 12 + 3, **3** | 10 + 5, **2** | 0 + 12, **2** | 1 + 11, **1** |
-| 45° | 5 + 0, **0** | 1 + 4, **0** | 0 + 5, **0** | 4 + 1, **0** |
-| 50° | 12 + 2, **2** | 0 + 13, **0** | 0 + 13, **0** | 12 + 2, **2** |
-| 55° | 25 + 6, **5** | 0 + 26, **0** | 0 + 26, **0** | 25 + 6, **6** |
-| 60° | 42 + 15, **9** | 0 + 43, **1** | 0 + 43, **1** | 42 + 15, **9** |
-| 65° | 84 + 32, **19** | 0 + 84, **2** | 0 + 84, **2** | 85 + 32, **20** |
-| 70° | 127 + 55, **8** | 0 + 127, **2** | 0 + 127, **0** | 128 + 55, **8** |
-| 75° | 139 + 69, **1** | 0 + 155, **1** | 0 + 155, **0** | 141 + 67, **1** |
-| 80° | 157 + 62, **0** | 1 + 165, **3** | 1 + 165, **1** | 160 + 59, **0** |
-| 85° | 123 + 97, **0** | 0 + 120, **5** | 0 + 117, **1** | 130 + 92, **0** |
+| 10° | 158 + 64, **0** | 154 + 68, **0** | 0 + 170, **2** | 0 + 169, **0** |
+| 15° | 149 + 69, **0** | 146 + 71, **0** | 0 + 160, **2** | 0 + 160, **0** |
+| 20° | 134 + 66, **0** | 132 + 67, **0** | 0 + 144, **2** | 0 + 144, **0** |
+| 25° | 111 + 58, **1** | 110 + 58, **1** | 0 + 96, **1** | 0 + 96, **0** |
+| 30° | 65 + 37, **0** | 64 + 38, **0** | 0 + 55, **2** | 0 + 55, **1** |
+| 35° | 24 + 20, **7** | 23 + 21, **6** | 0 + 21, **2** | 0 + 21, **1** |
+| 40° | 11 + 5, **3** | 9 + 7, **2** | 0 + 12, **2** | 1 + 11, **1** |
+| 45° | 4 + 1, **0** | 1 + 4, **0** | 0 + 5, **0** | 3 + 2, **0** |
+| 50° | 13 + 4, **2** | 0 + 13, **0** | 0 + 13, **0** | 13 + 4, **2** |
+| 55° | 26 + 16, **2** | 0 + 26, **0** | 0 + 26, **0** | 26 + 16, **3** |
+| 60° | 49 + 30, **0** | 0 + 43, **1** | 0 + 43, **1** | 49 + 30, **1** |
+| 65° | 100 + 51, **3** | 0 + 84, **2** | 0 + 84, **2** | 101 + 51, **3** |
+| 70° | 131 + 67, **0** | 0 + 127, **2** | 0 + 127, **0** | 132 + 67, **0** |
+| 75° | 135 + 75, **0** | 0 + 155, **1** | 0 + 155, **0** | 137 + 73, **0** |
+| 80° | 153 + 66, **0** | 1 + 165, **3** | 1 + 165, **1** | 156 + 63, **0** |
+| 85° | 116 + 104, **0** | 0 + 120, **5** | 0 + 117, **1** | 123 + 99, **0** |
 
-- **Aslant** hardly anything is right near 45 degrees: rows are looked for level and on their side, and a slope is found only among signs that were joined so. 181 of the 225 are numbers that come out as two or more sure texts ([#12](https://github.com/mkinney/drawread/issues/12)).
-- **On its head** a row that reads as something else has no mark: the other 44 ([#13](https://github.com/mkinney/drawread/issues/13)). `turned.py traps` asks for 6, 9, 0.9, 6.0, 66, 99, 1 and 7 in each font at each quarter: 54 of 576 are wrong without a mark, all at 180 degrees ([known-traps.txt](../tests/judge/known-traps.txt)).
+- **Aslant** hardly anything is right near 45 degrees: rows are looked for level and on their side, and a slope is found only among signs that were joined so. 38 of the 85 are numbers that come out as two or more sure texts, and one is read as another sign; before [the rule at a point](#the-room-at-a-decimal-point) looked at rows aslant there were 225 in all ([#12](https://github.com/mkinney/drawread/issues/12)).
+- **On its head** a row that reads as something else has no mark: the other 46 ([#13](https://github.com/mkinney/drawread/issues/13)). `turned.py traps` asks for 6, 9, 0.9, 6.0, 66, 99, 1 and 7 in each font at each quarter: 54 of 576 are wrong without a mark, all at 180 degrees ([known-traps.txt](../tests/judge/known-traps.txt)).
 - The judge does not look at the angle that the reader gives.
 
-The 352 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 102 that are right level, with or without a mark, are not right there; 2 are wrong without a mark.
+The 419 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 155 that are right level, with or without a mark, are not right there; 2 are wrong without a mark.
 
 ## Text that hangs together with a line
 
@@ -187,7 +190,7 @@ In a picture, ink that is much longer than a letter is high goes through three s
 
 ## Input that is damaged on purpose
 
-`tests/judge/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 960 damaged texts (703 of them named, where the damage does not reach the letters) 53 are right, 83 right with a mark, 73 asked, 44 wrong with a mark and **4 WRONG without a mark**. On the sheets of 2026-12-29 (860 texts) the first round had 49, the second 10.
+`tests/judge/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 960 damaged texts (703 of them named, where the damage does not reach the letters) 52 are right, 84 right with a mark, 73 asked, 44 wrong with a mark and **4 WRONG without a mark**. On the sheets of 2026-12-29 (860 texts) the first round had 49, the second 10.
 
 **What is left of a sign** that was erased by half is handed on as `�` now, from a quarter of the usual height on, where no line of the drawing touches it and it is no dash (`alone.rs`). That gave 6 texts their mark and took none from a right one. Its price: 410 more scraps of the 273 whole sheets are handed on with a mark where no text stands, 353 of them on the 78 sheets that are pictures, four or five on each. The tables above do not count them.
 
@@ -250,6 +253,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
     python3 -I tests/judge/doors.py pack                                    the signs, into target/letters/doors
     python3 -I tests/judge/run.py doors [--way net]
     python3 -I tests/judge/alike.py                                         words with signs that look alike
+    python3 -I tests/judge/gaps.py [--seed 1] [--rounds 1]                  the room at a point, by chance
     python3 -I tests/judge/turned.py traps                                  values that are another value on their head
     python3 -I tests/judge/turned.py chance [--seed 1]                      300 values by chance, at each 5 degrees (5 minutes)
     python3 -I tests/judge/sheets.py pack                                   the sheets, into target/letters/sheets

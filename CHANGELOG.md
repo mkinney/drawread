@@ -6,8 +6,8 @@
 - It needs about 40 % less time for a sheet: the sums of the network and the distances to the kept examples are the same, in the same order, and wait less for each other.
 - A small public interface: `Reader`, `Page` in, `Answer` and `Text` out. No dependency.
 - `examples/read` reads a PNG and prints its texts. It opens no PDF and no JPEG, as it did in pdf2sc.
-- 413 values, each a test of its own, and `examples/score` for sets that must stay private.
-- A number whose point has as much room as a digit is one text: `1.6`, and no longer `1.` and `6`. Where the gap behind the point can be a blank too, the number always has a mark, and `1. 6` stands beside it as the other reading (#1).
+- 419 values, each a test of its own, and `examples/score` for sets that must stay private.
+- A number whose point has as much room as a digit is one text: `1.6`, and no longer `1.` and `6`. Where the gap behind the point can be a blank too, also behind a slim 1 or in a slanted font, the number has a mark, and `1. 6` stands beside it as the other reading (#1). More right numbers with such a gap have a mark now.
 
 What the reader had learned before the move (issue numbers of pdf2sc):
 

@@ -8,7 +8,7 @@ name	way	says	parts	picture	source	licence	verdict	read
 R2 in RoutedGothic	radius	R2	main 0,0,1172,727 R2	own 7	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	right	R2
 SR9 in RoutedGothic	radius	SR9	main 0,0,1861,734 SR9	own 8	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	right	SR9
 C2 in RoutedGothic	chamfer	C2	main 0,0,1176,734 C2	own 9	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	right	C2
-C1.5 in RoutedGothic	chamfer	C1.5	main 0,0,1801,734 C1.5	own 10	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	right	C1.5
+C1.5 in RoutedGothic	chamfer	C1.5	main 0,0,1801,734 C1.5	own 10	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	right, marked	C1.5
 45° in RoutedGothic	angle	45°	main 0,0,1656,727 45°	own 11	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	right	45°
 60° in RoutedGothic	angle	60°	main 0,0,1650,734 60°	own 12	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	right, marked	60 ¦ °
 M6 in RoutedGothic	thread	M6	main 0,0,1312,734 M6	own 13	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	right	M6
@@ -29,9 +29,9 @@ M5 ↧ 10 in RoutedGothic	depth	M5 ↧ 10	main 0,0,3875,734 M5 ↧ 10	own 17	dra
 Ø50h7 in RoutedGothic	fit	Ø50h7	main 0,0,3117,734 Ø50h7	own 28	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	wrong, marked	Ø5Oh7
 √3.2 in RoutedGothic	finish, machined	√3.2	main 0,225,1014,739 3.2|sign 135,0,1644,1739 finish	own 29	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	WRONG	3.2
 √12.5 in RoutedGothic	finish, machined	√12.5	main 0,225,1214,739 12.5|sign 334,0,1844,1739 finish	own 30	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	WRONG	12.5
-∀1.6 in RoutedGothic	finish, not machined	∀1.6	main 125,225,892,739 1.6|sign 0,0,1509,1739 finish-raw	own 31	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	WRONG	1.6
+∀1.6 in RoutedGothic	finish, not machined	∀1.6	main 125,225,892,739 1.6|sign 0,0,1509,1739 finish-raw	own 31	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	wrong, marked	1.6
 ∀50 in RoutedGothic	finish, not machined	∀50	main 70,225,907,739 50|sign 0,0,1509,1739 finish-raw	own 32	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	wrong, marked	50
-✓1.6 in RoutedGothic	finish, any way	✓1.6	main 125,225,892,739 1.6|sign 0,0,1509,1739 finish-any	own 33	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	WRONG	1.6
+✓1.6 in RoutedGothic	finish, any way	✓1.6	main 125,225,892,739 1.6|sign 0,0,1509,1739 finish-any	own 33	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	wrong, marked	1.6
 ✓25 in RoutedGothic	finish, any way	✓25	main 70,225,880,739 25|sign 0,0,1509,1739 finish-any	own 34	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	WRONG	25
 [⏥][0.05] in RoutedGothic	frame of a tolerance	[⏥][0.05]	main[] 323,431,1150,1006 ⏥|main[] 1986,351,4119,1086 0.05	own 35	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	wrong, marked	□ ¦ 0 05 ¦ .
 [⌖][Ø0.2][A][B] in RoutedGothic	frame of a tolerance	[⌖][Ø0.2][A][B]	main[] 309,345,1057,1092 ⌖|main[] 1924,351,4088,1086 Ø0.2|main[] 4860,359,5438,1078 A|main[] 6225,359,6741,1078 B	own 36	drawn by us in RoutedGothic	Apache-2.0, font OFL-1.1	wrong, marked	Ø0.2 ¦ A ¦ B
@@ -97,8 +97,8 @@ M3 in PathwayGothicOne	thread	M3	main 0,0,837,730 M3	own 64	drawn by us in Pathw
 其余 √ in PathwayGothicOne	note in Chinese	其余 √	main 0,829,1869,1799 其余|sign 2173,0,3643,1694 finish	own 96	drawn by us in PathwayGothicOne	Apache-2.0, font OFL-1.1	wrong, marked	�� ¦ ,�
 C-C in PathwayGothicOne	two letters of a section	C-C	main 0,0,924,730 C-C	own 97	drawn by us in PathwayGothicOne	Apache-2.0, font OFL-1.1	right	C-C
 F-F in PathwayGothicOne	two letters of a section	F-F	main 0,0,815,700 F-F	own 98	drawn by us in PathwayGothicOne	Apache-2.0, font OFL-1.1	right	F-F
-7․5 in PathwayGothicOne	a wide gap behind the point	7.5	main~ 0,0,1205,715 7.5	own 99	drawn by us in PathwayGothicOne	Apache-2.0, font OFL-1.1	right	7. 5
-R1․5 in PathwayGothicOne	a wide gap behind the point	R1.5	main~ 0,0,1449,715 R1.5	own 100	drawn by us in PathwayGothicOne	Apache-2.0, font OFL-1.1	wrong, marked	R1. ¦ 5
+7․5 in PathwayGothicOne	a wide gap behind the point	7.5	main~ 0,0,1205,715 7.5	own 99	drawn by us in PathwayGothicOne	Apache-2.0, font OFL-1.1	right, marked	7.5
+R1․5 in PathwayGothicOne	a wide gap behind the point	R1.5	main~ 0,0,1449,715 R1.5	own 100	drawn by us in PathwayGothicOne	Apache-2.0, font OFL-1.1	right, marked	R1.5
 46 in Arimo	whole number	46	main 0,0,1045,708 46	own 101	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	46
 1250 in Arimo	whole number	1250	main 0,0,2109,708 1250	own 102	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	1250
 3.5 in Arimo	with a point	3.5	main 0,0,1310,708 3.5	own 103	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	3.5
@@ -362,6 +362,12 @@ M6, then 2. 8 in Arimo	a thread before a number of a list and a bare number	M6 2
 2. 8, then M6 in Arimo, turned	a number of a list, a bare number and a thread, turned	2. 8 M6	main 0,4704,731,5429 2.|main 0,3781,741,4272 8|main 0,0,741,1322 M6	own 361	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	2.8 ¦ M6
 4. 25, then R5 in Arimo, turned	a number of a list, a bare number and a radius, turned	4. 25 R5	main 11,5172,731,5926 4.|main 0,3666,741,4733 25|main 11,0,741,1208 R5	own 362	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	4.25 ¦ R5
 M6, then 2. 8 in Arimo, turned	a thread before a number of a list and a bare number, turned	M6 2. 8	main 0,4074,741,5396 M6|main 0,923,731,1647 2.|main 0,0,741,491 8	own 363	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	2.8 ¦ M6
+1. 6 in Questrial	a number of a list before a bare number	1. 6	main 0,9,615,729 1.|main 951,0,1465,737 6	own 364	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	1.6
+1. 6, then M6 in Questrial	a number of a list, a bare number and a thread	1. 6 M6	main 0,9,615,729 1.|main 951,0,1465,737 6|main 3983,0,5333,737 M6	own 365	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	1.6 ¦ M6
+1. 2 PLACES in Questrial	a number of a list before its note	1. 2 PLACES	main 0,9,615,729 1.|main 951,0,5759,737 2 PLACES	own 366	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	1.2 PLACES
+1. 6 in Questrial, turned	a number of a list before a bare number, turned	1. 6	main 9,851,729,1465 1.|main 0,0,737,514 6	own 367	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	1.6
+1. 6, then M6 in Questrial, turned	a number of a list, a bare number and a thread, turned	1. 6 M6	main 9,4718,729,5333 1.|main 0,3868,737,4382 6|main 0,0,737,1350 M6	own 368	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	1.6 ¦ M6
+1. 2 PLACES in Questrial, turned	a number of a list before its note, turned	1. 2 PLACES	main 9,5144,729,5759 1.|main 0,0,737,4808 2 PLACES	own 369	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	1.2 PLACES
 70 on eyebolt-1500195-d0 at 474.8,375.7	sizes of DraftForge	70	main 0,0,659,534 70	draftforge 1	DraftForge, test split, eyebolt-1500195-d0	CC-BY-4.0, letters Bitstream Vera	right	70
 180 on eyebolt-1500195-d0 at 395.0,390.2	sizes of DraftForge	180	main 0,0,992,534 180	draftforge 2	DraftForge, test split, eyebolt-1500195-d0	CC-BY-4.0, letters Bitstream Vera	right	180
 M24x3 on eyebolt-1500195-d0 at 532.1,355.9	sizes of DraftForge	M24x3	main 0,0,1887,534 M24x3	draftforge 3	DraftForge, test split, eyebolt-1500195-d0	CC-BY-4.0, letters Bitstream Vera	right	M24X3

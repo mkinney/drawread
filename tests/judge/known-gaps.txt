@@ -1,0 +1,5 @@
+# Pages of tests/judge/gaps.py (seed 1, one round) whose ink can be `1.6` or `1. 6`, and whose answer has no mark or only one of the two.
+# The aim is an empty list. ./check.sh is red when one is new, and when one went; ./check.sh --write makes it new.
+# A line: the value, its font, its blank in digits, the text beside it and how far away, its angle, what is at fault, what was read.
+283. 9 in hand-3, blank 0.41, R5 0.50 behind, at 0 degrees: not one number, with a mark: 283. | 9 ��
+283. 9 in hand-3, blank 0.41, R5 0.50 behind, at 90 degrees: not one number, with a mark: 283. | 9 ��

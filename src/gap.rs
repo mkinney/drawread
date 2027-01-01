@@ -1,17 +1,15 @@
 //! The room around a decimal point. Some fonts give the point as much room as a digit, and the gap at it then looks like a
 //! blank. What stands on both sides and how wide the digits of this text are say which of the two it is.
+//! `whole.rs` puts two rows together that are one number by this rule.
 //! Provenance: original code.
 
 use crate::form::digit_like;
-use crate::frame::{Frame, LEVEL, Lines, Span, UPRIGHT};
+use crate::frame::{Lines, Span};
 use crate::judge::Sign;
-use crate::read::Reader;
-use crate::rows::Row;
-use crate::sheet::Sheet;
 
 /// A blank stands on one side of a point only. The gaps on its two sides are even when they differ by less than this part
 /// of a digit: no blank is so narrow.
-const EVEN: f64 = 0.35;
+const EVEN: f64 = 0.25;
 /// A digit fills at least two thirds of its room. Two digits with the room of a third one between them then stand at most
 /// this many widths of a digit apart.
 const MOST: f64 = 2.0;
@@ -21,13 +19,13 @@ const PLAY: f64 = 0.2;
 const SLIM: f64 = 0.5;
 /// The digits of one number are equally high and stand on one line, and a point stands at their feet, but for this part of
 /// a capital. And so large is a point at most.
-const ALIKE: f64 = 0.15;
-const POINT: f64 = 0.35;
-/// Two rows run the same way when they differ by fewer degrees.
-const ONE_WAY: f64 = 10.0;
+pub const ALIKE: f64 = 0.15;
+pub const POINT: f64 = 0.35;
+/// So far a slanted digit leans over the point behind it, in heights of a capital.
+pub const LEAN: f64 = 0.3;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-enum Room {
+pub enum Room {
     /// No blank is at the point: one number.
     One,
     /// The room of one digit, or a point and a blank: `1.6` of one font is `1. 6` of another.
@@ -37,7 +35,7 @@ enum Room {
 }
 
 /// How wide the widest digit of the number at the point `at` is, and the widest gap between two that stand beside each other.
-fn digits(signs: &[Sign], spans: &[Span], cap: f64, at: usize) -> (f64, Option<f64>) {
+pub fn digits(signs: &[Sign], spans: &[Span], cap: f64, at: usize) -> (f64, Option<f64>) {
     let is = |s: &&Sign| digit_like(s.letter);
     let from = at - signs[..at].iter().rev().take_while(is).count();
     let to = at + 1 + signs[at + 1..].iter().take_while(is).count();
@@ -49,29 +47,46 @@ fn digits(signs: &[Sign], spans: &[Span], cap: f64, at: usize) -> (f64, Option<f
 }
 
 /// Does `point` stand at the feet of two signs of one line, between them?
-fn between(before: &Span, point: &Span, after: &Span) -> bool {
+pub fn between(before: &Span, point: &Span, after: &Span) -> bool {
     let cap = before.high().max(after.high());
     let near = |a: f64, b: f64| (a - b).abs() <= ALIKE * cap;
     near(before.v0, after.v0)
         && near(before.v1, after.v1)
         && near(point.v1, before.v1.max(after.v1))
         && point.wide().max(point.high()) <= POINT * cap
-        && point.u0 >= before.u1
+        && point.u0 >= before.u1 - LEAN * cap
         && point.u1 <= after.u0
 }
 
+/// A 1 is slim and leaves more room around it: so much on each side.
+fn slim(digit: &Span, wide: f64) -> f64 {
+    (wide - digit.wide()).max(0.0) / 2.0
+}
+
+/// The gaps on both sides of a point. The room that a slim 1 brings along before it is no part of the gap there: it would hide
+/// a blank behind the point. Behind the point it stays, as it can be a blank. And a slanted digit leans over its point.
+fn gaps([before, point, after]: [&Span; 3], wide: f64) -> [f64; 2] {
+    let left = (point.u0 - before.u1).max(0.0);
+    [left - slim(before, wide), after.u0 - point.u1]
+}
+
 /// `wide`: a digit of this text. `own`: the gap between two of its digits, where two stand beside each other.
-fn room([before, point, after]: [&Span; 3], wide: f64, own: Option<f64>) -> Room {
-    let (left, right) = (point.u0 - before.u1, after.u0 - point.u1);
+pub fn room([before, point, after]: [&Span; 3], wide: f64, own: Option<f64>) -> Room {
     let across = after.u0 - before.u1;
-    // The smaller gap at the point is the room between two digits at most, unless the text itself shows more.
-    let gap = left.min(right).min((MOST - 1.0) / 2.0 * wide);
+    let [bare, behind] = gaps([before, point, after], wide);
+    // The smaller gap at the point is the room between two digits at most, unless the text itself shows more. Where a slanted
+    // digit leans over its point, the gap there says nothing.
+    let left = match point.u0 - before.u1 {
+        gap if gap > 0.0 => gap,
+        _ => f64::MAX,
+    };
+    let gap = left.min(behind).min((MOST - 1.0) / 2.0 * wide);
     let gap = gap.max(own.unwrap_or(0.0));
     if !between(before, point, after) {
         Room::Two
-    } else if (left - right).abs() <= EVEN * wide && across <= MOST * wide {
+    } else if (bare - behind).abs() <= EVEN * wide && across <= MOST * wide {
         Room::One
-    } else if across <= wide + 2.0 * gap + PLAY * wide {
+    } else if across - slim(before, wide) - slim(after, wide) <= wide + 2.0 * gap + PLAY * wide {
         Room::Either
     } else {
         Room::Two
@@ -89,15 +104,13 @@ pub fn at_points(signs: &[Sign], spans: &[Span], lines: &Lines, breaks: &mut [bo
         }
         let (wide, own) = digits(signs, spans, lines.cap(), i);
         let at = [&spans[i - 1], &spans[i], &spans[i + 1]];
-        let (left, right) = (at[1].u0 - at[0].u1, at[2].u0 - at[1].u1);
+        let [left, right] = gaps(at, wide);
         let behind = right > left;
-        // A 1 is slim and leaves more room around it: where the row has no blank, that room is no sign of one.
-        let slim = (wide - at[0].wide()).max(0.0) / 2.0;
         match room(at, wide, own) {
             Room::Two => {}
             Room::One => (breaks[i], breaks[i + 1]) = (false, false),
             // A font sets its point in the middle of its room or at the head of it, never at the end.
-            Room::Either if !behind => open[i] = breaks[i] || left - right - slim > EVEN * wide,
+            Room::Either if !behind => open[i] = breaks[i] || left - right > EVEN * wide,
             // One number, but never a sure one, whatever else stands on the line: the same ink can be two.
             Room::Either => {
                 (breaks[i], breaks[i + 1]) = (false, false);
@@ -106,199 +119,6 @@ pub fn at_points(signs: &[Sign], spans: &[Span], lines: &Lines, breaks: &mut [bo
         }
     }
     open
-}
-
-/// A row in the frame in which two are compared: its first and its last sign that are no small mark.
-struct Ends {
-    row: usize,
-    first: Span,
-    last: Span,
-}
-
-/// Two rows that are one number: their places in the list, the point between them, and the one row that they are.
-struct Whole {
-    two: [usize; 2],
-    point: Vec<usize>,
-    row: Row,
-}
-
-impl Reader {
-    /// Puts two rows together that are one number with much room at its point. The point can stand in any row: a sign
-    /// alone does not say which way it is read, and the point was put to the sign that is nearest to it.
-    pub(crate) fn whole_numbers(&self, sheet: &Sheet, mut rows: Vec<Row>) -> Vec<Row> {
-        // Level, on its side, and each way in which a row of this page lies aslant.
-        let mut frames = vec![LEVEL, UPRIGHT];
-        for row in &rows {
-            if frames.iter().all(|f| !one_way(f, &row.frame)) {
-                frames.push(row.frame);
-            }
-        }
-        for frame in frames {
-            // A row can go on at both of its ends: each round puts it together with one other.
-            for _ in 0..3 {
-                let found = self.in_two(sheet, &rows, &frame);
-                if found.is_empty() {
-                    break;
-                }
-                let gone = |i: usize| found.iter().any(|w| w.two.contains(&i));
-                let left = rows.into_iter().enumerate().filter(|(i, _)| !gone(*i));
-                let mut left: Vec<Row> = left.map(|(_, row)| row).collect();
-                for whole in found {
-                    let rest = left.into_iter();
-                    left = rest.filter_map(|r| without(r, &whole.point)).collect();
-                    left.push(whole.row);
-                }
-                rows = left;
-            }
-        }
-        rows
-    }
-
-    fn in_two(&self, sheet: &Sheet, rows: &[Row], frame: &Frame) -> Vec<Whole> {
-        let (ends, small) = seen(sheet, rows, frame);
-        let mut found: Vec<Whole> = Vec::new();
-        for a in &ends {
-            let end = a.last.u1;
-            let from = ends.partition_point(|b| b.first.u0 < end);
-            let near = ends[from..].iter();
-            for b in near.take_while(|b| b.first.u0 <= end + 2.0 * a.last.high()) {
-                let free = |i: usize| found.iter().all(|w| !w.two.contains(&i));
-                if a.row == b.row || !free(a.row) || !free(b.row) {
-                    continue;
-                }
-                let at = small.partition_point(|s| s.1.u0 < end);
-                let here = small[at..].iter().take_while(|s| s.1.u0 < b.first.u0);
-                let mut here = here.filter(|s| between(&a.last, &s.1, &b.first));
-                let (Some((point, _)), None) = (here.next(), here.next()) else {
-                    continue;
-                };
-                let row = joined(sheet, [&rows[a.row], &rows[b.row]], point, frame);
-                if self.is_one(sheet, &row, point) {
-                    found.push(Whole {
-                        two: [a.row, b.row],
-                        point: point.to_vec(),
-                        row,
-                    });
-                }
-            }
-        }
-        found
-    }
-
-    /// Is this row one number at the point, sure or with a mark?
-    fn is_one(&self, sheet: &Sheet, row: &Row, point: &[usize]) -> bool {
-        let line = self.line(sheet, row);
-        let Some(at) = row.signs.iter().position(|s| s == point) else {
-            return false;
-        };
-        if at == 0 || at + 1 == row.signs.len() {
-            return false;
-        }
-        // Two bars with a speck between them are lines of the drawing.
-        let written = line.signs.iter().any(|s| !s.bare);
-        let digit = |i: usize| digit_like(line.signs[i].letter);
-        let number = ".,".contains(line.signs[at].letter) && digit(at - 1) && digit(at + 1);
-        // An open gap behind the point is no reason against it: the number has a mark then.
-        let blank = line.breaks[at] || line.breaks[at + 1] || line.open[at];
-        let (wide, own) = digits(&line.signs, &row.spans, row.lines.cap(), at);
-        let three = [&row.spans[at - 1], &row.spans[at], &row.spans[at + 1]];
-        written && number && !blank && room(three, wide, own) != Room::Two
-    }
-}
-
-fn one_way(a: &Frame, b: &Frame) -> bool {
-    (a.turned() - b.turned()).abs() <= ONE_WAY
-}
-
-/// The ends of each row that can be read in this frame, and all signs, both in the order in which they begin.
-fn seen<'a>(
-    sheet: &Sheet,
-    rows: &'a [Row],
-    frame: &Frame,
-) -> (Vec<Ends>, Vec<(&'a [usize], Span)>) {
-    let large = |s: &Span| s.wide().max(s.high());
-    let (mut ends, mut all) = (Vec::new(), Vec::new());
-    for (i, row) in rows.iter().enumerate() {
-        let spans: Vec<Span> = row.signs.iter().map(|s| sheet.span(s, frame)).collect();
-        all.extend(
-            row.signs
-                .iter()
-                .map(Vec::as_slice)
-                .zip(spans.iter().copied()),
-        );
-        let most = spans.iter().map(large).fold(0.0, f64::max);
-        let signs = || spans.iter().filter(|s| large(s) > POINT * most);
-        // One sign alone can stand either way.
-        if signs().count() > 1 && !one_way(&row.frame, frame) {
-            continue;
-        }
-        let first = signs().min_by(|a, b| a.u0.total_cmp(&b.u0));
-        let last = signs().max_by(|a, b| a.u1.total_cmp(&b.u1));
-        if let (Some(first), Some(last)) = (first.copied(), last.copied()) {
-            let row = i;
-            ends.push(Ends { row, first, last });
-        }
-    }
-    ends.sort_by(|a, b| a.first.u0.total_cmp(&b.first.u0));
-    all.sort_by(|a, b| a.1.u0.total_cmp(&b.1.u0));
-    (ends, all)
-}
-
-/// The row without this point; nothing, when it was only the point.
-fn without(mut row: Row, point: &[usize]) -> Option<Row> {
-    if let Some(at) = row.signs.iter().position(|s| s == point) {
-        row.signs.remove(at);
-        row.rings.remove(at);
-        row.spans.remove(at);
-        row.guests.retain(|p| !point.contains(p));
-        row.lines.placed = row.signs.len() > 1;
-    }
-    (!row.signs.is_empty()).then_some(row)
-}
-
-/// Two rows and the point between them as one row.
-fn joined(sheet: &Sheet, two: [&Row; 2], point: &[usize], frame: &Frame) -> Row {
-    let [a, b] = two.map(|row| without(row.clone(), point).unwrap_or_else(|| row.clone()));
-    let host = if b.signs.len() > a.signs.len() {
-        &b
-    } else {
-        &a
-    };
-    // One sign alone did not say which way it is read.
-    let frame = match host.signs.len() > 1 {
-        true => host.frame,
-        false => *frame,
-    };
-    let signs = [&a.signs[..], &[point.to_vec()], &b.signs].concat();
-    let rings = [&a.rings[..], &[Vec::new()], &b.rings].concat();
-    let whole = signs.iter().zip(&rings);
-    let span = |(sign, ring): (&Vec<usize>, &Vec<usize>)| {
-        sheet.span(&[&sign[..], &ring[..]].concat(), &frame)
-    };
-    let spans: Vec<Span> = whole.map(span).collect();
-    let most = spans.iter().map(Span::high).fold(0.0, f64::max);
-    let high = spans.iter().filter(|s| s.high() >= (1.0 - ALIKE) * most);
-    let middle = |of: fn(&Span) -> f64| {
-        let mut all: Vec<f64> = high.clone().map(of).collect();
-        all.sort_by(f64::total_cmp);
-        all.get(all.len() / 2).copied().unwrap_or(0.0)
-    };
-    let lines = Lines {
-        top: middle(|s| s.v0),
-        base: middle(|s| s.v1),
-        placed: true,
-    };
-    Row {
-        frame,
-        lines,
-        signs,
-        rings,
-        spans,
-        led: a.led || b.led,
-        beside: a.beside || b.beside,
-        crossed: a.crossed || b.crossed,
-        guests: [a.guests, b.guests].concat(),
-    }
 }
 
 #[cfg(test)]
@@ -328,6 +148,33 @@ mod tests {
         assert_eq!(at(2.0, 6.0), Room::Either, "the room of one digit");
         assert_eq!(at(2.0, 12.0), Room::Two, "a point and a wide blank");
         assert_eq!(at(10.0, 10.0), Room::Two, "a point alone between two sizes");
+    }
+
+    #[test]
+    fn the_room_of_a_slim_1_hides_no_blank() {
+        let is = |gap: f64| {
+            let (one, point) = (span(3.0, 5.0, 10.0), span(8.5, 9.9, 1.4));
+            room(
+                [&one, &point, &span(9.9 + gap, 16.9 + gap, 10.0)],
+                7.0,
+                None,
+            )
+        };
+        assert_eq!(is(1.0), Room::One, "1.6");
+        assert_eq!(is(4.0), Room::Either, "as much room on both sides");
+    }
+
+    #[test]
+    fn a_slanted_digit_leans_over_its_point() {
+        let (seven, point) = (span(0.0, 9.0, 10.0), span(7.5, 8.9, 1.4));
+        let is = |gap: f64| {
+            let after = span(8.9 + gap, 17.9 + gap, 10.0);
+            room([&seven, &point, &after], 9.0, None)
+        };
+        assert_eq!(is(2.0), Room::One, "7.6");
+        assert_eq!(is(6.0), Room::Either, "7.6 or 7. 6");
+        let under = span(4.0, 5.4, 1.4);
+        assert!(!between(&seven, &under, &span(10.0, 19.0, 10.0)));
     }
 
     #[test]
