@@ -5,7 +5,7 @@
 use crate::Done;
 use crate::json::{alts, doubts, others, quoted};
 use crate::upright::at;
-use drawread::Text;
+use drawread::{Margin, Text};
 use std::fmt::Write;
 
 /// Degrees against the clock, from -180 (not with it) to 180.
@@ -104,8 +104,10 @@ pub fn table(done: &Done) -> String {
             one.place[0], one.place[1], one.angle, text.letters
         );
         if !text.is_sure() {
-            let doubts: Vec<String> = text.doubts.iter().map(|d| format!("{d:?}")).collect();
-            let _ = write!(out, "   ? {}", doubts.join(", "));
+            let narrow = (text.margin == Margin::Narrow).then(|| "Narrow".to_string());
+            let doubts = text.doubts.iter().map(|d| format!("{d:?}"));
+            let all: Vec<String> = narrow.into_iter().chain(doubts).collect();
+            let _ = write!(out, "   ? {}", all.join(", "));
             if !text.others.is_empty() {
                 let _ = write!(out, "   or {}", text.others.join(" or "));
             }

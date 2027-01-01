@@ -1,16 +1,12 @@
-# Slice 2: which letter or sign is it, where the file does not name it?
+# How it reads, and how well
 
-Board: [#309](https://github.com/mkinney/pdf2sc/issues/309). Decision (in part proposed): [309-letters-slice.md](../../docs/decisions/309-letters-slice.md). The split into slices: [301-slices.md](../../docs/decisions/301-slices.md).
-
-One reader in Rust for letters, digits and signs that come as strokes of a pen, as filled shapes or as pixels of a picture. No dependency but the crate `sheet`, no network, no system library. **Its first user is the picture reader** (`reader/src/scan/second.rs`): on a scan or a picture this crate reads the rows where that reader says nothing, and each number from it has a doubt ([the counts](#beside-the-picture-reader-on-the-same-pictures)). What a PDF draws or names is read as before, without this crate. What is still to do stands at the end.
-
-**The network of this crate was made on Linux x86-64**, and only there do its bytes come out again ([how](#the-numbers-of-the-network-how-they-are-made-again)).
+One reader for letters, digits and signs that come as strokes of a pen, as filled shapes or as pixels of a picture. It was made in [pdf2sc](https://github.com/mkinney/pdf2sc) ([#309](https://github.com/mkinney/pdf2sc/issues/309)) and moved here with its history. **Issue numbers on this page are those of pdf2sc.**
 
 ## What goes in and what comes out
 
-In: `Page` (`src/ink.rs`): the strokes with their pen, the filled outlines, the pictures as grey pixels, the texts that the file names (each with the box of its capitals), and the height of a capital where the one who asks knows it. Points are counted from the top left, y goes down. A page with too much on it or with broken numbers is refused with `Refusal`, never read halfway.
+In: `Page`: the strokes with their pen, the filled outlines, the pictures as grey pixels, the texts that the file names (each with the box of its capitals), and the height of a capital where the one who asks knows it. Points are counted from the top left, y goes down. A page with too much on it or with broken numbers is refused with `Refusal`, never read halfway.
 
-Out: `Reader::read` gives one `Claim<Text, Doubt>` for each text, with the degrees by which it is turned. A text that the file names goes through as it came. A text that was read has its letters, for each sign what else it can be (`alts`), the other readings of the whole text (`others`), and what is open about it: a narrow choice, as each claim of `sheet` can have it, and the doubts of `src/doubt.rs`: `Unknown`, `Bare`, `Turned`, `Coarse`, `Point`, `Framed`, `Crossed`, `Beside`, `Joined`. A sign that could not be read stands as `�`. A text is sure only when its margin is not narrow and it has no doubt.
+Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters, its `area`, the `angle` by which it is turned, and how far it is ahead of the second best (`margin`). `alts` says what else single signs can be, `others` what else the whole text can say, and `doubts` what is open about it: `Unknown`, `Bare`, `Turned`, `Coarse`, `Point`, `Framed`, `Crossed`, `Beside`, `Joined` (`src/doubt.rs` says what each means). A sign that could not be read stands as `�`. A text that the file names goes through as it came. A text is sure only when its margin is not narrow and it has no doubt.
 
 ## How it reads
 
@@ -23,22 +19,21 @@ Out: `Reader::read` gives one `Claim<Text, Doubt>` for each text, with the degre
 
 ## The numbers of the network: how they are made again
 
-Only made-up letters: the ten open fonts of `tests/charts`, and the strokes of `tests/signs`, `tests/charts` and `tests/sheets`. No drawing of a person. All ten fonts are under the SIL Open Font License 1.1, each with its licence beside it, and [FONTS.md](../../tests/charts/FONTS.md) has their sources: Old Standard, Arimo, Questrial, Pathway Gothic One, Cousine, Courier Prime, Stardos Stencil, Routed Gothic, Architects Daughter and Reenie Beanie (the last two look like lettering by hand).
+Only made-up letters: the ten open fonts of `tests/charts`, and the strokes of `tests/signs`, `tests/charts` and `tests/sheets`. No drawing of a person. All ten fonts are under the SIL Open Font License 1.1, each with its licence beside it, and [FONTS.md](../tests/charts/FONTS.md) has their sources: Old Standard, Arimo, Questrial, Pathway Gothic One, Cousine, Courier Prime, Stardos Stencil, Routed Gothic, Architects Daughter and Reenie Beanie (the last two look like lettering by hand).
 
-**The shapes are those of the tests as they were at commit `cd47cfaf` (#326).** #329 added signs to `tests/signs` after that. The folders of today give other shapes (14,010 in place of 11,074, SHA-256 begins 5151a7f6) and would give another network. From the root of the repository:
+**The shapes are those of the tests as they were on 2026-12-29.** `tests/signs` got more signs after that; `--taught` leaves them out and looks at the sum of the rest (11,074 shapes, SHA-256 begins 88723f49).
 
-    git worktree add --detach OLD cd47cfaf
-    python3 -I slices/02-letters/tests/shapes.py --signs OLD/tests/signs --charts OLD/tests/charts --sheets OLD/tests/sheets
-    cargo run --release -p pdf2sc-letters --example teach -- target/letters/shapes.pack FOLDER --seed 1 --steps 40000
+    python3 -I tests/judge/shapes.py --taught
+    cargo run --release --all-features --example teach -- target/letters/shapes.pack FOLDER --seed 1 --steps 40000
 
-The second line writes `target/letters/shapes.pack` (SHA-256 begins 88723f49). The third runs on the processor for some minutes and writes two files into FOLDER, which are those of `src/`:
+The second line runs for some minutes and writes two files into FOLDER, which are those of `src/`:
 
 | file | what it is | bytes | SHA-256 begins |
 |---|---|---|---|
 | `letters.bin` | the network, about 41,000 numbers of four bytes | 165,664 | 0db8bdf2 |
 | `examples.bin` | the 3,994 kept examples | 323,522 | 13c77796 |
 
-**On Linux x86-64 both files come out byte for byte:** first recorded in [#309](https://github.com/mkinney/pdf2sc/issues/309#issuecomment-8208957998), and checked again on 2026-12-30 with Rust 1.100.1. On an ARM Mac the examples are the same and the network is another one of nearly the same quality (it begins 3cef9a08): the bytes depend on the kind of processor, or on the compiler and the mathematics library that come with it. No CI job makes the network again.
+**On Linux x86-64 both files come out byte for byte:** first recorded in [#309](https://github.com/mkinney/pdf2sc/issues/309#issuecomment-8208957998), and checked again on 2026-12-30 with Rust 1.100.1. On an ARM Mac the examples are the same and the network is another one of nearly the same quality (it begins 3cef9a08): the bytes depend on the kind of processor, or on the compiler and the mathematics library that come with it. The daily run of the CI makes the network again and compares it.
 
 On 20,000 made-up letters that the teaching did not see, the network alone is wrong for 211; of the 18,578 that it calls sure from 0.98 on, 26 are wrong. That is why it is never the only witness.
 
@@ -74,24 +69,19 @@ The examples alone are nearly never sure. The network alone is right most often 
 
 **Today `tests/signs` has more signs: 1,916 cases, 724 right, 1,103 unsure, 89 none, 0 WRONG.** Right by door (font / by hand): letters 87 of 216 / 275 of 610; words 3 of 18 / 24 of 52; symbol 0 of 20 / 12 of 77; strokes 14 of 81 / 18 of 97; beside 32 of 111 / 30 of 132; filled 9 of 37; our door letters-strokes 9 of 21 / 171 of 341; letters-filled 40 of 103.
 
-What main does on the six doors that it has (1,451 cases, `known.json` of `tests/signs`): 737 right, 472 unsure, 141 none, **101 WRONG**. This slice has 504 right there and 0 WRONG: fewer right, and none wrong in silence. The doors `symbol` and `strokes` ask main only whether a sign is one of the 14 characteristics; here a sign that is none of them is judged as a sign.
-
 One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at two doors. A zero among such letters is not sure now, and an O is a candidate. No other answer changed by it.
 
 ## The made-up sheets, with the true input
 
-`tests/sheets` with 13 parts and 3 seeds: 39 sheets for each of seven styles, 9,502 label texts. The input is what the labels say that slice 1 hands on (`tests/truepage.py`). Counted on 2026-12-30:
+`tests/sheets` with 13 parts and 3 seeds: 39 sheets for each of seven styles, 9,502 label texts. The input is the ink that is drawn on the sheet (`tests/judge/truepage.py`). Counted on 2026-12-30:
 
 | | right | right, marked | asked | wrong, marked | WRONG without a mark | texts |
 |---|---|---|---|---|---|---|
-| main today (screenshots not measured) | 4,910 | 0 | 2,170 | 0 | **1,063** | 8,143 |
-| **this slice** | 3,790 read + 3,014 named = **6,804** | 1,020 | 1,498 | 179 | **1** | 9,502 |
-
-The row of main counts only a mark at the text itself. For 929 of its 1,063 it hands on nothing, most of them letters that are drawn as lines; whether the importer says so for the whole sheet is not in this count. Main reads the style `hand` from the names in the file (1,348 right); here its letters are read by their shape.
+| **the reader** | 3,790 read + 3,014 named = **6,804** | 1,020 | 1,498 | 179 | **1** | 9,502 |
 
 By style (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 836 / 252 / 224 / 35 / 1; lines, by hand 225 / 78 / 145 / 28 / 0 and 186 named; lines, plain 392 / 62 / 2 / 5 / 0 and 214 named; no-table, by hand 334 / 61 / 44 / 15 / 0; no-table, plain 762 / 124 / 7 / 12 / 0; scan, by hand 136 / 50 / 177 / 9 / 0; scan, plain 464 / 157 / 343 / 23 / 0; screenshot, by hand 128 / 47 / 174 / 23 / 0; screenshot, plain 396 / 180 / 382 / 29 / 0; strokes 60 / 5 / 0 / 0 / 0 and 1,314 named; tidy 57 / 4 / 0 / 0 / 0 and 1,300 named.
 
-**The one that is left, and is not solved:** `STEPPED PIN` by hand, where I and N touch and are read as one sure N. It is 1.13 times as wide as an N of that hand, and hands vary by as much: a bound of 1.12 takes "sure" from 176 right texts and still does not find it. It needs signs that touch in the teaching; the teaching that has them was tried and not taken (above). It stands by name in [known.txt](tests/known.txt).
+**The one that is left, and is not solved:** `STEPPED PIN` by hand, where I and N touch and are read as one sure N. It is 1.13 times as wide as an N of that hand, and hands vary by as much: a bound of 1.12 takes "sure" from 176 right texts and still does not find it. It needs signs that touch in the teaching; the teaching that has them was tried and not taken (above). It stands by name in [known.txt](../tests/judge/known.txt).
 
 `2.125` in a screenshot, where the point hangs on the 2, has a mark now: that 2 is 1.3 times as wide as the others of its sheet (`Joined`, from 1.25 on; it takes "sure" from 3 right texts). The judge found one more when it began to tell `3 4` from `34` (a blank between two digits counts now): a 34 that came out as two sure texts. Two texts of digits with less room between them than between two words are marked.
 
@@ -101,7 +91,7 @@ How the rounds of the work compare was counted on the 36 sheets for each style t
 
 Texts of the sheets whose letters are by hand (3,208; the 186 of them that the PDF names are left out of "right"): **1,659** right, 1 wrong without a mark (above). In the doors, signs by a hand: 530 right, 712 unsure, 67 none, 0 wrong of 1,309. The second round did not make lettering by hand better: what it built for it is in the teaching that was not taken. Fractions with a slanted or level bar and degree signs are not in the made-up sheets, so nothing is measured for them.
 
-**Real lettering by hand** is measured since [#477](https://github.com/mkinney/pdf2sc/issues/477), on 2,511 signs and 1,484 pairs, fractions, words, rows, numbers and sizes cut out of the public plates of 16 books, six of them for the test only. Of the signs 463 are right, 958 right with a mark, 640 wrong with a mark, **64 WRONG without a mark**, and for 386 nothing is read. Of 285 whole sizes 17 are right. [tests/hand/README.md](tests/hand/README.md) has the tables, and what they do not say.
+**Real lettering by hand** is measured since [#477](https://github.com/mkinney/pdf2sc/issues/477), on 2,511 signs and 1,484 pairs, fractions, words, rows, numbers and sizes cut out of the public plates of 16 books, six of them for the test only. Of the signs 463 are right, 958 right with a mark, 640 wrong with a mark, **64 WRONG without a mark**, and for 386 nothing is read. Of 285 whole sizes 17 are right. [tests/hand/README.md](../tests/hand/README.md) has the tables, and what they do not say.
 
 ### The signs of a size, one by one
 
@@ -127,7 +117,7 @@ O and 0, I or l and 1 are the same ink in many hands; S and 5, B and 8, Z and 2,
 - **two equal signs with a dash between them** (`8-8`, `1-1`): the name of a section as likely as a number, not sure;
 - **a 1 closer than a tenth of a capital to a 3:** it can be the B of a stencil, not sure (`claim.rs`).
 
-`tests/alike.py` draws 79 such words in each open font, each face of single strokes and four times by a hand:
+`tests/judge/alike.py` draws 79 such words in each open font, each face of single strokes and four times by a hand:
 
 | 1,728 words | right | right, marked | marked | WRONG without a mark |
 |---|---|---|---|---|
@@ -154,15 +144,15 @@ In a picture, ink that is much longer than a letter is high goes through three s
 
 ## Input that is damaged on purpose
 
-`tests/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 960 damaged texts (703 of them named, where the damage does not reach the letters) 54 are right, 82 right with a mark, 73 asked, 44 wrong with a mark and **4 WRONG without a mark**. On the sheets of 2026-12-29 (860 texts) the first round had 49, the second 10.
+`tests/judge/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 960 damaged texts (703 of them named, where the damage does not reach the letters) 54 are right, 82 right with a mark, 73 asked, 44 wrong with a mark and **4 WRONG without a mark**. On the sheets of 2026-12-29 (860 texts) the first round had 49, the second 10.
 
 **What is left of a sign** that was erased by half is handed on as `�` now, from a quarter of the usual height on, where no line of the drawing touches it and it is no dash (`alone.rs`). That gave 6 texts their mark and took none from a right one. Its price: 410 more scraps of the 273 whole sheets are handed on with a mark where no text stands, 353 of them on the 78 sheets that are pictures, four or five on each. The tables above do not count them.
 
-**The 4 that are left, and are not solved** (by name in [known.txt](tests/known.txt)): 3 where a stroke is missing and what is left is another text that is whole (`14` without its 1, `1.250` without its 1, a `44` whose first 4 is a clean 1): nothing on the page says that ink is gone. A mark for each number that could have lost a digit would be a mark for nearly all. 1 `2X` with a letter of another size that is read as `2x`: many drawings write the count with a small x beside capitals, and no made-up sheet does, so what a mark would cost is not measured. The number is right.
+**The 4 that are left, and are not solved** (by name in [known.txt](../tests/judge/known.txt)): 3 where a stroke is missing and what is left is another text that is whole (`14` without its 1, `1.250` without its 1, a `44` whose first 4 is a clean 1): nothing on the page says that ink is gone. A mark for each number that could have lost a digit would be a mark for nearly all. 1 `2X` with a letter of another size that is read as `2x`: many drawings write the count with a small x beside capitals, and no made-up sheet does, so what a mark would cost is not measured. The number is right.
 
 ## Paper that was used
 
-`examples/wear.rs` wears the pictures of a made-up sheet as a real sheet is worn, with the truth of the sheet unchanged; `tests/run.py sheets --worn KIND` judges the reader on it. The styles `scan` and `screenshot`, 2,718 texts for each kind; WRONG without a mark has texts and invented ones together:
+`examples/wear.rs` wears the pictures of a made-up sheet as a real sheet is worn, with the truth of the sheet unchanged; `tests/judge/run.py sheets --worn KIND` judges the reader on it. The styles `scan` and `screenshot`, 2,718 texts for each kind; WRONG without a mark has texts and invented ones together:
 
 | wear | right | right, marked | asked | wrong, marked | WRONG without a mark |
 |---|---|---|---|---|---|
@@ -187,103 +177,51 @@ What does it (`paper.rs`, `blobs.rs`): the level of the paper is measured in fie
 
 **Not solved, and wrong without a mark on worn sheets** (looked at on the sheets of 2026-12-29). Most of them are texts that are lost whole, mostly short numbers, with nothing handed on at their place: in faint ink where the ink comes near the grain of the paper, with broken strokes where the pieces are as small as specks, with thick strokes, JPEG blocks and 100 pixels to the inch where a text runs together into one blot that is taken for a part of the drawing. The others: a number that lost its point (`2.000` read as `2000`, in faint ink, JPEG blocks and at 100 pixels to the inch), a speck read as a point (`16.`, `.15`), a first digit lost (`15` read as `5`), what is left of a line read as a dash before a letter (`-R14`), a list number lost before its note, and with thick strokes five numbers that stand nowhere (`15`, `11`, `17`) made from lines of the drawing. Only two kinds are at 0: **the aim of 0 is not reached.** No CI job counts the worn sheets.
 
-## Beside the picture reader, on the same pictures
+## From a picture
 
-`tests/compare.py` gives the same grey pixels to the picture reader of `reader/src/scan` and to this crate, and counts the numbers (texts with a digit) of both against the truth. Counted on 2026-12-30. "Private" are 42 pages of PDFs that are not public, painted at 100 and 200 pixels to the inch, with the texts that the PDF names as the truth: counts only. "Real" are the ten public scans of `tests/old-us-sheets`. The 54 real scans with labels of [#163](https://github.com/mkinney/pdf2sc/issues/163) were not at hand, so nothing is said about them here.
+    cargo run --release --example read -- FILE.png [--json] [--seconds 120]
 
-Each cell: right / right, marked / wrong, marked / **WRONG without a mark** / missed or refused. "Marked" says that a doubt lies in the box of the text. It does not say that a person reads "Check this" there: a number that finds no line becomes no size, and can only stand in the list of texts that nothing was made from.
+It opens one PNG and prints a line for each text. With `--json` it is one line of JSON: for each text its letters, its `place` on the page (points from the top left corner, `[left, top, right, bottom]`), its `height`, its `angle` (degrees against the clock), whether it is `sure`, its `doubts`, and what else it can be (`signs`: another sign at one place; `texts`: another whole text). The page comes with its size in points, how many pixels go on an inch and whether the file says so (a picture that does not say it is taken as 200), and how the picture was turned before it was read.
 
-| pictures | the picture reader alone | this crate alone | **the picture reader, and this crate where it says nothing** |
-|---|---|---|---|
-| clean, 100 | 215 / 24 / 0 / **0** / 1 | 93 / 101 / 33 / **3** / 10 | 215 / 24 / 0 / **0** / 1 |
-| clean, 150 | 221 / 8 / 1 / **0** / 10 | 134 / 105 / 0 / **0** / 1 | 221 / 18 / 1 / **0** / 0 |
-| clean, 200 | 210 / 19 / 0 / **0** / 11 | 141 / 98 / 0 / **0** / 1 | 210 / 30 / 0 / **0** / 0 |
-| letters of single strokes, 100 to 200 | 338 / 195 / 24 / **1** / 72 | 258 / 295 / 37 / **1** / 39 | 338 / 218 / 24 / **1** / 49 |
-| by hand, 100 to 200 | 322 / 208 / 25 / **1** / 89 | 286 / 237 / 38 / **0** / 84 | 322 / 216 / 25 / **1** / 81 |
-| screenshot | 152 / 34 / 0 / **0** / 23 | 106 / 79 / 9 / **0** / 15 | 152 / 40 / 0 / **0** / 17 |
-| scan | 65 / 7 / 5 / **0** / 132 | 130 / 73 / 3 / **0** / 3 | 65 / 13 / 5 / **0** / 126 |
-| old scan and blueprint | 0 / 0 / 5 / **0** / 313 | 11 / 84 / 83 / **0** / 140 | 0 / 1 / 9 / **0** / 308 |
-| private, 100 | 682 / 402 / 121 / **4** / 597 | 394 / 585 / 546 / **12** / 269 | 682 / 538 / 187 / **4** / 395 |
-| private, 200 | 906 / 425 / 100 / **8** / 367 | 575 / 772 / 299 / **6** / 154 | 906 / 606 / 120 / **8** / 166 |
-| real | 29 / 37 / 110 / **3** / 182 | 5 / 20 / 129 / **0** / 207 | 29 / 37 / 110 / **3** / 182 |
-
-- **Alone this crate is not better.** At 100 pixels to the inch it loses the decimal point of 331 private numbers, 10 of them without a mark (the picture reader: 7, none without). So it never replaces an answer.
-- **Where the picture reader says nothing it is worth much:** of the 357 private numbers that were missed at 200 pixels to the inch it has 249 right and 37 wrong, each with a mark. Of those it reads now, the ones that lost their point (47 more at 100 and 11 more at 200) have a mark too.
-- **From texts to sizes the gain is small:** on these sets (without the real scans) 1,045 of 2,267 sizes were right, with or without a mark, and 1,066 are now; wrong with a mark 98 and 99, wrong without one 6 and 6. A number is a size only at a dimension line, and of the 221 private sizes that are still lost at 200 pixels to the inch 185 have their number read already.
-- **Nothing goes out of the drawing** for a number from this crate. `--drawn` counts the holes and lines that are left; the set `beside` has a small hole and an edge that stand beside a number like its last sign. On its 39 pictures 189 of 198 holes and 1,796 of 1,797 lines are found without this crate and with it. When the ink of a row was still taken for letters, it was 169 and 1,776. On the other made-up pictures (`clean`, `lines`, `hand`, `screenshot`, `scan`) the holes and lines were the same in all three cases, so only `beside` shows this loss. `--parts` counts the whole parts that SolidCraft builds.
-- **Counted again after #380** (heads that find each other, watermarks), on 247 made-up pictures, the sets above and `watermark`, `wide-heads` and `worn-heads`: 1,201 of 1,995 sizes are right without this crate, with or without a mark, and 1,237 with it. None that was right is lost: a number from here finds its line only when the others have theirs (but not in a row from a zero edge, where all are tied together). Wrong with a mark 22 and 23, wrong without one 1 and 1. The private pages were not counted again.
-- Time, both readers on one core: the private pages take about twice as long as the picture reader alone. A picture that needs a third of the time of the plugin without this crate does not get it (`Load::leaves_time`).
-
-## From a real file
-
-`examples/read_file.rs FILE [PAGE]` opens one PDF, PNG or JPEG and prints one line of JSON: for each text its letters, its `place` on the page of the file (points from the top left corner, `[left, top, right, bottom]`), its `height`, its `angle` (degrees against the clock), whether it is `sure`, its `doubts`, and what else it can be (`signs`: another sign at one place; `texts`: another whole text). The page comes with its size in points, how many pixels go on an inch and whether the file says so (a picture that does not say it is taken as 200), and how the picture was turned before it was read.
-
-- A page of a PDF is painted at 300 pixels to the inch (fewer when the page is very large) and read as a picture. The letters that the PDF names are not used here: that is what slice 1 hands on, and the adapter from `reader::Page` is still to be written.
 - A picture that lies askew by up to 8 degrees is set level first (`file/upright.rs`: the slope at which the ink, summed along rows and columns, has the sharpest peaks). A sheet on its side or on its head is found from what was read: when most letters of the rows that read stand another way, the picture is turned by quarters and read again. The places and angles in the answer are those of the file as it came.
 - Limits: a file of at most 64 MB, a picture with sides of at most 20,000 pixels, at most 40 million pixels kept (a larger picture is made smaller), and 120 seconds (`--seconds`), after which the answer is a refusal with its reason.
-- An A3 page at 300 pixels to the inch (17 million pixels) takes 0.9 to 1.5 seconds on one core of a desktop processor with the painting of the PDF, and 115 MB at its peak; 2 to 3 seconds when it has to be turned and read again.
-- The three crates that open the files (hayro, png, zune-jpeg) are dependencies of this example only (`[dev-dependencies]`): the library keeps `sheet` as its one dependency.
-
-**The private real files, counts only** (181 files, none refused; what is right is not known, as nobody wrote down what stands on them, and they were never used for the teaching):
-
-| kind of file | files | texts | sure | marked |
-|---|---|---|---|---|
-| PDF, drawn with lines and letters | 102 | 8,235 | 1,987 | 6,248 |
-| PDF with a large picture and letters | 58 | 4,816 | 1,133 | 3,683 |
-| pictures (PNG, JPEG) | 21 | 568 | 74 | 494 |
-
-About one text in four is sure in a PDF and one in eight in a picture; the rest goes on with its mark and what it can be. In the pictures of one folder the sure texts rose from 32 to 60 with the paper rules of this round. No page was found by our rough rule to be a scan without letters in the file. Lettering by hand on these private sheets cannot be counted apart without labels, and is not; on public plates it is (above).
-
-Tried with made-up sheets turned by one, two and three quarters and askew by 1.3, 2.5 and 4 degrees (`--try QUARTERS DEGREES` turns the picture first): each was set upright, and the places agree with those of the sheet that stands upright.
 
 ## What it cannot do
 
 - A text whose ink hangs together with a line is marked, and often not read.
 - A text that lost a whole stroke and still reads as a text: see above.
 - Letters that touch each other come out as `�`, and once as a sure wrong letter (above).
-- **On real scans it is not better than the picture reader that main has**, and at 100 pixels to the inch it loses decimal points ([the counts](#beside-the-picture-reader-on-the-same-pictures)). Counted on private sheets, at an older state of this branch ([counts only](https://github.com/mkinney/pdf2sc/issues/309#issuecomment-8208654261)): it read 461 numbers of 875 where main's reader read 493, and marked nearly all of them. It is better on turned texts, on large letters and on letters that a PDF draws as lines. Neither reads lettering by hand.
-- A level row that reads as well from its other end (66 and 99, 68 and 89) is taken level, without a mark. Rule 10 of [RULES.md](../../docs/standards/RULES.md) asks for a mark there. A decimal point at half height (`23·4`, row 11 of [HARM.md](../../docs/standards/HARM.md)) is not tested.
+- **On real scans it is not good yet.** At 100 pixels to the inch it loses decimal points, with a mark nearly each time.
+- A level row that reads as well from its other end (66 and 99, 68 and 89) is taken level, without a mark. It should have one. A decimal point at half height (`23·4`) is not tested.
 - Signs of tolerance frames, welds and surfaces come out as `�` or with `Framed`, not as what they are.
 - A fraction with a level bar and a number above another come out as rows of their own.
-- Real sheets: three texts of four get a mark (above), and how many of the sure ones are right is not known. Private files have no labels; a set of real scans with labels that may be published is what is missing most.
 - Lettering by hand is not better than in the first round, and the teaching with our own pen strokes was not taken (above). Fractions, degree signs, commas as short strokes and a 7 with a bar have shapes in the teaching code and no test that measures them.
 - Worn paper: faint ink, broken and thick strokes, fax and JPEG still give wrong answers without a mark (the table above).
-- `read_file` paints a PDF and reads the picture: the letters that the file names are not used, the checks of `reader` for a hostile PDF are not applied (only the limits above), and the turn that a JPEG names in its EXIF data is not read.
 - A dash before a number in a picture is never sure, so a true minus always gets a mark.
 - How many marked texts stand where the labels have none is not counted by the judge: a mark too many costs a person a look and is not in the tables above.
 
 ## The tools
 
-    cargo clippy -p pdf2sc-letters --all-targets -- -D warnings && cargo test -p pdf2sc-letters
-    cargo build --release -p pdf2sc-letters --examples                                  before the judges
-    python3 -I slices/02-letters/tests/doors.py pack                                    the doors, into target/letters/doors
-    python3 -I slices/02-letters/tests/run.py doors [--way net]
-    python3 -I slices/02-letters/tests/alike.py                                         words with signs that look alike
-    python3 -I slices/02-letters/tests/sheets.py pack                                   the sheets, into target/letters/sheets
-    python3 -I slices/02-letters/tests/damage.py --seed 1                               the damaged sheets, for `--damaged 1`
-    python3 -I slices/02-letters/tests/run.py sheets [--damaged 1] [--worn faint] [--known slices/02-letters/tests/known.txt]
-    python3 -I slices/02-letters/tests/compare.py [--sets clean,scan] [--sizes]         beside the picture reader, on the same pictures
-    cargo run --release -p pdf2sc-letters --example read_file -- FILE [PAGE]            a real PDF, PNG or JPEG
-    cargo test -p pdf2sc-letters --test hand -- --nocapture                             real lettering by hand, cut out of old plates
-    python3 -I slices/02-letters/tests/hand/cut.py [--check]                            makes those cut-outs again
-    python3 -I slices/02-letters/tests/test_score.py                                    the judge judges itself
+`./check.sh` runs all that has to hold. By hand:
 
-`examples/read_file` reads a real file (above). `examples/ask` reads a pack and prints one line of JSON for each page; `examples/trace` shows the pieces and rows of a page. The judges are Python and share no code with the reader. `tests/pairs.rs` holds the pairs that are easily taken for each other (the point and the comma, 1 and 7, 6 and 8, 0 and O and Ø, ± and +) on `tests/pairs.pack`.
+    python3 -I tests/judge/doors.py pack                                    the signs, into target/letters/doors
+    python3 -I tests/judge/run.py doors [--way net]
+    python3 -I tests/judge/alike.py                                         words with signs that look alike
+    python3 -I tests/judge/sheets.py pack                                   the sheets, into target/letters/sheets
+    python3 -I tests/judge/damage.py --seed 1                               the damaged sheets, for `--damaged 1`
+    python3 -I tests/judge/run.py sheets [--damaged 1] [--worn faint] [--known tests/judge/known.txt]
+    python3 -I tests/judge/test_score.py                                    the judge judges itself
+    cargo test --release --test hand -- --nocapture                         real lettering by hand, cut out of old plates
+    cargo run --release --all-features --example trace -- PACK [OUT.pgm]    the pieces and rows of a page, to see why a sign was lost
 
-The form of a pack: `case <name> [words]`, `size <w> <h>`, `cap <points>`, `s <pen> x,y ...` a stroke, `f x,y ... ; x,y ...` a filled shape with its outlines, `p <w> <h> <offset> a b c d e f` a picture whose pixels are in `<pack>.bin`, `n <left> <top> <right> <bottom> <text>` a named text, `end`.
+`examples/ask` reads a pack and prints one line of JSON for each page: that is what the judges get. They are Python and share no code with the reader. `tests/pairs.rs` holds the pairs that are easily taken for each other (the point and the comma, 1 and 7, 6 and 8, 0 and O and Ø, ± and +).
 
-The tests of the crate run in `ci.yml` with those of the workspace. The workflow `letters-slice.yml` runs the judges of the doors, the words with signs that look alike, the sheets and the damaged sheets. It is red when a sign or a text is wrong without a mark that [known.txt](tests/known.txt) does not name, and when one of that list went. It also checks that the cut-outs of `tests/hand` are what `cut.py` makes.
+**The form of a pack:** `case <name> [words]`, `size <w> <h>`, `cap <points>`, `s <pen> x,y ...` a stroke, `f x,y ... ; x,y ...` a filled shape with its outlines, `p <w> <h> <offset> a b c d e f` a picture whose pixels are in `<pack>.bin`, `n <left> <top> <right> <bottom> <text>` a named text, `end`.
 
-## For the slice that follows, and what the first user left open
+## Still to do
 
-Slice 3 gets `Vec<Found>`: the claims with their doubts, and `turned`. It chooses among `alts` and `others` when a number has to be a number, and it may say what a sign in a ring is (a balloon, a datum in its box). It closes no doubt: only slices 8 and 11 do that ([301-slices.md](../../docs/decisions/301-slices.md)).
-
-The picture reader is the first user, for one kind of row: those of a picture where it says nothing itself. It gives this crate the picture with what it read painted over, takes only rows with a number, and gives each number a doubt, also where this crate is sure. Two readers that agree take away no doubt. Still to do:
-
-1. for what a PDF draws as strokes or outlines: the adapter from `reader::Page` to `Page` of this crate. It has to bring the filled outlines with all their corners, where `reader::Page` keeps only the box of one with more than 60;
-2. hand on which doubt it is. Today the person sees "its 5 is not clear", the sign that it can be instead, or the point that can be missing; the other names of `Doubt` and the `others` are not shown. The list `Doubt` then moves into `sheet`;
-3. count it on the real scans with labels;
-4. find a way to ask less: in a scan nearly each right number has a mark;
-5. know a decimal point again in a coarse picture: that is where it is behind the picture reader most;
-6. reach the aim first: `known.txt` empty, and the worn sheets counted in CI like the others;
-7. have fractions in the made-up sheets, with a slanted and with a level bar, and count them. The judge tells `1 1/2` from `11/2` already.
+1. a way to ask less: in a scan nearly each right number has a mark;
+2. a decimal point in a coarse picture, and one with a wide gap behind it;
+3. the sign of a surface finish, the frame of a tolerance, and the box or ring around a text;
+4. an empty `known.txt`, and the worn sheets counted in the daily run like the others;
+5. fractions in the made-up sheets, with a slanted and with a level bar. The judge tells `1 1/2` from `11/2` already.

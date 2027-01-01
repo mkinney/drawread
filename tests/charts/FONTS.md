@@ -1,4 +1,4 @@
-# The typefaces of the charts
+# The typefaces that the reader was taught with
 
 Ten real typefaces, each unchanged as its makers gave it out, with its licence text beside it in [fonts](fonts). All ten are under the **SIL Open Font License 1.1**, which lets anyone copy them, pass them on with other work and embed them in a document. The PDFs that the charts write hold only the letters they need, and are not kept in the repository.
 

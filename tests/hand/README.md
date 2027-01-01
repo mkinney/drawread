@@ -1,10 +1,9 @@
 # Lettering by hand, cut out of the old plates
 
-Each character, pair, word, row and size that could be cut whole out of the five pictures of the US Navy book and the plates of `tests/old-books` is a test of its own ([#477](https://github.com/mkinney/pdf2sc/issues/477)). It measures the reader of this slice and changes nothing in it. The sources and licences of the drawings stand in [tests/README.md](../../../../tests/README.md); `adler-grooved-roller` is not used, as its letters are printed type.
+Each character, pair, word, row and size that could be cut whole out of the public old plates of [pdf2sc](https://github.com/mkinney/pdf2sc) is a test of its own ([#477](https://github.com/mkinney/pdf2sc/issues/477)): five pictures of a book of the US Navy, and plates of 15 textbooks that were printed before 1931. Only the cut-outs are here. [tests/README.md](../README.md#the-old-plates) has their sources and licences.
 
-    python3 -I slices/02-letters/tests/hand/cut.py            makes the sheets and their tables again, in some seconds
-    python3 -I slices/02-letters/tests/hand/cut.py --check    ends with 1 when they are not what it makes
-    cargo test -p pdf2sc-letters --test hand -- --nocapture   the score of each level, book and sign, and what is taken for what
+    cargo test --release --test hand -- --nocapture   the score of each level, book and sign, and what is taken for what
+    python3 -I tests/hand/cut.py PLATES --check       PLATES is a clone of pdf2sc: are the cut-outs what comes out of its plates?
 
 ## The files
 
@@ -77,12 +76,12 @@ Of the 426 sizes of `truth.json` with a place here, 84 are not cut because their
 | size | 0 | 3 | 36 | 0 | 0 | 39 |
 
 - **Words, letter by letter:** 506 of 888 letters are right in the open books, 263 of 379 in the others. **The right word:** with the 195 words of the sheets (large and small letters told apart) as the list, the nearest word is the right one for 69 of 171 and 43 of 72, and another one for 1 and 0; for the rest no word is near enough. A list that has only words that occur is kinder than a real one. The reader has no such list; the test never offers a word for a number.
-- **Whole sizes, open books:** 75 have no fraction, and 10 of them are right; the 65 others are the most that better letters alone could repair. 171 have a fraction. The letters of 4 are right and 2 come out as one text; the other 169 stay wrong however well the letters are read, until the fraction is put together. That is a job of slice 3 ([decision](../../../../docs/decisions/309-letters-slice.md)).
+- **Whole sizes, open books:** 75 have no fraction, and 10 of them are right; the 65 others are the most that better letters alone could repair. 171 have a fraction. The letters of 4 are right and 2 come out as one text; the other 169 stay wrong however well the letters are read, until the fraction is put together. That is a job for whoever uses the texts.
 
 ## How the judge counts
 
 - `sign`: 0/O/o are one answer, and so are 1/I/l: alone they are the same ink. A large and a small letter of one shape are two answers: the test gives the height of a capital.
-- A text with a fraction is right when its signs are all there, in any order and without its bar, as this slice hands the two numbers on as rows of their own.
+- A text with a fraction is right when its signs are all there, in any order and without its bar, as the reader hands the two numbers on as rows of their own.
 - A text is "marked" when one of its parts has a doubt.
 
 ## What the score does not say
@@ -90,4 +89,3 @@ Of the 426 sizes of `truth.json` with a place here, 84 are not cut because their
 - The cut-outs are kinder than a sheet: the lines around them are gone, and the paper is plain.
 - They are also harder: a sign alone has no row that says how high it stands or whether a stroke is a 1. Two strokes alone can be an inch mark or two commas for an eye too. The levels `word`, `number` and `size` have the row.
 - Nearly half of the open signs come from one book, the Navy's, and most of those from one sheet.
-- It is the reader of this slice alone that is asked, not the picture reader of `reader/src/scan`.

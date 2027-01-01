@@ -1,6 +1,6 @@
 # The fonts of the sign tests
 
-No font file is in this repository. A run downloads each one once from one commit of its public repository into `target/sign-fonts`, and takes it only with the SHA-256 that stands in [fonts.py](fonts.py). Pictures made with them are not kept here either, but for the small [overview](overview.png).
+No font file is in this repository. A run downloads each one once from one commit of its public repository into `target/sign-fonts`, and takes it only with the SHA-256 that stands in [fonts.py](fonts.py). Pictures made with them are not kept here either.
 
 **All are under the SIL Open Font License 1.1.** The licence file of each font was read at that commit, on 2026-12-29.
 
@@ -22,11 +22,11 @@ No font file is in this repository. A run downloads each one once from one commi
 
 **G** stands for: `□` `⌳` `⌲` `⌴` `⌵` `↧` `↔` `⌮` `⌱`, the 14 geometric characteristics, the letters in circles, `▽` and `℄`. So no single font has all signs: depth is only in `signs-2`, counterbore and countersink only in `signs`, position only in `signs-3`.
 
-**A sign that a font lacks** is drawn by our own strokes, as wide as the strokes of that font, as CAD programs do it. The book `In fonts.pdf` leaves a gap there.
+**A sign that a font lacks** is drawn by our own strokes, as wide as the strokes of that font, as CAD programs do it. 
 
 **Three more faces are no fonts:** `cad`, `cad-slanted` and `cad-narrow` are the single strokes of [letters.txt](letters.txt), as a plotter writes them.
 
-**Six more, for whole dimension texts only** ([text_fuzz.py](text_fuzz.py), [#309](https://github.com/mkinney/pdf2sc/issues/309)). They stand in `MORE` of [fonts.py](fonts.py), come from the same commit, and their licence files were read there on 2026-12-29: SIL Open Font License 1.1, all six.
+**Six more, for whole dimension texts only**; no test here uses them. They stand in `MORE` of [fonts.py](fonts.py), come from the same commit, and their licence files were read there on 2026-12-29: SIL Open Font License 1.1, all six.
 
 | Name in the tests | Font | Kind | Source |
 |---|---|---|---|
