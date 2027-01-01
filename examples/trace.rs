@@ -14,8 +14,7 @@ use drawread::inside::frame::LEVEL;
 use drawread::inside::judge::{Judge, Way};
 use drawread::inside::kept::Kept;
 use drawread::inside::net::{NONE, Net};
-use drawread::inside::read::lead;
-use drawread::inside::rows::{Lead, rows};
+use drawread::inside::rows::{Lead, lead, rows};
 use drawread::inside::sheet::Sheet;
 
 fn main() -> Result<(), String> {

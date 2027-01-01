@@ -6,17 +6,18 @@
 use crate::alone::{Alone, beside, kept, unlike, usual};
 use crate::claim::{Said, claim};
 use crate::form::bar;
-use crate::frame::{LEVEL, Span, UPRIGHT};
+use crate::frame::{LEVEL, Span};
 use crate::ink::{Named, Page, Refusal};
 use crate::joined::{cut, joined};
 use crate::judge::{Judge, Way};
 use crate::kept::Kept;
 use crate::line::says_nothing;
 use crate::net::{NONE, Net};
-use crate::rows::{Lead, Row, rows};
+use crate::rows::{Lead, Row, lead, rows};
 use crate::seam::{Area, Claim, Written};
 use crate::sheet::Sheet;
 use crate::signs::{plain, small};
+use crate::stands::marked;
 use crate::stubs::{all_stubs, at_ends};
 use crate::torn::off_its_lines;
 use crate::turn::{as_two, on_its_head, on_its_side};
@@ -59,6 +60,8 @@ pub struct Found {
     pub unread: Vec<Area>,
     /// Each sign that was read, with its width in heights of a capital: one that is wider than its like can be two.
     pub wide: Vec<(char, f64)>,
+    /// How it stands, where each of its signs is sure: `stands.rs` may try it from its other end.
+    pub row: Option<Row>,
     /// The pieces of ink that it was read from, and of a limit one piece of its size (`limits`).
     pub pieces: Vec<usize>,
     pub limit: Option<usize>,
@@ -68,29 +71,6 @@ pub struct Read {
     pub texts: Vec<Found>,
     /// How much ink of the page was not looked at as letters: lines of the drawing, and rows that say nothing.
     pub left: usize,
-}
-
-/// What a named text says about a sign that stands alone beside it: which way it is read, and how high a capital is.
-/// Its box is the box of its capitals.
-pub fn lead(named: &Named) -> Lead {
-    let a = named.area;
-    let area = Span {
-        u0: a.left,
-        u1: a.right,
-        v0: a.top,
-        v1: a.bottom,
-    };
-    let upright = area.high() > 1.3 * area.wide() && named.letters.chars().count() > 1;
-    let (frame, thick) = if upright {
-        (UPRIGHT, area.wide())
-    } else {
-        (LEVEL, area.high())
-    };
-    Lead {
-        area,
-        frame,
-        cap: thick,
-    }
 }
 
 impl Reader {
@@ -177,6 +157,7 @@ impl Reader {
                 }
             }
         }
+        let stands = line.is_sure().then(|| row.clone());
         let (row, frame) = (&row, row.frame);
         let alone = row.signs.len() == 1 && !row.lines.placed;
         // Small marks were put to this row, and without them not more than half of its signs are sure: it can be lines
@@ -285,6 +266,7 @@ impl Reader {
             named: false,
             unread: lost.collect(),
             wide: wide.collect(),
+            row: stands,
             pieces: row.pieces(),
             limit: row.limit,
         };
@@ -323,6 +305,7 @@ impl Reader {
                 named: true,
                 unread: Vec::new(),
                 wide: Vec::new(),
+                row: None,
                 pieces: Vec::new(),
                 limit: None,
             });
@@ -388,6 +371,7 @@ impl Reader {
         self.settled(&sheet, &mut texts)?;
         shapes.extend(texts.iter().flat_map(|t| t.unread.iter().copied()));
         left += rows_read + page.named.len() - texts.len();
+        marked(&mut texts, &leads, &|row| self.back(&sheet, row));
         beside(&mut texts, &caps, &shapes);
         joined(&mut texts);
         cut(&mut texts, &caps);

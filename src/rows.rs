@@ -9,7 +9,7 @@ use crate::frame::{Frame, LEVEL, Lines, Span, UPRIGHT};
 use crate::ink::Refusal;
 use crate::limits::{Reads, apart};
 use crate::pieces::LARGEST;
-pub use crate::row::{Lead, Row};
+pub use crate::row::{Lead, Row, lead};
 use crate::torn::torn;
 
 /// Two pieces are of like height when the lower one has this part of the higher one.

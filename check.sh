@@ -6,7 +6,7 @@
 #     ./check.sh --daily    what is slow: the damaged sheets, the large set of signs, values by chance at each angle, sizes with their limits by chance, the network taught again
 #     ./check.sh --daily NAME...    only these parts of it, as the jobs of the CI do: damaged, chance, sizes, large-1 to large-4, taught
 #
-# The logs are in target/check. It needs Rust, Python 3 without packages, and the net once, for the fonts of the signs.
+# The logs are in target/check. It needs Rust and Python 3 without packages.
 set -u
 cd "$(dirname "$0")" || exit 1
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" PYTHONDONTWRITEBYTECODE=1
@@ -49,10 +49,10 @@ lint() {
 }
 build() { cargo build --locked --release --all-features --examples --tests; }
 page() { cargo build --locked --release --lib --target wasm32-unknown-unknown; }
-fonts() { python3 -I tests/signs/fonts.py --fetch; }
+fonts() { python3 -I tests/signs/fonts.py --check; }
 packs_of_signs() { fonts && judge doors pack; }
 tests() { cargo test --locked --release --all-features -- --nocapture; }
-signs() { judge run doors $write && judge alike $write && judge turned traps $write; }
+signs() { judge run doors $write && judge alike $write && judge turned traps $write && judge beside $write; }
 sheets() { judge test_score && judge test_parts && judge run sheets --known tests/judge/known.txt $write; }
 
 damaged() {
@@ -129,6 +129,6 @@ step limits judge limits $write &
 step page page &
 all_well
 echo
-grep -h '^doors:\|^alike:\|^traps:\|^limits:\|^sheets:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/limits.log" "$logs/sheets.log"
+grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^limits:\|^sheets:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/limits.log" "$logs/sheets.log"
 grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned' "$logs/tests.log"
 echo "All is well, $SECONDS s"

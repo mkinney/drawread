@@ -60,6 +60,7 @@ mod settled;
 mod sheet;
 mod signs;
 mod slope;
+mod stands;
 mod stubs;
 mod through;
 mod torn;

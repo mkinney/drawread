@@ -25,12 +25,10 @@
 9 with -0.9 / -0.1, 0.8 as high, in the font stencil-round at 90 degrees: got .9
 R6 with +0.6 / -0.7, 0.8 as high, in the font cad at 0 degrees: got 7
 R6 with +0.6 / -0.7, 0.8 as high, in the font cad at 90 degrees: got 7
-R6 with 0.06 / 0.06, 0.8 as high, in the font cad at 0 degrees: got 006
 R7 with +0.7 / -0.1, 0.8 as high, in the font signs at 0 degrees: got .1
 R7 with +0.7 / -0.1, 0.8 as high, in the font signs at 90 degrees: got .1
 R9 with +0.9 / -0.2, 0.8 as high, in the font cad at 0 degrees: got 2
 R9 with +0.9 / -0.2, 0.8 as high, in the font cad at 90 degrees: got 2
-R9 with 0.09 / 0.04, 0.8 as high, in the font cad at 0 degrees: got 009
 Ø1 with +0.1 / -0.4, 0.8 as high, in the font signs at 0 degrees: got .4
 Ø1 with +0.1 / -0.4, 0.8 as high, in the font signs at 90 degrees: got .4
 Ø2 with +0.2 / -0.7, 0.8 as high, in the font typewriter at 0 degrees: got 7

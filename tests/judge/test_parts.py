@@ -87,7 +87,7 @@ def main():
         "a job is red and left nothing": ended(without=["chance", "damaged"], result="failure") == 3,
         "a change of the reader alone does not teach": parts.made_of(["src/rows.rs", "src/lib.rs", "tests/judge/known-large.txt"]) == [],
         "a change of what it is made of teaches": all(parts.made_of(["README.md", name]) == [name] for name in
-                                                      ("src/letters.bin", "src/net.rs", "examples/teach/learn.rs", "tests/charts/fonts/Arimo.ttf", "check.sh")),
+                                                      ("src/letters.bin", "src/net.rs", "examples/teach/learn.rs", "tests/fonts/Arimo.ttf", "check.sh")),
         "all that the teaching reads is in the list": len(rust) > 8 and len(python) > 1 and len(parts.made_of(rust | python)) == len(rust | python),
         "the jobs have each part once": jobs is not None and sorted(re.findall(r"[\w-]+", jobs[1])) == sorted(parts.NAMES),
         "the workflow starts for all that is in the list": set(parts.TAUGHT_OF) <= set(started),

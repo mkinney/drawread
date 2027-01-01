@@ -1,5 +1,5 @@
 """Each sign in each font (#301). A font that has the sign gives its own shape. One that has not gets it as CAD programs do it: from our own
-strokes, as wide as the strokes of that font. Three more faces are single strokes alone, as a plotter writes them. FONTS.md names the
+strokes, as wide as the strokes of that font. Three more faces are single strokes alone, as a plotter writes them. tests/fonts/FONTS.md names the
 fonts. Original code, no packages.
 """
 
