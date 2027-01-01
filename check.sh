@@ -49,7 +49,7 @@ lint() {
 build() { cargo build --locked --release --all-features --examples --tests; }
 page() { cargo build --locked --release --lib --target wasm32-unknown-unknown; }
 fonts() { python3 -I tests/signs/fonts.py --fetch; }
-gaps() { judge gaps $write; }
+gaps() { judge gaps $write && judge before $write; }
 packs_of_signs() { fonts && judge doors pack; }
 tests() { cargo test --locked --release --all-features -- --nocapture; }
 signs() { judge run doors $write && judge alike $write && judge turned traps $write; }
@@ -115,6 +115,6 @@ step gaps gaps &
 step page page &
 all_well
 echo
-grep -h '^doors:\|^alike:\|^traps:\|^sheets:\|^gaps:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/sheets.log" "$logs/gaps.log"
+grep -h '^doors:\|^alike:\|^traps:\|^sheets:\|^gaps:\|^before:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/sheets.log" "$logs/gaps.log"
 grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned' "$logs/tests.log"
 echo "All is well, $SECONDS s"

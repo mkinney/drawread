@@ -63,28 +63,52 @@ fn slim(digit: &Span, wide: f64) -> f64 {
     (wide - digit.wide()).max(0.0) / 2.0
 }
 
-/// The gaps on both sides of a point. The room that a slim 1 brings along before it is no part of the gap there: it would hide
-/// a blank behind the point. Behind the point it stays, as it can be a blank. And a slanted digit leans over its point.
-fn gaps([before, point, after]: [&Span; 3], wide: f64) -> [f64; 2] {
+/// The gaps at a point.
+struct Gaps {
+    /// Before it, as the ink is. A slanted digit leans over its point: no gap then.
+    before: f64,
+    /// Before it, without the room that a slim 1 brings along: that room would hide a blank behind the point.
+    bare: f64,
+    /// Behind it. The room of a slim 1 stays in it, as it can be a blank.
+    behind: f64,
+}
+
+fn gaps([before, point, after]: [&Span; 3], wide: f64) -> Gaps {
     let left = (point.u0 - before.u1).max(0.0);
-    [left - slim(before, wide), after.u0 - point.u1]
+    Gaps {
+        before: left,
+        bare: left - slim(before, wide),
+        behind: after.u0 - point.u1,
+    }
+}
+
+impl Gaps {
+    /// Can a blank stand before the point? The room of a slim 1 counts here: nobody can tell it from a blank.
+    fn blank_before(&self, wide: f64) -> bool {
+        self.before - self.behind > EVEN * wide
+    }
+
+    /// No blank is on either side.
+    fn even(&self, wide: f64) -> bool {
+        (self.bare - self.behind).abs() <= EVEN * wide && !self.blank_before(wide)
+    }
 }
 
 /// `wide`: a digit of this text. `own`: the gap between two of its digits, where two stand beside each other.
 pub fn room([before, point, after]: [&Span; 3], wide: f64, own: Option<f64>) -> Room {
     let across = after.u0 - before.u1;
-    let [bare, behind] = gaps([before, point, after], wide);
+    let at = gaps([before, point, after], wide);
     // The smaller gap at the point is the room between two digits at most, unless the text itself shows more. Where a slanted
     // digit leans over its point, the gap there says nothing.
     let left = match point.u0 - before.u1 {
         gap if gap > 0.0 => gap,
         _ => f64::MAX,
     };
-    let gap = left.min(behind).min((MOST - 1.0) / 2.0 * wide);
+    let gap = left.min(at.behind).min((MOST - 1.0) / 2.0 * wide);
     let gap = gap.max(own.unwrap_or(0.0));
     if !between(before, point, after) {
         Room::Two
-    } else if (bare - behind).abs() <= EVEN * wide && across <= MOST * wide {
+    } else if at.even(wide) && across <= MOST * wide {
         Room::One
     } else if across - slim(before, wide) - slim(after, wide) <= wide + 2.0 * gap + PLAY * wide {
         Room::Either
@@ -104,13 +128,14 @@ pub fn at_points(signs: &[Sign], spans: &[Span], lines: &Lines, breaks: &mut [bo
         }
         let (wide, own) = digits(signs, spans, lines.cap(), i);
         let at = [&spans[i - 1], &spans[i], &spans[i + 1]];
-        let [left, right] = gaps(at, wide);
-        let behind = right > left;
+        let gap = gaps(at, wide);
         match room(at, wide, own) {
             Room::Two => {}
             Room::One => (breaks[i], breaks[i + 1]) = (false, false),
             // A font sets its point in the middle of its room or at the head of it, never at the end.
-            Room::Either if !behind => open[i] = breaks[i] || left - right > EVEN * wide,
+            Room::Either if gap.blank_before(wide) || gap.behind <= gap.bare => {
+                open[i] = breaks[i] || gap.blank_before(wide);
+            }
             // One number, but never a sure one, whatever else stands on the line: the same ink can be two.
             Room::Either => {
                 (breaks[i], breaks[i + 1]) = (false, false);
@@ -131,6 +156,25 @@ mod tests {
             u1,
             v0: 10.0 - high,
             v1: 10.0,
+        }
+    }
+
+    fn sign(letter: char) -> Sign {
+        Sign {
+            letter,
+            alts: Vec::new(),
+            sure: true,
+            open: false,
+            bare: false,
+            nothing: false,
+        }
+    }
+
+    fn lines() -> Lines {
+        Lines {
+            top: 0.0,
+            base: 10.0,
+            placed: true,
         }
     }
 
@@ -160,8 +204,24 @@ mod tests {
                 None,
             )
         };
-        assert_eq!(is(1.0), Room::One, "1.6");
+        assert_eq!(is(1.0), Room::Either, "1.6 or 1 .6");
+        assert_eq!(is(2.0), Room::One, "1.6");
         assert_eq!(is(4.0), Room::Either, "as much room on both sides");
+    }
+
+    #[test]
+    fn the_room_of_a_slim_1_can_be_a_blank_before_the_point() {
+        let signs: Vec<Sign> = "1.8".chars().map(sign).collect();
+        let open = |before: f64| {
+            let spans = [
+                span(3.0, 5.0, 10.0),
+                span(5.0 + before, 6.4 + before, 1.4),
+                span(7.9 + before, 14.9 + before, 10.0),
+            ];
+            at_points(&signs, &spans, &lines(), &mut [false; 3])
+        };
+        assert_eq!(open(3.0), [false; 3], "1.8");
+        assert_eq!(open(4.0), [false, true, false], "1.8 or 1 .8");
     }
 
     #[test]
@@ -193,19 +253,7 @@ mod tests {
 
     #[test]
     fn a_gap_that_can_be_a_blank_is_open_alone_and_beside_words() {
-        let sign = |letter: char| Sign {
-            letter,
-            alts: Vec::new(),
-            sure: true,
-            open: false,
-            bare: false,
-            nothing: false,
-        };
-        let lines = Lines {
-            top: 0.0,
-            base: 10.0,
-            placed: true,
-        };
+        let lines = lines();
         let signs: Vec<Sign> = "1.6H".chars().map(sign).collect();
         let spans = [
             span(0.0, 7.0, 10.0),
@@ -231,6 +279,6 @@ mod tests {
             span(11.0, 18.0, 10.0),
         ];
         let open = at_points(&signs, &slim, &lines, &mut [false; 3]);
-        assert_eq!(open, [false; 3], "a slim 1 in the room of a digit");
+        assert_eq!(open, [false, true, false], "a slim 1, or a blank behind it");
     }
 }
