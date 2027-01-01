@@ -121,6 +121,13 @@ impl Claim {
         }
     }
 
+    /// One more reading that is as good, and the first of them.
+    pub fn or_first(&mut self, other: Written) {
+        self.narrow = true;
+        self.others.retain(|o| o.letters != other.letters);
+        self.others.insert(0, other);
+    }
+
     pub fn doubt(&mut self, what: Doubt) {
         self.doubts.push(what);
     }

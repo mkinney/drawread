@@ -12,6 +12,7 @@ use std::cell::OnceCell;
 use std::cmp::Ordering;
 
 use crate::doubt::Doubt;
+use crate::gap::Points;
 use crate::read::{Found, Reader};
 use crate::row::{Lead, Row};
 use crate::sheet::Sheet;
@@ -96,9 +97,21 @@ pub fn marked(texts: &mut [Found], leads: &[Lead], back: &dyn Fn(&Row) -> Option
 }
 
 impl Reader {
-    /// What a row says from its other end, where that is sure.
-    pub(crate) fn back(&self, sheet: &Sheet, row: &Row) -> Option<String> {
-        let line = self.line(sheet, &on_its_head(row));
+    /// `marked` for the texts of a page.
+    pub(crate) fn stand(
+        &self,
+        sheet: &Sheet,
+        texts: &mut [Found],
+        leads: &[Lead],
+        points: &Points,
+    ) {
+        marked(texts, leads, &|row| self.back(sheet, row, points));
+    }
+
+    /// What a row says from its other end, where that is sure. Where its point joins a number from there, `points` knows it, and
+    /// `twice.rs` holds the page against the old way. No page is known on which the old way would make a difference here.
+    fn back(&self, sheet: &Sheet, row: &Row, points: &Points) -> Option<String> {
+        let line = self.line(sheet, &on_its_head(row), points);
         line.is_sure().then(|| line.letters())
     }
 }
