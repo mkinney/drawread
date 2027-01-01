@@ -28,7 +28,7 @@ pub enum Measure {
 struct Example {
     sign: char,
     beside: [f32; EXTRA],
-    ink: Vec<usize>,
+    ink: Vec<u16>,
     far: Vec<u8>,
     zones: [f32; ZONES * ZONES],
 }
@@ -76,10 +76,27 @@ fn zones(picture: &[f32]) -> [f32; ZONES * ZONES] {
     out
 }
 
+/// How far the places of `ink` are from the other ink on the average, or none as soon as what is added up is `too_much`: more
+/// places can only make it more.
+fn mean(ink: &[u16], far: &[u8], too_much: impl Fn(f32) -> bool) -> Option<f32> {
+    let count = 3.0 * ink.len().max(1) as f32;
+    let mut all = 0_u32;
+    for some in ink.chunks(32) {
+        all += some
+            .iter()
+            .map(|i| u32::from(far[usize::from(*i)]))
+            .sum::<u32>();
+        if too_much(all as f32 / count) {
+            return None;
+        }
+    }
+    Some(all as f32 / count)
+}
+
 impl Example {
     fn new(sign: char, beside: [f32; EXTRA], ink: &[bool]) -> Self {
         let grey: Vec<f32> = ink.iter().map(|i| f32::from(*i)).collect();
-        let places = (0..PLACES).filter(|i| ink[*i]).collect();
+        let places = (0..PLACES).filter(|i| ink[*i]).map(|i| i as u16).collect();
         Self {
             sign,
             beside,
@@ -174,15 +191,14 @@ impl Kept {
             }
             let shape = match measure {
                 Measure::Map => {
-                    let mean = |ink: &[usize], far: &[u8]| {
-                        let all: u32 = ink.iter().map(|i| u32::from(far[*i])).sum();
-                        all as f32 / (3.0 * ink.len().max(1) as f32)
-                    };
-                    let there = mean(&own.ink, &e.far);
-                    if there + BESIDE * apart >= least {
+                    let beside = BESIDE * apart;
+                    let Some(there) = mean(&own.ink, &e.far, |m| m + beside >= least) else {
                         continue;
-                    }
-                    there + mean(&e.ink, &own.far)
+                    };
+                    let Some(back) = mean(&e.ink, &own.far, |m| there + m + beside >= least) else {
+                        continue;
+                    };
+                    there + back
                 }
                 Measure::Zones => {
                     let grey = zones(picture);

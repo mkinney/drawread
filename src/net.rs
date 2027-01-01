@@ -18,6 +18,8 @@ pub const HIDDEN: usize = 128;
 pub const FLAT: usize = SECOND * (SIDE / 4) * (SIDE / 4) + EXTRA;
 const MAGIC: &[u8; 4] = b"p2L1";
 const MOST_SIGNS: usize = 400;
+/// So many sums are added up side by side.
+const AT_ONCE: usize = 8;
 
 /// The numbers of one layer: for each thing that comes out a weight for each that goes in, and one more to add.
 #[derive(Clone, Debug, PartialEq)]
@@ -150,9 +152,22 @@ pub fn soft(mut out: Vec<f32>) -> Vec<f32> {
 
 impl Layer {
     pub fn full(&self, input: &[f32]) -> Vec<f32> {
-        let rows = self.weights.chunks(input.len()).zip(&self.add);
-        rows.map(|(w, add)| add + w.iter().zip(input).map(|(w, v)| w * v).sum::<f32>())
-            .collect()
+        let mut out = Vec::with_capacity(self.add.len());
+        // Some rows at once: a sum has to wait for its own last step only. Each is added up in the order of `input`.
+        for (rows, adds) in
+            (self.weights.chunks(AT_ONCE * input.len())).zip(self.add.chunks(AT_ONCE))
+        {
+            let mut sums = [-0.0_f32; AT_ONCE];
+            let mut each = rows.chunks(input.len());
+            let rows: [&[f32]; AT_ONCE] = std::array::from_fn(|_| each.next().unwrap_or(input));
+            for (i, v) in input.iter().enumerate() {
+                for (sum, row) in sums.iter_mut().zip(&rows) {
+                    *sum += row[i] * v;
+                }
+            }
+            out.extend(adds.iter().zip(sums).map(|(add, sum)| add + sum));
+        }
+        out
     }
 
     /// Each window of `size` places, two places apart, and nothing below 0. The pictures of `input` lie behind each other.
@@ -165,21 +180,29 @@ impl Layer {
         let half = side / 2;
         let mut out = Vec::with_capacity(self.add.len() * half * half);
         for (w, add) in self.weights.chunks(deep * size * size).zip(&self.add) {
-            for y in 0..half {
-                for x in 0..half {
-                    let mut sum = *add;
-                    for (d, w) in w.chunks(size * size).enumerate() {
-                        let picture = &input[d * side * side..(d + 1) * side * side];
-                        for (k, w) in w.iter().enumerate() {
-                            let (i, j) = (2 * x + k % size, 2 * y + k / size);
-                            if i >= pad && j >= pad && i - pad < side && j - pad < side {
-                                sum += w * picture[(j - pad) * side + i - pad];
-                            }
+            let from = out.len();
+            out.resize(from + half * half, *add);
+            let own = &mut out[from..];
+            // One weight for all places, then the next one: each place gets its sum in the same order, and none waits for another.
+            for (d, w) in w.chunks(size * size).enumerate() {
+                let picture = &input[d * side * side..(d + 1) * side * side];
+                for (k, w) in w.iter().enumerate() {
+                    let (right, down) = (k % size, k / size);
+                    for (y, sums) in own.chunks_mut(half).enumerate() {
+                        let j = 2 * y + down;
+                        if j < pad || j - pad >= side {
+                            continue;
+                        }
+                        let row = &picture[(j - pad) * side..(j - pad + 1) * side];
+                        let skip = pad.saturating_sub(right).div_ceil(2);
+                        let there = row[2 * skip + right - pad..].iter().step_by(2);
+                        for (sum, v) in sums[skip..].iter_mut().zip(there) {
+                            *sum += w * v;
                         }
                     }
-                    out.push(sum.max(0.0));
                 }
             }
+            own.iter_mut().for_each(|sum| *sum = sum.max(0.0));
         }
         out
     }
