@@ -21,6 +21,10 @@ const CUT: f64 = 0.1;
 pub struct Said<'a> {
     pub signs: &'a [Sign],
     pub breaks: &'a [bool],
+    /// The breaks of the old reading, by the gaps alone. Where the two readings are not the same, none of them is sure.
+    pub old: &'a [bool],
+    /// The row was two that were put together.
+    pub cut: bool,
     /// The gap before this sign stands at a point, and can be a blank or not.
     pub open: &'a [bool],
     /// The gap before each sign, in heights of a capital.
@@ -122,6 +126,7 @@ pub fn claim(said: &Said) -> Claim {
     let pointed = with_points(said, &text, &places).filter(|_| said.faint);
     let whole = without_blanks(said, &text, &places);
     let gaps = other_gaps(said, &text, &places);
+    let old = Some(letters(said.signs, said.old).0).filter(|old| *old != text);
     let cut = with_b(said, &text, &places);
     let area = said.area;
     let as_text = |letters: String| Written {
@@ -133,7 +138,12 @@ pub fn claim(said: &Said) -> Claim {
     others.extend(said.other.clone().map(as_text));
     others.extend(pointed.clone().map(as_text));
     others.extend(whole.clone().map(as_text));
-    others.extend(gaps.clone().map(as_text));
+    others.extend(old.clone().map(as_text));
+    others.extend(
+        gaps.clone()
+            .filter(|g| old.as_ref() != Some(g))
+            .map(as_text),
+    );
     others.extend(cut.clone().map(as_text));
     others.extend(Some(second).filter(|s| *s != text).map(as_text));
     let lost = said
@@ -141,7 +151,7 @@ pub fn claim(said: &Said) -> Claim {
         .iter()
         .any(|s| s.letter == NONE || ((!s.sure || s.open) && s.alts.is_empty()));
     let bare = said.signs.iter().all(|s| s.bare || small(s.letter));
-    let other = [&pointed, &whole, &gaps, &cut]
+    let other = [&pointed, &whole, &old, &gaps, &cut]
         .into_iter()
         .any(Option::is_some);
     let margin = match narrow || other {
@@ -162,6 +172,8 @@ pub fn claim(said: &Said) -> Claim {
         (pointed.is_some(), Doubt::Point),
         (said.framed, Doubt::Framed),
         (said.crossed, Doubt::Crossed),
+        // Two rows were put together, and it did not come out as one number.
+        (said.cut && old.is_none(), Doubt::Beside),
     ];
     for (_, doubt) in doubts.into_iter().filter(|(is, _)| *is) {
         claim.doubt(doubt);
@@ -188,6 +200,8 @@ mod tests {
         Said {
             signs,
             breaks,
+            old: breaks,
+            cut: false,
             open: &[],
             gaps,
             area: Area::of([0.0, 0.0, 1.0, 1.0]),
@@ -278,6 +292,27 @@ mod tests {
         };
         assert_eq!(other(&[false, false, true, true]), ["1. 6 H", "1.6 H"]);
         assert_eq!(other(&[false, false, false, true]), ["1.6 H", "1. 6 H"]);
+    }
+
+    #[test]
+    fn where_the_old_reading_is_another_one_neither_is_sure() {
+        let signs: Vec<Sign> = "5.75".chars().map(|c| sign(c, true, &[])).collect();
+        let (one, two) = ([false; 4], [false, true, false, false]);
+        let read = |breaks: &[bool], old: &[bool], cut: bool| {
+            let mut row = said(&signs, breaks, &[0.0, 0.3, 0.3, 0.1]);
+            (row.old, row.cut) = (old, cut);
+            claim(&row)
+        };
+        for (now, old, text, other) in
+            [(&one, &two, "5.75", "5 .75"), (&two, &one, "5 .75", "5.75")]
+        {
+            let claim = read(now, old, false);
+            assert_eq!(claim.value().letters, text);
+            assert_eq!(claim.others()[0].letters, other);
+            assert!(!claim.is_sure(), "{text}");
+        }
+        assert!(read(&one, &one, false).is_sure(), "both say 5.75");
+        assert!(!read(&two, &two, true).is_sure(), "two rows in one");
     }
 
     #[test]

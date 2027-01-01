@@ -129,18 +129,22 @@ O and 0, I or l and 1 are the same ink in many hands; S and 5, B and 8, Z and 2,
 
 ### The room at a decimal point
 
-Some fonts give the point as much room as a digit. `gap.rs` looks at a point between two digits of one height that stand on one line; `whole.rs` does so where they came out as two rows:
+Some fonts give the point as much room as a digit. `gap.rs` looks at a point between two digits of one height that stand on one line; `whole.rs` does so where they came out as two rows. Above all stands one rule:
 
-- **The gaps on its two sides are even,** but for a quarter of a digit: one number, and sure. They have to be even both with and without the room that a slim 1 brings along before the point: that room can hide a blank behind the point, and it can itself be a blank before it. Where a slanted digit leans over its point, the gap there is none.
+**A number that is joined over a point is sure only where the old reading gives the same one text.** The old reading is the cut by the gaps alone (`line::breaks`, and the rows as they were found), and it is kept beside the new one. Where it gives two texts and the new one joins them, the number has a mark, and the two texts are its other reading. Where the new one gave two and the old one a number, it would be the same the other way round (`claim.rs`). So this rule can make no page sure and wrong that was not so without it, whatever the font: it does not hang on a measure of gaps.
+
+What is joined, and what gets a mark although both readings agree:
+
+- **The gaps on its two sides are even,** but for a quarter of a digit: one number. They have to be even both with and without the room that a slim 1 brings along before the point: that room can hide a blank behind the point, and it can itself be a blank before it. Where a slanted digit leans over its point, the gap there is none.
 - **The wider gap is behind the point, and the point with its gaps takes the room of one digit of this text:** the same ink can be one number or two, `1.6` of a wide point or `1. 6` of a narrow point and a blank. It is read as one number, always with a mark and with `1. 6` as the other reading of its signs, whatever else stands on the line.
 - **The wider gap is before the point, the room of a slim 1 counted:** `21 .8` and `21.8` can be the same ink. What was read stays as it is, one text or two, and has a mark.
 - **More room than that:** two texts, with a mark where less than 0.8 of a capital lies between them.
 
 `tests/judge/gaps.py` tests this by chance: 25 open fonts, each digit before and behind the point, blanks of 0 to 1 digit, alone and beside a second text, level and read from the right of the sheet. Where the ink can be `1.6` and `1. 6`, but for a tenth of a digit, the answer needs a mark and both readings. Of 500 pages (seed 1, in `./check.sh`) 106 can be both, and none of them is sure; 2 have a mark but lack the one number ([known-gaps.txt](../tests/judge/known-gaps.txt)). Of 8,000 pages with the seeds 2 and 3 1,928 can be both, and 5 are sure: a 1 that is a plain bar is lost before this rule sees it ([#14](https://github.com/mkinney/drawread/issues/14)). On 548 of the 1,928 a sign is not read right, with a mark, and on 7 nothing is read; whether both readings are there is not asked of them.
 
-`tests/judge/before.py` does the same for a blank before the point, as in `21 .8`, a count beside a size without its zero: nine pairs of numbers in the same fonts, with the blank of the font and blanks of 0.4 to 1 digit, level and read from the right, 3,600 pages. 540 are right, 704 right with a mark, 2,286 wrong with a mark and **70 WRONG without a mark**, by name in [known-before.txt](../tests/judge/known-before.txt). 36 of the 70 are one number in a slanted font: a slanted digit leans into the blank, so that the gaps look even. On the other 34 the number before the blank is lost, and the rest is sure. They are not solved ([#24](https://github.com/mkinney/drawread/issues/24)).
+`tests/judge/before.py` does the same for a blank before the point, as in `21 .8`, a count beside a size without its zero: nine pairs of numbers in the same fonts, with the blank of the font and blanks of 0.4 to 1 digit, level and read from the right, 3,600 pages. 540 are right, 704 right with a mark, 2,294 wrong with a mark and **62 WRONG without a mark**, by name in [known-before.txt](../tests/judge/known-before.txt). All 62 are so without this rule too. 28 of them are one number in a slanted font: a slanted digit leans into the blank, and the gaps alone give one text as well. On the other 34 the number before the blank is lost, and the rest is sure. They are not solved ([#24](https://github.com/mkinney/drawread/issues/24)).
 
-**The price:** a right number with more room on one side of its point than on the other is not sure, and that is nearly each one with a slim 1 before its point. That is 157 texts of the made-up sheets, such as `1.125`, `±0.1`, `1.250` and `1.750`, 24 of the 1,728 words above, such as `R1.5` and `1.01`, and most decimals of a slanted font. A number of a list before a digit (`1. 6 HOLES`) can come out as `1.6 HOLES`, with a mark. Not solved: a number that lies far aslant can still be cut in two sure texts: `125.375` in Arimo at 60 degrees.
+**The price:** a number in a typewriter font, whose point has the room of a digit, is not sure any more where the gaps alone cut it: 21 right values, such as `3.5` and `Ø32.4` in Courier Prime, and 176 of the 21,600 [at any angle](#at-any-angle). And a right number with more room on one side of its point than on the other is not sure, and that is nearly each one with a slim 1 before its point. That is 157 texts of the made-up sheets, such as `1.125`, `±0.1`, `1.250` and `1.750`, 24 of the 1,728 words above, such as `R1.5` and `1.01`, and most decimals of a slanted font. A number of a list before a digit (`1. 6 HOLES`) can come out as `1.6 HOLES`, with a mark. Not solved: a number that lies far aslant can still be cut in two sure texts: `125.375` in Arimo at 60 degrees.
 
 ### Fonts that the teaching never saw
 
@@ -158,7 +162,7 @@ A font that was never seen is read as often as one that was taught (34 % and 35 
 
 ## At any angle
 
-`tests/judge/turned.py chance --seed 1` makes 300 values by chance (sizes, diameters, radii, angles, threads, counts), each in one of 18 fonts and faces, and turns each by every 5 degrees against the clock: 21,600 readings. **85 are wrong without a mark**, by name, font and angle in [known-turned.txt](../tests/judge/known-turned.txt). Counted on 2027-01-01, for each angle right + right with a mark, **WRONG without a mark**, of 300:
+`tests/judge/turned.py chance --seed 1` makes 300 values by chance (sizes, diameters, radii, angles, threads, counts), each in one of 18 fonts and faces, and turns each by every 5 degrees against the clock: 21,600 readings. **52 are wrong without a mark**, by name, font and angle in [known-turned.txt](../tests/judge/known-turned.txt). Counted on 2027-01-01, for each angle right + right with a mark, **WRONG without a mark**, of 300:
 
 | turned on by | from level (0) | from 90 | from 180 | from 270 |
 |---|---|---|---|---|
@@ -166,26 +170,26 @@ A font that was never seen is read as often as one that was taught (34 % and 35 
 | 5° | 154 + 79, **0** | 143 + 89, **0** | 2 + 145, **10** | 2 + 143, **2** |
 | 10° | 158 + 64, **0** | 154 + 68, **0** | 0 + 170, **2** | 0 + 169, **0** |
 | 15° | 149 + 69, **0** | 146 + 71, **0** | 0 + 160, **2** | 0 + 160, **0** |
-| 20° | 134 + 66, **0** | 132 + 67, **0** | 0 + 144, **2** | 0 + 144, **0** |
-| 25° | 111 + 58, **1** | 110 + 58, **1** | 0 + 96, **1** | 0 + 96, **0** |
-| 30° | 65 + 37, **0** | 64 + 38, **0** | 0 + 55, **2** | 0 + 55, **1** |
-| 35° | 24 + 20, **7** | 23 + 21, **6** | 0 + 21, **2** | 0 + 21, **1** |
-| 40° | 11 + 5, **3** | 9 + 7, **2** | 0 + 12, **2** | 1 + 11, **1** |
+| 20° | 129 + 71, **0** | 127 + 72, **0** | 0 + 144, **2** | 0 + 144, **0** |
+| 25° | 92 + 77, **0** | 91 + 77, **0** | 0 + 96, **1** | 0 + 96, **0** |
+| 30° | 50 + 52, **0** | 49 + 53, **0** | 0 + 55, **2** | 0 + 55, **1** |
+| 35° | 19 + 25, **0** | 18 + 26, **0** | 0 + 21, **2** | 0 + 21, **1** |
+| 40° | 11 + 5, **0** | 9 + 7, **0** | 0 + 12, **2** | 1 + 11, **1** |
 | 45° | 4 + 1, **0** | 1 + 4, **0** | 0 + 5, **0** | 3 + 2, **0** |
-| 50° | 13 + 4, **2** | 0 + 13, **0** | 0 + 13, **0** | 13 + 4, **2** |
-| 55° | 26 + 16, **2** | 0 + 26, **0** | 0 + 26, **0** | 26 + 16, **3** |
-| 60° | 49 + 30, **0** | 0 + 43, **1** | 0 + 43, **1** | 49 + 30, **1** |
-| 65° | 100 + 51, **3** | 0 + 84, **2** | 0 + 84, **2** | 101 + 51, **3** |
-| 70° | 131 + 67, **0** | 0 + 127, **2** | 0 + 127, **0** | 132 + 67, **0** |
+| 50° | 11 + 6, **0** | 0 + 13, **0** | 0 + 13, **0** | 11 + 6, **0** |
+| 55° | 23 + 19, **0** | 0 + 26, **0** | 0 + 26, **0** | 23 + 19, **1** |
+| 60° | 39 + 40, **0** | 0 + 43, **1** | 0 + 43, **1** | 39 + 40, **0** |
+| 65° | 79 + 72, **1** | 0 + 84, **2** | 0 + 84, **2** | 80 + 72, **1** |
+| 70° | 123 + 75, **0** | 0 + 127, **2** | 0 + 127, **0** | 124 + 75, **0** |
 | 75° | 135 + 75, **0** | 0 + 155, **1** | 0 + 155, **0** | 137 + 73, **0** |
 | 80° | 153 + 66, **0** | 1 + 165, **3** | 1 + 165, **1** | 156 + 63, **0** |
 | 85° | 116 + 104, **0** | 0 + 120, **5** | 0 + 117, **1** | 123 + 99, **0** |
 
-- **Aslant** hardly anything is right near 45 degrees: rows are looked for level and on their side, and a slope is found only among signs that were joined so. 38 of the 85 are numbers that come out as two or more sure texts, and one is read as another sign; before [the rule at a point](#the-room-at-a-decimal-point) looked at rows aslant there were 225 in all ([#12](https://github.com/mkinney/drawread/issues/12)).
+- **Aslant** hardly anything is right near 45 degrees: rows are looked for level and on their side, and a slope is found only among signs that were joined so. 6 of the 52 are numbers that come out in two, without a mark; before [the rule at a point](#the-room-at-a-decimal-point) looked at rows aslant there were 225 in all ([#12](https://github.com/mkinney/drawread/issues/12)).
 - **On its head** a row that reads as something else has no mark: the other 46 ([#13](https://github.com/mkinney/drawread/issues/13)). `turned.py traps` asks for 6, 9, 0.9, 6.0, 66, 99, 1 and 7 in each font at each quarter: 54 of 576 are wrong without a mark, all at 180 degrees ([known-traps.txt](../tests/judge/known-traps.txt)).
 - The judge does not look at the angle that the reader gives.
 
-The 424 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 156 that are right level, with or without a mark, are not right there; 2 are wrong without a mark.
+The 426 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 156 that are right level, with or without a mark, are not right there; 2 are wrong without a mark.
 
 ## Text that hangs together with a line
 

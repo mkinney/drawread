@@ -42,14 +42,6 @@
 3 .75 in slanted, blank 0.40, at 90 degrees: 3.75
 3 .75 in stencil-slanted, blank 0.40, at 0 degrees: 3.75
 3 .75 in stencil-slanted, blank 0.40, at 90 degrees: 3.75
-3 .75 in stencil-slanted, blank 0.43, its own, at 0 degrees: 3.75
-3 .75 in stencil-slanted, blank 0.43, its own, at 90 degrees: 3.75
-3 .75 in stencil-slanted, blank 0.50, at 0 degrees: 3.75
-3 .75 in stencil-slanted, blank 0.50, at 90 degrees: 3.75
-3 .75 in stencil-slanted, blank 0.60, at 0 degrees: 3.75
-3 .75 in stencil-slanted, blank 0.60, at 90 degrees: 3.75
-3 .75 in stencil-slanted, blank 0.70, at 0 degrees: 3.75
-3 .75 in stencil-slanted, blank 0.70, at 90 degrees: 3.75
 41 .375 in slanted, blank 0.60, at 90 degrees: .375
 41 .375 in slanted, blank 0.70, at 90 degrees: .375
 41 .375 in slanted, blank 0.80, at 90 degrees: .375

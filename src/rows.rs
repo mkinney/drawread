@@ -336,6 +336,7 @@ pub fn rows(
             signs: signs.into_iter().map(|s| s.read).collect(),
             led,
             beside,
+            cuts: Vec::new(),
             guests: d.guests.clone(),
         });
     }

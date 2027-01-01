@@ -50,9 +50,9 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 
 | what is read | right | right, with a mark | wrong, with a mark | nothing, or "I do not know" | **WRONG without a mark** |
 |---|---|---|---|---|---|
-| 424 values alone, one by one | 158 | 83 | 155 | 0 | **28** |
-| the same 424 values, each at one other angle | 35 | 53 | 307 | 27 | **2** |
-| 300 values by chance, each at every 5 degrees: 21,600 | 3,374 | 5,191 | 12,471 | 479 | **85** |
+| 426 values alone, one by one | 137 | 104 | 157 | 0 | **28** |
+| the same 426 values, each at one other angle | 35 | 53 | 309 | 27 | **2** |
+| 300 values by chance, each at every 5 degrees: 21,600 | 3,198 | 5,367 | 12,504 | 479 | **52** |
 | 8 values that are another one on their head, in 18 fonts at each quarter: 576 | 129 | 194 | 145 | 54 | **54** |
 | 6,488 texts on 273 made-up sheets | 3,633 | 1,177 | 179 | 1,498 | **1** |
 | 1,728 words with signs that look alike (0 and O, 1 and I) | 630 | 705 | 393 | – | **0** |
@@ -60,7 +60,7 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 | 108,441 signs, the same at each size, angle and trouble | 36,794 | 64,856, right or wrong | | 6,563 | **228** |
 | 2,511 signs by hand, from books printed before 1931 and one of the US Navy | 463 | 958 | 640 | 386 | **64** |
 
-The last column is the one that must become 0. Most of the 28 are signs of a surface finish; most of the 228 are single letters on their side, such as a C that looks like the sign of a counterbore. Of the 85, 39 are numbers that stand aslant, and nearly all of them come out in two ([#12](https://github.com/mkinney/drawread/issues/12)), 46 stand on their head, as the 54 do ([#13](https://github.com/mkinney/drawread/issues/13)). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
+The last column is the one that must become 0. Most of the 28 are signs of a surface finish; most of the 228 are single letters on their side, such as a C that looks like the sign of a counterbore. Of the 52, 6 are numbers that stand aslant and come out in two ([#12](https://github.com/mkinney/drawread/issues/12)), 46 stand on their head, as the 54 do ([#13](https://github.com/mkinney/drawread/issues/13)). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
 
 ## Add a case
 

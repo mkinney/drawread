@@ -246,6 +246,8 @@ impl Reader {
         let claim = claim(&Said {
             signs: &line.signs,
             breaks: &line.breaks,
+            old: &line.old,
+            cut: !row.cuts.is_empty(),
             open: &line.open,
             gaps: &gaps,
             area,

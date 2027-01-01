@@ -1,4 +1,5 @@
-//! Two rows that are one number with much room at its point: they are put together, by the rule of `gap.rs`.
+//! Two rows that are one number with much room at its point: they are put together, by the rule of `gap.rs`. Where they were two
+//! stays in the row, so that the number is never sure.
 //! Provenance: original code.
 
 use crate::form::digit_like;
@@ -103,11 +104,9 @@ impl Reader {
         let written = line.signs.iter().any(|s| !s.bare);
         let digit = |i: usize| digit_like(line.signs[i].letter);
         let number = ".,".contains(line.signs[at].letter) && digit(at - 1) && digit(at + 1);
-        // An open gap behind the point is no reason against it: the number has a mark then.
-        let blank = line.breaks[at] || line.breaks[at + 1] || line.open[at];
         let (wide, own) = digits(&line.signs, &row.spans, row.lines.cap(), at);
         let three = [&row.spans[at - 1], &row.spans[at], &row.spans[at + 1]];
-        written && number && !blank && room(three, wide, own) != Room::Two
+        written && number && matches!(room(three, wide, own), Room::One | Room::Either)
     }
 }
 
@@ -174,6 +173,13 @@ fn joined(sheet: &Sheet, two: [&Row; 2], point: &[usize], frame: &Frame) -> Row 
         true => host.frame,
         false => *frame,
     };
+    // The point was in one of the two rows, or in none of them.
+    let mut cuts = [&a.cuts[..], &b.cuts].concat();
+    for (row, beside) in [(two[0], a.signs.last()), (two[1], b.signs.first())] {
+        let away = !row.signs.iter().any(|s| s == point);
+        let pair = beside.and_then(|s| s.first()).zip(point.first());
+        cuts.extend(pair.filter(|_| away).map(|(a, b)| [*a, *b]));
+    }
     let signs = [&a.signs[..], &[point.to_vec()], &b.signs].concat();
     let rings = [&a.rings[..], &[Vec::new()], &b.rings].concat();
     let whole = signs.iter().zip(&rings);
@@ -202,6 +208,7 @@ fn joined(sheet: &Sheet, two: [&Row; 2], point: &[usize], frame: &Frame) -> Row 
         led: a.led || b.led,
         beside: a.beside || b.beside,
         crossed: a.crossed || b.crossed,
+        cuts,
         guests: [a.guests, b.guests].concat(),
     }
 }
