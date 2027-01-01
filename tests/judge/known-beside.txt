@@ -75,7 +75,7 @@ count: 15 sizes beside 25, level: 179 right, 48 right, marked, 41 wrong, marked,
 count: 15 sizes beside 25, on its head: 1 right, 113 right, marked, 114 wrong, marked, 36 WRONG, 6 nothing
 count: 9 sizes beside 25, 12.5, R4 and SECTION, level: 110 right, 32 right, marked, 18 wrong, marked, 0 WRONG, 2 nothing
 count: 9 sizes beside 25, 12.5, R4 and SECTION, on its head: 1 right, 45 right, marked, 79 wrong, marked, 32 WRONG, 5 nothing
-count: chance, seed 1, beside 25, level: 163 right, 64 right, marked, 73 wrong, marked, 0 WRONG, 0 nothing
+count: chance, seed 1, beside 25, level: 161 right, 66 right, marked, 73 wrong, marked, 0 WRONG, 0 nothing
 count: chance, seed 1, beside 25, on its head: 0 right, 172 right, marked, 128 wrong, marked, 0 WRONG, 0 nothing
-count: chance, seed 2, beside 25, level: 167 right, 65 right, marked, 68 wrong, marked, 0 WRONG, 0 nothing
+count: chance, seed 2, beside 25, level: 164 right, 68 right, marked, 68 wrong, marked, 0 WRONG, 0 nothing
 count: chance, seed 2, beside 25, on its head: 0 right, 159 right, marked, 139 wrong, marked, 2 WRONG, 0 nothing

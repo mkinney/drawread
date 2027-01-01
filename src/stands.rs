@@ -8,8 +8,10 @@ use std::cell::OnceCell;
 use std::cmp::Ordering;
 
 use crate::doubt::Doubt;
-use crate::read::Found;
+use crate::read::{Found, Reader};
 use crate::row::{Lead, Row};
+use crate::sheet::Sheet;
+use crate::turn::on_its_head;
 
 /// A number as a size has it: `12`, `.5`, `0.25`, and not `086`.
 fn number(text: &str) -> bool {
@@ -89,6 +91,14 @@ pub fn marked(texts: &mut [Found], leads: &[Lead], back: &dyn Fn(&Row) -> Option
     }
 }
 
+impl Reader {
+    /// What a row says from its other end, where that is sure.
+    pub(crate) fn back(&self, sheet: &Sheet, row: &Row) -> Option<String> {
+        let line = self.line(sheet, &on_its_head(row));
+        line.is_sure().then(|| line.letters())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -118,6 +128,8 @@ mod tests {
             beside: false,
             crossed: false,
             guests: Vec::new(),
+            limit: None,
+            paired: false,
         };
         Found {
             claim: Claim::only(value),
@@ -126,6 +138,8 @@ mod tests {
             unread: Vec::new(),
             wide: Vec::new(),
             row: Some(row),
+            pieces: Vec::new(),
+            limit: None,
         }
     }
 

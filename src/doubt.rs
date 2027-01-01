@@ -24,6 +24,9 @@ pub enum Doubt {
     Beside,
     /// A sign is wider than the same sign elsewhere on the page: it can be two that hang together (`2.` or `IN`).
     Joined,
+    /// A small ring stands at the head of a number, and it is not settled whether it is the sign of its degrees or a limit
+    /// of 0. Each text of the group has this doubt: the number, the ring, and the small signs that stand with them.
+    Limit,
 }
 
 impl Doubt {
@@ -49,6 +52,9 @@ impl Doubt {
             }
             Self::Joined => {
                 "Two signs of this text can hang together and be read as one. Compare it with the drawing."
+            }
+            Self::Limit => {
+                "A small ring beside this number can be its degree sign or a limit of 0. Compare it with the drawing."
             }
             Self::Crossed => {
                 "A line runs through this text, and a sign can be hidden in it. Compare it with the drawing."

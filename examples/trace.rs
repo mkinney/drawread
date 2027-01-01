@@ -13,7 +13,7 @@ mod pack;
 use drawread::inside::frame::LEVEL;
 use drawread::inside::judge::{Judge, Way};
 use drawread::inside::kept::Kept;
-use drawread::inside::net::Net;
+use drawread::inside::net::{NONE, Net};
 use drawread::inside::read::lead;
 use drawread::inside::rows::{Lead, rows};
 use drawread::inside::sheet::Sheet;
@@ -53,8 +53,12 @@ fn main() -> Result<(), String> {
         }
         let leads: Vec<Lead> = case.page.named.iter().map(lead).collect();
         let span = |which: &[usize], frame: &_| sheet.span(which, frame);
-        let found =
-            rows(sheet.count(), &span, case.page.cap, &leads).map_err(|e| format!("{e:?}"))?;
+        let says = |piece: usize, frame: &_, lines: &_| {
+            let seen = sheet.seen(&[piece], frame, lines);
+            seen.map_or(NONE, |(input, _)| judge.says(&input))
+        };
+        let found = rows(sheet.count(), &span, case.page.cap, &leads, &says)
+            .map_err(|e| format!("{e:?}"))?;
         for row in &found {
             println!(
                 "  row turned {:.0} cap {:.1} placed {} led {} guests {:?}: {:?}",

@@ -3,6 +3,7 @@
 
 use crate::doubt::Doubt;
 use crate::ink::{Page, Refusal};
+use crate::limits::sizes;
 use crate::read::{Found, Reader};
 use crate::seam::{Alt, Area, Margin};
 
@@ -14,6 +15,8 @@ pub struct Text {
     pub area: Area,
     /// Degrees against the clock: 0 is level, 90 is read from the right of the sheet.
     pub angle: f64,
+    /// This text is a limit that stands in lower digits behind a size: which of the `texts` of the answer is that size.
+    pub limit_of: Option<usize>,
     /// The file named these letters itself: nothing was read.
     pub named: bool,
     /// How far this reading is ahead of the second best.
@@ -48,6 +51,7 @@ impl From<Found> for Text {
             letters: value.letters.clone(),
             area: value.area,
             angle: found.turned,
+            limit_of: None,
             named: found.named,
             margin: claim.margin(),
             alts: value.alts.clone(),
@@ -61,8 +65,12 @@ impl Reader {
     /// Reads a page, whole or not at all.
     pub fn read(&self, page: &Page) -> Result<Answer, Refusal> {
         let read = self.found(page)?;
+        let sizes = sizes(&read.texts);
+        let texts = read.texts.into_iter().map(Text::from).zip(sizes);
         Ok(Answer {
-            texts: read.texts.into_iter().map(Text::from).collect(),
+            texts: texts
+                .map(|(text, limit_of)| Text { limit_of, ..text })
+                .collect(),
             left: read.left,
         })
     }

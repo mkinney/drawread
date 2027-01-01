@@ -7,7 +7,8 @@
 - A small public interface: `Reader`, `Page` in, `Answer` and `Text` out. No dependency.
 - `examples/read` reads a PNG and prints its texts. It opens no PDF and no JPEG, as it did in pdf2sc.
 - A text that reads surely both ways round has the doubt `Turned`, with the other reading among its `others`, when the other texts of the page stand the other way. Where they do not say how it stands, a text that is found on its head, or on its side the other way, has it too. A text that is a size only from its other end has it however the others stand: `96↧` and 196. A 6 that stands as drawings are read stays sure (#13).
-- 352 values, each a test of its own, and `examples/score` for sets that must stay private.
+- Limits in lower digits beside a size are texts of their own, and `Text::limit_of` says which text is their size: a 4 with a lower limit of 0 is not 40 (#2). A small ring at the head of a number is settled as its degree sign or as a limit of 0 only when exactly one of the two fits all that stands there; else each text of the group has the new doubt `Doubt::Limit`, and the other reading.
+- 430 values, each a test of its own, and `examples/score` for sets that must stay private.
 
 What the reader had learned before the move (issue numbers of pdf2sc):
 
