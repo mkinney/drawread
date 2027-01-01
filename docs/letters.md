@@ -71,7 +71,7 @@ The examples alone are nearly never sure. The network alone is right most often 
 
 One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at two doors. A zero among such letters is not sure now, and an O is a candidate. No other answer changed by it.
 
-**The large set,** each sign at each size, angle and trouble, is counted in the daily run. Of 108,441 cases 36,938 are right, 64,712 unsure, 6,563 none and **228 WRONG**. They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
+**The large set,** each sign at each size, angle and trouble, is counted in the daily run. Of 108,441 cases 36,935 are right, 64,719 unsure, 6,562 none and **225 WRONG**. They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
 
 ## The made-up sheets, with the true input
 

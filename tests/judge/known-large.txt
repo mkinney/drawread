@@ -216,11 +216,8 @@ words: words: ↧.25 by hand, way 1, dirt: wanted ↧.25, got ↧:25
 words: words: ↧.25 by hand, way 3, dirt: wanted ↧.25, got ↧.25.
 words: words: ↧.25 in the font cad-slanted at 1.5 mm, rough, on its side: wanted ↧.25, got 25
 words: words: ⌴Ø.5 by hand, way 1, too thick: wanted ⌴Ø.5, got .5
-words: words: ⌴Ø.5 by hand, way 4, turned: wanted ⌴Ø.5, got Ø.5⌴
-words: words: ⌴Ø.5 in the font cad at 1.5 mm, clean, on its side: wanted ⌴Ø.5, got Ø.5⌴
 words: words: ⌴Ø.5 in the font cad at 2.0 mm, rough: wanted ⌴Ø.5, got ⌴Ø5
 words: words: ⌴Ø.5 in the font cad-narrow at 1.5 mm, clean, on its side: wanted ⌴Ø.5, got Ø.5⌴
-words: words: ⌴Ø.5 in the font cad-narrow at 2.7 mm, clean, on its side: wanted ⌴Ø.5, got Ø.5⌴
 words: words: ⌵82° in the font cad-slanted at 2.0 mm, rough: wanted ⌵82°, got ⌵82.°
 words: words: ⌵82° in the font signs at 1.5 mm, clean, on its side: wanted ⌵82°, got 82°⌵
 words: words: ⌵82° in the font signs at 2.0 mm, clean, on its side: wanted ⌵82°, got 82°⌵
