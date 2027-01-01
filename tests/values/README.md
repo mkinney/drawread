@@ -2,6 +2,8 @@
 
 [../values.tsv](../values.tsv) has a line for each value: a size with its limits, a note with its rows, a sign with its number, a frame with its cells. Each is read alone. `./check.sh` prints the count on one line, and is red when a value does worse **or better** than its line says. `./check.sh --write` makes the list new.
 
+**Each value is read a second time, turned.** Its number in its pack decides the angle (5 to 355 degrees against the clock, in steps of 5), so that all angles come up over the set and a new value changes none of the others. [../answers/turned.tsv](../answers/turned.tsv) has the angle, the verdict and what is read, and is red in the same way. The log `target/check/tests.log` names each value that is right level and not turned.
+
 - **right**: read as it is, and sure. **right, marked**: read as it is, with a doubt.
 - **wrong, marked**: read as something else or only in part, with a doubt.
 - **WRONG**: the same without a doubt. A number that comes out as two sure texts is WRONG.
