@@ -144,8 +144,8 @@ M8-6H ↧ 16 in Arimo	165	right, marked	M8-6H ↧ 16
 (8) in Arimo	290	nothing	
 ◺3 in Arimo	295	wrong, marked	3
 ◺10 in Arimo	300	wrong, marked	�O�
-M4-6H 完全贯穿 in Arimo	305	wrong, marked	� ¦ � ¦ 9 ¦ H ¦ ' ¦ ⌴��⌵ ¦ -
-2-M3 贯穿 in Arimo	310	wrong, marked	, ¦ � E� � ¦ -
+M4-6H 完全贯穿 in Arimo	305	wrong, marked	� ¦ ��� H9 �� ¦ ⌴⌵ ¦ -
+2-M3 贯穿 in Arimo	310	wrong, marked	2-M3 ��
 A-A in Arimo	315	right	A-A
 D-D in Arimo	320	right	D-D
 32․5 in Arimo	325	WRONG	32. ¦ 5
@@ -194,8 +194,8 @@ M5 ↧ 10 in Questrial	60	right, marked	M5 ↧ 10
 (2) in Questrial	185	wrong, marked	Z
 ◺4 in Questrial	190	nothing	
 ◺6 in Questrial	195	wrong, marked	9
-4-Ø5 贯穿 in Questrial	200	wrong, marked	- ¦ ⌴� SØ � ¦ -
-3-Ø4 完全贯穿 in Questrial	205	wrong, marked	� ¦ - ¦ Ø ¦ 'R ¦ �( ⌴ ¦ � ¦ -
+4-Ø5 贯穿 in Questrial	200	wrong, marked	- ¦ � SØ � ¦ ⌴� ¦ -
+3-Ø4 完全贯穿 in Questrial	205	wrong, marked	- ¦ �� �Ø E ¦ �( ⌴ ¦ � ¦ -
 B-B in Questrial	210	right, marked	B-B
 E-E in Questrial	215	right, marked	E-E
 1․6 in Questrial	220	wrong, marked	. ¦ 0
@@ -271,7 +271,7 @@ M8-6H ↧ 16 in CourierPrime	210	wrong, marked	M8 ¦ ' ¦ 6H↧ 16
 2xØ9 ⏎ ⌴ Ø15 ↧ 8.6 in CourierPrime	215	wrong, marked	2xØ9 ¦ Ø15 ↧ 8. ¦ 9
 Ø7 ⏎ ⌴ Ø11 ↧ 7 in CourierPrime	220	wrong, marked	LØ ¦ Ø11 ↧ 7
 Ø18±0.05 in CourierPrime	225	wrong, marked	Ø18±0 ¦ .05
-45°±1° in CourierPrime	230	right, marked	45° ¦ ± ¦ 1 ¦ °
+45°±1° in CourierPrime	230	right, marked	45 ¦ ° ±1°
 Ø14 ¦ +0.03 ¦ 0 in CourierPrime	235	wrong, marked	° �↧Ø ¦ x ¦ ° ¦ . ¦ so
 8 ¦ +0.05 ¦ -0.05 in CourierPrime	240	wrong, marked	e ¦ + ¦ - ¦ ° ¦ ° ¦ . ¦ . ¦ so ¦ so
 104 ¦ 0 ¦ 0 in CourierPrime	245	wrong, marked	° �0↧ ¦ °

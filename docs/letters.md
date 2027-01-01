@@ -11,7 +11,7 @@ Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters
 ## How it reads
 
 1. `pieces.rs`, `blobs.rs`, `heads.rs`: ink that hangs together is a piece. What is larger than a letter can be is a line of the drawing. A filled triangle on a line is the head of an arrow.
-2. `rows.rs`, `draft.rs`: pieces of like height beside each other are a row, level, on its side or aslant. Small marks go to the row at which they stand. Pieces above each other are one sign; a ring or box around a sign is set apart.
+2. `rows.rs`, `draft.rs`: pieces of like height beside each other are a row, level or on its side. `slope.rs`, `aslant.rs`: where they stand like stairs, their heads and feet show the direction of the row ([below](#at-any-angle)). Small marks go to the row at which they stand. Pieces above each other are one sign; a ring or box around a sign is set apart.
 3. `look.rs`, `paint.rs`, `frame.rs`: each sign becomes a picture of 24 × 24 places and five numbers that say how high and wide it is and where it stands in its row. From here on the three kinds of ink are the same.
 4. `judge.rs`, `net.rs`, `kept.rs`: two witnesses. A small network (165,664 bytes) and 3,994 kept examples with a distance map (323,522 bytes). A sign is sure only when both name it.
 5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)).
@@ -79,9 +79,9 @@ One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at tw
 
 | | right | right, marked | asked | wrong, marked | WRONG without a mark | texts |
 |---|---|---|---|---|---|---|
-| **the reader** | 3,790 read + 3,014 named = **6,804** | 1,020 | 1,498 | 179 | **1** | 9,502 |
+| **the reader** | 3,791 read + 3,014 named = **6,805** | 1,019 | 1,498 | 179 | **1** | 9,502 |
 
-By style (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 836 / 252 / 224 / 35 / 1; lines, by hand 225 / 78 / 145 / 28 / 0 and 186 named; lines, plain 392 / 62 / 2 / 5 / 0 and 214 named; no-table, by hand 334 / 61 / 44 / 15 / 0; no-table, plain 762 / 124 / 7 / 12 / 0; scan, by hand 136 / 50 / 177 / 9 / 0; scan, plain 464 / 157 / 343 / 23 / 0; screenshot, by hand 128 / 47 / 174 / 23 / 0; screenshot, plain 396 / 180 / 382 / 29 / 0; strokes 60 / 5 / 0 / 0 / 0 and 1,314 named; tidy 57 / 4 / 0 / 0 / 0 and 1,300 named.
+By style (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 837 / 251 / 224 / 35 / 1; lines, by hand 225 / 78 / 145 / 28 / 0 and 186 named; lines, plain 392 / 62 / 2 / 5 / 0 and 214 named; no-table, by hand 334 / 61 / 44 / 15 / 0; no-table, plain 762 / 124 / 7 / 12 / 0; scan, by hand 136 / 50 / 177 / 9 / 0; scan, plain 464 / 157 / 343 / 23 / 0; screenshot, by hand 128 / 47 / 174 / 23 / 0; screenshot, plain 396 / 180 / 382 / 29 / 0; strokes 60 / 5 / 0 / 0 / 0 and 1,314 named; tidy 57 / 4 / 0 / 0 / 0 and 1,300 named.
 
 **The one that is left, and is not solved:** `STEPPED PIN` by hand, where I and N touch and are read as one sure N. It is 1.13 times as wide as an N of that hand, and hands vary by as much: a bound of 1.12 takes "sure" from 176 right texts and still does not find it. It needs signs that touch in the teaching; the teaching that has them was tried and not taken (above). It stands by name in [known.txt](../tests/judge/known.txt).
 
@@ -91,7 +91,7 @@ How the rounds of the work compare was counted on the 36 sheets for each style t
 
 ### Lettering by hand, counted apart
 
-Texts of the sheets whose letters are by hand (3,208; the 186 of them that the PDF names are left out of "right"): **1,659** right, 1 wrong without a mark (above). In the doors, signs by a hand: 530 right, 712 unsure, 67 none, 0 wrong of 1,309. The second round did not make lettering by hand better: what it built for it is in the teaching that was not taken. Fractions with a slanted or level bar and degree signs are not in the made-up sheets, so nothing is measured for them.
+Texts of the sheets whose letters are by hand (3,208; the 186 of them that the PDF names are left out of "right"): **1,660** right, 1 wrong without a mark (above). In the doors, signs by a hand: 530 right, 712 unsure, 67 none, 0 wrong of 1,309. The second round did not make lettering by hand better: what it built for it is in the teaching that was not taken. Fractions with a slanted or level bar and degree signs are not in the made-up sheets, so nothing is measured for them.
 
 **Real lettering by hand** is measured since [#477](https://github.com/mkinney/pdf2sc/issues/477), on 2,511 signs and 1,484 pairs, fractions, words, rows, numbers and sizes cut out of the public plates of 16 books, six of them for the test only. Of the signs 463 are right, 958 right with a mark, 640 wrong with a mark, **64 WRONG without a mark**, and for 386 nothing is read. Of 285 whole sizes 17 are right. [tests/hand/README.md](../tests/hand/README.md) has the tables, and what they do not say.
 
@@ -101,7 +101,7 @@ A number is worth more than a word. For each text that is a size, the judge coun
 
 | sign | plain: right | right, marked | marked | WRONG | all | by hand: right | right, marked | marked | WRONG | all |
 |---|---|---|---|---|---|---|---|---|---|---|
-| digits | 3,133 | 1,244 | 122 | 0 | 4,499 | 2,527 | 1,083 | 186 | 0 | 3,796 |
+| digits | 3,133 | 1,244 | 122 | 0 | 4,499 | 2,529 | 1,080 | 187 | 0 | 3,796 |
 | points | 398 | 124 | 21 | 0 | 543 | 281 | 138 | 41 | 0 | 460 |
 | diameter signs | 252 | 58 | 3 | 0 | 313 | 90 | 116 | 5 | 0 | 211 |
 | plus-minus signs | 63 | 3 | 4 | 0 | 70 | 41 | 4 | 5 | 0 | 50 |
@@ -142,34 +142,34 @@ A font that was never seen is read as often as one that was taught (34 % and 35 
 
 ## At any angle
 
-`tests/judge/turned.py chance --seed 1` makes 300 values by chance (sizes, diameters, radii, angles, threads, counts), each in one of 18 fonts and faces, and turns each by every 5 degrees against the clock: 21,600 readings. **225 are wrong without a mark**, by name, font and angle in [known-turned.txt](../tests/judge/known-turned.txt). Counted on 2027-01-01, for each angle right + right with a mark, **WRONG without a mark**, of 300:
+`tests/judge/turned.py chance --seed 1` makes 300 values by chance (sizes, diameters, radii, angles, threads, counts), each in one of 18 fonts and faces, and turns each by every 5 degrees against the clock: 21,600 readings. **57 are wrong without a mark**, by name, font and angle in [known-turned.txt](../tests/judge/known-turned.txt). Counted on 2027-01-01, for each angle right + right with a mark, **WRONG without a mark**, of 300:
 
 | turned on by | from level (0) | from 90 | from 180 | from 270 |
 |---|---|---|---|---|
 | 0° | 163 + 64, **0** | 157 + 68, **0** | 0 + 172, **2** | 0 + 169, **0** |
-| 5° | 154 + 79, **0** | 143 + 89, **0** | 2 + 145, **10** | 2 + 143, **2** |
-| 10° | 163 + 59, **0** | 159 + 63, **0** | 0 + 170, **2** | 0 + 169, **0** |
-| 15° | 154 + 63, **1** | 151 + 65, **1** | 0 + 160, **2** | 0 + 160, **0** |
-| 20° | 134 + 57, **4** | 132 + 59, **4** | 0 + 144, **2** | 0 + 144, **0** |
-| 25° | 95 + 41, **15** | 94 + 42, **15** | 0 + 96, **1** | 0 + 96, **0** |
-| 30° | 53 + 22, **11** | 52 + 23, **11** | 0 + 55, **2** | 0 + 55, **1** |
-| 35° | 21 + 9, **11** | 20 + 10, **8** | 0 + 21, **2** | 0 + 21, **1** |
-| 40° | 12 + 3, **3** | 10 + 5, **2** | 0 + 12, **2** | 1 + 11, **1** |
-| 45° | 5 + 0, **0** | 1 + 4, **0** | 0 + 5, **0** | 4 + 1, **0** |
-| 50° | 12 + 2, **2** | 0 + 13, **0** | 0 + 13, **0** | 12 + 2, **2** |
-| 55° | 25 + 6, **5** | 0 + 26, **0** | 0 + 26, **0** | 25 + 6, **6** |
-| 60° | 42 + 15, **9** | 0 + 43, **1** | 0 + 43, **1** | 42 + 15, **9** |
-| 65° | 84 + 32, **19** | 0 + 84, **2** | 0 + 84, **2** | 85 + 32, **20** |
-| 70° | 127 + 55, **8** | 0 + 127, **2** | 0 + 127, **0** | 128 + 55, **8** |
-| 75° | 139 + 69, **1** | 0 + 155, **1** | 0 + 155, **0** | 141 + 67, **1** |
-| 80° | 157 + 62, **0** | 1 + 165, **3** | 1 + 165, **1** | 160 + 59, **0** |
-| 85° | 123 + 97, **0** | 0 + 120, **5** | 0 + 117, **1** | 130 + 92, **0** |
+| 5° | 163 + 62, **0** | 155 + 70, **0** | 0 + 168, **8** | 0 + 167, **2** |
+| 10° | 161 + 63, **0** | 156 + 68, **0** | 0 + 169, **3** | 0 + 168, **0** |
+| 15° | 156 + 68, **0** | 153 + 70, **0** | 0 + 168, **3** | 0 + 169, **0** |
+| 20° | 155 + 68, **0** | 153 + 70, **0** | 0 + 169, **2** | 0 + 169, **0** |
+| 25° | 159 + 65, **0** | 157 + 67, **0** | 0 + 171, **2** | 0 + 171, **0** |
+| 30° | 160 + 64, **0** | 158 + 66, **0** | 0 + 172, **2** | 1 + 171, **0** |
+| 35° | 160 + 64, **0** | 150 + 72, **0** | 0 + 172, **2** | 5 + 170, **0** |
+| 40° | 160 + 64, **0** | 128 + 89, **0** | 0 + 172, **2** | 26 + 151, **0** |
+| 45° | 158 + 65, **0** | 73 + 127, **1** | 0 + 172, **1** | 77 + 122, **0** |
+| 50° | 158 + 65, **0** | 26 + 150, **2** | 0 + 171, **0** | 134 + 84, **0** |
+| 55° | 158 + 65, **0** | 4 + 168, **2** | 0 + 171, **0** | 156 + 67, **0** |
+| 60° | 158 + 65, **0** | 0 + 171, **2** | 0 + 171, **0** | 160 + 63, **0** |
+| 65° | 158 + 66, **0** | 0 + 170, **3** | 0 + 170, **1** | 160 + 65, **0** |
+| 70° | 158 + 66, **0** | 0 + 167, **3** | 0 + 167, **0** | 160 + 65, **0** |
+| 75° | 150 + 71, **0** | 0 + 168, **2** | 0 + 168, **0** | 153 + 68, **0** |
+| 80° | 158 + 63, **0** | 0 + 168, **4** | 0 + 168, **1** | 162 + 59, **0** |
+| 85° | 154 + 68, **0** | 0 + 162, **6** | 0 + 161, **1** | 160 + 62, **0** |
 
-- **Aslant** hardly anything is right near 45 degrees: rows are looked for level and on their side, and a slope is found only among signs that were joined so. 181 of the 225 are numbers that come out as two or more sure texts ([#12](https://github.com/mkinney/drawread/issues/12)).
-- **On its head** a row that reads as something else has no mark: the other 44 ([#13](https://github.com/mkinney/drawread/issues/13)). `turned.py traps` asks for 6, 9, 0.9, 6.0, 66, 99, 1 and 7 in each font at each quarter: 54 of 576 are wrong without a mark, all at 180 degrees ([known-traps.txt](../tests/judge/known-traps.txt)).
+- **Aslant** a value is read as it is level, from below and from the right of the sheet: about 158 + 65 at each angle, and none is wrong without a mark from level to 130 degrees. The direction of a row comes from its own signs, before they are joined ([#12](https://github.com/mkinney/drawread/issues/12)): the line along the heads of two signs and the line along their feet run the same way (`slope.rs`), and the row is followed from there to both of its ends (`aslant.rs`). A row that stands on its lines level or on its side stays as it is; two signs alone, which a hand can have set a little askew, are turned only from about 11 degrees on. What is found aslant counts only when it reads as writing, as dashes and crosses of a drawing stand in line too. Not solved: one digit alone shows no direction (`4`, or `5°`, which can come out as `S°`).
+- **On its head** a row that reads as something else has no mark: the 57 that are left ([#13](https://github.com/mkinney/drawread/issues/13)). `turned.py traps` asks for 6, 9, 0.9, 6.0, 66, 99, 1 and 7 in each font at each quarter: 54 of 576 are wrong without a mark, all at 180 degrees ([known-traps.txt](../tests/judge/known-traps.txt)).
 - The judge does not look at the angle that the reader gives.
 
-The 352 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 102 that are right level, with or without a mark, are not right there; 2 are wrong without a mark.
+The 352 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 30 that are right level, with or without a mark, are not right there; 17 are wrong without a mark, 15 of them level too.
 
 ## Text that hangs together with a line
 

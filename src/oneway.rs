@@ -61,6 +61,15 @@ impl Reader {
             let tiny = span.high().max(span.wide()) < TINY * cap;
             sign.sure &= !(tiny && ".,".contains(sign.letter));
         }
+        // In a row aslant a letter can lean against the row, and a point that lies under it can stand on either side of it.
+        let level = row.frame.dir.contains(&0.0);
+        for i in (0..signs.len()).filter(|_| !level) {
+            let mid = (row.spans[i].u0 + row.spans[i].u1) / 2.0;
+            let beside = [i.checked_sub(1), Some(i + 1)].into_iter().flatten();
+            let mut beside = beside.filter_map(|k| row.spans.get(k));
+            let under = beside.any(|s| (s.u0..s.u1).contains(&mid));
+            signs[i].sure &= !(under && ".,".contains(signs[i].letter));
+        }
         // In a picture, a point behind the last sign and a gap away from it is a speck as likely as a point.
         if let (Some(_), [.., before, last], [.., point]) =
             (pixels, row.spans.as_slice(), signs.as_mut_slice())

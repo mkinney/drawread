@@ -7,6 +7,7 @@
 - A small public interface: `Reader`, `Page` in, `Answer` and `Text` out. No dependency.
 - `examples/read` reads a PNG and prints its texts. It opens no PDF and no JPEG, as it did in pdf2sc.
 - 352 values, each a test of its own, and `examples/score` for sets that must stay private.
+- A text that stands aslant is read as a level one: the direction of a row comes from its own signs before they are joined, so a number at 30 degrees is no longer cut at its point (#12).
 
 What the reader had learned before the move (issue numbers of pdf2sc):
 

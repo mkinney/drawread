@@ -116,7 +116,7 @@ fn tail(which: &[usize], frame: &Frame, span: SpanOf, reads: Reads) -> bool {
 }
 
 /// Would a sign of the rows that these pieces stand in today be left in the middle of the new row? Then it is not the
-/// row that is written there: one sign of another size (`.750` with a large 7) is not taken out of its number.
+/// row that is written there: one sign of another size (`.750` with a large 7) is not taken out of its number. A small one is a mark, and comes later.
 fn leaves_a_gap(row: &Draft, drafts: &[Draft], home: &[usize], span: SpanOf) -> bool {
     let all = row.all();
     let today = row.members.iter().flat_map(|i| &drafts[home[*i]].members);
@@ -124,7 +124,8 @@ fn leaves_a_gap(row: &Draft, drafts: &[Draft], home: &[usize], span: SpanOf) -> 
     left.any(|i| {
         let own = span(&[*i], &row.frame);
         let (along, down) = ((own.u0 + own.u1) / 2.0, own.shared(&all)[1]);
-        (all.u0..all.u1).contains(&along) && down > own.high() / 2.0
+        let high = own.high() >= SMALL * row.high();
+        high && (all.u0..all.u1).contains(&along) && down > own.high() / 2.0
     })
 }
 
