@@ -42,9 +42,10 @@ pub fn joined(texts: &mut [Found]) {
 
 /// Two texts of one line, with a digit at the ends that face each other, or a digit and its point at one of them, and
 /// less room between them than between two words: one number can have come apart. `caps`: how high a capital of each text is.
-pub fn cut(texts: &mut [Found], caps: &[f64]) {
+/// `by_rule`: points count, as in `gap.rs`; the old way knows digits alone.
+pub fn cut(texts: &mut [Found], caps: &[f64], by_rule: bool) {
     let digit = |c: Option<char>| c.is_some_and(|c| c.is_ascii_digit());
-    let point = |c: char| ".,".contains(c);
+    let point = |c: char| by_rule && ".,".contains(c);
     let letters = |i: usize| texts[i].claim.value().letters.as_str();
     let mut both: Vec<usize> = Vec::new();
     // Along the row, and across it from head to foot.
@@ -141,7 +142,7 @@ mod tests {
             at("7", [10.0, 21.0, 16.0, 31.0]),
             at("THRU", [47.0, 10.0, 80.0, 20.0]),
         ];
-        cut(&mut texts, &[10.0; 5]);
+        cut(&mut texts, &[10.0; 5], true);
         let marks: Vec<usize> = texts.iter().map(|t| t.claim.doubts().len()).collect();
         assert_eq!(marks, [1, 1, 0, 0, 0]);
         let mut texts = vec![
@@ -151,7 +152,7 @@ mod tests {
             at("2.", [60.0, 10.0, 66.0, 20.0]),
             at("3", [75.0, 10.0, 81.0, 20.0]),
         ];
-        cut(&mut texts, &[10.0; 5]);
+        cut(&mut texts, &[10.0; 5], true);
         let marks: Vec<usize> = texts.iter().map(|t| t.claim.doubts().len()).collect();
         assert_eq!(marks, [1, 1, 1, 0, 0], "a point has the room of a digit");
     }

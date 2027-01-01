@@ -1,10 +1,9 @@
-//! Two rows that are one number with much room at its point: they are put together, by the rule of `gap.rs`. Where they were two
-//! stays in the row, so that the number is never sure.
+//! Two rows that are one number with much room at its point: they are put together, by the rule of `gap.rs`.
 //! Provenance: original code.
 
 use crate::form::digit_like;
 use crate::frame::{Frame, LEVEL, Lines, Span, UPRIGHT};
-use crate::gap::{ALIKE, LEAN, POINT, Room, between, digits, room};
+use crate::gap::{ALIKE, LEAN, POINT, Points, Room, between, digits, room};
 use crate::read::Reader;
 use crate::rows::Row;
 use crate::sheet::Sheet;
@@ -29,7 +28,12 @@ struct Whole {
 impl Reader {
     /// Puts two rows together that are one number with much room at its point. The point can stand in any row: a sign
     /// alone does not say which way it is read, and the point was put to the sign that is nearest to it.
-    pub(crate) fn whole_numbers(&self, sheet: &Sheet, mut rows: Vec<Row>) -> Vec<Row> {
+    pub(crate) fn whole_numbers(
+        &self,
+        sheet: &Sheet,
+        mut rows: Vec<Row>,
+        points: &Points,
+    ) -> Vec<Row> {
         // Level, on its side, and each way in which a row of this page lies aslant.
         let mut frames = vec![LEVEL, UPRIGHT];
         for row in &rows {
@@ -44,6 +48,7 @@ impl Reader {
                 if found.is_empty() {
                     break;
                 }
+                points.join();
                 let gone = |i: usize| found.iter().any(|w| w.two.contains(&i));
                 let left = rows.into_iter().enumerate().filter(|(i, _)| !gone(*i));
                 let mut left: Vec<Row> = left.map(|(_, row)| row).collect();
@@ -93,7 +98,7 @@ impl Reader {
 
     /// Is this row one number at the point, sure or with a mark?
     fn is_one(&self, sheet: &Sheet, row: &Row, point: &[usize]) -> bool {
-        let line = self.line(sheet, row);
+        let line = self.line(sheet, row, &Points::new(true));
         let Some(at) = row.signs.iter().position(|s| s == point) else {
             return false;
         };
@@ -173,13 +178,6 @@ fn joined(sheet: &Sheet, two: [&Row; 2], point: &[usize], frame: &Frame) -> Row 
         true => host.frame,
         false => *frame,
     };
-    // The point was in one of the two rows, or in none of them.
-    let mut cuts = [&a.cuts[..], &b.cuts].concat();
-    for (row, beside) in [(two[0], a.signs.last()), (two[1], b.signs.first())] {
-        let away = !row.signs.iter().any(|s| s == point);
-        let pair = beside.and_then(|s| s.first()).zip(point.first());
-        cuts.extend(pair.filter(|_| away).map(|(a, b)| [*a, *b]));
-    }
     let signs = [&a.signs[..], &[point.to_vec()], &b.signs].concat();
     let rings = [&a.rings[..], &[Vec::new()], &b.rings].concat();
     let whole = signs.iter().zip(&rings);
@@ -208,7 +206,6 @@ fn joined(sheet: &Sheet, two: [&Row; 2], point: &[usize], frame: &Frame) -> Row 
         led: a.led || b.led,
         beside: a.beside || b.beside,
         crossed: a.crossed || b.crossed,
-        cuts,
         guests: [a.guests, b.guests].concat(),
         limit: a.limit.or(b.limit),
         paired: a.paired || b.paired,

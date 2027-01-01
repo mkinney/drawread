@@ -1,12 +1,13 @@
 //! The room around a decimal point. Some fonts give the point as much room as a digit, and the gap at it then looks like a
 //! blank. What stands on both sides and how wide the digits of this text are say which of the two it is.
-//! What is joined here is sure only where the cut by the gaps alone (`line::breaks`) gives the same text: `claim.rs` compares.
-//! `whole.rs` puts two rows together that are one number by this rule.
+//! `whole.rs` puts two rows together that are one number by this rule. What is sure on a page on which a number was joined is
+//! decided by `twice.rs`, and not here.
 //! Provenance: original code.
 
 use crate::form::digit_like;
 use crate::frame::{Lines, Span};
 use crate::judge::Sign;
+use std::cell::Cell;
 
 /// The gaps on the two sides of a point are even when they differ by less than this part of a digit: no blank is so narrow.
 const EVEN: f64 = 0.25;
@@ -33,6 +34,47 @@ pub enum Room {
     Before,
     /// More than that, or no point between two digits of one line.
     Two,
+}
+
+/// How the numbers of a page are cut at their points, and whether one was joined that the gaps alone cut.
+pub struct Points {
+    /// By the rule of this file; else by the gaps alone (`line::breaks`), the old way.
+    pub by_rule: bool,
+    joined: Cell<bool>,
+}
+
+impl Points {
+    pub fn new(by_rule: bool) -> Self {
+        let joined = Cell::new(false);
+        Self { by_rule, joined }
+    }
+
+    pub fn join(&self) {
+        self.joined.set(true);
+    }
+
+    pub fn any_joined(&self) -> bool {
+        self.joined.get()
+    }
+
+    /// `at_points`, where the rule holds. The old way has no open gaps.
+    pub fn cut(
+        &self,
+        signs: &[Sign],
+        spans: &[Span],
+        lines: &Lines,
+        breaks: &mut [bool],
+    ) -> Vec<bool> {
+        if !self.by_rule {
+            return Vec::new();
+        }
+        let before = breaks.to_vec();
+        let open = at_points(signs, spans, lines, breaks);
+        if breaks != before {
+            self.join();
+        }
+        open
+    }
 }
 
 /// How wide the widest digit of the number at the point `at` is, and the widest gap between two that stand beside each other.
@@ -87,8 +129,8 @@ pub fn room([before, point, after]: [&Span; 3], wide: f64, own: Option<f64>) -> 
 }
 
 /// Takes the blanks at a point out of `breaks` where it is one number. True in the answer: the gap before this sign can be a
-/// blank or not, whatever the old reading says, and the text needs a mark.
-pub fn at_points(signs: &[Sign], spans: &[Span], lines: &Lines, breaks: &mut [bool]) -> Vec<bool> {
+/// blank or not, and the text needs a mark.
+fn at_points(signs: &[Sign], spans: &[Span], lines: &Lines, breaks: &mut [bool]) -> Vec<bool> {
     let mut open = vec![false; signs.len()];
     for i in 1..signs.len().saturating_sub(1) {
         let digit = |i: usize| digit_like(signs[i].letter);

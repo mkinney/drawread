@@ -61,6 +61,7 @@ mod signs;
 mod stubs;
 mod through;
 mod turn;
+mod twice;
 mod whole;
 
 pub use door::{Answer, Text};

@@ -7,6 +7,7 @@ use crate::alone::{Alone, beside, kept, unlike, usual};
 use crate::claim::{Said, claim};
 use crate::form::bar;
 use crate::frame::{LEVEL, Span, UPRIGHT};
+use crate::gap::Points;
 use crate::ink::{Named, Page, Refusal};
 use crate::joined::{cut, joined};
 use crate::judge::{Judge, Way};
@@ -109,9 +110,9 @@ impl Reader {
     }
 
     /// `asked`: the one who asks says that this is writing, and how high.
-    fn text(&self, sheet: &Sheet, row: &Row, asked: bool) -> Result<Found, Left> {
+    fn text(&self, sheet: &Sheet, row: &Row, asked: bool, points: &Points) -> Result<Found, Left> {
         let mut row = row.clone();
-        let mut line = self.line(sheet, &row);
+        let mut line = self.line(sheet, &row, points);
         // What is left of a line of the drawing: the stub of a leader, the head of an arrow (`stubs`). A row of nothing
         // else is no text; at the ends of a row they are no signs of it, and the row gets its mark for the line.
         let cap = row.lines.cap();
@@ -139,7 +140,7 @@ impl Reader {
             {
                 return Err(Left::Apart);
             }
-            let rest = self.line(sheet, &cut);
+            let rest = self.line(sheet, &cut, points);
             // Where what is left cannot be read either, the line ran through a text: the whole row stays, marked.
             if rest.is_sure() || row.signs.len() < 3 {
                 (row, line) = (cut, rest);
@@ -157,7 +158,9 @@ impl Reader {
                 turned.extend([90.0, -90.0].map(|by| on_its_side(sheet, &row, by)));
                 turned.extend(as_two(sheet, &row));
             }
-            let read = turned.into_iter().map(|row| (self.line(sheet, &row), row));
+            let read = turned
+                .into_iter()
+                .map(|row| (self.line(sheet, &row, points), row));
             let mut read = read.filter(|(l, _)| l.is_sure() && l.letters() != line.letters());
             if let Some((turned, as_turned)) = read.next() {
                 if line.is_sure() || row.paired {
@@ -252,8 +255,6 @@ impl Reader {
         let claim = claim(&Said {
             signs: &line.signs,
             breaks: &line.breaks,
-            old: &line.old,
-            cut: !row.cuts.is_empty(),
             open: &line.open,
             gaps: &gaps,
             tall: &tall,
@@ -294,18 +295,15 @@ impl Reader {
         }
     }
 
-    /// All rows of a page as they were found: `door.rs` hands them on.
-    pub fn found(&self, page: &Page) -> Result<Read, Refusal> {
-        let (sheet, large) = Sheet::of(page)?;
-        let mut left = large;
-        let leads: Vec<Lead> = page.named.iter().map(lead).collect();
-        let found = rows(
-            sheet.count(),
-            &|which, frame| sheet.span(which, frame),
-            page.cap,
-            &leads,
-            &|piece, frame, lines| self.says(&sheet, piece, frame, lines),
-        )?;
+    /// The texts of a page from its rows, with its numbers cut at their points in one of the two ways: `twice.rs` asks.
+    pub(crate) fn texts(
+        &self,
+        page: &Page,
+        sheet: &Sheet,
+        leads: &[Lead],
+        found: Vec<Row>,
+        points: &Points,
+    ) -> Result<Read, Refusal> {
         let mut texts: Vec<Found> = Vec::new();
         for named in &page.named {
             let text = Written {
@@ -329,7 +327,10 @@ impl Reader {
         let mut caps: Vec<f64> = page.named.iter().map(box_high).collect();
         let asked = page.cap.is_some();
         let mut rows_read = 0;
-        let mut waiting = self.whole_numbers(&sheet, found);
+        let mut waiting = match points.by_rule {
+            true => self.whole_numbers(sheet, found, points),
+            false => found,
+        };
         // Small marks that were put to a row which says nothing (lines of the drawing) are read by themselves: at most
         // three times, as each time fewer are left.
         for _ in 0..3 {
@@ -337,7 +338,7 @@ impl Reader {
             while let Some(mut row) = waiting.pop() {
                 row.ringed_are_hosts();
                 rows_read += 1;
-                match self.text(&sheet, &row, asked) {
+                match self.text(sheet, &row, asked, points) {
                     Ok(text) => {
                         texts.push(text);
                         caps.push(row.lines.cap());
@@ -364,10 +365,10 @@ impl Reader {
             };
             let span = |which: &[usize], frame: &_| sheet.span(&own(which), frame);
             let says = |i: usize, frame: &_, lines: &_| match again.get(i) {
-                Some(piece) => self.says(&sheet, *piece, frame, lines),
+                Some(piece) => self.says(sheet, *piece, frame, lines),
                 None => NONE,
             };
-            waiting = rows(again.len(), &span, page.cap, &leads, &says)?;
+            waiting = rows(again.len(), &span, page.cap, leads, &says)?;
             for row in waiting.iter_mut() {
                 row.limit = row.limit.and_then(|i| again.get(i).copied());
                 let all = row.signs.iter_mut().chain(row.rings.iter_mut());
@@ -381,12 +382,12 @@ impl Reader {
         caps.extend(more.iter().map(|_| 0.0));
         texts.extend(more);
         shapes.extend(not_read);
-        self.settled(&sheet, &mut texts)?;
+        self.settled(sheet, &mut texts)?;
         shapes.extend(texts.iter().flat_map(|t| t.unread.iter().copied()));
-        left += rows_read + page.named.len() - texts.len();
+        let left = rows_read + page.named.len() - texts.len();
         beside(&mut texts, &caps, &shapes);
         joined(&mut texts);
-        cut(&mut texts, &caps);
+        cut(&mut texts, &caps, points.by_rule);
         Ok(Read { texts, left })
     }
 }

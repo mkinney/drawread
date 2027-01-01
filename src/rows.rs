@@ -350,7 +350,6 @@ pub fn rows(
             signs: signs.into_iter().map(|s| s.read).collect(),
             led,
             beside,
-            cuts: Vec::new(),
             guests: d.guests.clone(),
             limit: d.limit,
             paired: d.paired,

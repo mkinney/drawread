@@ -19,8 +19,6 @@ pub struct Row {
     pub beside: bool,
     /// A piece that stood in the row was too large for a sign and was left out: a line that runs through the row.
     pub crossed: bool,
-    /// Pairs of pieces between which this was two rows, before `whole.rs` put them together.
-    pub cuts: Vec<[usize; 2]>,
     /// The small marks that were put to this row from elsewhere: when the row says nothing, they are read by themselves.
     pub guests: Vec<usize>,
     /// The limit of a size: a piece of that size.
@@ -30,18 +28,6 @@ pub struct Row {
 }
 
 impl Row {
-    /// Before which signs another row began, before the two were put together. It holds from either end.
-    pub fn cut(&self) -> Vec<bool> {
-        let cut = |w: &[Vec<usize>]| {
-            let at = |[a, b]: &[usize; 2]| {
-                w[0].contains(a) && w[1].contains(b) || w[0].contains(b) && w[1].contains(a)
-            };
-            self.cuts.iter().any(at)
-        };
-        let all = self.signs.windows(2).map(cut);
-        std::iter::once(false).chain(all).collect()
-    }
-
     /// The row without the small marks that were put to it. A sign that was made of a mark and a piece of the row keeps
     /// the piece. `span`: the box of some pieces in the frame of the row.
     pub fn without_guests(&self, span: &dyn Fn(&[usize]) -> Span) -> Row {

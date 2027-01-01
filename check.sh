@@ -49,7 +49,7 @@ lint() {
 build() { cargo build --locked --release --all-features --examples --tests; }
 page() { cargo build --locked --release --lib --target wasm32-unknown-unknown; }
 fonts() { python3 -I tests/signs/fonts.py --fetch; }
-gaps() { judge gaps $write && judge before $write; }
+gaps() { judge gaps $write && judge before $write && judge before --rows $write; }
 packs_of_signs() { fonts && judge doors pack; }
 tests() { cargo test --locked --release --all-features -- --nocapture; }
 signs() { judge run doors $write && judge alike $write && judge turned traps $write; }

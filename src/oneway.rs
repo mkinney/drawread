@@ -1,7 +1,7 @@
 //! A row read one way: each of its signs by the two witnesses, then what the row itself says about them.
 //! Provenance: original code.
 
-use crate::gap::at_points;
+use crate::gap::Points;
 use crate::judge::{Sign, slim};
 use crate::limits::{as_limit, at_head};
 use crate::line::{breaks, letters};
@@ -20,8 +20,6 @@ const TINY: f64 = 0.08;
 pub(crate) struct Line {
     pub signs: Vec<Sign>,
     pub breaks: Vec<bool>,
-    /// The old reading: the breaks by the gaps alone, and two texts where two rows were put together.
-    pub old: Vec<bool>,
     /// For each sign: the gap before it stands at a point and can be a blank or not (`gap`).
     pub open: Vec<bool>,
     /// In a picture: how many pixels high a capital of the row is.
@@ -43,7 +41,7 @@ impl Line {
 }
 
 impl Reader {
-    pub(crate) fn line(&self, sheet: &Sheet, row: &Row) -> Line {
+    pub(crate) fn line(&self, sheet: &Sheet, row: &Row, points: &Points) -> Line {
         let mut pixels: Option<f64> = None;
         let unknown = Sign {
             letter: NONE,
@@ -81,10 +79,8 @@ impl Reader {
         {
             sign.bare = false;
         }
-        let old = breaks(&row.spans, &row.lines).into_iter().zip(row.cut());
-        let old: Vec<bool> = old.map(|(gap, cut)| gap || cut).collect();
-        let mut breaks = old.clone();
-        let open = at_points(&signs, &row.spans, &row.lines, &mut breaks);
+        let mut breaks = breaks(&row.spans, &row.lines);
+        let open = points.cut(&signs, &row.spans, &row.lines, &mut breaks);
         let tall: Vec<f64> = match row.lines.placed {
             true => row.spans.iter().map(|s| s.high() / cap).collect(),
             false => Vec::new(),
@@ -106,7 +102,6 @@ impl Reader {
         Line {
             signs,
             breaks,
-            old,
             open,
             pixels,
             slim: thin,

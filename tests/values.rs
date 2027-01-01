@@ -222,6 +222,28 @@ fn each_value_has_a_name_of_its_own_a_source_and_a_licence() {
     }
 }
 
+/// A point that is given back to one limit is taken from the other one, and a mark on the first says nothing about the second: here
+/// each text has to be right or to have a mark of its own. The list above looks at the value as a whole.
+#[test]
+fn no_limit_beside_a_joined_number_is_sure_and_wrong() {
+    let (packs, mut seen) = (packs(), 0);
+    let reader = Reader::new().expect("the numbers of the crate are whole");
+    let list = labels::table(&folder().join("values.tsv")).expect("the list");
+    for row in list.columns(HEAD).expect("the columns of the list") {
+        if !row[1].starts_with("two limits, the point of the upper one") {
+            continue;
+        }
+        let parts: Vec<&str> = row[2].split(judge::LIMITS).map(str::trim).collect();
+        let (page, _) = drawn(row[4], &packs).expect("the case is drawn");
+        for text in reader.read(&page).expect("a small page is read").texts {
+            let good = parts.contains(&text.letters.as_str());
+            assert!(good || !text.is_sure(), "{}: {}", row[0], text.letters);
+        }
+        seen += 1;
+    }
+    assert_eq!(seen, 4);
+}
+
 /// A ring at the head of a number that can be its degree sign or a limit of 0: no text of the group is sure, and each says why.
 #[test]
 fn no_text_is_sure_where_a_ring_can_be_a_degree_sign_or_a_limit() {
