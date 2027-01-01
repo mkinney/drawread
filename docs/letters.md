@@ -6,12 +6,14 @@ One reader for letters, digits and signs that come as strokes of a pen, as fille
 
 In: `Page`: the strokes with their pen, the filled outlines, the pictures as grey pixels, the texts that the file names (each with the box of its capitals), and the height of a capital where the one who asks knows it. Points are counted from the top left, y goes down. A page with too much on it or with broken numbers is refused with `Refusal`, never read halfway.
 
-Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters, its `area`, the `angle` by which it is turned, and how far it is ahead of the second best (`margin`). `alts` says what else single signs can be, `others` what else the whole text can say, and `doubts` what is open about it: `Unknown`, `Bare`, `Turned`, `Coarse`, `Point`, `Framed`, `Crossed`, `Beside`, `Joined` (`src/doubt.rs` says what each means). A sign that could not be read stands as `�`. A text that the file names goes through as it came. A text is sure only when its margin is not narrow and it has no doubt.
+Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters, its `area`, the `angle` by which it is turned, and how far it is ahead of the second best (`margin`). `alts` says what else single signs can be, `others` what else the whole text can say, and `doubts` what is open about it: `Unknown`, `Bare`, `Turned`, `Coarse`, `Point`, `Framed`, `Crossed`, `Beside`, `Joined`, `Limit` (`src/doubt.rs` says what each means). A sign that could not be read stands as `�`. A size and its limits are texts of their own, and `limit_of` says which text a limit belongs to. A text that the file names goes through as it came. A text is sure only when its margin is not narrow and it has no doubt.
 
 ## How it reads
 
 1. `pieces.rs`, `blobs.rs`, `heads.rs`: ink that hangs together is a piece. What is larger than a letter can be is a line of the drawing. A filled triangle on a line is the head of an arrow.
 2. `rows.rs`, `draft.rs`: pieces of like height beside each other are a row, level, on its side or aslant. Small marks go to the row at which they stand. Pieces above each other are one sign; a ring or box around a sign is set apart.
+   `limits.rs`: digits at most 0.82 as high as those of the number before them, with a gap of a quarter of its height or more, are a limit of that number and a row of their own. Its rings are zeros, and it is read by its own height. One ring alone whose middle lies in the upper 0.4 of the number, with no small sign below it, goes to that number as its degree sign. Without the gap they stay in the number, with a mark and the other reading.
+   `settled.rs`: that choice is sure only when exactly one reading fits all that stands at the number ([below](#a-small-ring-at-the-head-of-a-number)).
 3. `look.rs`, `paint.rs`, `frame.rs`: each sign becomes a picture of 24 × 24 places and five numbers that say how high and wide it is and where it stands in its row. From here on the three kinds of ink are the same.
 4. `judge.rs`, `net.rs`, `kept.rs`: two witnesses. A small network (165,664 bytes) and 3,994 kept examples with a distance map (323,522 bytes). A sign is sure only when both name it.
 5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)).
@@ -71,7 +73,7 @@ The examples alone are nearly never sure. The network alone is right most often 
 
 One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at two doors. A zero among such letters is not sure now, and an O is a candidate. No other answer changed by it.
 
-**The large set,** each sign at each size, angle and trouble, is counted in the daily run. Of 108,441 cases 36,938 are right, 64,712 unsure, 6,563 none and **228 WRONG**. They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
+**The large set,** each sign at each size, angle and trouble, is counted in the daily run. Of 108,441 cases 36,895 are right, 64,756 unsure, 6,563 none and **227 WRONG**. They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
 
 ## The made-up sheets, with the true input
 
@@ -146,30 +148,49 @@ A font that was never seen is read as often as one that was taught (34 % and 35 
 
 | turned on by | from level (0) | from 90 | from 180 | from 270 |
 |---|---|---|---|---|
-| 0° | 163 + 64, **0** | 157 + 68, **0** | 0 + 172, **2** | 0 + 169, **0** |
-| 5° | 154 + 79, **0** | 143 + 89, **0** | 2 + 145, **10** | 2 + 143, **2** |
-| 10° | 163 + 59, **0** | 159 + 63, **0** | 0 + 170, **2** | 0 + 169, **0** |
+| 0° | 161 + 66, **0** | 157 + 68, **0** | 0 + 172, **2** | 0 + 169, **0** |
+| 5° | 153 + 80, **0** | 143 + 89, **0** | 2 + 145, **10** | 2 + 143, **2** |
+| 10° | 162 + 60, **0** | 158 + 64, **0** | 0 + 170, **2** | 0 + 169, **0** |
 | 15° | 154 + 63, **1** | 151 + 65, **1** | 0 + 160, **2** | 0 + 160, **0** |
 | 20° | 134 + 57, **4** | 132 + 59, **4** | 0 + 144, **2** | 0 + 144, **0** |
-| 25° | 95 + 41, **15** | 94 + 42, **15** | 0 + 96, **1** | 0 + 96, **0** |
+| 25° | 94 + 42, **15** | 93 + 43, **15** | 0 + 96, **1** | 0 + 96, **0** |
 | 30° | 53 + 22, **11** | 52 + 23, **11** | 0 + 55, **2** | 0 + 55, **1** |
 | 35° | 21 + 9, **11** | 20 + 10, **8** | 0 + 21, **2** | 0 + 21, **1** |
-| 40° | 12 + 3, **3** | 10 + 5, **2** | 0 + 12, **2** | 1 + 11, **1** |
+| 40° | 11 + 4, **3** | 9 + 6, **2** | 0 + 12, **2** | 1 + 11, **1** |
 | 45° | 5 + 0, **0** | 1 + 4, **0** | 0 + 5, **0** | 4 + 1, **0** |
-| 50° | 12 + 2, **2** | 0 + 13, **0** | 0 + 13, **0** | 12 + 2, **2** |
-| 55° | 25 + 6, **5** | 0 + 26, **0** | 0 + 26, **0** | 25 + 6, **6** |
+| 50° | 11 + 3, **2** | 0 + 13, **0** | 0 + 13, **0** | 11 + 3, **2** |
+| 55° | 24 + 7, **5** | 0 + 26, **0** | 0 + 26, **0** | 24 + 7, **6** |
 | 60° | 42 + 15, **9** | 0 + 43, **1** | 0 + 43, **1** | 42 + 15, **9** |
-| 65° | 84 + 32, **19** | 0 + 84, **2** | 0 + 84, **2** | 85 + 32, **20** |
-| 70° | 127 + 55, **8** | 0 + 127, **2** | 0 + 127, **0** | 128 + 55, **8** |
-| 75° | 139 + 69, **1** | 0 + 155, **1** | 0 + 155, **0** | 141 + 67, **1** |
-| 80° | 157 + 62, **0** | 1 + 165, **3** | 1 + 165, **1** | 160 + 59, **0** |
-| 85° | 123 + 97, **0** | 0 + 120, **5** | 0 + 117, **1** | 130 + 92, **0** |
+| 65° | 82 + 34, **19** | 0 + 84, **2** | 0 + 84, **2** | 83 + 34, **20** |
+| 70° | 126 + 56, **8** | 0 + 127, **2** | 0 + 127, **0** | 127 + 56, **8** |
+| 75° | 138 + 70, **1** | 0 + 155, **1** | 0 + 155, **0** | 140 + 68, **1** |
+| 80° | 156 + 63, **0** | 1 + 165, **3** | 1 + 165, **1** | 159 + 60, **0** |
+| 85° | 119 + 101, **0** | 0 + 120, **5** | 0 + 117, **1** | 126 + 96, **0** |
 
 - **Aslant** hardly anything is right near 45 degrees: rows are looked for level and on their side, and a slope is found only among signs that were joined so. 181 of the 225 are numbers that come out as two or more sure texts ([#12](https://github.com/mkinney/drawread/issues/12)).
 - **On its head** a row that reads as something else has no mark: the other 44 ([#13](https://github.com/mkinney/drawread/issues/13)). `turned.py traps` asks for 6, 9, 0.9, 6.0, 66, 99, 1 and 7 in each font at each quarter: 54 of 576 are wrong without a mark, all at 180 degrees ([known-traps.txt](../tests/judge/known-traps.txt)).
 - The judge does not look at the angle that the reader gives.
 
-The 352 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 102 that are right level, with or without a mark, are not right there; 2 are wrong without a mark.
+The 430 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 159 that are right level, with or without a mark, are not right there; 2 are wrong without a mark.
+
+## A small ring at the head of a number
+
+The sign of a degree and the 0 of an upper limit are the same ink at the same place. There is one rule for both, and it looks at the whole group: the number, the ring, and each small sign beside, above or below it, up to four heights of the number away.
+
+- **It is a degree sign** when the ring was read as the sign of its number and no small sign is left over, and when it stands less than a quarter of the number's height behind it or is less than 0.4 as high. A limit has a wider gap and is higher.
+- **It is a limit** when it was read as a 0 that belongs to the number, and all the other small signs are one lower limit below it that has its minus.
+- **When both fit, or none,** no text of the group is sure. The number keeps its value, and each text has the doubt `Limit`; the number, the ring and a limit without its sign have the other reading beside them too. So `45°` with its sign 0.3 behind is right and has a mark, with `45 0` as the other reading.
+
+`tests/judge/limits.py` draws 6,144 such values by chance, in eight fonts, level and turned by 90 degrees, with gaps of 0.27 to 1.1 capitals (angles from 0.1). Here a drawing is WRONG also when only one of its texts is sure and no whole part of the value: a `45` where `45°` stands. Right / right with a mark / wrong with a mark / **WRONG** / nothing, counted on 2027-01-01:
+
+| set | the reader before limits were read | now |
+|---|---|---|
+| a size with a limit of 0 and a lower one | 0 / 243 / 1,100 / **193** / 0 | 209 / 602 / 707 / **18** / 0 |
+| an angle with plus and minus | 254 / 202 / 271 / **809** / 0 | 125 / 331 / 979 / **101** / 0 |
+| an angle alone | 744 / 312 / 262 / **218** / 0 | 397 / 696 / 409 / **34** / 0 |
+| a size with one 0 | 0 / 208 / 1,042 / **283** / 3 | 14 / 270 / 1,218 / **31** / 3 |
+
+None of the 184 that are WRONG now was anything else before. **The price:** 476 of the 998 that were right without a mark have one now, all of them angles whose sign stands about a quarter of the number's height or more behind it. Most of the 184 are numbers that came apart into two sure texts (`7` and `.5`), which is another fault ([#12](https://github.com/mkinney/drawread/issues/12)). The counts stand in [limits.tsv](../tests/answers/limits.tsv) for each set and font, and WRONG may only get fewer.
 
 ## Text that hangs together with a line
 
@@ -177,7 +198,7 @@ In a picture, ink that is much longer than a letter is high goes through three s
 
 ## Input that is damaged on purpose
 
-`tests/judge/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 960 damaged texts (703 of them named, where the damage does not reach the letters) 54 are right, 82 right with a mark, 73 asked, 44 wrong with a mark and **4 WRONG without a mark**. On the sheets of 2026-12-29 (860 texts) the first round had 49, the second 10.
+`tests/judge/damage.py` damages one label text of each sheet: a letter of another size, a stroke missing, a line through the text; in pictures a blot, a line, or half a letter erased. Of the 960 damaged texts (703 of them named, where the damage does not reach the letters) 52 are right, 85 right with a mark, 73 asked, 43 wrong with a mark and **4 WRONG without a mark**. On the sheets of 2026-12-29 (860 texts) the first round had 49, the second 10.
 
 **What is left of a sign** that was erased by half is handed on as `�` now, from a quarter of the usual height on, where no line of the drawing touches it and it is no dash (`alone.rs`). That gave 6 texts their mark and took none from a right one. Its price: 410 more scraps of the 273 whole sheets are handed on with a mark where no text stands, 353 of them on the 78 sheets that are pictures, four or five on each. The tables above do not count them.
 
@@ -222,6 +243,8 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
 ## What it cannot do
 
 - A text whose ink hangs together with a line is marked, and often not read.
+- A limit that is more than 0.82 as high as its size, and less than about half a capital behind it, is read into its number without a mark: digits by one hand differ as much.
+- A limit of 0 that stands alone at the head of its size is mostly read as a degree sign, with a mark and the other reading. Without a mark only when it is less than 0.4 as high as its size or less than a quarter of its height behind it: there it stands as the sign of a degree does.
 - A text that lost a whole stroke and still reads as a text: see above.
 - Letters that touch each other come out as `�`, and once as a sure wrong letter (above).
 - **On real scans it is not good yet.** At 100 pixels to the inch it loses decimal points, with a mark nearly each time.
@@ -242,6 +265,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
     python3 -I tests/judge/alike.py                                         words with signs that look alike
     python3 -I tests/judge/turned.py traps                                  values that are another value on their head
     python3 -I tests/judge/turned.py chance [--seed 1]                      300 values by chance, at each 5 degrees (5 minutes)
+    python3 -I tests/judge/limits.py [--seed 1]                             a degree sign or a limit of 0, by chance
     python3 -I tests/judge/sheets.py pack                                   the sheets, into target/letters/sheets
     python3 -I tests/judge/damage.py --seed 1                               the damaged sheets, for `--damaged 1`
     python3 -I tests/judge/run.py sheets [--damaged 1] [--worn faint] [--known tests/judge/known.txt]

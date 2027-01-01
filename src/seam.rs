@@ -113,6 +113,14 @@ impl Claim {
         !self.narrow && self.doubts.is_empty()
     }
 
+    /// One more reading that is as good: the claim is narrow from now on.
+    pub fn or(&mut self, other: Written) {
+        self.narrow = true;
+        if !self.others.iter().any(|o| o.letters == other.letters) {
+            self.others.push(other);
+        }
+    }
+
     pub fn doubt(&mut self, what: Doubt) {
         self.doubts.push(what);
     }

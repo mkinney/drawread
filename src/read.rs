@@ -55,6 +55,9 @@ pub struct Found {
     pub unread: Vec<Area>,
     /// Each sign that was read, with its width in heights of a capital: one that is wider than its like can be two.
     pub wide: Vec<(char, f64)>,
+    /// The pieces of ink that it was read from, and of a limit one piece of its size (`limits`).
+    pub pieces: Vec<usize>,
+    pub limit: Option<usize>,
 }
 
 pub struct Read {
@@ -157,7 +160,7 @@ impl Reader {
             let read = turned.into_iter().map(|row| (self.line(sheet, &row), row));
             let mut read = read.filter(|(l, _)| l.is_sure() && l.letters() != line.letters());
             if let Some((turned, as_turned)) = read.next() {
-                if line.is_sure() {
+                if line.is_sure() || row.paired {
                     other = Some(turned.letters());
                 } else {
                     // A row that reads only from the right stands so; one sign alone that reads only when it is
@@ -182,7 +185,9 @@ impl Reader {
         );
         let framed = row.rings.iter().any(|r| !r.is_empty());
         // One sign in its ring with a mark put to it that makes no text with it: the mark is the tick of a line.
-        if !row.guests.is_empty() && (!framed || all == 1) && 2 * sure <= all {
+        // Digits behind a size are its limit, and no lines.
+        let lines = row.limit.is_none() && (!framed || all == 1);
+        if !row.guests.is_empty() && lines && 2 * sure <= all {
             return Err(Left::Apart);
         }
         // A bar (true) or a shape that is not known (false) which stands alone and which nothing leads.
@@ -243,10 +248,12 @@ impl Reader {
         let gaps: Vec<f64> = std::iter::once(0.0)
             .chain(row.spans.windows(2).map(|w| (w[1].u0 - w[0].u1) / cap))
             .collect();
+        let tall: Vec<f64> = row.spans.iter().map(Span::high).collect();
         let claim = claim(&Said {
             signs: &line.signs,
             breaks: &line.breaks,
             gaps: &gaps,
+            tall: &tall,
             area,
             other,
             coarse: line.pixels.is_some_and(|p| p < COARSE),
@@ -271,6 +278,8 @@ impl Reader {
             named: false,
             unread: lost.collect(),
             wide: wide.collect(),
+            pieces: row.pieces(),
+            limit: row.limit,
         };
         match lone {
             None => Ok(found),
@@ -292,6 +301,7 @@ impl Reader {
             &|which, frame| sheet.span(which, frame),
             page.cap,
             &leads,
+            &|piece, frame, lines| self.says(&sheet, piece, frame, lines),
         )?;
         let mut texts: Vec<Found> = Vec::new();
         for named in &page.named {
@@ -306,6 +316,8 @@ impl Reader {
                 named: true,
                 unread: Vec::new(),
                 wide: Vec::new(),
+                pieces: Vec::new(),
+                limit: None,
             });
         }
         let mut shapes: Vec<Area> = Vec::new();
@@ -348,8 +360,13 @@ impl Reader {
                     .collect()
             };
             let span = |which: &[usize], frame: &_| sheet.span(&own(which), frame);
-            waiting = rows(again.len(), &span, page.cap, &leads)?;
+            let says = |i: usize, frame: &_, lines: &_| match again.get(i) {
+                Some(piece) => self.says(&sheet, *piece, frame, lines),
+                None => NONE,
+            };
+            waiting = rows(again.len(), &span, page.cap, &leads, &says)?;
             for row in waiting.iter_mut() {
+                row.limit = row.limit.and_then(|i| again.get(i).copied());
                 let all = row.signs.iter_mut().chain(row.rings.iter_mut());
                 all.chain(std::iter::once(&mut row.guests))
                     .for_each(|sign| *sign = own(sign));
@@ -361,6 +378,7 @@ impl Reader {
         caps.extend(more.iter().map(|_| 0.0));
         texts.extend(more);
         shapes.extend(not_read);
+        self.settled(&sheet, &mut texts)?;
         shapes.extend(texts.iter().flat_map(|t| t.unread.iter().copied()));
         left += rows_read + page.named.len() - texts.len();
         beside(&mut texts, &caps, &shapes);
