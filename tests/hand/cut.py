@@ -1,9 +1,9 @@
 """Cuts the hand letters out of the old plates of this repository (#477): for each book one sheet
 of cut-outs and one table.
 
-    python3 -I slices/02-letters/tests/hand/cut.py            makes sheets/*.png and sheets/*.tsv again, in some seconds
-    python3 -I slices/02-letters/tests/hand/cut.py --check    ends with 1 when they are not what this makes
-    python3 -I slices/02-letters/tests/hand/cut.py --count    how many of each there are
+    python3 -I tests/hand/cut.py            makes sheets/*.png and sheets/*.tsv again, in some seconds
+    python3 -I tests/hand/cut.py --check    ends with 1 when they are not what this makes
+    python3 -I tests/hand/cut.py --count    how many of each there are
 
 In: the plates of tests/scans, tests/public and tests/old-books, and places/BOOK.tsv: where a text stands and what it says, read by
 eye and from the truth.json of these folders. No answer of a reader is used. What is cut is in README.md beside this file.

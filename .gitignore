@@ -1,0 +1,8 @@
+target/
+.worktrees/
+.claude/worktrees/
+__pycache__/
+*.part
+.DS_Store
+# private drawings, and what is read of them, never belong here (AGENTS.md)
+/private/
