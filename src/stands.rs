@@ -1,7 +1,11 @@
 //! Which way a row stands, where the same ink is a good text both ways round (6 and 9, 196 and 961): the rows of the page that
 //! read one way only answer it, then the way in which drawings are read (from below and from the right, ISO 129-1 and
-//! ASME Y14.5). Where none of them does, the row gets its mark and the other reading. So does a row that is a size only from its
-//! other end, and neither a size nor a word this way, also where the other rows stand as it does.
+//! ASME Y14.5). Where none of them does, the row gets its mark and the other reading.
+//! A row that reads surely both ways round, and is neither a size nor a word this way but a plain size from its other end, gets the
+//! mark however the others stand. A plain size is a number (`12`, `.5`, `0.25`, not `086`) with at most one of Ø, R, M, SR, SØ and
+//! CR before it and at most one of °, " and ' behind it, or several of these with X or ± between them, as with a count
+//! (`4X Ø.281`). A size written in another way, such as in brackets, with a decimal comma or as a fraction, gets no mark by its
+//! form: `(93)` on its head can come out as a sure `(E6)` (#35).
 //! Provenance: original code.
 
 use std::cell::OnceCell;
