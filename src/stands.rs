@@ -109,7 +109,7 @@ impl Reader {
     }
 
     /// What a row says from its other end, where that is sure. Where its point joins a number from there, `points` knows it, and
-    /// `twice.rs` holds the page against the old way.
+    /// `twice.rs` holds the page against the old way. No page is known on which the old way would make a difference here.
     fn back(&self, sheet: &Sheet, row: &Row, points: &Points) -> Option<String> {
         let line = self.line(sheet, &on_its_head(row), points);
         line.is_sure().then(|| line.letters())
