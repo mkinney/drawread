@@ -56,6 +56,7 @@ mod seam;
 mod settle;
 mod sheet;
 mod signs;
+mod slope;
 mod stubs;
 mod through;
 mod turn;

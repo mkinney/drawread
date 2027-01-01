@@ -1,10 +1,10 @@
-//! Rows that stand aslant. Two signs of one row show its direction by themselves: the line along their heads and the line
-//! along their feet run the same way. From such a pair the row is followed to both of its ends, and all that `rows` asks
-//! of a level row (like height, little room between two signs) is asked along and across this direction.
+//! Rows that stand aslant. Two signs of one row show its direction by themselves (`slope`). From such a pair the row is
+//! followed to both of its ends, and all that `rows` asks of a level row (like height, little room between two signs) is
+//! asked along and across this direction.
 //! Provenance: original code.
 
 use crate::draft::Draft;
-use crate::frame::{Frame, LEVEL, Lines, Span, UPRIGHT};
+use crate::frame::{Frame, LEVEL, Lines, Span};
 use crate::ink::Refusal;
 use crate::judge::Judge;
 use crate::net::NONE;
@@ -12,68 +12,14 @@ use crate::pieces::LARGEST;
 use crate::rows::{FLAT, GAP, MOST_PAIRS, SpanOf, linked};
 use crate::sheet::Sheet;
 use crate::signs::plain;
+use crate::slope::{ROUNDS, flush, pair, quarter, straight};
 
-/// The heads and the feet of a row stand on their lines, but for this part of a capital: a hand misses them by less.
-const OFF: f64 = 0.15;
-/// Two signs alone may miss them by so many times as much: no third one says that the hand did not slip.
-const TWO: f64 = 1.3;
-/// Only signs of at least this part of the height of the highest one say where the lines are.
-const HIGH: f64 = 0.75;
 /// Two pieces that are lower than this part of the signs of a row beside them are no row of their own.
 const SMALL: f64 = 0.7;
-/// So often a direction is made better by the signs as they stand in it.
-const ROUNDS: usize = 4;
 /// Fewer than one of so many signs of a row may be no sign at all.
 const UNKNOWN: usize = 3;
 /// To find the direction of a pair costs as much as so many looks at a pair.
 const COST: usize = 50;
-
-/// How far the heads and the feet of these signs climb or fall for each step along the row: [heads, feet].
-fn climbs(spans: &[Span]) -> [f64; 2] {
-    let most = spans.iter().map(Span::high).fold(0.0, f64::max);
-    let high: Vec<&Span> = spans.iter().filter(|s| s.high() >= HIGH * most).collect();
-    let n = high.len().max(1) as f64;
-    let along = |s: &Span| (s.u0 + s.u1) / 2.0;
-    let mu = high.iter().map(|s| along(s)).sum::<f64>() / n;
-    let uu: f64 = high.iter().map(|s| (along(s) - mu).powi(2)).sum();
-    let climb = |of: fn(&Span) -> f64| {
-        let uv: f64 = high.iter().map(|s| (along(s) - mu) * of(s)).sum();
-        if uu > 0.0 { uv / uu } else { 0.0 }
-    };
-    [climb(|s| s.v0), climb(|s| s.v1)]
-}
-
-/// Do these signs stand on two lines along their frame? If not, heads and feet leave them the same way.
-fn flush(spans: &[Span]) -> bool {
-    let [heads, feet] = climbs(spans);
-    let most = spans.iter().map(Span::high).fold(0.0, f64::max);
-    let middles = || spans.iter().map(|s| (s.u0 + s.u1) / 2.0);
-    let long = middles().fold(f64::MIN, f64::max) - middles().fold(f64::MAX, f64::min);
-    let off = heads.abs().min(feet.abs()) * long.max(0.0);
-    let loose = if spans.len() < 3 { TWO * OFF } else { OFF };
-    heads * feet <= 0.0 || off <= loose * most
-}
-
-/// The way from the left to the right, or from below to above: as a drawing is read.
-fn readable([x, y]: [f64; 2]) -> Frame {
-    let long = x.hypot(y);
-    let sign = if x - y < 0.0 { -1.0 } else { 1.0 };
-    Frame {
-        dir: [sign * x / long, sign * y / long],
-    }
-}
-
-/// The frame in which the heads and the feet of these pieces run along the row.
-fn straight(which: &[usize], mut frame: Frame, span: SpanOf) -> (Frame, Vec<Span>) {
-    let of = |frame: &Frame| which.iter().map(|i| span(&[*i], frame)).collect();
-    let mut spans: Vec<Span> = of(&frame);
-    for _ in 0..ROUNDS {
-        let [heads, feet] = climbs(&spans);
-        frame = frame.turn(-((heads + feet) / 2.0).atan().to_degrees());
-        spans = of(&frame);
-    }
-    (frame, spans)
-}
 
 /// What one piece says by itself in a row with these lines.
 pub type Reads<'a> = &'a dyn Fn(usize, &Frame, &Lines) -> char;
@@ -95,23 +41,6 @@ fn looked(pairs: &mut usize, more: usize) -> Result<(), Refusal> {
         true => Err(Refusal::TooMuch),
         false => Ok(()),
     }
-}
-
-/// The direction of two pieces, when they are as high as each other along it.
-fn pair(a: usize, b: usize, boxes: &[Span], span: SpanOf) -> Option<Frame> {
-    let mid = |i: usize| {
-        let s = &boxes[i];
-        [(s.u0 + s.u1) / 2.0, (s.v0 + s.v1) / 2.0]
-    };
-    let (p, q) = (mid(a), mid(b));
-    let step = [q[0] - p[0], q[1] - p[1]];
-    if step == [0.0, 0.0] {
-        return None;
-    }
-    let (frame, spans) = straight(&[a, b], readable(step), span);
-    let [a, b] = [spans[0], spans[1]];
-    let off = (a.v0 - b.v0).abs().max((a.v1 - b.v1).abs());
-    (off <= OFF * a.high().max(b.high()) && linked(&a, &b).is_some()).then_some(frame)
 }
 
 /// The row that goes on from a pair to both of its ends.
@@ -177,12 +106,6 @@ fn says_something(row: &Draft, reads: Reads) -> bool {
     })
 }
 
-/// Level, or on its side: what is nearer to this frame.
-fn quarter(frame: &Frame) -> Frame {
-    let [x, y] = frame.dir;
-    if x.abs() > y.abs() { LEVEL } else { UPRIGHT }
-}
-
 /// Are these two signs of which one is a small letter with a tail (`Sp`)? It hangs below its row, and the two look as if
 /// they stood aslant. Such a p can come out as a P, as only two signs say how high a capital is.
 fn tail(which: &[usize], frame: &Frame, span: SpanOf, reads: Reads) -> bool {
@@ -190,6 +113,19 @@ fn tail(which: &[usize], frame: &Frame, span: SpanOf, reads: Reads) -> bool {
     let says = |i: &usize| reads(*i, &level.frame, &level.lines);
     let all: Vec<char> = level.members.iter().map(says).collect();
     all.len() == 2 && !all.contains(&NONE) && all.iter().any(|c| "gjpqyP".contains(*c))
+}
+
+/// Would a sign of the rows that these pieces stand in today be left in the middle of the new row? Then it is not the
+/// row that is written there: one sign of another size (`.750` with a large 7) is not taken out of its number.
+fn leaves_a_gap(row: &Draft, drafts: &[Draft], home: &[usize], span: SpanOf) -> bool {
+    let all = row.all();
+    let today = row.members.iter().flat_map(|i| &drafts[home[*i]].members);
+    let mut left = today.filter(|i| !row.members.contains(i));
+    left.any(|i| {
+        let own = span(&[*i], &row.frame);
+        let (along, down) = ((own.u0 + own.u1) / 2.0, own.shared(&all)[1]);
+        (all.u0..all.u1).contains(&along) && down > own.high() / 2.0
+    })
 }
 
 /// Takes the pieces of this row from where they stand today. `home`: in which draft each piece stands.
@@ -292,7 +228,10 @@ pub fn aslant(
             continue;
         }
         let draft = Draft::along(row.members.clone(), row.frame, span);
-        if !says_something(&draft, reads) || tail(&row.members, &row.frame, span, reads) {
+        if leaves_a_gap(&draft, drafts, &home, span)
+            || !says_something(&draft, reads)
+            || tail(&row.members, &row.frame, span, reads)
+        {
             continue;
         }
         row.members.iter().for_each(|i| taken[*i] = true);
@@ -370,6 +309,23 @@ mod tests {
     }
 
     #[test]
+    fn a_sign_of_another_size_is_not_taken_out_of_its_row() {
+        let span = |which: &[usize], frame: &Frame| {
+            let corners = |i: &usize| {
+                let [l, t, r, b] = NUMBER[*i];
+                [[l, t], [r, t], [r, b], [l, b]]
+            };
+            let points = which.iter().flat_map(corners);
+            points.fold(Span::NOTHING, |a, p| a.with(frame.of(p), 0.0))
+        };
+        let today = [Draft::along(vec![0, 1, 3], LEVEL, &span)];
+        let row = |which: &[usize]| Draft::along(which.to_vec(), LEVEL, &span);
+        let gap = |which: &[usize]| leaves_a_gap(&row(which), &today, &[0; 5], &span);
+        assert!(gap(&[0, 3]), "the sign between them stays behind");
+        assert!(!gap(&[0, 1]), "one at the end can be another row");
+    }
+
+    #[test]
     fn dashes_in_line_are_no_row() {
         assert_eq!(rows(&NUMBER, 30.0, '/').len(), 5);
         assert_eq!(rows(&NUMBER, 30.0, NONE).len(), 5);
@@ -382,18 +338,5 @@ mod tests {
         let sign = found.iter().find(|d| d.members.contains(&5)).unwrap();
         assert_eq!((sign.members.len(), sign.signs().len()), (2, 1));
         assert!((sign.frame.turned() - 30.0).abs() < 0.1);
-    }
-
-    #[test]
-    fn a_hand_may_miss_its_line_a_little_and_stairs_are_no_line() {
-        let span = |u0: f64, v0: f64| Span {
-            u0,
-            u1: u0 + 6.0,
-            v0,
-            v1: v0 + 10.0,
-        };
-        assert!(flush(&[span(0.0, 0.0), span(8.0, 1.0), span(16.0, 0.5)]));
-        assert!(!flush(&[span(0.0, 0.0), span(8.0, 3.0), span(16.0, 6.0)]));
-        assert!(!flush(&[span(0.0, 0.0), span(8.0, 3.0)]));
     }
 }
