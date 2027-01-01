@@ -19,6 +19,8 @@ The files of `signs`, `sheets` and `charts` are those of [pdf2sc](https://github
 
 Only letters were cut out of them ([hand/README.md](hand/README.md)). The Apache-2.0 licence of this repository does not cover them: what was printed in the United States before 1931 is in the public domain there, and so is a work of its government. A book in the column `book` has its cut-outs in `hand/sheets/BOOK.png`.
 
+Whole copies of 15 of the books are at https://github.com/mkinney/drawread/releases/tag/old-books-1; the two that are not there, the one of the US Navy and the Google Books scan (*Sheet Metal Drafting*), stay links.
+
 | plate | book | source, figure and page | why it is free |
 |---|---|---|---|
 | clevis | `navy` | *Blueprint Reading and Sketching*, US Navy, NAVEDTRA 12014, May 1994, figure 3-25, page 3-9 (page 41 of [the PDF](https://archive.org/download/MManuals/UsNavyBlueprintReadingSketching1994.pdf)), painted at 300 dpi and cut out | work of the US government, in the public domain; the book says "Approved for public release; distribution is unlimited" |

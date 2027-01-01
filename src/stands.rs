@@ -1,7 +1,7 @@
 //! Which way a row stands, where the same ink is a good text both ways round (6 and 9, 196 and 961): the rows of the page that
 //! read one way only answer it, then the way in which drawings are read (from below and from the right, ISO 129-1 and
 //! ASME Y14.5). Where none of them does, the row gets its mark and the other reading. So does a row that is a size only from its
-//! other end, also where the other rows stand as it does.
+//! other end, and neither a size nor a word this way, also where the other rows stand as it does.
 //! Provenance: original code.
 
 use std::cell::OnceCell;
