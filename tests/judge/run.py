@@ -1,7 +1,7 @@
 """Asks the reader about the packs that the other tools here made, and hands the answers to their judges (#309).
 
     cargo build --release --all-features --examples                  builds the example `ask`
-    python3 -I tests/judge/run.py doors  [--write] [--large] [--way net] [--numbers DIR] [--signs DIR]
+    python3 -I tests/judge/run.py doors  [--write] [--large [--part 1]] [--way net] [--numbers DIR] [--signs DIR]
     python3 -I tests/judge/run.py sheets [--write] [--damaged 1] [--worn grain]
 
 `doors`: the single signs of tests/signs, packed by doors.py into target/letters/doors. `sheets`: the made-up sheets, packed by
@@ -10,7 +10,8 @@ the styles `scan` and `screenshot`, worn by the example `wear` (grain, light, fa
 dpi300, dpi600), judged by the same truth. `--way` and `--numbers` go
 to `ask`: one witness alone, or the numbers of another teaching. The answers stand beside the packs, with the way in their name.
 When nothing but a set was asked for they have to be those of tests/answers; `--write` makes that list new. `--large`: the packs are
-in target/letters/doors-large, and what is wrong without a mark has to be what known-large.txt says; `--write` makes that list new.
+in target/letters/doors-large, and what is wrong without a mark has to be what known-large.txt says; `--write` makes that list new. `--part`: one part of
+them, whose counts go to target/check/large-<part>.json for parts.py.
 Original code, no packages.
 """
 
@@ -52,11 +53,15 @@ def main():
     ask.add_argument("--worn")
     ask.add_argument("--only", help="doors or styles, with commas between them")
     ask.add_argument("--large", action="store_true")
+    ask.add_argument("--part", help="of the large set")
     ask.add_argument("--write", action="store_true")
     given, more = ask.parse_known_args()
     if not ASK.exists():
         sys.exit("build the example first: cargo build --release --all-features --examples")
     folder = ROOT / "target/letters" / (given.what + "-large" * given.large)
+    if given.part:
+        folder = folder / f"part-{given.part}"
+        more += ["--tell", ROOT / f"target/check/large-{given.part}.json"]
     if given.damaged:
         folder = folder / f"damaged-{given.damaged}"
     if given.worn:
