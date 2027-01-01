@@ -1,5 +1,6 @@
 //! One value, one test: each row of tests/values.tsv is a value with its picture, and what the reader makes of it today. Red when
 //! one does worse, and when one does better, so that the list stays true. tests/values/README.md says what the columns are.
+//! Each value is read once more at an angle that its own number decides, for tests/answers/turned.tsv.
 //!
 //!     cargo test --release --test values -- --nocapture                  the count, on one line
 //!     VALUES_WRITE=1 cargo test --release --test values                  writes what is read today into the list
@@ -19,15 +20,20 @@ mod labels;
 #[allow(dead_code)]
 #[path = "../examples/file/load.rs"]
 mod load;
+mod turned;
 
 use drawread::{Page, Picture, Reader};
 use judge::{Part, Said, VERDICTS};
 use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
+use turned::Turn;
 
 const HEAD: [&str; 9] = [
     "name", "way", "says", "parts", "picture", "source", "licence", "verdict", "read",
 ];
+
+/// The columns of the list of the same values, each at its angle.
+const TURNED: [&str; 4] = ["name", "angle", "verdict", "read"];
 
 fn folder() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("tests")
@@ -96,8 +102,32 @@ fn packs() -> HashMap<String, labels::Table> {
     packs.map(read).collect()
 }
 
+type Read = (judge::Verdict, Said);
+
+fn count<'a>(what: &str, now: impl Iterator<Item = &'a Read>) {
+    let now: Vec<judge::Verdict> = now.map(|n| n.0).collect();
+    let count = |v| now.iter().filter(|n| **n == v).count();
+    let counts = VERDICTS.map(|(v, name)| format!("{} {name}", count(v)));
+    println!("{} {what}: {}", now.len(), counts.join("; "));
+}
+
+/// What is not as the list says, line by line. Where the lists are to be written: nothing, and the list is new.
+fn held(file: &Path, head: &[&str], new: &[String]) -> String {
+    let new = [&[head.join("\t")], new].concat();
+    if std::env::var_os("VALUES_WRITE").is_some() {
+        std::fs::write(file, new.join("\n") + "\n").expect("the list is written");
+        return String::new();
+    }
+    let old = std::fs::read_to_string(file).expect("the list");
+    let old: BTreeSet<&str> = old.lines().filter(|l| !l.starts_with('#')).collect();
+    let new: BTreeSet<&str> = new.iter().map(String::as_str).collect();
+    let was = old.difference(&new).map(|l| format!("\n  was: {l}"));
+    let is = new.difference(&old).map(|l| format!("\n  is:  {l}"));
+    was.chain(is).collect()
+}
+
 #[test]
-fn each_value_gives_what_the_list_says() {
+fn each_value_gives_what_the_lists_say() {
     let file = folder().join("values.tsv");
     let list = labels::table(&file).expect("the list");
     let rows = list.columns(HEAD).expect("the columns of the list");
@@ -105,38 +135,40 @@ fn each_value_gives_what_the_list_says() {
         packs(),
         Reader::new().expect("the numbers of the crate are whole"),
     );
-    let one = |row: &[&str; 9]| -> Result<(judge::Verdict, Said), String> {
+    let one = |row: &[&str; 9]| -> Result<(Read, Read), String> {
         let [name, _, says, cell, picture, ..] = row;
         let of = |e: String| format!("{name}: {e}");
         let (page, room) = drawn(picture, &packs).map_err(of)?;
-        let said = case::said(&reader, &page, room);
-        Ok((judge::judge(&parts(says, cell).map_err(of)?, &said), said))
+        let parts = parts(says, cell).map_err(of)?;
+        let judged = |said: Said| (judge::judge(&parts, &said), said);
+        let level = judged(case::said(&reader, &page, room));
+        let turn = Turn::of(&page, turned::angle(picture));
+        let page = turn.page(page);
+        Ok((level, judged(turn.said(&reader, &page, room))))
     };
     let now = each::each(&rows, one).expect("the work is done");
-    let now: Vec<(judge::Verdict, Said)> = now.into_iter().map(|r| r.expect("a value")).collect();
+    let now: Vec<(Read, Read)> = now.into_iter().map(|r| r.expect("a value")).collect();
+    count("values", now.iter().map(|n| &n.0));
+    count("values turned", now.iter().map(|n| &n.1));
 
-    let count = |v| now.iter().filter(|n| n.0 == v).count();
-    let counts = VERDICTS.map(|(v, name)| format!("{} {name}", count(v)));
-    println!("{} values: {}", now.len(), counts.join("; "));
-
-    if std::env::var_os("VALUES_WRITE").is_some() {
-        let mut text = HEAD.join("\t") + "\n";
-        for (row, (verdict, said)) in rows.iter().zip(&now) {
-            let read = said.line();
-            let line = [&row[..7], &[verdict.name(), &read]].concat();
-            text += &(line.join("\t") + "\n");
-        }
-        std::fs::write(&file, text).expect("the list is written");
-        return;
-    }
-    let mut other = String::new();
-    for (row, (verdict, said)) in rows.iter().zip(&now) {
-        let (was, read) = (row[7], row[8]);
-        if (verdict.name(), said.line().as_str()) != (was, read) {
-            let (is, says) = (verdict.name(), said.line());
-            other += &format!("\n  {}: {was} ({read}) => {is} ({says})", row[0]);
+    let (mut level, mut turned, mut lost) = (Vec::new(), Vec::new(), Vec::new());
+    let right = |v| matches!(v, judge::Verdict::Right | judge::Verdict::RightMarked);
+    for (row, ((verdict, said), (at_angle, said_there))) in rows.iter().zip(&now) {
+        let (angle, read, there) = (turned::angle(row[4]), said.line(), said_there.line());
+        level.push([&row[..7], &[verdict.name(), &read]].concat().join("\t"));
+        turned.push([row[0], &angle.to_string(), at_angle.name(), &there].join("\t"));
+        if right(*verdict) && !right(*at_angle) {
+            let is = at_angle.name();
+            lost.push(format!("\n  {} at {angle} degrees: {is} ({there})", row[0]));
         }
     }
+    println!(
+        "{} are right level and not turned{}",
+        lost.len(),
+        lost.concat()
+    );
+    let other =
+        held(&file, &HEAD, &level) + &held(&folder().join("answers/turned.tsv"), &TURNED, &turned);
     assert!(
         other.is_empty(),
         "what is read has changed. Look at each, and then ./check.sh --write:{other}"

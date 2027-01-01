@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # All that has to hold before a pull request goes in. The job `test` of the CI runs the same.
 #
-#     ./check.sh            format, clippy, tests, the judges of the signs and of the sheets, and the count of the values
+#     ./check.sh            format, clippy, tests, the judges of the signs, the traps and the sheets, and the count of the values
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
-#     ./check.sh --daily    what is slow: the damaged sheets, the large set of signs, the network taught again
+#     ./check.sh --daily    what is slow: the damaged sheets, the large set of signs, values by chance at each angle, the network taught again
 #
 # The logs are in target/check. It needs Rust, Python 3 without packages, and the net once, for the fonts of the signs.
 set -u
@@ -51,7 +51,7 @@ page() { cargo build --locked --release --lib --target wasm32-unknown-unknown; }
 fonts() { python3 -I tests/signs/fonts.py --fetch; }
 packs_of_signs() { fonts && judge doors pack; }
 tests() { cargo test --locked --release --all-features -- --nocapture; }
-signs() { judge run doors $write && judge alike $write; }
+signs() { judge run doors $write && judge alike $write && judge turned traps $write; }
 sheets() { judge test_score && judge run sheets --known tests/judge/known.txt $write; }
 
 damaged() {
@@ -60,6 +60,7 @@ damaged() {
 large() {
   judge doors pack --large --out target/letters/doors-large && judge run doors --large
 }
+chance() { judge turned chance --seed 1; }
 # The same numbers come out again, byte for byte, on Linux x86-64 (docs/letters.md).
 taught() {
   python3 -I tests/judge/shapes.py --taught &&
@@ -92,11 +93,13 @@ all_well
 if [ -n "$daily" ]; then
   step damaged damaged &
   step signs-large large &
+  step chance chance &
   wait
   step taught taught
   all_well
   grep -h '^WRONG without' "$logs/signs-large.log"
   tail -n 2 "$logs/damaged.log"
+  grep -h '^chance:' "$logs/chance.log"
   echo "All is well, $SECONDS s"
   exit
 fi
@@ -110,6 +113,6 @@ step sheets sheets &
 step page page &
 all_well
 echo
-grep -h '^doors:\|^alike:\|^sheets:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/sheets.log"
-grep -h '^[0-9]* values: ' "$logs/tests.log"
+grep -h '^doors:\|^alike:\|^traps:\|^sheets:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/sheets.log"
+grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned' "$logs/tests.log"
 echo "All is well, $SECONDS s"

@@ -1,12 +1,13 @@
-# What is too slow for each pull request: ./check.sh --daily. The damaged sheets, the large set of signs, and the network taught
-# again, which has to give the bytes of src/letters.bin and src/examples.bin. It also runs for a change of what it is made of.
+# What is too slow for each pull request: ./check.sh --daily. The damaged sheets, the large set of signs, values by
+# chance at each angle, and the network taught again, which has to give the bytes of src/letters.bin and src/examples.bin. It also
+# runs for a change of what it is made of.
 name: Daily
 on:
   schedule:
     - cron: "23 3 * * *"
   workflow_dispatch:
   pull_request:
-    paths: [".github/workflows/daily.yml", "check.sh", "src/*.bin", "src/net.rs", "src/kept.rs", "tests/judge/known*.txt", "examples/teach/**", "tests/judge/damage.py", "tests/judge/shapes.py"]
+    paths: [".github/workflows/daily.yml", "check.sh", "src/*.bin", "src/net.rs", "src/kept.rs", "tests/judge/known*.txt", "examples/teach/**", "tests/judge/damage.py", "tests/judge/turned.py", "tests/judge/shapes.py"]
 permissions: {contents: read}
 concurrency:
   group: daily-${{ github.ref }}
