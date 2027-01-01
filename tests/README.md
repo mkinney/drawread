@@ -4,7 +4,7 @@
 |---|---|---|
 | [values.tsv](values.tsv), [values](values/README.md) | one value, one test | our own in free fonts, and 50 sizes of DraftForge (CC BY 4.0, not for teaching): [values/README.md](values/README.md) |
 | [answers](answers) | each answer of today to the signs, the words, the sheets and the damaged sheets, one line for a page | made by `judge/answers.py`; the first ones with the crate in pdf2sc |
-| [judge](judge) | makes the packs, asks the reader and judges. `judge/known.txt` names what is wrong without a mark today | our own, Apache-2.0 |
+| [judge](judge) | makes the packs, asks the reader and judges. `judge/known.txt` and `judge/known-large.txt` name what is wrong without a mark today | our own, Apache-2.0 |
 | [signs](signs) | the single signs: our own strokes, a hand, and fonts that are downloaded | our own, Apache-2.0; the fonts: [signs/FONTS.md](signs/FONTS.md), SIL Open Font License 1.1, none is kept here |
 | [sheets](sheets) | draws the made-up sheets | our own, Apache-2.0 |
 | [charts](charts) | ten fonts, and strokes of our own | [charts/FONTS.md](charts/FONTS.md): SIL Open Font License 1.1, each with its licence text |

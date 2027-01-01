@@ -90,10 +90,12 @@ step build build
 all_well
 
 if [ -n "$daily" ]; then
-  step damaged damaged
-  step signs-large large
+  step damaged damaged &
+  step signs-large large &
+  wait
   step taught taught
   all_well
+  grep -h '^WRONG without' "$logs/signs-large.log"
   tail -n 2 "$logs/damaged.log"
   echo "All is well, $SECONDS s"
   exit

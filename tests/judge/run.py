@@ -10,7 +10,7 @@ the styles `scan` and `screenshot`, worn by the example `wear` (grain, light, fa
 dpi300, dpi600), judged by the same truth. `--way` and `--numbers` go
 to `ask`: one witness alone, or the numbers of another teaching. The answers stand beside the packs, with the way in their name.
 When nothing but a set was asked for they have to be those of tests/answers; `--write` makes that list new. `--large`: the packs are
-in target/letters/doors-large.
+in target/letters/doors-large, and what is wrong without a mark has to be what known-large.txt says; `--write` makes that list new.
 Original code, no packages.
 """
 
@@ -77,6 +77,8 @@ def main():
     if given.what == "doors":
         pairs = [f"{p.stem}={a}" for p, a in zip(packs, said)]
         call = [*python, HERE / "doors.py", "score", folder, *pairs, "--signs", given.signs, *more]
+        if given.large:
+            call += ["--known", HERE / "known-large.txt", *(["--write"] if given.write else [])]
     else:
         call = [*python, HERE / "score.py", folder / "truth.json", *said, *(["--damaged"] if given.damaged else []), *more]
     wrong = subprocess.run(call).returncode

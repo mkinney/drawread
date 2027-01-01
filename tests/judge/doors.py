@@ -17,6 +17,7 @@ target/sign-fonts of this repository. Original code, no packages.
 """
 
 import argparse
+import collections
 import json
 import pathlib
 import sys
@@ -247,7 +248,18 @@ def seen(by):
     return "font, taught" if by in TAUGHT else "font, never seen"
 
 
-def score(s, folder, given):
+def against(known, wrong, write):
+    """What the list of known faults and the answers do not agree on; `write` makes the list new, under its head."""
+    lines = known.read_text(encoding="utf-8").splitlines()
+    if write:
+        head = [line for line in lines if line.startswith("#")]
+        known.write_text("\n".join([*head, *sorted(wrong)]) + "\n", encoding="utf-8")
+        return []
+    old, now = collections.Counter(line for line in lines if line and not line.startswith("#")), collections.Counter(wrong)
+    return [f"new: {one}" for one in (now - old).elements()] + [f"not wrong any more, take it out of the list: {one}" for one in (old - now).elements()]
+
+
+def score(s, folder, given, known=None, write=False):
     kept = json.loads((folder / "cases.json").read_text(encoding="utf-8"))["cases"]
     counts, faces, wrong = {}, {}, []
     for door, path in given:
@@ -261,14 +273,18 @@ def score(s, folder, given):
             faces.setdefault(("all doors", seen(case["by"])), [0] * 4)[GRADES.index(grade)] += 1
             rows.append([said["name"], s.cases.title(case), grade, taken])
             if grade == "wrong":
-                wrong.append(f"  {door} {said['name']}: {s.cases.title(case)}: wanted {wanted_of(s, case)}, got {taken}")
+                wrong.append(f"{door}: {s.cases.title(case)}: wanted {wanted_of(s, case)}, got {taken}")
         (folder / f"{door}.judged.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
     print(table(counts))
     print("\nBy where the letters are from: a typeface that the teaching had, one that it never saw, strokes of our own, a hand")
     print(table(faces))
     print(f"\nWRONG without a mark: {len(wrong)}" + (", the first 60:" if len(wrong) > 60 else ""))
-    print("\n".join(wrong[:60]))
-    return 1 if wrong else 0
+    print("\n".join(f"  {one}" for one in wrong[:60]))
+    if known is None:
+        return 1 if wrong else 0
+    off = against(known, wrong, write)
+    print("As the list of known faults says" if not off else "Not as the list of known faults says:\n  " + "\n  ".join(off))
+    return 1 if off else 0
 
 
 def main():
@@ -278,6 +294,8 @@ def main():
     ask.add_argument("--signs", default=str(ROOT / "tests/signs"))
     ask.add_argument("--out", default=str(ROOT / "target/letters/doors"))
     ask.add_argument("--large", action="store_true")
+    ask.add_argument("--known", type=pathlib.Path, help="the list of what is wrong without a mark today")
+    ask.add_argument("--write", action="store_true", help="make the list of --known new")
     given = ask.parse_args()
     s = Signs(given.signs)
     if given.what == "pack":
@@ -290,7 +308,7 @@ def main():
     if any(len(p) != 2 or p[0] not in DOORS for p in pairs):
         sys.exit(f"a door is one of {', '.join(DOORS)}, as <door>=<answers.jsonl>")
     if pairs:
-        sys.exit(score(s, folder, pairs))
+        sys.exit(score(s, folder, pairs, given.known, given.write))
 
 
 if __name__ == "__main__":
