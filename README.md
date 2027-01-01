@@ -54,13 +54,14 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 | the same 352 values, each at one other angle | 37 | 45 | 241 | 27 | **2** |
 | 300 values by chance, each at every 5 degrees: 21,600 | 3,316 | 4,903 | 12,704 | 479 | **198** |
 | 8 values that are another one on their head, in 18 fonts at each quarter: 576 | 129 | 194 | 146 | 54 | **53** |
+| 1,032 values on their head beside texts that stand level | 2 | 489 | 460 | 11 | **70** |
 | 6,488 texts on 273 made-up sheets | 3,790 | 1,020 | 179 | 1,498 | **1** |
 | 1,728 words with signs that look alike (0 and O, 1 and I) | 654 | 681 | 393 | – | **0** |
-| 1,916 single signs | 724 | 1,103, right or wrong | | 89 | **0** |
-| 108,441 signs, the same at each size, angle and trouble | 36,928 | 64,722, right or wrong | | 6,563 | **228** |
+| 1,916 single signs | 723 | 1,104, right or wrong | | 89 | **0** |
+| 108,441 signs, the same at each size, angle and trouble | 36,925 | 64,725, right or wrong | | 6,563 | **228** |
 | 2,511 signs by hand, from books printed before 1931 and one of the US Navy | 463 | 958 | 640 | 386 | **64** |
 
-The last column is the one that must become 0. Most of the 39 are signs of a surface finish and points with a wide gap behind them; most of the 228 are single letters on their side, such as a C that looks like the sign of a counterbore. Of the 198, 180 are numbers that stand aslant and come out in two ([#12](https://github.com/mkinney/drawread/issues/12)), 18 stand on their head, as the 53 do ([#13](https://github.com/mkinney/drawread/issues/13)): a 9 on its head, alone on its sheet, is the same ink as a level 6. It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
+The last column is the one that must become 0. Most of the 39 are signs of a surface finish and points with a wide gap behind them; most of the 228 are single letters on their side, such as a C that looks like the sign of a counterbore. Of the 198, 180 are numbers that stand aslant and come out in two ([#12](https://github.com/mkinney/drawread/issues/12)), 18 stand on their head, as the 53 do ([#13](https://github.com/mkinney/drawread/issues/13)): a 9 on its head, alone on its sheet, is the same ink as a level 6. Of the 70 beside level texts, 66 are another size on their head (6, 66, 196). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
 
 ## Add a case
 

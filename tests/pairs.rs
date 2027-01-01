@@ -157,3 +157,20 @@ fn a_six_on_a_sheet_that_stands_on_its_head_is_asked() {
     assert_eq!((over.len(), &nine.doubts[..]), (2, &[Doubt::Turned][..]));
     assert_eq!(nine.others[0], "6");
 }
+
+/// 196 and 93 on their head beside a level 25, in the ink and named by the file: what comes out (`96↧`, `E6`) is no size, and that
+/// the 25 stands level does not make it one. The pages are those of tests/beside.pack, which tests/judge/beside.py writes.
+#[test]
+fn a_size_on_its_head_beside_a_level_one_is_asked() {
+    let reader = Reader::new().expect("the numbers of the crate are whole");
+    let pages = read(include_str!("beside.pack"), &[]).expect("the pack is well made");
+    assert_eq!(pages.len(), 4);
+    for case in &pages {
+        let texts = reader.read(&case.page).expect("a small page is read").texts;
+        let (level, over): (Vec<&Text>, Vec<&Text>) = texts.iter().partition(|t| t.letters == "25");
+        assert_eq!((level.len(), over.len()), (1, 1), "{}", case.name);
+        assert!(level[0].is_sure(), "{}", case.name);
+        assert_eq!(over[0].doubts, [Doubt::Turned], "{}", case.name);
+        assert_eq!(over[0].others[0], case.words[0], "{}", case.name);
+    }
+}

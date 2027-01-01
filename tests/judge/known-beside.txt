@@ -1,0 +1,81 @@
+# Values beside texts that stand level (beside.py): the counts of each row of pages, and by name what is read wrong without a mark today.
+# The aim is no name. ./check.sh is red when a count or a name changes, for worse or for better; ./check.sh --write makes it new.
+# A name: the row, the value, its font, how it stands, what was read.
+15 sizes beside 25: 166 in the font cad, on its head: got 991
+15 sizes beside 25: 166 in the font cad-narrow, on its head: got 991
+15 sizes beside 25: 166 in the font stencil-narrow, on its head: got 991
+15 sizes beside 25: 166 in the font stencil-round, on its head: got 991
+15 sizes beside 25: 196 in the font cad, on its head: got 961
+15 sizes beside 25: 196 in the font cad-narrow, on its head: got 961
+15 sizes beside 25: 196 in the font stencil-narrow, on its head: got 961
+15 sizes beside 25: 196 in the font stencil-round, on its head: got 961
+15 sizes beside 25: 6 in the font cad, on its head: got 9
+15 sizes beside 25: 6 in the font cad-narrow, on its head: got 9
+15 sizes beside 25: 6 in the font cad-slanted, on its head: got 9
+15 sizes beside 25: 6 in the font hand-2, on its head: got 9
+15 sizes beside 25: 6 in the font narrow, on its head: got 9
+15 sizes beside 25: 6 in the font plain, on its head: got 9
+15 sizes beside 25: 6 in the font serif, on its head: got 9
+15 sizes beside 25: 6 in the font signs, on its head: got 9
+15 sizes beside 25: 6 in the font signs-2, on its head: got 9
+15 sizes beside 25: 6 in the font stencil-narrow, on its head: got 9
+15 sizes beside 25: 6 in the font stencil-round, on its head: got 9
+15 sizes beside 25: 6 in the font stencil-slanted, on its head: got 9
+15 sizes beside 25: 6 in the font typewriter, on its head: got 9
+15 sizes beside 25: 66 in the font cad, on its head: got 99
+15 sizes beside 25: 66 in the font cad-narrow, on its head: got 99
+15 sizes beside 25: 66 in the font cad-slanted, on its head: got 99
+15 sizes beside 25: 66 in the font mono, on its head: got 99
+15 sizes beside 25: 66 in the font narrow, on its head: got 99
+15 sizes beside 25: 66 in the font plain, on its head: got 99
+15 sizes beside 25: 66 in the font serif, on its head: got 99
+15 sizes beside 25: 66 in the font signs, on its head: got 99
+15 sizes beside 25: 66 in the font signs-2, on its head: got 99
+15 sizes beside 25: 66 in the font stencil-narrow, on its head: got 99
+15 sizes beside 25: 66 in the font stencil-round, on its head: got 99
+15 sizes beside 25: 66 in the font stencil-slanted, on its head: got 99
+15 sizes beside 25: 66 in the font typewriter, on its head: got 99
+15 sizes beside 25: Ø53 in the font hand-2, on its head: got ESØ
+15 sizes beside 25: Ø6 in the font hand-2, on its head: got 9Ø
+9 sizes beside 25, 12.5, R4 and SECTION: 196 in the font cad, on its head: got 961
+9 sizes beside 25, 12.5, R4 and SECTION: 196 in the font cad-narrow, on its head: got 961
+9 sizes beside 25, 12.5, R4 and SECTION: 196 in the font stencil-narrow, on its head: got 961
+9 sizes beside 25, 12.5, R4 and SECTION: 196 in the font stencil-round, on its head: got 961
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font cad, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font cad-narrow, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font cad-slanted, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font hand-2, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font narrow, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font plain, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font serif, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font signs, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font signs-2, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font stencil-narrow, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font stencil-round, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font stencil-slanted, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 6 in the font typewriter, on its head: got 9
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font cad, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font cad-narrow, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font cad-slanted, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font mono, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font narrow, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font plain, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font serif, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font signs, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font signs-2, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font stencil-narrow, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font stencil-round, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font stencil-slanted, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font typewriter, on its head: got 99
+9 sizes beside 25, 12.5, R4 and SECTION: Ø53 in the font hand-2, on its head: got ESØ
+9 sizes beside 25, 12.5, R4 and SECTION: Ø6 in the font hand-2, on its head: got 9Ø
+chance, seed 2, beside 25: 86 in the font narrow, on its head: got 98
+chance, seed 2, beside 25: 98 in the font plain, on its head: got 86
+count: 15 sizes beside 25, level: 179 right, 48 right, marked, 41 wrong, marked, 0 WRONG, 2 nothing
+count: 15 sizes beside 25, on its head: 1 right, 113 right, marked, 114 wrong, marked, 36 WRONG, 6 nothing
+count: 9 sizes beside 25, 12.5, R4 and SECTION, level: 110 right, 32 right, marked, 18 wrong, marked, 0 WRONG, 2 nothing
+count: 9 sizes beside 25, 12.5, R4 and SECTION, on its head: 1 right, 45 right, marked, 79 wrong, marked, 32 WRONG, 5 nothing
+count: chance, seed 1, beside 25, level: 163 right, 64 right, marked, 73 wrong, marked, 0 WRONG, 0 nothing
+count: chance, seed 1, beside 25, on its head: 0 right, 172 right, marked, 128 wrong, marked, 0 WRONG, 0 nothing
+count: chance, seed 2, beside 25, level: 167 right, 65 right, marked, 68 wrong, marked, 0 WRONG, 0 nothing
+count: chance, seed 2, beside 25, on its head: 0 right, 159 right, marked, 139 wrong, marked, 2 WRONG, 0 nothing

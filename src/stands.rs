@@ -1,6 +1,7 @@
 //! Which way a row stands, where the same ink is a good text both ways round (6 and 9, 196 and 961): the rows of the page that
 //! read one way only answer it, then the way in which drawings are read (from below and from the right, ISO 129-1 and
-//! ASME Y14.5), then the form of a size. Where none of them does, the row gets its mark and the other reading.
+//! ASME Y14.5). Where none of them does, the row gets its mark and the other reading. So does a row that is a size only from its
+//! other end, also where the other rows stand as it does.
 //! Provenance: original code.
 
 use std::cell::OnceCell;
@@ -74,7 +75,8 @@ pub fn marked(texts: &mut [Found], leads: &[Lead], back: &dyn Fn(&Row) -> Option
             all.filter(|a| so(*a)).count()
         };
         let asks = match count(&|a| a > 0.5).cmp(&count(&|a| a < -0.5)) {
-            Ordering::Greater => false,
+            // That the others stand so makes `96↧` no size.
+            Ordering::Greater => open && size(&other),
             Ordering::Less => true,
             Ordering::Equal => away || open && size(&other),
         };
@@ -152,9 +154,17 @@ mod tests {
     fn the_other_texts_of_the_page_say_which_way_it_stands() {
         assert_eq!(other("66", "99", 0.0, &[180.0]).as_deref(), Some("99"));
         assert_eq!(other("66", "99", 180.0, &[180.0, 175.0, 0.0]), None);
-        assert_eq!(other("96↧", "196", 0.0, &[0.0]), None);
         // A text across it says nothing.
         assert_eq!(other("66", "99", 0.0, &[90.0, -90.0]), None);
+    }
+
+    #[test]
+    fn a_level_text_beside_it_makes_no_size_of_what_is_none() {
+        for (text, back) in [("96↧", "196"), ("E6", "93")] {
+            assert_eq!(other(text, back, 0.0, &[0.0]).as_deref(), Some(back));
+            assert_eq!(other(back, text, 0.0, &[0.0]), None);
+        }
+        assert_eq!(other("LE", "37", 0.0, &[0.0]), None, "a word");
     }
 
     #[test]
