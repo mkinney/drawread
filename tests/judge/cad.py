@@ -6,9 +6,10 @@
 
 Each cutting is asked for six times: alone and with the lines beside it, at 100, 150 and 300 dots per inch. What it says is the text of
 the PDF. The verdicts are those of tests/values/README.md: a blank within a number and the end of a text there count, and `x` and `X`
-are one sign. Beside the lines only the texts on the place of the cutting are judged; a sure text that stands elsewhere is made of lines,
-and is counted apart as `stray`. It is red when one answer is not that of the list, better or worse. It shares no code with the reader.
-Original code, no packages.
+are one sign. Some sure texts that only together say the dimension are WRONG, as a part alone would be used as a size. Beside the lines
+only the texts on the place of the cutting are judged; a sure text that stands elsewhere is made of lines, and is counted apart as
+`stray`. It is red when one answer is not that of the list, better or worse. test_cad.py checks the verdicts with answers that are put in
+by hand. It shares no code with the reader. Original code, no packages.
 """
 
 import argparse
@@ -80,7 +81,8 @@ def pack(folder, name, out):
 def plain(text):
     """Without blanks, but for one between two signs of a number."""
     out = ""
-    for word in score.normal(" ".join(text.split())).replace("x", "X").split():
+    # Word by word: normal() of the whole text takes away each blank that is not between two digits, also the one in `2. 362`.
+    for word in (score.normal(w).replace("x", "X") for w in text.split()):
         both = out and all(c.isdigit() or c in ".," for c in (out[-1], word[0]))
         out += " " * bool(both) + word
     return out
@@ -103,8 +105,9 @@ def grade(says, way, view, said, box):
     read = " ¦ ".join(" ".join(t["letters"].split()) for t in texts)
     if not any(c not in score.UNKNOWN + " ¦" for c in read):
         return "nothing", "", len(stray)
-    # Two texts are not one number: between them stands a blank that plain() keeps.
     good, sure = plain(" ".join(t["letters"] for t in texts)) == plain(says), all(map(score.is_sure, texts))
+    # Some sure texts that only together say the truth: each alone looks like the whole answer, and nothing says that there is more.
+    good = good and not (sure and len(texts) > 1)
     return ("right" if sure else "right, marked") if good else ("WRONG" if sure else "wrong, marked"), read, len(stray)
 
 

@@ -6,8 +6,9 @@ A CAD program writes each number of a sheet into its PDF as text, with its place
     python3 -I tests/judge/cad.py [--write]                                      the cuttings here, held against tests/answers/cad.tsv
     python3 -I tests/judge/cad.py --from OUT                                     those of another folder: the table, and OUT/packs/answers.tsv
     python3 -I tests/cad/test_cut.py                                             the rules below, on a sheet made up for them
+    python3 -I tests/judge/test_cad.py                                           the verdicts of the judge, with answers put in by hand
 
-`./check.sh` runs the second and the last, and is red when one answer gets worse **or better**.
+`./check.sh` runs all but the first and the third, and is red when one answer gets worse **or better**.
 
 ## The files
 
@@ -48,12 +49,14 @@ After that more than 150 cuttings of the two programs were looked at beside thei
 | FreeCAD beside its lines | 100 | 52 | 67 | 51 | 0 | 0 |
 | | 150 | 58 | 78 | 33 | 0 | 1 |
 | | 300 | 63 | 68 | 38 | 0 | 1 |
-| Mitcad alone | 100 | 140 | 25 | 5 | 0 | 0 |
-| | 150 | 156 | 14 | 0 | 0 | 0 |
-| | 300 | 165 | 5 | 0 | 0 | 0 |
+| Mitcad alone | 100 | 139 | 25 | 5 | 1 | 0 |
+| | 150 | 154 | 14 | 0 | 2 | 0 |
+| | 300 | 164 | 5 | 0 | 1 | 0 |
 | Mitcad beside its lines | 100 | 103 | 32 | 35 | 0 | 0 |
 | | 150 | 116 | 24 | 30 | 0 | 0 |
 | | 300 | 125 | 19 | 26 | 0 | 0 |
+
+**A dimension is one text.** Some sure texts that only together say it are WRONG, as a part alone would be used as a size: `2.` and `362` for `2.362`, and also a count beside its size. The four WRONG of today are of this kind: `2x .787` comes out as `2X` and `.787` at 100 and 150 dots per inch, and `4x .787 x45°` as `4x` and `.787x45°` at 150 and 300. When one of the texts has a doubt, the answer is marked.
 
 `tests/judge/cad.py` prints the same by direction too. Beside the lines only what stands on the place of the cutting is judged; a sure text elsewhere on the picture would be made of lines, and is counted as `stray`.
 

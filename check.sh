@@ -63,7 +63,7 @@ large() {
   judge doors pack --large --part "$1" --out "target/letters/doors-large/part-$1" && judge run doors --large --part "$1" &&
     judge aslant "target/letters/doors-large/part-$1"/*.pack
 }
-cad() { python3 -I tests/cad/test_cut.py && judge cad $write; }
+cad() { python3 -I tests/cad/test_cut.py && judge test_cad && judge cad $write; }
 chance() { judge turned chance --seed 1 $write && judge aslant target/letters/turned/chance.pack; }
 sizes() { judge sizes --seed 1 $write && judge aslant target/letters/turned/sizes-1.pack && judge aslant --chance; }
 # After the others, as it reads the pages that they made.
