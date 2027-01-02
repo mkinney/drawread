@@ -9,6 +9,7 @@ use crate::judge::Sign;
 use crate::net::NONE;
 use crate::rings::ring_or_bar;
 use crate::signs::{capital_for, digit_for, twins};
+use crate::vouch::vouch;
 
 /// A letter whose small form is the same ink is the capital from this part of a capital's height on, and the small one
 /// below the second number. Between them the height does not say it.
@@ -128,6 +129,7 @@ pub fn settle(signs: &mut [Sign], breaks: &[bool], tall: &[f64]) {
     while first < signs.len() {
         let next = (first + 1..signs.len()).find(|i| breaks[*i]);
         let last = next.unwrap_or(signs.len());
+        vouch(&mut signs[first..last]);
         let word = Seen::of(&signs[first..last]);
         let (seen, strong) = match word.any() {
             true => (word, word.digits.max(word.letters()) > 1),

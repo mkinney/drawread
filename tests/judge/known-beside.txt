@@ -65,9 +65,9 @@
 9 sizes beside 25, 12.5, R4 and SECTION: 66 in the font typewriter, on its head: got 99
 chance, seed 2, beside 25: 86 in the font narrow, on its head: got 98
 chance, seed 2, beside 25: 98 in the font plain, on its head: got 86
-count: 15 sizes beside 25, level: 175 right, 52 right, marked, 41 wrong, marked, 0 WRONG, 2 nothing
+count: 15 sizes beside 25, level: 175 right, 53 right, marked, 40 wrong, marked, 0 WRONG, 2 nothing
 count: 15 sizes beside 25, on its head: 1 right, 113 right, marked, 118 wrong, marked, 32 WRONG, 6 nothing
-count: 9 sizes beside 25, 12.5, R4 and SECTION, level: 110 right, 32 right, marked, 18 wrong, marked, 0 WRONG, 2 nothing
+count: 9 sizes beside 25, 12.5, R4 and SECTION, level: 110 right, 33 right, marked, 17 wrong, marked, 0 WRONG, 2 nothing
 count: 9 sizes beside 25, 12.5, R4 and SECTION, on its head: 1 right, 45 right, marked, 81 wrong, marked, 30 WRONG, 5 nothing
 count: chance, seed 1, beside 25, level: 157 right, 70 right, marked, 73 wrong, marked, 0 WRONG, 0 nothing
 count: chance, seed 1, beside 25, on its head: 0 right, 172 right, marked, 128 wrong, marked, 0 WRONG, 0 nothing

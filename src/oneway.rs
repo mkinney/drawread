@@ -10,6 +10,7 @@ use crate::read::Reader;
 use crate::rows::Row;
 use crate::settle::settle;
 use crate::sheet::Sheet;
+use crate::vouch::fractions;
 
 /// A point at the end of a row stands at most this far behind the sign before it, in heights of a capital.
 const APART: f64 = 0.25;
@@ -86,6 +87,7 @@ impl Reader {
             false => Vec::new(),
         };
         settle(&mut signs, &breaks, &tall);
+        fractions(&mut signs, &row.spans, &breaks, cap);
         if row.limit.is_some() {
             as_limit(&mut signs);
         }

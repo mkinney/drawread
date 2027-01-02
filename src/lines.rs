@@ -59,6 +59,16 @@ impl Plane {
         v & INK != 0 && (v & TAKEN == 0 || v & BACK != 0)
     }
 
+    /// Ink of something too long for a sign, whether a line took it or not.
+    pub fn was_ink(&self, x: isize, y: isize) -> bool {
+        self.at(x, y) & INK != 0
+    }
+
+    /// Taken out with a line, put back or not.
+    pub fn taken(&self, x: isize, y: isize) -> bool {
+        self.at(x, y) & TAKEN != 0
+    }
+
     /// Taken out and not put back.
     pub fn gone(&self, x: isize, y: isize) -> bool {
         let v = self.at(x, y);

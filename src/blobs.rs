@@ -5,6 +5,7 @@
 //! union of runs that touch: both are textbook ways. That only a blob's own pixels and their neighbours are taken into the
 //! picture of a sign follows `cut` in `web/page/scan-letters.js` of this repository.
 
+use crate::arrow::is_head;
 use crate::frame::{Frame, Lines, Span, beside, input, window};
 use crate::ink::Picture;
 use crate::lines::{BACK, Plane, take_out};
@@ -177,8 +178,15 @@ impl Blobs {
             all < DUST
         };
         let fits = |b: &Blob| extent(b) as f64 <= most;
-        let large = list.iter().filter(|b| !fits(b)).count();
-        let keep: Vec<bool> = list.iter().map(|b| fits(b) && !dust(b)).collect();
+        // What is left of lines: the heads of arrows, dashes and circles (`arrow`, `dashed`).
+        let cap = long as f64 / LONG;
+        let dashes = crate::dashed::lines(&list, &torn, &plane, cap);
+        let drawn = |i: usize| dashes[i] || torn[i] && is_head(&list[i], &plane, 1.5 * cap);
+        let drawn: Vec<bool> = (0..list.len()).map(drawn).collect();
+        let keep = list.iter().zip(&drawn);
+        let keep: Vec<bool> = keep.map(|(b, d)| fits(b) && !dust(b) && !d).collect();
+        let large = list.iter().zip(&drawn).filter(|(b, d)| !fits(b) || **d);
+        let large = large.count();
         let mut kept = keep.iter();
         list.retain(|_| kept.next().copied().unwrap_or(false));
         let mut kept = keep.iter();

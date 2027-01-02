@@ -1347,9 +1347,9 @@ cadfonts/row_U_V_in_times,_small	9e234143935759cd	UV
 cadfonts/text_Ø12.5_in_times,_level	a06287054c753778	Ø12.5
 cadfonts/text_4X_Ø6.6_THRU_in_times,_level	bcf99766b979aead	4X Ø6.6 THRU
 cadfonts/text_R.25_in_times,_level	5dfcb035f1ed5f60	R.25
-cadfonts/text_1_1/2_in_times,_level	06458b259a886276	1 112?
+cadfonts/text_1_1/2_in_times,_level	dac586185efe29b8	1 1/2?
 cadfonts/text_.500±.005_in_times,_level	1c4f1b7d68eff009	.500±.005
-cadfonts/text_1/4-20_UNC_in_times,_level	cee32fc37b9e4c7c	114-20 UNC?
+cadfonts/text_1/4-20_UNC_in_times,_level	cc88c4c78ac6fa64	1/4-20 UNC?
 cadfonts/text_M8X1.25_in_times,_level	cc5fb09e4bfeff08	M8X1.25
 cadfonts/text_DIA_in_times,_level	7dfe3c3123a93c05	DIA
 cadfonts/text_DEEP_in_times,_level	9c89d02d9ada53fd	DEEP
@@ -1357,9 +1357,9 @@ cadfonts/text_TYP_in_times,_level	f17efd020845c66e	TYP
 cadfonts/text_Ø12.5_in_times,_small	d2f10339bb7440c9	Ø12.5
 cadfonts/text_4X_Ø6.6_THRU_in_times,_small	e3c0f0e2a7739840	4X Ø6.6 THRU
 cadfonts/text_R.25_in_times,_small	3058d6516ff76c37	R.25
-cadfonts/text_1_1/2_in_times,_small	7afe019eb628105a	1 112?
+cadfonts/text_1_1/2_in_times,_small	a4e10edb8ff9a8a0	1 1/2?
 cadfonts/text_.500±.005_in_times,_small	a26139f508690c1c	.500±.005
-cadfonts/text_1/4-20_UNC_in_times,_small	dd4eb0defb6f6fb5	114-20 UNC?
+cadfonts/text_1/4-20_UNC_in_times,_small	4f0212056ed6552c	1/4-20 UNC?
 cadfonts/text_M8X1.25_in_times,_small	478642e3c5267e09	M8X1.25
 cadfonts/text_DIA_in_times,_small	78b797632c0da608	DIA
 cadfonts/text_DEEP_in_times,_small	5516ffcaec6d5080	DEEP
@@ -1367,9 +1367,9 @@ cadfonts/text_TYP_in_times,_small	25a0838ccb81ddb2	TYP
 cadfonts/text_Ø12.5_in_times,_upright	ae69ecd7c828c66f	Ø12.5
 cadfonts/text_4X_Ø6.6_THRU_in_times,_upright	57aea1e5bddd4c12	4X Ø6.6 THRU
 cadfonts/text_R.25_in_times,_upright	6fc09cb208cea3fe	R.25
-cadfonts/text_1_1/2_in_times,_upright	559e3100843145c9	1 112?
+cadfonts/text_1_1/2_in_times,_upright	49c60b1f3f31dc55	1 1/2?
 cadfonts/text_.500±.005_in_times,_upright	4197d933e0f738a1	.500±.005
-cadfonts/text_1/4-20_UNC_in_times,_upright	83de6610f9e2786a	114-20 UNC?
+cadfonts/text_1/4-20_UNC_in_times,_upright	4c36e8c6cb000e95	1/4-20 UNC?
 cadfonts/text_M8X1.25_in_times,_upright	a7a247aff4df5718	M8X1.25
 cadfonts/text_DIA_in_times,_upright	15a9b2e2b66dcc0a	DIA
 cadfonts/text_DEEP_in_times,_upright	71012022a215dbee	DEEP
@@ -1377,9 +1377,9 @@ cadfonts/text_TYP_in_times,_upright	6c3b214269d670f7	TYP
 cadfonts/text_Ø12.5_in_times,_slanted	a8a074b6673ec84c	Ø12.5?
 cadfonts/text_4X_Ø6.6_THRU_in_times,_slanted	8aed896b745429b9	4X Ø6.6 THRU?
 cadfonts/text_R.25_in_times,_slanted	067dcdf41136be89	R.25?
-cadfonts/text_1_1/2_in_times,_slanted	801c0e9612e17c3a	1 112?
+cadfonts/text_1_1/2_in_times,_slanted	73fb7160b028bbb2	1 1/2?
 cadfonts/text_.500±.005_in_times,_slanted	10bd4290d3ab98e7	.500±.005?
-cadfonts/text_1/4-20_UNC_in_times,_slanted	afe6e07db007b76c	114-20 UNC?
+cadfonts/text_1/4-20_UNC_in_times,_slanted	937ac5cd6711dfff	1/4-20 UNC?
 cadfonts/text_M8X1.25_in_times,_slanted	e6eb52d792d0a4a1	M8X1.25?
 cadfonts/text_DIA_in_times,_slanted	4b01d9fe5e203713	DIA
 cadfonts/text_DEEP_in_times,_slanted	9e9b2e6817b20d35	DEEP
@@ -2141,7 +2141,7 @@ cadfonts/text_4X_Ø6.6_THRU_in_plain,_level	015a13aebf1ee387	4X Ø6.6 THRU
 cadfonts/text_R.25_in_plain,_level	65afdbe6d729d484	R.25
 cadfonts/text_1_1/2_in_plain,_level	fe5dce4ef0816a7b	1 1/2?
 cadfonts/text_.500±.005_in_plain,_level	44e7b7881428653f	.500±.005
-cadfonts/text_1/4-20_UNC_in_plain,_level	b4f3530454961e8e	114-20 UNC?
+cadfonts/text_1/4-20_UNC_in_plain,_level	6e43a566b56e2acc	1/4-20 UNC?
 cadfonts/text_M8X1.25_in_plain,_level	6bc085391062ae36	M8X1.25
 cadfonts/text_DIA_in_plain,_level	40dd9ac074194155	DIA
 cadfonts/text_DEEP_in_plain,_level	b85585793458b535	DEEP
@@ -2151,7 +2151,7 @@ cadfonts/text_4X_Ø6.6_THRU_in_plain,_small	dbe64a49c2f74fc9	4X Ø6.6 THRU
 cadfonts/text_R.25_in_plain,_small	4f5717635a3949a5	R.25
 cadfonts/text_1_1/2_in_plain,_small	1b1c1bb62eab3b0f	1 1/2?
 cadfonts/text_.500±.005_in_plain,_small	dc7e4734b7988bb1	.500±.005
-cadfonts/text_1/4-20_UNC_in_plain,_small	42f09c539ebfaee9	114-20 UNC?
+cadfonts/text_1/4-20_UNC_in_plain,_small	7bbbecd8d1763e9e	1/4-20 UNC?
 cadfonts/text_M8X1.25_in_plain,_small	879bb418f10c1636	M8X1.25
 cadfonts/text_DIA_in_plain,_small	05c91daeb898de90	DIA
 cadfonts/text_DEEP_in_plain,_small	2c8041d07e972659	DEEP
@@ -2161,7 +2161,7 @@ cadfonts/text_4X_Ø6.6_THRU_in_plain,_upright	d067f570d964cef4	4X Ø6.6 THRU
 cadfonts/text_R.25_in_plain,_upright	d2d1cd5c2c300a0d	R.25
 cadfonts/text_1_1/2_in_plain,_upright	cd863ab77f6fc2dd	1 1/2?
 cadfonts/text_.500±.005_in_plain,_upright	d23e91210c4ddc4a	.500±.005
-cadfonts/text_1/4-20_UNC_in_plain,_upright	df7ef273c0a25fbb	114-20 UNC?
+cadfonts/text_1/4-20_UNC_in_plain,_upright	6d94263475a06d70	1/4-20 UNC?
 cadfonts/text_M8X1.25_in_plain,_upright	0901121847a8853a	M8X1.25
 cadfonts/text_DIA_in_plain,_upright	39a30b25c7841370	DIA
 cadfonts/text_DEEP_in_plain,_upright	7e8cbd6b0f94f1b0	DEEP

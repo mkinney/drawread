@@ -25,11 +25,13 @@
 mod alike;
 mod alone;
 mod arcs;
+mod arrow;
 mod aslant;
 mod blobs;
 mod both;
 mod chain;
 mod claim;
+mod dashed;
 mod decimal;
 mod door;
 mod doubt;
@@ -70,6 +72,7 @@ mod through;
 mod torn;
 mod turn;
 mod twice;
+mod vouch;
 mod weak;
 mod whole;
 

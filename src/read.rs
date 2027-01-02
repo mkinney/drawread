@@ -148,7 +148,10 @@ impl Reader {
             let read = turned
                 .into_iter()
                 .map(|row| (self.line(sheet, &row, points), row));
-            let mut read = read.filter(|(l, _)| l.is_sure() && l.letters() != line.letters());
+            // A Ø stands before its size: `8Ø` is a `Ø8` on its head, and is not taken for a row that is not sure.
+            let size = |text: &str| text.chars().count() == 1 || !text.ends_with('Ø');
+            let differs = |l: &str| (line.is_sure() || size(l)) && l != line.letters();
+            let mut read = read.filter(|(l, _)| l.is_sure() && differs(&l.letters()));
             if let Some((turned, as_turned)) = read.next() {
                 if line.is_sure() || row.paired {
                     other = Some(turned.letters());

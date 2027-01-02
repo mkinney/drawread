@@ -1058,7 +1058,7 @@ letters/388	f65520cc8fce614a	□?
 letters/389	ab269bb62a58024c	
 letters/390	2e6b58c11d95af90	
 letters/391	39d5f081b1454d39	
-letters/392	4b026c8b346edca9	[ B 1? ¦ �? ¦ -? ¦ -?
+letters/392	c7714b3c5e1b00af	[ B 1? ¦ -? ¦ -?
 letters/393	a4631cff9b4f72cd	B? ¦ -? ¦ -?
 letters/394	3172a6a7fdca5a21	-B-
 letters/395	7d1c4cb883c65f09	-A-
@@ -1191,9 +1191,9 @@ letters/521	d08397d05cc10053	x?
 letters/522	c9601cb8486391c7	
 letters/523	7420de922550bf13	
 letters/524	ed4a41ee4e6a5a0a	
-letters/525	727e4b3bfe533461	
-letters/526	bac5b894cd27594b	-? ¦ -? ¦ -?
-letters/527	02ba441070b36549	
+letters/525	700e33bd7a2ace3f	
+letters/526	0d96583511cd8c22	-?
+letters/527	56670cf11ef38002	
 letters/528	d77306623d414623	
 letters/529	372fe8705131ed9b	
 letters/530	3d9f8b5889ea7fda	
@@ -1308,15 +1308,15 @@ letters/638	0bd90a0fd704d0f4	I?
 letters/639	ae7d248dd5bacad1	I?
 letters/640	98b5722df84b6503	(�)?
 letters/641	87ee62d7a121b25f	2?
-letters/642	9b92c325585cb049	I?
+letters/642	e6cf75b4ae8a1c31	I?
 letters/643	70d33a5578087593	/?
 letters/644	68600a9cd3a7e012	�A?
 letters/645	e69d20829e316637	�A?
 letters/646	4c8bbe28432e1794	�B?
 letters/647	d9652bb71c281def	�A?
 letters/648	6750ea8e49d8f853	O? ¦ A?
-letters/649	f616b4f347a29f12	O? ¦ A?
-letters/650	8de31b332fa1096f	O? ¦ A?
+letters/649	da4dc0f644e44664	A
+letters/650	5f864870077a8e28	A
 letters/651	c2265ddcba958ea7	.? ¦ O? ¦ A
 letters/652	10ca1eae0a17f476	
 letters/653	31fe2bfc7833afee	
@@ -1328,7 +1328,7 @@ letters/658	197fbc955caae392	�?
 letters/659	b30cf18a3dd4fa10	+?
 letters/660	a73da137c525887d	,? ¦ .?
 letters/661	94fc65236bb6beef	w?
-letters/662	846fbc91a04f3391	-?
+letters/662	26e96f22dbb48a0b	
 letters/663	2c096caaff0c4adc	
 letters/664	5767f80b5585ea44	
 letters/665	e520f1f953d17fc3	
@@ -1859,7 +1859,7 @@ words/1392	ec2036a2be5acfb3	45°
 words/1393	9615f101532b6ebe	+ 005? ¦ .? ¦ .? ¦ '?
 words/1394	298ada174ebd4f64	±.005
 words/1395	b93bd3d148c2ae21	±.005?
-words/1396	4fe6383952515a0a	�,? ¦ .? ¦ ,? ¦ ,? ¦ .? ¦ r�? ¦ �? ¦ .? ¦ .? ¦ '? ¦ .? ¦ �? ¦ )�? ¦ .? ¦ )? ¦ �? ¦ -? ¦ ..? ¦ .? ¦ -? ¦ .? ¦ .? ¦ .? ¦ .? ¦ .?
+words/1396	16c28752a6ca6fb2	�,? ¦ .? ¦ ,? ¦ ,? ¦ .? ¦ r�? ¦ �? ¦ .? ¦ .? ¦ �? ¦ )�? ¦ )? ¦ �? ¦ -? ¦ ..? ¦ -? ¦ .? ¦ .? ¦ .? ¦ .? ¦ .?
 words/1397	649dd09579e41228	�? ¦ X?
 words/1398	c22209a2184b3459	
 words/1399	8bb0acde8c598dfb	2X
