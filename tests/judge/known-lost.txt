@@ -1,5 +1,5 @@
 # Texts on the pages of lost.py that are wrong without a mark, or not read, today. The list may only get shorter.
-# Each of them was so on main before pull request #68 too. Most are plain 1 alone in a column, which is dropped as a bar.
+# Each of them was so on main before pull request #68 too. Most are a 1, 11 or 10 in a close column, at whose place nothing is read.
 codes: AB0CD in cad, 13 high: AB0CD: ABOCD
 codes: AB0CD in cad, 17 high: AB0CD: ABOCD
 codes: AB0CD in cad, 24 high: AB0CD: ABOCD
