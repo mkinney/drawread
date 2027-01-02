@@ -1,0 +1,431 @@
+dimension	look	height	says	verdict	read
+mitcad-1	plain	8	.984	wrong, marked	984
+mitcad-2	alone	15	30	right	30
+mitcad-3	colour	29	24	right	24
+mitcad-4	smaller	14	3 x45°	right	3x45°
+mitcad-5	larger	27	12,8	wrong, marked	2,
+mitcad-6	jpeg	13	1,5 x45°	right, marked	1,5X45°
+mitcad-7	jpeg-low	24	9.567	wrong, marked	�9.567�
+mitcad-8	light-grey	12	3.543 in	right, marked	3.543in
+mitcad-9	dark	22	3.543 in	right	3.543in
+mitcad-10	cut-start	11	0.118 in x45°	marked	7X45
+mitcad-11	cut-end	20	1.5 x45°	marked	1.5:
+mitcad-12	cut-side	10	2x .787	marked	��� ¦ ��7
+mitcad-13	plain	9	4x .787 x45°	wrong, marked	4X ¦ 787x��
+mitcad-14	alone	16	2x 12	right, marked	2x 12
+mitcad-15	colour	8	2x 7	right, marked	2x 7
+mitcad-16	smaller	15	4x 20 x45°	right, marked	4x 20x45°
+mitcad-17	larger	29	2x R11	wrong, marked	2x R11-
+mitcad-18	jpeg	14	4x R0.709 in	right	4x R0.709in
+mitcad-19	jpeg-low	27	6x Ø.551 EQ SP	wrong, marked	�6x Ø.551EQ SP
+mitcad-20	light-grey	13	2x Ø20	right	2x Ø20
+mitcad-21	dark	24	6x Ø14 EQ SP	right, marked	6x Ø14EQ SP
+mitcad-22	cut-start	12	4x Ø6,6	marked	6 6 ¦ �
+mitcad-23	cut-end	22	4x Ø6,6 EQ SP	WRONG	4x Ø6,
+mitcad-24	cut-side	11	2x Ø13,5 THRU	marked	� ¦ � ¦ � ¦ � ¦ �
+mitcad-25	plain	10	4x Ø6.6	wrong, marked	4x Ø6 6
+mitcad-26	alone	18	4x Ø6.6 EQ SP	right, marked	4xØ6.6EQ SP
+mitcad-27	colour	9	2x Ø6.6 THRU	wrong, marked	2x Ø6 6THRU
+mitcad-28	smaller	16	4x Ø0.433 in	right	4x Ø0.433in
+mitcad-29	larger	8	6x Ø0.551 in EQ SP	wrong, marked	6x�551 �FO�P
+mitcad-30	jpeg	15	Ø.354	wrong, marked	Ø.354�
+mitcad-31	jpeg-low	29	Ø13	right	Ø13
+mitcad-32	light-grey	14	Ø130	right, marked	Ø130
+mitcad-33	dark	27	Ø50 B.C.	wrong, marked	-Ø50B.C.
+mitcad-34	cut-start	13	Ø5,5	marked	55 ¦ �
+mitcad-35	cut-end	24	Ø3.071	marked	Ø3.(
+mitcad-36	cut-side	12	Ø5.906 B.C.	marked	� ¦ � - ¦ �
+mitcad-37	plain	11	Ø3.150 in	right	Ø3.150in
+mitcad-38	alone	20	Ø0.984 in	right	Ø0.984in
+mitcad-39	colour	10	Ø5.906 in B.C.	wrong, marked	Ø5.906'nB.C.
+mitcad-40	smaller	18	.630	right	.630
+mitcad-41	larger	9	210	right	210
+mitcad-42	jpeg	16	42	right	42
+mitcad-43	jpeg-low	8	5 x45°	wrong, marked	�X�5 ¦ �
+mitcad-44	light-grey	15	3.346	right, marked	3.346
+mitcad-45	dark	29	0.591 in	right	0.591in
+mitcad-46	cut-start	14	3.937 in	marked	3.9 ¦ ���
+mitcad-47	cut-end	27	0.197 in x45°	marked	0.197
+mitcad-48	cut-side	13	2x 7	marked	�
+mitcad-49	plain	12	2x 14	wrong, marked	2x.14
+mitcad-50	alone	22	4x 7 x45°	right, marked	4x 7x45°
+mitcad-51	colour	11	4x R6	wrong, marked	4x R6-
+mitcad-52	smaller	20	2x R1.378 in	right	2x R1.378in
+mitcad-53	larger	10	4x Ø11	right, marked	4x Ø11
+mitcad-54	jpeg	18	4x Ø4.5	wrong, marked	-4x Ø4.5
+mitcad-55	jpeg-low	9	4x Ø6.6 EQ SP	wrong, marked	r4x Ø5.6EQ SP
+mitcad-56	light-grey	16	2x Ø13.5 THRU	right	2x Ø13.5THRU
+mitcad-57	dark	8	2x Ø1.417 in	wrong, marked	2x Ø1417'n
+mitcad-58	cut-start	15	Ø.276	WRONG	276
+mitcad-59	cut-end	29	Ø80	marked	�
+mitcad-60	cut-side	14	Ø78	marked	�7Q
+mitcad-61	plain	13	Ø150 B.C.	right, marked	Ø150B.C.
+mitcad-62	alone	24	Ø5.5	right	Ø5.5
+mitcad-63	colour	12	Ø1.024 in	right	Ø1.024in
+mitcad-64	smaller	22	Ø0.866 in	right	Ø0.866in
+mitcad-65	larger	11	.236	wrong, marked	-.236
+mitcad-66	jpeg	20	8	right, marked	8
+mitcad-67	jpeg-low	10	14	right, marked	14
+mitcad-68	light-grey	18	2 x45°	right	2x45°
+mitcad-69	dark	9	7.874	wrong, marked	-7 874-
+mitcad-70	cut-start	16	0.984 in	marked	�4in
+mitcad-71	cut-end	8	3.937 in	marked	37 'n
+mitcad-72	cut-side	15	2x 20	nothing	
+mitcad-73	plain	14	2x 7	right, marked	2x 7
+mitcad-74	alone	27	2x R35	right	2x R35
+mitcad-75	colour	13	2x Ø36	right, marked	2x Ø36
+mitcad-76	smaller	24	4x Ø13.5	right	4x Ø13.5
+mitcad-77	larger	12	4x Ø0.531 in	right	4xØ0.531in
+mitcad-78	jpeg	22	Ø.945	wrong, marked	-Ø.945
+mitcad-79	jpeg-low	11	Ø22	right	Ø22
+mitcad-80	light-grey	20	Ø24	right	Ø24
+mitcad-81	dark	10	Ø50 B.C.	wrong, marked	Ø50B C
+mitcad-82	cut-start	18	Ø2.520	WRONG	.520
+mitcad-83	cut-end	9	Ø0.709 in	marked	7
+mitcad-84	cut-side	16	Ø0.709 in	marked	� ¦ 7�� ¦ � ¦ �
+mitcad-85	plain	15	.315	right, marked	.315
+mitcad-86	alone	29	75	right	75
+mitcad-87	colour	14	21	right	21
+mitcad-88	smaller	27	7.087	wrong, marked	-7.087�
+mitcad-89	larger	13	2.165 in	wrong, marked	2 165in
+mitcad-90	jpeg	24	0.551 in	right, marked	0.551in
+mitcad-91	jpeg-low	12	2x 12	right, marked	2x 12
+mitcad-92	light-grey	22	4x R18	right	4x R18
+mitcad-93	dark	11	2x Ø10	wrong, marked	-2x Ø10
+mitcad-94	cut-start	20	Ø18	WRONG	.8
+mitcad-95	cut-end	10	Ø20	nothing	
+mitcad-96	cut-side	18	Ø3.543	marked	�A �
+mitcad-97	plain	16	Ø2.756 in	right	Ø2.756in
+mitcad-98	alone	8	.472	WRONG	472
+mitcad-99	colour	15	173	right	173
+mitcad-100	smaller	29	25	right, marked	25
+mitcad-101	larger	14	5.906	wrong, marked	-5.906-
+mitcad-102	jpeg	27	8.268 in	right	8.268in
+mitcad-103	jpeg-low	13	5.906 in	right	5.906in
+mitcad-104	light-grey	24	2x 8	right	2x 8
+mitcad-105	dark	12	2x Ø11	right	2x Ø11
+mitcad-106	cut-start	22	Ø18	marked	18
+mitcad-107	cut-end	11	Ø40	marked	�0
+mitcad-108	cut-side	20	Ø2.520	marked	� ¦ ��⌵ ¦ �
+mitcad-109	plain	18	Ø7.874 in	right	Ø7.874in
+mitcad-110	alone	9	.787	WRONG	787
+mitcad-111	colour	16	220	right	220
+mitcad-112	smaller	8	36	nothing	
+mitcad-113	larger	15	3.150	wrong, marked	3�150
+mitcad-114	jpeg	29	0.709 in	right	0.709in
+mitcad-115	jpeg-low	14	1.378 in	right	1.378in
+mitcad-116	light-grey	27	2x 40	right, marked	2x 40
+mitcad-117	dark	13	Ø14	right	Ø14
+mitcad-118	cut-start	24	Ø125	nothing	
+mitcad-119	cut-end	12	Ø2.047	WRONG	Ø2
+mitcad-120	cut-side	22	Ø1.181 in	marked	1 ¦ 1 Q1 ¦ - ¦ �
+mitcad-121	plain	20	.472	right	.472
+mitcad-122	alone	10	9	right, marked	9
+mitcad-123	colour	18	85	right	85
+mitcad-124	smaller	9	12.8	wrong, marked	2 ¦ �
+mitcad-125	larger	16	2.362 in	right	2.362in
+mitcad-126	jpeg	8	0.984 in	wrong, marked	0 984'n
+mitcad-127	jpeg-low	15	Ø30	right	Ø30
+mitcad-128	light-grey	29	Ø22	right	Ø22
+mitcad-129	dark	14	Ø4.921	right	Ø4.921
+mitcad-130	cut-start	27	Ø1.772 in	WRONG	Ø1.7
+mitcad-131	cut-end	13	.354	marked	.3�
+mitcad-132	cut-side	24	22	nothing	
+mitcad-133	plain	22	22	right	22
+mitcad-134	alone	11	6.4	right	6.4
+mitcad-135	colour	20	8.504 in	right	8.504in
+mitcad-136	smaller	10	2.165 in	wrong, marked	2�165'n
+mitcad-137	larger	18	Ø8	wrong, marked	Ø
+mitcad-138	jpeg	9	Ø15	right	Ø15
+mitcad-139	jpeg-low	16	Ø3.150	wrong, marked	Ø3.150�
+mitcad-140	light-grey	8	.394	wrong, marked	3�
+mitcad-141	dark	15	16	right	16
+mitcad-142	cut-start	29	31	marked	3
+mitcad-143	cut-end	14	2.362	marked	2 3
+mitcad-144	cut-side	27	2.953 in	marked	� ¦ ��� ¦ " ¦ �
+mitcad-145	plain	24	3.543 in	right	3.543in
+mitcad-146	alone	12	Ø9	right	Ø9
+mitcad-147	colour	22	Ø32	right	Ø32
+mitcad-148	smaller	11	Ø7.874	right	Ø7.874
+mitcad-149	larger	20	270	right	270
+mitcad-150	jpeg	10	20	right	20
+mitcad-151	jpeg-low	18	2.362	right	2.362
+mitcad-152	light-grey	9	10.236 in	wrong, marked	10.236�n
+mitcad-153	dark	16	4.331 in	right	4.331in
+mitcad-154	cut-start	8	Ø25	marked	25
+mitcad-155	cut-end	15	Ø32	marked	32
+mitcad-156	cut-side	29	Ø1.969	marked	� ¦ ��� ¦ �
+mitcad-157	plain	27	50	right	50
+mitcad-158	alone	13	9	right, marked	9
+mitcad-159	colour	24	4.724	right, marked	4.724
+mitcad-160	smaller	12	4.331 in	wrong, marked	4�331in
+mitcad-161	larger	22	5.118 in	right	5.118in
+mitcad-162	jpeg	11	Ø16	right, marked	Ø16
+mitcad-163	jpeg-low	20	Ø65	right	Ø65
+mitcad-164	light-grey	10	25	right	25
+mitcad-165	dark	18	12	right	12
+mitcad-166	cut-start	9	2.953	marked	953-
+mitcad-167	cut-end	16	5.118 in	WRONG	5.11
+mitcad-168	cut-side	8	7.087 in	marked	� ¦ � ¦ �� l
+mitcad-169	plain	29	Ø25	wrong, marked	-Ø25
+mitcad-170	alone	14	Ø200	right	Ø200
+mitcad-171	colour	27	28	right	28
+mitcad-172	smaller	13	140	right	140
+mitcad-173	larger	24	1.575	right	1.575
+mitcad-174	jpeg	12	10.630 in	wrong, marked	10.6301n
+mitcad-175	jpeg-low	22	1.181 in	right	1.181in
+mitcad-176	light-grey	11	Ø22	right	Ø22
+mitcad-177	dark	20	Ø45	right	Ø45
+mitcad-178	cut-start	10	45	marked	15
+mitcad-179	cut-end	18	36	marked	6
+mitcad-180	cut-side	9	3.543	marked	�
+mitcad-181	plain	8	2.362 in	wrong, marked	2.362'n
+mitcad-182	alone	15	5.354 in	right	5.354in
+mitcad-183	colour	29	Ø70	right	Ø70
+mitcad-184	smaller	14	Ø70	right	Ø70
+mitcad-185	larger	27	56	wrong, marked	-56-
+mitcad-186	jpeg	13	8	wrong, marked	Z ¦ 8
+mitcad-187	jpeg-low	24	3.150	wrong, marked	-3.150-
+mitcad-188	light-grey	12	0.157 in	right	0.157in
+mitcad-189	dark	22	0.866 in	right	0.866in
+mitcad-190	cut-start	11	Ø15	marked	L5
+mitcad-191	cut-end	20	Ø25	marked	�5
+mitcad-192	cut-side	10	150	marked	��⌵
+mitcad-193	plain	9	28	right	28
+mitcad-194	alone	16	1.378	right	1.378
+mitcad-195	colour	8	0.551 in	wrong, marked	0551'n
+mitcad-196	smaller	15	Ø7	wrong, marked	-Ø7
+mitcad-197	larger	29	Ø18	right	Ø18
+mitcad-198	jpeg	14	190	right	190
+mitcad-199	jpeg-low	27	55	right	55
+mitcad-200	light-grey	13	9.449	wrong, marked	�9.449�
+mitcad-201	dark	24	3.150 in	right	3.150in
+mitcad-202	cut-start	12	Ø50	marked	50
+mitcad-203	cut-end	22	Ø30	marked	30 ¦ 1I
+mitcad-204	cut-side	11	70	nothing	
+mitcad-205	plain	10	90	right, marked	90
+mitcad-206	alone	18	3.937	right	3.937
+mitcad-207	colour	9	1.772 in	wrong, marked	1.772'n
+mitcad-208	smaller	16	Ø26	right	Ø26
+mitcad-209	larger	8	Ø90	wrong, marked	Ø�
+mitcad-210	jpeg	15	8	wrong, marked	�8�
+mitcad-211	jpeg-low	29	60	right, marked	60
+mitcad-212	light-grey	14	2.756	wrong, marked	�2.756�
+mitcad-213	dark	27	0.630 in	right	0.630in
+mitcad-214	cut-start	13	Ø16	marked	'16
+mitcad-215	cut-end	24	Ø40	marked	�0
+mitcad-216	cut-side	12	260	nothing	
+mitcad-217	plain	11	24	right	24
+mitcad-218	alone	20	1.575	right	1.575
+mitcad-219	colour	10	0.866 in	wrong, marked	0.866'n
+mitcad-220	smaller	18	Ø20	right	Ø20
+mitcad-221	larger	9	Ø50	wrong, marked	Ø�
+mitcad-222	jpeg	16	10	wrong, marked	�10�
+mitcad-223	jpeg-low	8	180	right, marked	180
+mitcad-224	light-grey	15	5.315	right	5.315
+mitcad-225	dark	29	6.693 in	right	6.693in
+mitcad-226	cut-start	14	Ø64	marked	54
+mitcad-227	cut-end	27	Ø12	marked	'12
+mitcad-228	cut-side	13	6	nothing	
+mitcad-229	plain	12	95	right	95
+mitcad-230	alone	22	6.4	right	6.4
+mitcad-231	colour	11	0.394 in	wrong, marked	0.394'n
+mitcad-232	smaller	20	Ø78	right	Ø78
+mitcad-233	larger	10	Ø30	wrong, marked	Ø�
+mitcad-234	jpeg	18	72	right	72
+mitcad-235	jpeg-low	9	130	right, marked	130
+mitcad-236	light-grey	16	6.811	wrong, marked	�6.811�
+mitcad-237	dark	8	6.299 in	wrong, marked	6 299'n
+mitcad-238	cut-start	15	Ø30	marked	l0
+mitcad-239	cut-end	29	Ø110	marked	�0
+mitcad-240	cut-side	14	20	marked	�U
+mitcad-241	plain	13	14	right	14
+mitcad-242	alone	24	1.772	right	1.772
+mitcad-243	colour	12	9.055 in	right	9.055in
+mitcad-244	smaller	22	Ø13	right	Ø13
+mitcad-245	larger	11	Ø64	right, marked	Ø64
+mitcad-246	jpeg	20	55	right	55
+mitcad-247	jpeg-low	10	40	right, marked	40
+mitcad-248	light-grey	18	7.480	wrong, marked	-7.480�
+mitcad-249	dark	9	8.268 in	wrong, marked	8�268'n
+mitcad-250	cut-start	16	Ø12	WRONG	12
+mitcad-251	cut-end	8	Ø52	marked	�2
+mitcad-252	cut-side	15	4	marked	1
+mitcad-253	plain	14	9	right, marked	9
+mitcad-254	alone	27	3.740	right	3.740
+mitcad-255	colour	13	Ø72	right	Ø72
+mitcad-256	smaller	24	Ø16	right	Ø16
+mitcad-257	larger	12	90	right	90
+mitcad-258	jpeg	22	40	right	40
+mitcad-259	jpeg-low	11	Ø60	right	Ø60
+mitcad-260	light-grey	20	Ø24	right	Ø24
+mitcad-261	dark	10	24	right	24
+mitcad-262	cut-start	18	120	marked	� ¦ �V
+mitcad-263	cut-end	9	Ø24	marked	↧ ¦ Ø
+mitcad-264	cut-side	16	Ø84	marked	��4
+mitcad-265	plain	15	64	right	64
+mitcad-266	alone	29	35	right	35
+mitcad-267	colour	14	28	right	28
+mitcad-268	smaller	27	50	right	50
+mitcad-269	larger	13	15	right	15
+mitcad-270	jpeg	24	160	right	160
+mitcad-271	jpeg-low	12	90	right	90
+mitcad-272	light-grey	22	110	right, marked	110
+mitcad-273	dark	11	20	right	20
+mitcad-274	cut-start	20	135	marked	� ¦ � ¦ � ¦ �
+mitcad-275	cut-end	10	22	marked	□ ¦ 2
+mitcad-276	cut-side	18	44	marked	A A
+mitcad-277	plain	16	33	right	33
+mitcad-278	alone	8	60	wrong, marked	09
+mitcad-279	colour	15	30	right	30
+mitcad-280	smaller	29	70	right	70
+mitcad-281	larger	14	12	right	12
+mitcad-282	jpeg	27	16	right	16
+mitcad-283	jpeg-low	13	170	right	170
+mitcad-284	light-grey	24	150	right	150
+mitcad-285	dark	12	62	wrong, marked	�62�
+mitcad-286	cut-start	22	80	marked	�
+mitcad-287	cut-end	11	54	marked	Ø ⌵
+mitcad-288	cut-side	20	48	marked	4�
+mitcad-289	plain	18	75	right	75
+mitcad-290	alone	9	30	wrong, marked	8
+mitcad-291	colour	16	26	wrong, marked	-26�
+mitcad-292	smaller	8	45	right	45
+mitcad-293	larger	15	6	wrong, marked	�6�
+mitcad-294	jpeg	29	48	right	48
+mitcad-295	jpeg-low	14	240	right	240
+mitcad-296	light-grey	27	38	right	38
+mitcad-297	dark	13	15	right	15
+mitcad-298	cut-start	24	6	marked	C ¦ I
+mitcad-299	cut-end	12	65	marked	9
+mitcad-300	cut-side	22	32	marked	Q�
+mitcad-301	plain	20	60	wrong, marked	�60�
+mitcad-302	alone	10	100	right, marked	100
+mitcad-303	colour	18	3	wrong, marked	+� ¦ 3
+mitcad-304	smaller	9	136	right, marked	136
+mitcad-305	larger	16	243	right	243
+mitcad-306	jpeg	8	12	right	12
+mitcad-307	jpeg-low	15	96	wrong, marked	-96�
+mitcad-308	light-grey	29	20	right	20
+mitcad-309	dark	14	12	right, marked	12
+mitcad-310	cut-start	27	160	marked	I ¦ 0
+mitcad-311	cut-end	13	54	marked	5�
+mitcad-312	cut-side	24	56	nothing	
+mitcad-313	plain	22	14	right, marked	14
+mitcad-314	alone	11	140	right	140
+mitcad-315	colour	20	62	right	62
+mitcad-316	smaller	10	36	right, marked	36
+mitcad-317	larger	18	60	right	60
+mitcad-318	jpeg	9	25	right	25
+mitcad-319	jpeg-low	16	180	right	180
+mitcad-320	light-grey	8	5	right	5
+mitcad-321	dark	15	38	right	38
+mitcad-322	cut-start	29	64	WRONG	4
+mitcad-323	cut-end	14	3	nothing	
+mitcad-324	cut-side	27	55	nothing	
+mitcad-325	plain	24	7	wrong, marked	�7�
+mitcad-326	alone	12	26	right	26
+mitcad-327	colour	22	216	right	216
+mitcad-328	smaller	11	4	right, marked	4
+mitcad-329	larger	20	80	right	80
+mitcad-330	jpeg	10	9	right, marked	9
+mitcad-331	jpeg-low	18	230	right	230
+mitcad-332	light-grey	9	40	right, marked	40
+mitcad-333	dark	16	18	right	18
+mitcad-334	cut-start	8	96	marked	I�
+mitcad-335	cut-end	15	48	marked	-4
+mitcad-336	cut-side	29	280	marked	�⌴⌵
+mitcad-337	plain	27	35	right	35
+mitcad-338	alone	13	130	right	130
+mitcad-339	colour	24	200	right	200
+mitcad-340	smaller	12	66	right, marked	66
+mitcad-341	larger	22	155	right, marked	155
+mitcad-342	jpeg	11	85	right	85
+mitcad-343	jpeg-low	20	14	right	14
+mitcad-344	light-grey	10	48	right	48
+mitcad-345	dark	18	110	right, marked	110
+freecad-1	cut-start	9	80	marked	o
+freecad-2	cut-end	16	36	marked	6
+freecad-3	cut-side	8	2.165	marked	� ¦ � ¦ � ¦ �
+freecad-4	plain	29	2x 20	right	2x 20
+freecad-5	alone	14	2x 7	right, marked	2x 7
+freecad-6	colour	27	4x 20 x45°	right	4x 20 x45°
+freecad-7	smaller	13	2x R1.378	wrong, marked	2x R1.378�
+freecad-8	larger	24	2x Ø11	wrong, marked	11Ø XZ
+freecad-9	jpeg	12	2x Ø1.417	right, marked	2x Ø1.417
+freecad-10	jpeg-low	22	4x Ø0.260 EQ SP	wrong, marked	4x Ø0.26�0 EQ SP
+freecad-11	light-grey	11	2x Ø6.6 THRU	wrong, marked	2XØ6 6THRU
+freecad-12	dark	20	Ø25	right, marked	Ø25
+freecad-13	cut-start	10	Ø24	marked	24
+freecad-14	cut-end	18	Ø32	marked	� ¦ 2
+freecad-15	cut-side	9	Ø1.181	marked	� ¦ �
+freecad-16	plain	8	85	right, marked	85
+freecad-17	alone	15	20	right	20
+freecad-18	colour	29	5.118	right, marked	5.118
+freecad-19	smaller	14	2x 12	right, marked	2x 12
+freecad-20	larger	27	Ø22	right, marked	Ø22
+freecad-21	jpeg	13	Ø64	right, marked	Ø64
+freecad-22	jpeg-low	24	Ø2.756	right, marked	Ø2.756
+freecad-23	light-grey	12	12	right	12
+freecad-24	dark	22	14	right, marked	14
+freecad-25	cut-start	11	1.024	marked	)24
+freecad-26	cut-end	20	2x 8	marked	2�
+freecad-27	cut-side	10	Ø125	marked	�
+freecad-28	plain	9	Ø0.709	wrong, marked	rØ0.709
+freecad-29	alone	16	8	right	8
+freecad-30	colour	8	60	wrong, marked	09
+freecad-31	smaller	15	0.551	right, marked	0.551
+freecad-32	larger	29	Ø50	right, marked	Ø50
+freecad-33	jpeg	14	Ø0.984	right, marked	Ø0.984
+freecad-34	jpeg-low	27	50	right	50
+freecad-35	light-grey	13	40	right	40
+freecad-36	dark	24	3.543	right, marked	3.543
+freecad-37	cut-start	12	Ø0.984	WRONG	984
+freecad-38	cut-end	22	35	marked	3
+freecad-39	cut-side	11	2.441	nothing	
+freecad-40	plain	10	Ø1.969	right, marked	Ø1.969
+freecad-41	alone	18	90	right	90
+freecad-42	colour	9	0.157	right, marked	0.157
+freecad-43	smaller	16	Ø0.866	right, marked	Ø0.866
+freecad-44	larger	8	70	wrong, marked	L
+freecad-45	jpeg	15	2.953	wrong, marked	-2.953-
+freecad-46	jpeg-low	29	Ø0.866	wrong, marked	-Ø0.866
+freecad-47	light-grey	14	48	right	48
+freecad-48	dark	27	0.236	wrong, marked	-0.236
+freecad-49	cut-start	13	Ø1.024	marked	024�
+freecad-50	cut-end	24	56	marked	51
+freecad-51	cut-side	12	1.496	marked	� ��□ ¦ �
+freecad-52	plain	11	Ø1.181	right, marked	Ø1.181
+freecad-53	alone	20	8	right	8
+freecad-54	colour	10	0.118	wrong, marked	.118
+freecad-55	smaller	18	Ø0.709	right, marked	Ø0.709
+freecad-56	larger	9	15	right, marked	15
+freecad-57	jpeg	16	6.299	wrong, marked	-6.299-
+freecad-58	jpeg-low	8	200	right, marked	200
+freecad-59	light-grey	15	0.157	right, marked	0.157
+freecad-60	dark	29	120	right, marked	120
+freecad-61	cut-start	14	0.551	WRONG	551
+freecad-62	cut-end	27	100	nothing	lC
+freecad-63	cut-side	13	2.362	marked	� ¦ D��
+freecad-64	plain	12	60	right	60
+freecad-65	alone	22	0.315	right	0.315
+freecad-66	colour	11	75	right	75
+freecad-67	smaller	20	1.181	right	1.181
+freecad-68	larger	10	40	wrong, marked	� ¦ 0
+freecad-69	jpeg	18	0.787	wrong, marked	-0.787-
+freecad-70	jpeg-low	9	90	right	90
+freecad-71	light-grey	16	0.709	wrong, marked	�0.709
+freecad-72	dark	8	190	right, marked	190
+freecad-73	cut-start	15	6.693	marked	693-
+freecad-74	cut-end	29	25	marked	2'
+freecad-75	cut-side	14	4.331	marked	A
+freecad-76	plain	13	30	right	30
+freecad-77	alone	24	6.4	right	6.4
+freecad-78	colour	12	12	right, marked	12
+freecad-79	smaller	22	96	right	96
+freecad-80	larger	11	14	nothing	�
+freecad-81	jpeg	20	9	right, marked	9
+freecad-82	jpeg-low	10	28	right	28
+freecad-83	light-grey	18	60	right	60
+freecad-84	dark	9	20	right	20
+freecad-85	cut-start	16	150	marked	,0
