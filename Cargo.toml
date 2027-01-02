@@ -8,7 +8,7 @@ license = "Apache-2.0"
 repository = "https://github.com/mkinney/drawread"
 publish = false
 # What only the tests need stays in the repository; some of it is not ours and has licences of its own (NOTICE).
-include = ["/src/", "/examples/read.rs", "/docs/example.png", "/README.md", "/CHANGELOG.md", "/LICENSE", "/NOTICE"]
+include = ["/src/", "/examples/read.rs", "/examples/file/", "/docs/example.png", "/README.md", "/CHANGELOG.md", "/LICENSE", "/NOTICE"]
 
 # No dependency at run time, and none is wanted: the crate runs as WebAssembly inside other programs.
 [dependencies]

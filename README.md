@@ -13,16 +13,16 @@ A made-up drawing of our own, and what comes out of `cargo run --release --examp
       left     top  angle  text
      411.8     8.2      0  4X Ø.281 THRU
       62.9     8.2      0  Ø.875 THRU
-     416.1   131.5      0  1.750
+     416.1   131.5      0  1.750   ? Narrow   or 1 .750 or 1.7SO
        7.7   131.5      0  2.750
       36.0   185.3      0  1.250
      417.6   212.6      0  .500
      225.6   258.2      0  3.500
       35.5   258.2      0  .500
-     127.2   280.3      0  1.750
+     127.2   280.3      0  1.750   ? Narrow   or 1 .750 or 1.7bO
      225.1   301.9      0  4.500
 
-It also prints twelve scraps, left out here: pieces of circles and center lines, each with a `?` and its doubt, such as `� ? Unknown, Crossed`. All ten texts are right, and none has a doubt.
+It also prints twelve scraps, left out here: pieces of circles and center lines, each with a `?` and its doubt, such as `� ? Unknown, Crossed`. All ten texts are right; the two `1.750` have a doubt, with what else they could be.
 
 In a program:
 
