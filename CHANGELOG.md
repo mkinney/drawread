@@ -2,6 +2,12 @@
 
 ## Not released
 
+Nothing yet.
+
+## 0.1.0 (2027-01-02)
+
+The first release. It reads clean CAD lettering well enough to help a program that looks at its marks; what is not good yet stands in the table of the README.
+
 - The letter reader of [pdf2sc](https://github.com/mkinney/pdf2sc) is a crate of its own, with its history. It reads as it did there, byte for byte.
 - It needs about 40 % less time for a sheet: the sums of the network and the distances to the kept examples are the same, in the same order, and wait less for each other.
 - A small public interface: `Reader`, `Page` in, `Answer` and `Text` out. No dependency.
