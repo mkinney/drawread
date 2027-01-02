@@ -25,12 +25,12 @@
 mod alike;
 mod alone;
 mod arcs;
-mod arrow;
 mod aslant;
 mod blobs;
 mod both;
 mod chain;
 mod claim;
+mod company;
 mod decimal;
 mod door;
 mod doubt;

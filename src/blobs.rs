@@ -5,7 +5,6 @@
 //! union of runs that touch: both are textbook ways. That only a blob's own pixels and their neighbours are taken into the
 //! picture of a sign follows `cut` in `web/page/scan-letters.js` of this repository.
 
-use crate::arrow::is_head;
 use crate::frame::{Frame, Lines, Span, beside, input, window};
 use crate::ink::Picture;
 use crate::lines::{BACK, Plane, take_out};
@@ -53,6 +52,8 @@ pub struct Blobs {
     /// The grey of the paper and of the ink, after the picture was set to dark on light.
     pub paper: f64,
     pub ink: f64,
+    /// The lightest grey that is ink.
+    bound: u8,
     /// The picture as dark ink on even paper, where it was not so; else empty.
     even: Vec<u8>,
 }
@@ -178,14 +179,8 @@ impl Blobs {
             all < DUST
         };
         let fits = |b: &Blob| extent(b) as f64 <= most;
-        // What is left of lines: the heads of arrows (`arrow`). Dashes and circles stay: each can be a 1, a minus or an O.
-        let cap = long as f64 / LONG;
-        let drawn = |i: usize| torn[i] && is_head(&list[i], &plane, 1.5 * cap);
-        let drawn: Vec<bool> = (0..list.len()).map(drawn).collect();
-        let keep = list.iter().zip(&drawn);
-        let keep: Vec<bool> = keep.map(|(b, d)| fits(b) && !dust(b) && !d).collect();
-        let large = list.iter().zip(&drawn).filter(|(b, d)| !fits(b) || **d);
-        let large = large.count();
+        let large = list.iter().filter(|b| !fits(b)).count();
+        let keep: Vec<bool> = list.iter().map(|b| fits(b) && !dust(b)).collect();
         let mut kept = keep.iter();
         list.retain(|_| kept.next().copied().unwrap_or(false));
         let mut kept = keep.iter();
@@ -197,6 +192,7 @@ impl Blobs {
             large,
             paper,
             ink,
+            bound,
             even: even.unwrap_or_default(),
         }
     }
@@ -207,6 +203,11 @@ impl Blobs {
             true => &picture.grey,
             false => &self.even,
         }
+    }
+
+    /// Whether the pixel with this number, counted row by row, is ink, whatever it was taken for.
+    pub fn is_ink(&self, picture: &Picture, i: usize) -> bool {
+        self.grey(picture).get(i).is_some_and(|g| *g <= self.bound)
     }
 
     /// How dark the picture is at a place of a frame, between its four pixels: 0 is paper, 1 the ink of the page.

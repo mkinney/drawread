@@ -10,7 +10,7 @@ use crate::read::Reader;
 use crate::rows::Row;
 use crate::settle::settle;
 use crate::sheet::Sheet;
-use crate::vouch::fractions;
+use crate::vouch::{fractions, vouch};
 
 /// A point at the end of a row stands at most this far behind the sign before it, in heights of a capital.
 const APART: f64 = 0.25;
@@ -86,6 +86,10 @@ impl Reader {
             true => row.spans.iter().map(|s| s.high() / cap).collect(),
             false => Vec::new(),
         };
+        // Other ink can hide a sign: `TOP` is then what is left of `ITOP`, and no word that vouches for its O.
+        if !sheet.other_ink(&row.signs.concat(), &row.frame, cap) {
+            vouch(&mut signs, &breaks);
+        }
         settle(&mut signs, &breaks, &tall);
         fractions(&mut signs, &row.spans, &breaks, cap);
         if row.limit.is_some() {

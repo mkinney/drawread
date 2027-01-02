@@ -23,7 +23,7 @@ const WORDS: [&str; 15] = [
 const RINGED: &str = "\
     ABOVE ACROSS ALLOY ANODIZE ANODIZED APPROVED BELOW BLOCK BODY BOLT BOLTS BORE BORED BORES BOSS BOTH BOTTOM BOX \
     BRONZE CARBON CBORE COLD COLOR COMPONENT CONCENTRIC CONE CONICAL CONTOUR COPPER CORE CORNER CORNERS COUNTERBORE \
-    COUNTERSINK COVER CROSS DIMENSION DIMENSIONS DIRECTION DO DOWEL DOWN FLOOR FOR FOUR FROM FRONT GROOVE GROOVES \
+    COUNTERSINK COVER CROSS DIMENSION DIMENSIONS DIRECTION DOWEL DOWN FLOOR FOR FOUR FROM FRONT GROOVE GROOVES \
     GROUND HOLDER HOLE HOLES HORIZONTAL IRON JOINT LOCATION LOCK LONG LOWER MODEL MOLD NORMAL NOT NOTE NOTED NOTES ONE \
     ONLY OPEN OTHER OTHERWISE OUT OUTER OUTLINE OUTSIDE OVER OVERALL POCKET POINT POSITION PROFILE PROJECTION REMOVE \
     REVISION ROD ROOT ROUGH ROUGHNESS ROUND SECTION SHOP SHOULDER SHOWN SLOT SLOTS SOLID SPOT SPOTFACE STOCK STOP \
@@ -128,7 +128,8 @@ pub fn known(word: &[Sign], to: usize) -> bool {
     WORDS.contains(&text.as_str()) || text.ends_with("NO")
 }
 
-/// The letters, rings and bars around the sign `i` are, all together, a word that drawings have.
+/// The letters, rings and bars around the sign `i` are, all together, a word that drawings have. Two letters are too few to
+/// say it: `D0` is a diameter, and `TO` is what is left of `ITO` when a line of the drawing has taken its I.
 pub fn is_word(word: &[Sign], i: usize) -> bool {
     let own = |s: &&Sign| s.letter.is_alphabetic() || digit_like(s.letter);
     let from = i - word[..i].iter().rev().take_while(own).count();
@@ -140,7 +141,7 @@ pub fn is_word(word: &[Sign], i: usize) -> bool {
         b if bar(b) => c == 'I' || c == 'L',
         other => c == other.to_ascii_uppercase(),
     };
-    let is = |w: &str| w.len() == own.len() && w.chars().zip(own).all(same);
+    let is = |w: &str| own.len() > 2 && w.len() == own.len() && w.chars().zip(own).all(same);
     WORDS.into_iter().chain(RINGED.split_whitespace()).any(is)
 }
 
@@ -216,7 +217,8 @@ mod tests {
         assert!(is("N0") && is("DWGNO") && is("1N") && is("2.NO"));
         assert!(!is("REV0") && !is("A1") && !is("1D") && !is("R1"));
         let is = |text: &str, i: usize| is_word(&word(text), i);
-        assert!(is("SL0T", 2) && is("(BORE)", 2) && is("hole", 1) && is("N0", 1));
+        assert!(is("SL0T", 2) && is("(BORE)", 2) && is("hole", 1) && is("F0R", 1));
+        assert!(!is("N0", 1) && !is("D0", 1) && !is("TO", 1));
         for text in ["AB0CD", "TR0H", "PN0A", "KF0T", "PN0", "XSLOT", "2BORE"] {
             assert!(!is(text, 2), "{text}");
         }

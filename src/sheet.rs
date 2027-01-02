@@ -3,6 +3,7 @@
 //! Provenance: original code.
 
 use crate::blobs::Blobs;
+use crate::company::other_ink;
 use crate::frame::{Frame, LEVEL, Lines, Span};
 use crate::ink::{Page, Refusal};
 use crate::look::Ink;
@@ -79,6 +80,17 @@ impl<'a> Sheet<'a> {
         let own = self.own(which);
         let torn = |[p, b]: [usize; 2]| self.blobs.get(p).is_some_and(|found| found.crossed(b));
         own.iter().filter_map(|piece| piece.blob).any(torn) || self.lined(which, frame, cap)
+    }
+
+    /// In a picture: other ink stands at this row of pieces (`company`), and can hide a sign of it.
+    pub fn other_ink(&self, which: &[usize], frame: &Frame, cap: f64) -> bool {
+        let (own, row) = (self.own(which), self.span(which, frame));
+        let mut pictures = self.blobs.iter().zip(&self.page.pictures).enumerate();
+        pictures.any(|(p, (blobs, picture))| {
+            let blob = |piece: &&Piece| piece.blob.filter(|b| b[0] == p).map(|b| b[1]);
+            let own: Vec<usize> = own.iter().filter_map(blob).collect();
+            !own.is_empty() && other_ink(blobs, picture, &own, frame, &row, cap)
+        })
     }
 
     fn lined(&self, which: &[usize], frame: &Frame, cap: f64) -> bool {

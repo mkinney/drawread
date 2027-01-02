@@ -10,13 +10,13 @@ Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters
 
 ## How it reads
 
-1. `pieces.rs`, `blobs.rs`, `heads.rs`: ink that hangs together is a piece. What is larger than a letter can be is a line of the drawing. A filled triangle on a line is the head of an arrow. In a picture `arrow.rs` takes out [what is left of lines](#whole-sheets-and-what-is-left-of-their-lines).
+1. `pieces.rs`, `blobs.rs`, `heads.rs`: ink that hangs together is a piece. What is larger than a letter can be is a line of the drawing. A filled triangle on a line is the head of an arrow.
 2. `rows.rs`, `draft.rs`: pieces of like height beside each other are a row, level or on its side. `slope.rs`, `aslant.rs`, `chain.rs`: where they stand like stairs, their heads and feet show the direction of the row, and `both.rs` says what of it goes out ([below](#at-any-angle)). Small marks go to the row at which they stand. Pieces above each other are one sign; a ring or box around a sign is set apart.
    `limits.rs`: digits at most 0.82 as high as those of the number before them, with a gap of a quarter of its height or more, are a limit of that number and a row of their own. Its rings are zeros, and it is read by its own height. One ring alone whose middle lies in the upper 0.4 of the number, with no small sign below it, goes to that number as its degree sign. Without the gap they stay in the number, with a mark and the other reading.
    `settled.rs`: that choice is sure only when exactly one reading fits all that stands at the number ([below](#a-small-ring-at-the-head-of-a-number)).
 3. `look.rs`, `paint.rs`, `frame.rs`: each sign becomes a picture of 24 × 24 places and five numbers that say how high and wide it is and where it stands in its row. From here on the three kinds of ink are the same.
 4. `judge.rs`, `net.rs`, `kept.rs`: two witnesses. A small network (165,664 bytes) and 3,994 kept examples with a distance map (323,522 bytes). A sign is sure only when both name it.
-5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. `gap.rs`, `whole.rs`: whether the gap at a decimal point is a blank, and `twice.rs`: what may be sure on a page where that joined a number ([below](#the-room-at-a-decimal-point)). A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)). `vouch.rs`: where only one other reading stands against a sign, and it is never written so, the word settles it.
+5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. `gap.rs`, `whole.rs`: whether the gap at a decimal point is a blank, and `twice.rs`: what may be sure on a page where that joined a number ([below](#the-room-at-a-decimal-point)). A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)). `vouch.rs`: where only one other reading stands against a sign, and it is never written so, the word settles it, when no other ink stands at the row (`company.rs`).
 6. `read.rs`, `turn.rs`, `alone.rs`, `claim.rs`: a row that does not read is tried from its other end; `stands.rs`: where a row reads both ways round, the page says how it stands; what stands alone is judged by the whole page; `joined.rs`: a sign that is wider than its like can be two, and two texts can be one number; each doubt is put into the claim. `weak.rs`: last of all in a row, a sure letter of a picture that shows a weak stroke of another letter loses its "sure" ([below](#letters-with-one-weak-stroke)).
 7. `sure.rs`, `ends.rs`, `torn.rs`: the one test of [what "sure" means](#what-sure-means), at the place where the answer goes out.
 
@@ -89,11 +89,11 @@ The signs of `tests/signs` as they were on 2026-12-29 (1,581 cases with our two 
 
 The examples alone are nearly never sure. The network alone is right most often and wrong in silence three times. Both together lose 11 right answers and no wrong one is left. The zones stay in the code for this trial only (`--way zones`).
 
-**Today `tests/signs` has more signs: 1,916 cases, 706 right, 1,121 unsure, 89 none, 0 WRONG.** (721 were right before [the test at the end](#what-sure-means): most of the 16 are a 6 or a 9 alone on its page.) Right by door (font / by hand): letters 85 of 216 / 270 of 610; words 3 of 18 / 23 of 52; symbol 0 of 20 / 12 of 77; strokes 14 of 81 / 18 of 97; beside 32 of 111 / 28 of 132; filled 9 of 37; our door letters-strokes 9 of 21 / 164 of 341; letters-filled 39 of 103.
+**Today `tests/signs` has more signs: 1,916 cases, 705 right, 1,122 unsure, 89 none, 0 WRONG.** (721 were right before [the test at the end](#what-sure-means): most of the 16 are a 6 or a 9 alone on its page.) Right by door (font / by hand): letters 85 of 216 / 269 of 610; words 3 of 18 / 23 of 52; symbol 0 of 20 / 12 of 77; strokes 14 of 81 / 18 of 97; beside 32 of 111 / 29 of 132; filled 9 of 37; our door letters-strokes 9 of 21 / 164 of 341; letters-filled 39 of 103.
 
 One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at two doors. A zero among such letters is not sure now, and an O is a candidate. No other answer changed by it.
 
-**The large set,** each sign at each size, angle and trouble, is counted in the daily run, in four parts whose sum is compared. Of 108,441 cases 35,744 are right, 65,918 unsure, 6,562 none and **217 WRONG** (36,675 and 221 before [the test at the end](#what-sure-means)). They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
+**The large set,** each sign at each size, angle and trouble, is counted in the daily run, in four parts whose sum is compared. Of 108,441 cases 35,746 are right, 65,915 unsure, 6,563 none and **217 WRONG** (36,675 and 221 before [the test at the end](#what-sure-means)). They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
 
 ## The made-up sheets, with the true input
 
@@ -101,9 +101,9 @@ One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at tw
 
 | | right | right, marked | asked | wrong, marked | WRONG without a mark | texts |
 |---|---|---|---|---|---|---|
-| **the reader** | 3,655 read + 3,014 named = **6,669** | 1,159 | 1,498 | 175 | **1** | 9,502 |
+| **the reader** | 3,641 read + 3,014 named = **6,655** | 1,172 | 1,498 | 176 | **1** | 9,502 |
 
-By style (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 797 / 291 / 224 / 35 / 1; lines, by hand 224 / 79 / 145 / 28 / 0 and 186 named; lines, plain 370 / 84 / 2 / 5 / 0 and 214 named; no-table, by hand 318 / 79 / 44 / 13 / 0; no-table, plain 739 / 147 / 7 / 12 / 0; scan, by hand 129 / 57 / 177 / 9 / 0; scan, plain 449 / 172 / 343 / 23 / 0; screenshot, by hand 125 / 51 / 174 / 22 / 0; screenshot, plain 387 / 190 / 382 / 28 / 0; strokes 60 / 5 / 0 / 0 / 0 and 1,314 named; tidy 57 / 4 / 0 / 0 / 0 and 1,300 named.
+By style (right / right, marked / asked / wrong, marked / WRONG): hand, by hand 797 / 291 / 224 / 35 / 1; lines, by hand 222 / 81 / 145 / 28 / 0 and 186 named; lines, plain 370 / 84 / 2 / 5 / 0 and 214 named; no-table, by hand 318 / 79 / 44 / 13 / 0; no-table, plain 739 / 147 / 7 / 12 / 0; scan, by hand 127 / 59 / 177 / 9 / 0; scan, plain 446 / 175 / 343 / 23 / 0; screenshot, by hand 123 / 52 / 174 / 23 / 0; screenshot, plain 382 / 195 / 382 / 28 / 0; strokes 60 / 5 / 0 / 0 / 0 and 1,314 named; tidy 57 / 4 / 0 / 0 / 0 and 1,300 named.
 
 **The one that is left, and is not solved:** `STEPPED PIN` by hand, where I and N touch and are read as one sure N. It is 1.13 times as wide as an N of that hand, and hands vary by as much: a bound of 1.12 takes "sure" from 176 right texts and still does not find it. It needs signs that touch in the teaching; the teaching that has them was tried and not taken (above). It stands by name in [known.txt](../tests/judge/known.txt).
 
@@ -113,7 +113,7 @@ How the rounds of the work compare was counted on the 36 sheets for each style t
 
 ### Lettering by hand, counted apart
 
-Texts of the sheets whose letters are by hand (3,208; the 186 of them that the PDF names are left out of "right"): **1,593** right, 1 wrong without a mark (above). In the doors, signs by a hand: 515 right, 727 unsure, 67 none, 0 wrong of 1,309. The second round did not make lettering by hand better: what it built for it is in the teaching that was not taken. Fractions with a slanted or level bar and degree signs are not in the made-up sheets, so nothing is measured for them.
+Texts of the sheets whose letters are by hand (3,208; the 186 of them that the PDF names are left out of "right"): **1,587** right, 1 wrong without a mark (above). In the doors, signs by a hand: 514 right, 728 unsure, 67 none, 0 wrong of 1,309. The second round did not make lettering by hand better: what it built for it is in the teaching that was not taken. Fractions with a slanted or level bar and degree signs are not in the made-up sheets, so nothing is measured for them.
 
 **Real lettering by hand** is measured since [#477](https://github.com/mkinney/pdf2sc/issues/477), on 2,511 signs and 1,484 pairs, fractions, words, rows, numbers and sizes cut out of the public plates of 16 books, six of them for the test only. Of the signs 406 are right, 1,015 right with a mark, 642 wrong with a mark, **62 WRONG without a mark**, and for 386 nothing is read. Of 285 whole sizes 18 are right. Each sign is a page of its own there, so a 6 or a 9 is never sure; 463 were right before [the test at the end](#what-sure-means). [tests/hand/README.md](../tests/hand/README.md) has the tables, and what they do not say.
 
@@ -123,9 +123,9 @@ A number is worth more than a word. For each text that is a size, the judge coun
 
 | sign | plain: right | right, marked | marked | WRONG | all | by hand: right | right, marked | marked | WRONG | all |
 |---|---|---|---|---|---|---|---|---|---|---|
-| digits | 2,830 | 1,549 | 120 | 0 | 4,499 | 2,240 | 1,374 | 182 | 0 | 3,796 |
-| points | 318 | 204 | 21 | 0 | 543 | 206 | 214 | 40 | 0 | 460 |
-| diameter signs | 235 | 76 | 2 | 0 | 313 | 70 | 138 | 3 | 0 | 211 |
+| digits | 2,816 | 1,563 | 120 | 0 | 4,499 | 2,230 | 1,384 | 182 | 0 | 3,796 |
+| points | 318 | 204 | 21 | 0 | 543 | 204 | 215 | 41 | 0 | 460 |
+| diameter signs | 235 | 76 | 2 | 0 | 313 | 68 | 140 | 3 | 0 | 211 |
 | plus-minus signs | 63 | 3 | 4 | 0 | 70 | 33 | 12 | 5 | 0 | 50 |
 | fraction bars, degree signs | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -149,7 +149,7 @@ O and 0, I or l and 1 are the same ink in many hands; S and 5, B and 8, Z and 2,
 | with them | 654 | 681 | 393 | **0** |
 | and with [the room at a point](#the-room-at-a-decimal-point) | 630 | 705 | 393 | **0** |
 | and with [the test at the end](#what-sure-means) | 627 | 708 | 393 | **0** |
-| and where [the word vouches for a ring](#whole-sheets-and-what-is-left-of-their-lines) | 674 | 670 | 384 | **0** |
+| and where [the word vouches for a ring](#whole-sheets-and-what-is-left-of-their-lines) | 661 | 680 | 387 | **0** |
 
 ### Letters with one weak stroke
 
@@ -205,9 +205,9 @@ The doors (1,916 signs), by where the letters are from:
 |---|---|---|---|---|---|
 | a font that the teaching never saw (9 fonts) | 70 | 122 | 14 | 0 | 206 |
 | a font that the teaching has (4 fonts) | 49 | 91 | 7 | 0 | 147 |
-| a hand | 515 | 727 | 67 | 0 | 1,309 |
+| a hand | 514 | 728 | 67 | 0 | 1,309 |
 | our own strokes | 72 | 181 | 1 | 0 | 254 |
-| all | 706 | 1,121 | 89 | 0 | 1,916 |
+| all | 705 | 1,122 | 89 | 0 | 1,916 |
 
 A font that was never seen is read as often as one that was taught (34 % and 33 %), and never wrong in silence.
 
@@ -322,20 +322,25 @@ In a picture, ink that is much longer than a letter is high goes through three s
 
 ## Whole sheets, and what is left of their lines
 
-`tests/judge/whole.py` reads five sheets of a CAD program ([#54](https://github.com/mkinney/drawread/issues/54) of this repository) as pictures of 100, 150, 200 and 300 dots per inch and as a JPEG. Of 310 sizes and notes 202 were right, 98 right with a mark, 4 in pieces and 6 wrong with a mark. Now it is **265, 41, 4 and 0**, and none was or is WRONG without a mark. 419 texts stood where none is, each with a mark; 382 do now. [tests/whole/README.md](../tests/whole/README.md) has the table, and what is left.
+`tests/judge/whole.py` reads five sheets of a CAD program ([#54](https://github.com/mkinney/drawread/issues/54) of this repository) as pictures of 100, 150, 200 and 300 dots per inch and as a JPEG. Of 310 sizes and notes 202 were right, 98 right with a mark, 4 in pieces and 6 wrong with a mark. Now it is **232, 74, 4 and 0**, and none was or is WRONG without a mark. 419 texts stand where none is, before and now, each with a mark. [tests/whole/README.md](../tests/whole/README.md) has the table, and what is left.
 
-**What is no sign** (pictures only, before the rows are made): **the head of an arrow** whose line was taken out (`arrow.rs`): in the ink as it was, a line widens at once to a foot, and narrows evenly from there to a tip, as far on both sides.
-**What stays, with its mark:** the dashes of a hidden edge or a middle line, and an empty circle. A rule that took them out was tried. It took the 1 of three rows that begin with one (`15 NUTS` became a sure `5 NUTS`), the minus of a size at the end of a dashed line, and the O of a text on its side. Made so narrow that it keeps a line with any other ink beside one of its dashes, it took out only 5 more scraps, and `1.5` below a dashed line still went out with nothing handed on for it. `tests/judge/lost.py` has such pages: nothing that looks like a line may be lost there, or be read without it in silence.
+**No rule takes ink away.** What is left of lines (the heads of arrows, the dashes of a hidden edge or a middle line, an empty circle) stays a text, with its mark. A rule was tried for each, and each took real signs away and left a size that looked sure:
 
-**What the word vouches for** (`vouch.rs`), only where no other candidate stands against the sign or, for the bar, always with a mark:
+- dashes: the 1 of three rows that begin with one (`15 NUTS` became a sure `5 NUTS`), and the minus of a size at the end of a dashed line;
+- circles: the O of a text on its side;
+- heads of arrows: the decimal point at the end of a line. `.5` became a sure `5`, and `1.5` a sure `15`.
+
+`tests/judge/lost.py` has such pages: nothing that looks like a line may be lost there, or be read without it in silence. It also paints values that begin or end with a point, a minus, 1, l, I, 0 or Ø at the end of a line or the head of an arrow, at any angle, and with `--chance SEED` as many others as are asked for.
+
+**What the word vouches for** (`vouch.rs`), only where no other candidate stands against the sign or, for the bar, always with a mark. And in a picture the first two only for a row with no other ink at it (`company.rs`: 1.1 capitals beyond its ends, 0.1 above and below). That ink can hide a sign: `.10` at a line became a sure `10`, `SLOTI` a sure `SLOT`, and a `Ø1.2501` a sure `Ø1.250`, where the mark that the word took off was the only one.
 
 - `Ø` that can be a `#`, before a number with a point. Before a whole number it stays not sure: `#8` and `#10` are written.
-- a ring in a word that drawings have and that can be a circle of the drawing: `BORE` (the list is in `form.rs`). Letters alone do not vouch for it: in a code such as `AB0CD` it can be a zero, and it keeps its mark. And a ring behind a 1 that has its flag is a zero: `10`.
+- a ring in a word that drawings have and that can be a circle of the drawing: `BORE` (the list is in `form.rs`, and a word of two letters does not count: `D0` is a diameter). Letters alone do not vouch for it: in a code such as `AB0CD` it can be a zero, and it keeps its mark. And a ring behind a 1 that has its flag is a zero: `10`.
 - a slanted bar between the two numbers of an inch fraction, an odd one over 2, 4, 8, 16, 32 or 64: `1/4-20` and not `114-20`. This changes only which reading comes first. It is never sure.
 
 And a row that is not sure is not turned because its other end reads `06Ø`: a Ø stands before its size (`read.rs`). Where a row is sure, such another end still gives it a mark, as before: without that mark `Ø9` with a limit of 9 came out as a sure `Ø99`.
 
-The price: of the CAD dimensions, the whole sheets and the 531 values no verdict got worse, and no list has a new WRONG. Of the single signs two scraps are not handed on any more.
+The price: of the CAD dimensions, the whole sheets and the 531 values no verdict got worse, and no list has a new WRONG. On 24,000 pages by chance (`lost.py --chance`, 12 seeds) nothing is sure and wrong that was not so before.
 
 ## Input that is damaged on purpose
 
@@ -409,7 +414,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
     python3 -I tests/judge/before.py [--seed 2]                             a blank before the point, on 3,600 pages
     python3 -I tests/judge/cadfonts.py [--font FILE]                        the fonts of CAD drawings, or a font file of your own
     python3 -I tests/judge/whole.py [--tell]                                five whole sheets, as pictures
-    python3 -I tests/judge/lost.py [--than ASK] [--many 3]                  signs that look like lines of the drawing
+    python3 -I tests/judge/lost.py [--than ASK] [--many 3] [--chance SEED]  signs that look like lines of the drawing, or stand at one
     python3 -I tests/judge/turned.py traps                                  values that are another value on their head
     python3 -I tests/judge/beside.py                                        values on their head beside texts that stand level
     python3 -I tests/judge/sure.py [--than ASK] [--all]                     the examples of the open issues: is any text sure and wrong?

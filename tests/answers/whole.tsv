@@ -53,7 +53,7 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	150	size	4X Ø9 THRU	right, marked	4X Ø9 THRU
 01-four-hole-plate	150	frame	SCALE	right	SCALE
 01-four-hole-plate	150	frame	1:1	right	1:1
-01-four-hole-plate	150	frame	NOTE	right	NOTE
+01-four-hole-plate	150	frame	NOTE	right, marked	NOTE
 01-four-hole-plate	150	frame	made for drawing-to-part	WRONG	made for draWing-to-part
 01-four-hole-plate	150	frame	5	right	5
 01-four-hole-plate	150	frame	PROJECTION	right, marked	PROJECTION
@@ -66,6 +66,7 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	150	size	50	right	50
 01-four-hole-plate	150	size	26	right	26
 01-four-hole-plate	150	size	10	right	10
+01-four-hole-plate	150	-	149,359	junk, marked	�
 01-four-hole-plate	150	-	233,103	junk, marked	1
 01-four-hole-plate	150	-	245,242	junk, marked	T
 01-four-hole-plate	150	-	259,103	junk, marked	1
@@ -75,7 +76,7 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	150	-	778,520	junk, marked	�
 01-four-hole-plate	200	frame	A4	right	A4
 01-four-hole-plate	200	frame	1	right, marked	1
-01-four-hole-plate	200	size	12	right	12
+01-four-hole-plate	200	size	12	right, marked	12
 01-four-hole-plate	200	frame	2	right	2
 01-four-hole-plate	200	size	56	right	56
 01-four-hole-plate	200	size	80	right	80
@@ -90,19 +91,20 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	200	size	4X Ø9 THRU	right	4X Ø9 THRU
 01-four-hole-plate	200	frame	SCALE	right	SCALE
 01-four-hole-plate	200	frame	1:1	right	1:1
-01-four-hole-plate	200	frame	NOTE	right	NOTE
+01-four-hole-plate	200	frame	NOTE	right, marked	NOTE
 01-four-hole-plate	200	frame	made for drawing-to-part	right	made for drawing-to-part
 01-four-hole-plate	200	frame	5	right	5
-01-four-hole-plate	200	frame	PROJECTION	right	PROJECTION
+01-four-hole-plate	200	frame	PROJECTION	right, marked	PROJECTION
 01-four-hole-plate	200	frame	6	right	6
 01-four-hole-plate	200	frame	C	right, marked	C
 01-four-hole-plate	200	frame	D	right	D
 01-four-hole-plate	200	frame	A	right	A
 01-four-hole-plate	200	frame	B	right	B
-01-four-hole-plate	200	size	12	right	12
+01-four-hole-plate	200	size	12	right, marked	12
 01-four-hole-plate	200	size	50	right	50
 01-four-hole-plate	200	size	26	right	26
 01-four-hole-plate	200	size	10	right	10
+01-four-hole-plate	200	-	149,359	junk, marked	�
 01-four-hole-plate	200	-	234,103	junk, marked	1
 01-four-hole-plate	200	-	259,103	junk, marked	1
 01-four-hole-plate	200	-	392,103	junk, marked	1
@@ -112,7 +114,7 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	200	-	778,520	junk, marked	�
 01-four-hole-plate	300	frame	A4	right	A4
 01-four-hole-plate	300	frame	1	right, marked	1
-01-four-hole-plate	300	size	12	right	12
+01-four-hole-plate	300	size	12	right, marked	12
 01-four-hole-plate	300	frame	2	right	2
 01-four-hole-plate	300	size	56	right	56
 01-four-hole-plate	300	size	80	right	80
@@ -127,16 +129,16 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	300	size	4X Ø9 THRU	right, marked	4X Ø9 THRU
 01-four-hole-plate	300	frame	SCALE	right	SCALE
 01-four-hole-plate	300	frame	1:1	right	1:1
-01-four-hole-plate	300	frame	NOTE	right	NOTE
+01-four-hole-plate	300	frame	NOTE	right, marked	NOTE
 01-four-hole-plate	300	frame	made for drawing-to-part	wrong, marked	made for drawlng to part
 01-four-hole-plate	300	frame	5	right	5
-01-four-hole-plate	300	frame	PROJECTION	right	PROJECTION
+01-four-hole-plate	300	frame	PROJECTION	right, marked	PROJECTION
 01-four-hole-plate	300	frame	6	right	6
 01-four-hole-plate	300	frame	C	right, marked	C
 01-four-hole-plate	300	frame	D	right	D
 01-four-hole-plate	300	frame	A	right	A
 01-four-hole-plate	300	frame	B	right	B
-01-four-hole-plate	300	size	12	right	12
+01-four-hole-plate	300	size	12	right, marked	12
 01-four-hole-plate	300	size	50	right	50
 01-four-hole-plate	300	size	26	right	26
 01-four-hole-plate	300	size	10	right	10
@@ -153,7 +155,7 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	300	-	778,520	junk, marked	�
 01-four-hole-plate	200-jpeg	frame	A4	right	A4
 01-four-hole-plate	200-jpeg	frame	1	right, marked	1
-01-four-hole-plate	200-jpeg	size	12	right	12
+01-four-hole-plate	200-jpeg	size	12	right, marked	12
 01-four-hole-plate	200-jpeg	frame	2	right	2
 01-four-hole-plate	200-jpeg	size	56	right	56
 01-four-hole-plate	200-jpeg	size	80	right	80
@@ -168,19 +170,20 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	200-jpeg	size	4X Ø9 THRU	right	4X Ø9 THRU
 01-four-hole-plate	200-jpeg	frame	SCALE	right	SCALE
 01-four-hole-plate	200-jpeg	frame	1:1	right	1:1
-01-four-hole-plate	200-jpeg	frame	NOTE	right	NOTE
+01-four-hole-plate	200-jpeg	frame	NOTE	right, marked	NOTE
 01-four-hole-plate	200-jpeg	frame	made for drawing-to-part	right	made for drawing-to-part
 01-four-hole-plate	200-jpeg	frame	5	right	5
-01-four-hole-plate	200-jpeg	frame	PROJECTION	right	PROJECTION
+01-four-hole-plate	200-jpeg	frame	PROJECTION	right, marked	PROJECTION
 01-four-hole-plate	200-jpeg	frame	6	right	6
 01-four-hole-plate	200-jpeg	frame	C	right, marked	C
 01-four-hole-plate	200-jpeg	frame	D	right	D
 01-four-hole-plate	200-jpeg	frame	A	right	A
 01-four-hole-plate	200-jpeg	frame	B	right	B
-01-four-hole-plate	200-jpeg	size	12	right	12
+01-four-hole-plate	200-jpeg	size	12	right, marked	12
 01-four-hole-plate	200-jpeg	size	50	right	50
 01-four-hole-plate	200-jpeg	size	26	right	26
 01-four-hole-plate	200-jpeg	size	10	right	10
+01-four-hole-plate	200-jpeg	-	149,359	junk, marked	�
 01-four-hole-plate	200-jpeg	-	234,103	junk, marked	1
 01-four-hole-plate	200-jpeg	-	259,103	junk, marked	1
 01-four-hole-plate	200-jpeg	-	392,103	junk, marked	1
@@ -250,6 +253,7 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	100	-	397,441	junk, marked	1I1
 02-round-corner-plate	100	-	407,212	junk, marked	I
 02-round-corner-plate	100	-	417,441	junk, marked	I
+02-round-corner-plate	100	-	456,132	junk, marked	#
 02-round-corner-plate	100	-	503,256	junk, marked	t
 02-round-corner-plate	100	-	685,536	junk, marked	�
 02-round-corner-plate	100	-	729,545	junk, marked	�
@@ -336,7 +340,7 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	200	size	1.250	right	1.250
 02-round-corner-plate	200	frame	2	right	2
 02-round-corner-plate	200	frame	2	right	2
-02-round-corner-plate	200	size	0.875	right	0.875
+02-round-corner-plate	200	size	0.875	right, marked	0.875
 02-round-corner-plate	200	size	2.000	right	2.000
 02-round-corner-plate	200	size	3.125	right	3.125
 02-round-corner-plate	200	size	4.000	right	4.000
@@ -357,19 +361,20 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	200	size	0.625	right	0.625
 02-round-corner-plate	200	size	1.250	right	1.250
 02-round-corner-plate	200	size	4X R0.375	right	4X R0.375
-02-round-corner-plate	200	frame	NOTE	right	NOTE
+02-round-corner-plate	200	frame	NOTE	right, marked	NOTE
 02-round-corner-plate	200	frame	made for drawing-to-part	wrong, marked	made for drawing-to-pa�
 02-round-corner-plate	200	size	Ø0.281 THRU	right	Ø0.281 THRU
 02-round-corner-plate	200	size	C'SINK Ø0.560 x 82°	right, marked	C'SINK Ø0.560 X 82°
 02-round-corner-plate	200	frame	5	right	5
 02-round-corner-plate	200	frame	5	right	5
-02-round-corner-plate	200	frame	PROJECTION	right	PROJECTION
+02-round-corner-plate	200	frame	PROJECTION	right, marked	PROJECTION
 02-round-corner-plate	200	frame	6	right	6
 02-round-corner-plate	200	frame	6	right, marked	6
 02-round-corner-plate	200	frame	C	right, marked	C
 02-round-corner-plate	200	frame	D	right, marked	D
 02-round-corner-plate	200	frame	A	right	A
 02-round-corner-plate	200	frame	B	right	B
+02-round-corner-plate	200	-	146,214	junk, marked	�
 02-round-corner-plate	200	-	226,439	junk, marked	Lr�H
 02-round-corner-plate	200	-	234,198	junk, marked	Q
 02-round-corner-plate	200	-	244,202	junk, marked	I
@@ -422,19 +427,21 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	300	size	0.625	right	0.625
 02-round-corner-plate	300	size	1.250	right	1.250
 02-round-corner-plate	300	size	4X R0.375	right	4X R0.375
-02-round-corner-plate	300	frame	NOTE	right	NOTE
+02-round-corner-plate	300	frame	NOTE	right, marked	NOTE
 02-round-corner-plate	300	frame	made for drawing-to-part	right, marked	made for drawing-to-part
 02-round-corner-plate	300	size	Ø0.281 THRU	right	Ø0.281 THRU
 02-round-corner-plate	300	size	C'SINK Ø0.560 x 82°	right, marked	C'SINK Ø0.560 X 82°
 02-round-corner-plate	300	frame	5	right	5
 02-round-corner-plate	300	frame	5	right	5
-02-round-corner-plate	300	frame	PROJECTION	right	PROJECTION
+02-round-corner-plate	300	frame	PROJECTION	right, marked	PROJECTION
 02-round-corner-plate	300	frame	6	right	6
 02-round-corner-plate	300	frame	6	right, marked	6
 02-round-corner-plate	300	frame	C	right, marked	C
 02-round-corner-plate	300	frame	D	right, marked	D
 02-round-corner-plate	300	frame	A	right	A
 02-round-corner-plate	300	frame	B	right	B
+02-round-corner-plate	300	-	146,213	junk, marked	�
+02-round-corner-plate	300	-	186,344	junk, marked	�
 02-round-corner-plate	300	-	221,203	junk, marked	�
 02-round-corner-plate	300	-	227,439	junk, marked	Lr�H
 02-round-corner-plate	300	-	234,198	junk, marked	Q
@@ -462,7 +469,7 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	200-jpeg	size	1.250	right	1.250
 02-round-corner-plate	200-jpeg	frame	2	right	2
 02-round-corner-plate	200-jpeg	frame	2	right	2
-02-round-corner-plate	200-jpeg	size	0.875	right	0.875
+02-round-corner-plate	200-jpeg	size	0.875	right, marked	0.875
 02-round-corner-plate	200-jpeg	size	2.000	right	2.000
 02-round-corner-plate	200-jpeg	size	3.125	right	3.125
 02-round-corner-plate	200-jpeg	size	4.000	right	4.000
@@ -483,13 +490,13 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	200-jpeg	size	0.625	right	0.625
 02-round-corner-plate	200-jpeg	size	1.250	right	1.250
 02-round-corner-plate	200-jpeg	size	4X R0.375	right	4X R0.375
-02-round-corner-plate	200-jpeg	frame	NOTE	right	NOTE
+02-round-corner-plate	200-jpeg	frame	NOTE	right, marked	NOTE
 02-round-corner-plate	200-jpeg	frame	made for drawing-to-part	wrong, marked	made for drawing-to-pa�
 02-round-corner-plate	200-jpeg	size	Ø0.281 THRU	right	Ø0.281 THRU
 02-round-corner-plate	200-jpeg	size	C'SINK Ø0.560 x 82°	right, marked	C'SINK Ø0.560 X 82°
 02-round-corner-plate	200-jpeg	frame	5	right	5
 02-round-corner-plate	200-jpeg	frame	5	right	5
-02-round-corner-plate	200-jpeg	frame	PROJECTION	right	PROJECTION
+02-round-corner-plate	200-jpeg	frame	PROJECTION	right, marked	PROJECTION
 02-round-corner-plate	200-jpeg	frame	6	right	6
 02-round-corner-plate	200-jpeg	frame	6	right, marked	6
 02-round-corner-plate	200-jpeg	frame	C	right, marked	C
@@ -576,7 +583,7 @@ sheet	view	part	says	verdict	read
 03-slot-and-pocket	150	size	SLOT THRU	right, marked	SLOTTHRU
 03-slot-and-pocket	150	frame	SCALE	right	SCALE
 03-slot-and-pocket	150	frame	1:1	right	1:1
-03-slot-and-pocket	150	frame	NOTE	right	NOTE
+03-slot-and-pocket	150	frame	NOTE	right, marked	NOTE
 03-slot-and-pocket	150	frame	made for drawing-to-part	WRONG	made for draWing-to-part
 03-slot-and-pocket	150	frame	5	right	5
 03-slot-and-pocket	150	frame	PROJECTION	right, marked	PROJECTION
@@ -585,23 +592,25 @@ sheet	view	part	says	verdict	read
 03-slot-and-pocket	150	frame	D	right, marked	D
 03-slot-and-pocket	150	frame	A	right	A
 03-slot-and-pocket	150	frame	B	right	B
-03-slot-and-pocket	150	size	15	right	15
+03-slot-and-pocket	150	size	15	right, marked	15
 03-slot-and-pocket	150	size	6	right, marked	6
-03-slot-and-pocket	150	size	15	right	15
+03-slot-and-pocket	150	size	15	right, marked	15
 03-slot-and-pocket	150	size	22	right	22
 03-slot-and-pocket	150	size	70	right	70
 03-slot-and-pocket	150	size	40	right	40
 03-slot-and-pocket	150	size	12	right	12
+03-slot-and-pocket	150	-	101,291	junk, marked	�
 03-slot-and-pocket	150	-	190,430	junk, marked	L
 03-slot-and-pocket	150	-	325,430	junk, marked	�
 03-slot-and-pocket	150	-	380,215	junk, marked	�
 03-slot-and-pocket	150	-	381,251	junk, marked	�
 03-slot-and-pocket	150	-	455,215	junk, marked	�
 03-slot-and-pocket	150	-	455,251	junk, marked	�
+03-slot-and-pocket	150	-	549,291	junk, marked	�
 03-slot-and-pocket	150	-	735,520	junk, marked	�
 03-slot-and-pocket	200	frame	A4	right	A4
 03-slot-and-pocket	200	frame	1	right, marked	1
-03-slot-and-pocket	200	size	12	right	12
+03-slot-and-pocket	200	size	12	right, marked	12
 03-slot-and-pocket	200	frame	2	right	2
 03-slot-and-pocket	200	size	50	right	50
 03-slot-and-pocket	200	size	80	right	80
@@ -616,33 +625,35 @@ sheet	view	part	says	verdict	read
 03-slot-and-pocket	200	frame	UNIT	right	UNIT
 03-slot-and-pocket	200	frame	mm	right, marked	mm
 03-slot-and-pocket	200	frame	4	right	4
-03-slot-and-pocket	200	size	SLOT THRU	right	SLOT THRU
+03-slot-and-pocket	200	size	SLOT THRU	right, marked	SLOT THRU
 03-slot-and-pocket	200	frame	SCALE	right	SCALE
 03-slot-and-pocket	200	frame	1:1	right	1:1
-03-slot-and-pocket	200	frame	NOTE	right	NOTE
+03-slot-and-pocket	200	frame	NOTE	right, marked	NOTE
 03-slot-and-pocket	200	frame	made for drawing-to-part	right	made for drawing-to-part
 03-slot-and-pocket	200	frame	5	right	5
-03-slot-and-pocket	200	frame	PROJECTION	right	PROJECTION
+03-slot-and-pocket	200	frame	PROJECTION	right, marked	PROJECTION
 03-slot-and-pocket	200	frame	6	right	6
 03-slot-and-pocket	200	frame	C	right, marked	C
 03-slot-and-pocket	200	frame	D	right, marked	D
 03-slot-and-pocket	200	frame	A	right	A
 03-slot-and-pocket	200	frame	B	right	B
-03-slot-and-pocket	200	size	15	right	15
+03-slot-and-pocket	200	size	15	right, marked	15
 03-slot-and-pocket	200	size	6	right, marked	6
-03-slot-and-pocket	200	size	15	right	15
+03-slot-and-pocket	200	size	15	right, marked	15
 03-slot-and-pocket	200	size	22	right	22
 03-slot-and-pocket	200	size	70	right	70
 03-slot-and-pocket	200	size	40	right	40
 03-slot-and-pocket	200	size	12	right	12
+03-slot-and-pocket	200	-	129,414	junk, marked	m
 03-slot-and-pocket	200	-	190,429	junk, marked	L
 03-slot-and-pocket	200	-	325,429	junk, marked	�
 03-slot-and-pocket	200	-	381,215	junk, marked	�
 03-slot-and-pocket	200	-	455,215	junk, marked	�
+03-slot-and-pocket	200	-	548,291	junk, marked	�
 03-slot-and-pocket	200	-	735,520	junk, marked	�
 03-slot-and-pocket	300	frame	A4	right	A4
 03-slot-and-pocket	300	frame	1	right, marked	1
-03-slot-and-pocket	300	size	12	right	12
+03-slot-and-pocket	300	size	12	right, marked	12
 03-slot-and-pocket	300	frame	2	right	2
 03-slot-and-pocket	300	size	50	right	50
 03-slot-and-pocket	300	size	80	right	80
@@ -657,31 +668,33 @@ sheet	view	part	says	verdict	read
 03-slot-and-pocket	300	frame	UNIT	right	UNIT
 03-slot-and-pocket	300	frame	mm	right, marked	mm
 03-slot-and-pocket	300	frame	4	right	4
-03-slot-and-pocket	300	size	SLOT THRU	right	SLOT THRU
+03-slot-and-pocket	300	size	SLOT THRU	right, marked	SLOT THRU
 03-slot-and-pocket	300	frame	SCALE	right	SCALE
 03-slot-and-pocket	300	frame	1:1	right	1:1
-03-slot-and-pocket	300	frame	NOTE	right	NOTE
+03-slot-and-pocket	300	frame	NOTE	right, marked	NOTE
 03-slot-and-pocket	300	frame	made for drawing-to-part	wrong, marked	made for drawlng to part
 03-slot-and-pocket	300	frame	5	right	5
-03-slot-and-pocket	300	frame	PROJECTION	right	PROJECTION
+03-slot-and-pocket	300	frame	PROJECTION	right, marked	PROJECTION
 03-slot-and-pocket	300	frame	6	right	6
 03-slot-and-pocket	300	frame	C	right, marked	C
 03-slot-and-pocket	300	frame	D	right, marked	D
 03-slot-and-pocket	300	frame	A	right	A
 03-slot-and-pocket	300	frame	B	right	B
-03-slot-and-pocket	300	size	15	right	15
+03-slot-and-pocket	300	size	15	right, marked	15
 03-slot-and-pocket	300	size	6	right, marked	6
-03-slot-and-pocket	300	size	15	right	15
+03-slot-and-pocket	300	size	15	right, marked	15
 03-slot-and-pocket	300	size	22	right	22
 03-slot-and-pocket	300	size	70	right	70
 03-slot-and-pocket	300	size	40	right	40
 03-slot-and-pocket	300	size	12	right	12
+03-slot-and-pocket	300	-	101,291	junk, marked	�
 03-slot-and-pocket	300	-	190,429	junk, marked	L
 03-slot-and-pocket	300	-	325,429	junk, marked	�
+03-slot-and-pocket	300	-	548,291	junk, marked	�
 03-slot-and-pocket	300	-	735,520	junk, marked	�
 03-slot-and-pocket	200-jpeg	frame	A4	right	A4
 03-slot-and-pocket	200-jpeg	frame	1	right, marked	1
-03-slot-and-pocket	200-jpeg	size	12	right	12
+03-slot-and-pocket	200-jpeg	size	12	right, marked	12
 03-slot-and-pocket	200-jpeg	frame	2	right	2
 03-slot-and-pocket	200-jpeg	size	50	right	50
 03-slot-and-pocket	200-jpeg	size	80	right	80
@@ -696,29 +709,31 @@ sheet	view	part	says	verdict	read
 03-slot-and-pocket	200-jpeg	frame	UNIT	right	UNIT
 03-slot-and-pocket	200-jpeg	frame	mm	right, marked	mm
 03-slot-and-pocket	200-jpeg	frame	4	right	4
-03-slot-and-pocket	200-jpeg	size	SLOT THRU	right	SLOT THRU
+03-slot-and-pocket	200-jpeg	size	SLOT THRU	right, marked	SLOT THRU
 03-slot-and-pocket	200-jpeg	frame	SCALE	right	SCALE
 03-slot-and-pocket	200-jpeg	frame	1:1	right	1:1
-03-slot-and-pocket	200-jpeg	frame	NOTE	right	NOTE
+03-slot-and-pocket	200-jpeg	frame	NOTE	right, marked	NOTE
 03-slot-and-pocket	200-jpeg	frame	made for drawing-to-part	right	made for drawing-to-part
 03-slot-and-pocket	200-jpeg	frame	5	right	5
-03-slot-and-pocket	200-jpeg	frame	PROJECTION	right	PROJECTION
+03-slot-and-pocket	200-jpeg	frame	PROJECTION	right, marked	PROJECTION
 03-slot-and-pocket	200-jpeg	frame	6	right	6
 03-slot-and-pocket	200-jpeg	frame	C	right, marked	C
 03-slot-and-pocket	200-jpeg	frame	D	right, marked	D
 03-slot-and-pocket	200-jpeg	frame	A	right	A
 03-slot-and-pocket	200-jpeg	frame	B	right	B
-03-slot-and-pocket	200-jpeg	size	15	right	15
+03-slot-and-pocket	200-jpeg	size	15	right, marked	15
 03-slot-and-pocket	200-jpeg	size	6	right, marked	6
-03-slot-and-pocket	200-jpeg	size	15	right	15
+03-slot-and-pocket	200-jpeg	size	15	right, marked	15
 03-slot-and-pocket	200-jpeg	size	22	right	22
 03-slot-and-pocket	200-jpeg	size	70	right	70
 03-slot-and-pocket	200-jpeg	size	40	right	40
 03-slot-and-pocket	200-jpeg	size	12	right	12
+03-slot-and-pocket	200-jpeg	-	129,414	junk, marked	m
 03-slot-and-pocket	200-jpeg	-	190,429	junk, marked	L
 03-slot-and-pocket	200-jpeg	-	325,429	junk, marked	�
 03-slot-and-pocket	200-jpeg	-	381,215	junk, marked	�
 03-slot-and-pocket	200-jpeg	-	455,215	junk, marked	�
+03-slot-and-pocket	200-jpeg	-	548,291	junk, marked	�
 03-slot-and-pocket	200-jpeg	-	735,520	junk, marked	�
 04-step-block	100	frame	A4	right	A4
 04-step-block	100	frame	1	right, marked	1
@@ -816,7 +831,7 @@ sheet	view	part	says	verdict	read
 04-step-block	150	frame	4	right	4
 04-step-block	150	frame	SCALE	right	SCALE
 04-step-block	150	frame	1:1	right	1:1
-04-step-block	150	frame	NOTE	right	NOTE
+04-step-block	150	frame	NOTE	right, marked	NOTE
 04-step-block	150	frame	made for drawing-to-part	WRONG	made for draWing-to-part
 04-step-block	150	frame	5	right	5
 04-step-block	150	size	12	right	12
@@ -855,6 +870,7 @@ sheet	view	part	says	verdict	read
 04-step-block	150	-	240,184	junk, marked	1
 04-step-block	150	-	240,399	junk, marked	�
 04-step-block	150	-	240,420	junk, marked	�
+04-step-block	150	-	268,144	junk, marked	�
 04-step-block	150	-	581,139	junk, marked	�
 04-step-block	150	-	587,118	junk, marked	-
 04-step-block	150	-	587,128	junk, marked	-
@@ -870,6 +886,8 @@ sheet	view	part	says	verdict	read
 04-step-block	150	-	615,128	junk, marked	-
 04-step-block	150	-	646,164	junk, marked	I
 04-step-block	150	-	646,194	junk, marked	I
+04-step-block	150	-	648,177	junk, marked	�
+04-step-block	150	-	660,181	junk, marked	�
 04-step-block	150	-	778,520	junk, marked	�
 04-step-block	200	frame	A4	right	A4
 04-step-block	200	frame	1	right, marked	1
@@ -891,11 +909,11 @@ sheet	view	part	says	verdict	read
 04-step-block	200	frame	4	right	4
 04-step-block	200	frame	SCALE	right	SCALE
 04-step-block	200	frame	1:1	right	1:1
-04-step-block	200	frame	NOTE	right	NOTE
+04-step-block	200	frame	NOTE	right, marked	NOTE
 04-step-block	200	frame	made for drawing-to-part	right	made for drawing-to-part
 04-step-block	200	frame	5	right	5
 04-step-block	200	size	12	right	12
-04-step-block	200	frame	PROJECTION	right	PROJECTION
+04-step-block	200	frame	PROJECTION	right, marked	PROJECTION
 04-step-block	200	size	Ø8	right, marked	Ø8
 04-step-block	200	frame	6	right	6
 04-step-block	200	frame	C	right, marked	C
@@ -905,9 +923,10 @@ sheet	view	part	says	verdict	read
 04-step-block	200	size	28	right	28
 04-step-block	200	size	50	right	50
 04-step-block	200	size	24	right	24
-04-step-block	200	size	10	right	10
+04-step-block	200	size	10	right, marked	10
 04-step-block	200	size	40	right	40
 04-step-block	200	size	20	right	20
+04-step-block	200	-	161,276	junk, marked	�
 04-step-block	200	-	207,364	junk, marked	T
 04-step-block	200	-	212,107	junk, marked	-
 04-step-block	200	-	212,118	junk, marked	-
@@ -928,6 +947,7 @@ sheet	view	part	says	verdict	read
 04-step-block	200	-	240,170	junk, marked	�
 04-step-block	200	-	240,184	junk, marked	1
 04-step-block	200	-	240,399	junk, marked	�
+04-step-block	200	-	412,201	junk, marked	�
 04-step-block	200	-	581,139	junk, marked	�
 04-step-block	200	-	585,107	junk, marked	+
 04-step-block	200	-	586,118	junk, marked	-
@@ -963,11 +983,11 @@ sheet	view	part	says	verdict	read
 04-step-block	300	frame	4	right	4
 04-step-block	300	frame	SCALE	right	SCALE
 04-step-block	300	frame	1:1	right	1:1
-04-step-block	300	frame	NOTE	right	NOTE
+04-step-block	300	frame	NOTE	right, marked	NOTE
 04-step-block	300	frame	made for drawing-to-part	wrong, marked	made for drawlng to part
 04-step-block	300	frame	5	right	5
 04-step-block	300	size	12	right	12
-04-step-block	300	frame	PROJECTION	right	PROJECTION
+04-step-block	300	frame	PROJECTION	right, marked	PROJECTION
 04-step-block	300	size	Ø8	right, marked	Ø8
 04-step-block	300	frame	6	right	6
 04-step-block	300	frame	C	right, marked	C
@@ -1001,6 +1021,8 @@ sheet	view	part	says	verdict	read
 04-step-block	300	-	240,184	junk, marked	1
 04-step-block	300	-	240,399	junk, marked	�
 04-step-block	300	-	240,420	junk, marked	�
+04-step-block	300	-	268,144	junk, marked	�
+04-step-block	300	-	412,201	junk, marked	-
 04-step-block	300	-	581,139	junk, marked	�
 04-step-block	300	-	586,118	junk, marked	-
 04-step-block	300	-	586,128	junk, marked	-
@@ -1012,7 +1034,10 @@ sheet	view	part	says	verdict	read
 04-step-block	300	-	613,139	junk, marked	�
 04-step-block	300	-	615,118	junk, marked	-
 04-step-block	300	-	615,128	junk, marked	-
-04-step-block	300	-	629,178	junk, marked	-I-
+04-step-block	300	-	629,178	junk, marked	-I
+04-step-block	300	-	638,181	junk, marked	�
+04-step-block	300	-	648,176	junk, marked	�
+04-step-block	300	-	660,181	junk, marked	�
 04-step-block	300	-	778,520	junk, marked	�
 04-step-block	300	-	784,510	junk, marked	T
 04-step-block	200-jpeg	frame	A4	right	A4
@@ -1035,11 +1060,11 @@ sheet	view	part	says	verdict	read
 04-step-block	200-jpeg	frame	4	right	4
 04-step-block	200-jpeg	frame	SCALE	right	SCALE
 04-step-block	200-jpeg	frame	1:1	right	1:1
-04-step-block	200-jpeg	frame	NOTE	right	NOTE
+04-step-block	200-jpeg	frame	NOTE	right, marked	NOTE
 04-step-block	200-jpeg	frame	made for drawing-to-part	right	made for drawing-to-part
 04-step-block	200-jpeg	frame	5	right	5
 04-step-block	200-jpeg	size	12	right	12
-04-step-block	200-jpeg	frame	PROJECTION	right	PROJECTION
+04-step-block	200-jpeg	frame	PROJECTION	right, marked	PROJECTION
 04-step-block	200-jpeg	size	Ø8	right	Ø8
 04-step-block	200-jpeg	frame	6	right	6
 04-step-block	200-jpeg	frame	C	right, marked	C
@@ -1049,9 +1074,10 @@ sheet	view	part	says	verdict	read
 04-step-block	200-jpeg	size	28	right	28
 04-step-block	200-jpeg	size	50	right	50
 04-step-block	200-jpeg	size	24	right	24
-04-step-block	200-jpeg	size	10	right	10
+04-step-block	200-jpeg	size	10	right, marked	10
 04-step-block	200-jpeg	size	40	right	40
 04-step-block	200-jpeg	size	20	right	20
+04-step-block	200-jpeg	-	161,276	junk, marked	�
 04-step-block	200-jpeg	-	212,107	junk, marked	-
 04-step-block	200-jpeg	-	212,118	junk, marked	-
 04-step-block	200-jpeg	-	212,128	junk, marked	-
@@ -1071,6 +1097,7 @@ sheet	view	part	says	verdict	read
 04-step-block	200-jpeg	-	240,170	junk, marked	�
 04-step-block	200-jpeg	-	240,184	junk, marked	1
 04-step-block	200-jpeg	-	240,399	junk, marked	t
+04-step-block	200-jpeg	-	412,201	junk, marked	�
 04-step-block	200-jpeg	-	581,139	junk, marked	�
 04-step-block	200-jpeg	-	585,107	junk, marked	+
 04-step-block	200-jpeg	-	586,118	junk, marked	-
@@ -1085,6 +1112,7 @@ sheet	view	part	says	verdict	read
 04-step-block	200-jpeg	-	615,128	junk, marked	-
 04-step-block	200-jpeg	-	646,164	junk, marked	l
 04-step-block	200-jpeg	-	646,194	junk, marked	l
+04-step-block	200-jpeg	-	710,175	junk, marked	w
 04-step-block	200-jpeg	-	778,520	junk, marked	�
 05-arc-link-with-boss	100	frame	C	right, marked	C
 05-arc-link-with-boss	100	frame	D	right	D
@@ -1108,7 +1136,7 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	100	frame	Aluminum 6061-T6	wrong, marked	Alumlnum 6061-T6
 05-arc-link-with-boss	100	frame	UNIT	right, marked	UNIT
 05-arc-link-with-boss	100	frame	inch	wrong, marked	lnch
-05-arc-link-with-boss	100	size	ALL ARCS OF THE OUTLINE ARE TANGENT	right	ALLARCS OF THE OUTLINE ARETANGENT
+05-arc-link-with-boss	100	size	ALL ARCS OF THE OUTLINE ARE TANGENT	right, marked	ALLARCS OF THE OUTLINE ARETANGENT
 05-arc-link-with-boss	100	size	2X R4.000	right	2X R4.000
 05-arc-link-with-boss	100	frame	4	right	4
 05-arc-link-with-boss	100	frame	4	right	4
@@ -1152,13 +1180,13 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	150	frame	Aluminum 6061-T6	right, marked	Aluminum 6061-T6
 05-arc-link-with-boss	150	frame	UNIT	right, marked	UNIT
 05-arc-link-with-boss	150	frame	inch	right, marked	inch
-05-arc-link-with-boss	150	size	ALL ARCS OF THE OUTLINE ARE TANGENT	right	ALL ARCS OF THE OUTLINE ARE TANGENT
+05-arc-link-with-boss	150	size	ALL ARCS OF THE OUTLINE ARE TANGENT	right, marked	ALL ARCS OF THE OUTLINE ARE TANGENT
 05-arc-link-with-boss	150	size	2X R4.000	right	2X R4.000
 05-arc-link-with-boss	150	frame	4	right	4
 05-arc-link-with-boss	150	frame	4	right	4
 05-arc-link-with-boss	150	frame	SCALE	right, marked	SCALE
 05-arc-link-with-boss	150	frame	1:1	right	1:1
-05-arc-link-with-boss	150	size	Ø0.375 THRU	right	Ø0.375 THRU
+05-arc-link-with-boss	150	size	Ø0.375 THRU	right, marked	Ø0.375 THRU
 05-arc-link-with-boss	150	frame	NOTE	right, marked	NOTE
 05-arc-link-with-boss	150	frame	made for drawing-to-part	wrong, marked	made for drawlng to part
 05-arc-link-with-boss	150	size	R0.500	right	R0.500
@@ -1174,12 +1202,15 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	150	-	236,203	junk, marked	I
 05-arc-link-with-boss	150	-	236,212	junk, marked	I
 05-arc-link-with-boss	150	-	257,438	junk, marked	t
+05-arc-link-with-boss	150	-	432,208	junk, marked	�
 05-arc-link-with-boss	150	-	438,449	junk, marked	1
 05-arc-link-with-boss	150	-	439,205	junk, marked	⌵
+05-arc-link-with-boss	150	-	444,209	junk, marked	�
 05-arc-link-with-boss	150	-	450,190	junk, marked	T
 05-arc-link-with-boss	150	-	450,466	junk, marked	�
 05-arc-link-with-boss	150	-	452,203	junk, marked	I
 05-arc-link-with-boss	150	-	452,212	junk, marked	I
+05-arc-link-with-boss	150	-	455,209	junk, marked	�
 05-arc-link-with-boss	150	-	465,449	junk, marked	1
 05-arc-link-with-boss	200	frame	C	right, marked	C
 05-arc-link-with-boss	200	frame	D	right	D
@@ -1203,14 +1234,14 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	200	frame	Aluminum 6061-T6	right, marked	Aluminum 6061-T6
 05-arc-link-with-boss	200	frame	UNIT	right	UNIT
 05-arc-link-with-boss	200	frame	inch	right	inch
-05-arc-link-with-boss	200	size	ALL ARCS OF THE OUTLINE ARE TANGENT	right	ALL ARCS OF THE OUTLINE ARE TANGENT
+05-arc-link-with-boss	200	size	ALL ARCS OF THE OUTLINE ARE TANGENT	right, marked	ALL ARCS OF THE OUTLINE ARE TANGENT
 05-arc-link-with-boss	200	size	2X R4.000	right	2X R4.000
 05-arc-link-with-boss	200	frame	4	right	4
 05-arc-link-with-boss	200	frame	4	right	4
 05-arc-link-with-boss	200	frame	SCALE	right	SCALE
 05-arc-link-with-boss	200	frame	1:1	right	1:1
-05-arc-link-with-boss	200	size	Ø0.375 THRU	right	Ø0.375 THRU
-05-arc-link-with-boss	200	frame	NOTE	right	NOTE
+05-arc-link-with-boss	200	size	Ø0.375 THRU	right, marked	Ø0.375 THRU
+05-arc-link-with-boss	200	frame	NOTE	right, marked	NOTE
 05-arc-link-with-boss	200	frame	made for drawing-to-part	wrong, marked	made for drawing-to-pa�
 05-arc-link-with-boss	200	size	R0.500	right	R0.500
 05-arc-link-with-boss	200	frame	5	right	5
@@ -1221,6 +1252,7 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	200	frame	D	right	D
 05-arc-link-with-boss	200	frame	A	right	A
 05-arc-link-with-boss	200	frame	B	right	B
+05-arc-link-with-boss	200	-	129,408	junk, marked	�
 05-arc-link-with-boss	200	-	228,183	junk, marked	�
 05-arc-link-with-boss	200	-	235,202	junk, marked	I
 05-arc-link-with-boss	200	-	235,212	junk, marked	I
@@ -1232,6 +1264,7 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	200	-	450,466	junk, marked	�
 05-arc-link-with-boss	200	-	451,202	junk, marked	I
 05-arc-link-with-boss	200	-	451,212	junk, marked	I
+05-arc-link-with-boss	200	-	454,205	junk, marked	±
 05-arc-link-with-boss	200	-	464,205	junk, marked	�
 05-arc-link-with-boss	300	frame	C	right, marked	C
 05-arc-link-with-boss	300	frame	D	right	D
@@ -1255,14 +1288,14 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	300	frame	Aluminum 6061-T6	right, marked	Aluminum 6061-T6
 05-arc-link-with-boss	300	frame	UNIT	right	UNIT
 05-arc-link-with-boss	300	frame	inch	right	inch
-05-arc-link-with-boss	300	size	ALL ARCS OF THE OUTLINE ARE TANGENT	right	ALL ARCS OF THE OUTLINE ARE TANGENT
+05-arc-link-with-boss	300	size	ALL ARCS OF THE OUTLINE ARE TANGENT	right, marked	ALL ARCS OF THE OUTLINE ARE TANGENT
 05-arc-link-with-boss	300	size	2X R4.000	right	2X R4.000
 05-arc-link-with-boss	300	frame	4	right	4
 05-arc-link-with-boss	300	frame	4	right	4
 05-arc-link-with-boss	300	frame	SCALE	right	SCALE
 05-arc-link-with-boss	300	frame	1:1	right	1:1
-05-arc-link-with-boss	300	size	Ø0.375 THRU	right	Ø0.375 THRU
-05-arc-link-with-boss	300	frame	NOTE	right	NOTE
+05-arc-link-with-boss	300	size	Ø0.375 THRU	right, marked	Ø0.375 THRU
+05-arc-link-with-boss	300	frame	NOTE	right, marked	NOTE
 05-arc-link-with-boss	300	frame	made for drawing-to-part	right, marked	made for drawing-to-part
 05-arc-link-with-boss	300	size	R0.500	right	R0.500
 05-arc-link-with-boss	300	frame	5	right	5
@@ -1276,8 +1309,9 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	300	-	190,205	junk, marked	L
 05-arc-link-with-boss	300	-	232,161	junk, marked	T'�
 05-arc-link-with-boss	300	-	232,241	junk, marked	L
-05-arc-link-with-boss	300	-	234,180	junk, marked	t[
+05-arc-link-with-boss	300	-	234,180	junk, marked	t[ �
 05-arc-link-with-boss	300	-	267,201	junk, marked	�
+05-arc-link-with-boss	300	-	432,208	junk, marked	�
 05-arc-link-with-boss	300	-	450,190	junk, marked	�
 05-arc-link-with-boss	300	-	450,220	junk, marked	�
 05-arc-link-with-boss	300	-	450,435	junk, marked	�
@@ -1306,14 +1340,14 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	200-jpeg	frame	Aluminum 6061-T6	right, marked	Aluminum 6061-T6
 05-arc-link-with-boss	200-jpeg	frame	UNIT	right	UNIT
 05-arc-link-with-boss	200-jpeg	frame	inch	right	inch
-05-arc-link-with-boss	200-jpeg	size	ALL ARCS OF THE OUTLINE ARE TANGENT	right	ALL ARCS OF THE OUTLINE ARE TANGENT
+05-arc-link-with-boss	200-jpeg	size	ALL ARCS OF THE OUTLINE ARE TANGENT	right, marked	ALL ARCS OF THE OUTLINE ARE TANGENT
 05-arc-link-with-boss	200-jpeg	size	2X R4.000	right	2X R4.000
 05-arc-link-with-boss	200-jpeg	frame	4	right	4
 05-arc-link-with-boss	200-jpeg	frame	4	right	4
 05-arc-link-with-boss	200-jpeg	frame	SCALE	right	SCALE
 05-arc-link-with-boss	200-jpeg	frame	1:1	right, marked	1:1
-05-arc-link-with-boss	200-jpeg	size	Ø0.375 THRU	right	Ø0.375 THRU
-05-arc-link-with-boss	200-jpeg	frame	NOTE	right	NOTE
+05-arc-link-with-boss	200-jpeg	size	Ø0.375 THRU	right, marked	Ø0.375 THRU
+05-arc-link-with-boss	200-jpeg	frame	NOTE	right, marked	NOTE
 05-arc-link-with-boss	200-jpeg	frame	made for drawing-to-part	wrong, marked	made for drawing-to-pa�
 05-arc-link-with-boss	200-jpeg	size	R0.500	right	R0.500
 05-arc-link-with-boss	200-jpeg	frame	5	right	5
@@ -1324,8 +1358,10 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	200-jpeg	frame	D	right	D
 05-arc-link-with-boss	200-jpeg	frame	A	right	A
 05-arc-link-with-boss	200-jpeg	frame	B	right	B
+05-arc-link-with-boss	200-jpeg	-	129,408	junk, marked	�
 05-arc-link-with-boss	200-jpeg	-	235,202	junk, marked	I
 05-arc-link-with-boss	200-jpeg	-	235,212	junk, marked	I
+05-arc-link-with-boss	200-jpeg	-	253,174	junk, marked	#
 05-arc-link-with-boss	200-jpeg	-	255,249	junk, marked	Ø
 05-arc-link-with-boss	200-jpeg	-	257,438	junk, marked	t
 05-arc-link-with-boss	200-jpeg	-	443,209	junk, marked	↧
@@ -1335,4 +1371,5 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	200-jpeg	-	450,466	junk, marked	�
 05-arc-link-with-boss	200-jpeg	-	451,202	junk, marked	I
 05-arc-link-with-boss	200-jpeg	-	451,212	junk, marked	I
+05-arc-link-with-boss	200-jpeg	-	454,205	junk, marked	±
 05-arc-link-with-boss	200-jpeg	-	464,205	junk, marked	�

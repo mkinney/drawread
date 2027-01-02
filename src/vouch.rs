@@ -6,7 +6,8 @@
 //! - a slanted bar that can be a stroke, between the two numbers of an inch fraction (`1/4`): this one only changes what is read
 //!   first, and stays not sure, as 114 is a number too.
 //!
-//! A sign with any other candidate is left as it is.
+//! A sign with any other candidate is left as it is. And a row of a picture with other ink at it is not asked (`company`): that
+//! ink can hide a sign, and then the word is not the whole word.
 //! Provenance: original code.
 
 use crate::decimal::{Place, in_number};
@@ -38,8 +39,18 @@ fn in_word(word: &[Sign], i: usize) -> bool {
     rings && beside && !word.iter().any(plain) && is_word(word, i)
 }
 
-/// Before the row decides (`settle`): a word of it.
-pub fn vouch(word: &mut [Sign]) {
+/// Before the row decides (`settle`): each word of it.
+pub fn vouch(signs: &mut [Sign], breaks: &[bool]) {
+    let mut first = 0;
+    while first < signs.len() {
+        let next = (first + 1..signs.len()).find(|i| breaks[*i]);
+        let last = next.unwrap_or(signs.len());
+        in_one(&mut signs[first..last]);
+        first = last;
+    }
+}
+
+fn in_one(word: &mut [Sign]) {
     for i in 0..word.len() {
         if !word[i].sure && (diameter(word, i) || in_word(word, i)) {
             word[i].sure = true;
@@ -106,7 +117,7 @@ mod tests {
 
     fn sure(text: &str, unsure: char, alts: &str) -> bool {
         let mut word = word(text, unsure, alts);
-        vouch(&mut word);
+        in_one(&mut word);
         word.iter().all(|s| s.sure)
     }
 
@@ -121,7 +132,7 @@ mod tests {
 
     #[test]
     fn a_ring_in_a_word_of_drawings_is_an_o_and_in_a_code_it_can_be_a_zero() {
-        for (text, alts) in [("SLOT", "0"), ("BORE", "0o"), ("OUTER", "0"), ("OF", "0")] {
+        for (text, alts) in [("SLOT", "0"), ("BORE", "0o"), ("OUTER", "0"), ("FOR", "0")] {
             assert!(sure(text, 'O', alts), "{text}");
         }
         for (text, alts) in [
@@ -129,6 +140,8 @@ mod tests {
             ("SLOT", "D"),
             ("O", "0"),
             ("RO", "0"),
+            ("TO", "0"),
+            ("DO", "0"),
             ("TROH", "0"),
             ("ABOCD", "0"),
             ("PNOA", "0"),
@@ -146,7 +159,7 @@ mod tests {
             let mut word = word(text, ' ', "");
             word[1].open = true;
             word[0].bare = bare;
-            vouch(&mut word);
+            in_one(&mut word);
             let letters: String = word.iter().map(|s| s.letter).collect();
             (letters, word[1].open)
         };
