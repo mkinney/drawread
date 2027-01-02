@@ -4,12 +4,12 @@ The crate (src/) is original code under the Apache License 2.0: the file LICENSE
 its kept examples (src/letters.bin, src/examples.bin) were made from our own strokes and from ten open fonts, all under the
 SIL Open Font License 1.1; no font file is part of the crate.
 
-These files are only for the tests, and are not ours:
+These files are only for the tests, and are not ours. They are in the repository and not in the packed crate:
 
 - tests/fonts: 35 font files, each with its licence text beside it; tests/fonts/FONTS.md links the source of each, at a fixed
-  commit. They are in the repository (https://github.com/mkinney/drawread) and not in the published crate. 32 are under the
-  SIL Open Font License 1.1, unchanged but for Tinos.ttf and Tinos-Italic.ttf, which are cut down to 73 signs. Smokum.ttf is
-  under the Apache License 2.0: Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI).
+  commit. They are in the repository (https://github.com/mkinney/drawread). 32 are under the SIL Open Font License 1.1,
+  unchanged but for Tinos.ttf and Tinos-Italic.ttf, which are cut down to 73 signs. Smokum.ttf is under the Apache License
+  2.0: Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI).
 - tests/fonts/HersheySimplex.jhf and HersheyDuplex.jhf: the Hershey Fonts were originally created by Dr. A. V. Hershey while
   working at the U. S. National Bureau of Standards. The format of the font data was originally created by James Hurt,
   Cognition, Inc., 900 Technology Park Drive, Billerica, MA 01821 (mit-eddie!ci-dandelion!hurt). They may be used for any
