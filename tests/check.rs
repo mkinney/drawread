@@ -1,6 +1,8 @@
 //! The tools of `check.sh` (examples/check): a test that did not run is never well, and the seconds stand where they belong.
 //! Provenance: original code.
 
+#[path = "../examples/again/mod.rs"]
+mod again;
 #[allow(dead_code)]
 #[path = "../examples/each/mod.rs"]
 mod each;
@@ -68,6 +70,31 @@ fn a_call_comes_out_of_its_line_as_it_went_in() {
     let own = format!("{}/target/letters/a/b.pack", env!("CARGO_MANIFEST_DIR"));
     assert_eq!(spent::named(&own), "a/b.pack");
     assert_eq!(spent::named("/else/b.pack"), "/else/b.pack");
+}
+
+#[test]
+fn an_answer_is_given_again_only_for_the_same_program_pages_and_options() {
+    let folder = std::env::temp_dir().join(format!("drawread-again-{}", std::process::id()));
+    let level = ["--level".to_string()];
+    let all = [
+        again::place(&folder, b"ask", "case a", b"", &[]),
+        again::place(&folder, b"ask2", "case a", b"", &[]),
+        again::place(&folder, b"ask", "case b", b"", &[]),
+        again::place(&folder, b"ask", "case a", b"1", &[]),
+        again::place(&folder, b"ask", "case a", b"", &level),
+        // The same bytes, parted in another way.
+        again::place(&folder, b"askcase", " a", b"", &[]),
+    ];
+    for (i, one) in all.iter().enumerate() {
+        assert!(!all[..i].contains(one), "{i}");
+    }
+    assert_eq!(all[0], again::place(&folder, b"ask", "case a", b"", &[]));
+    again::keep(&all[0], "said\n").expect("a folder for what was said");
+    let said = std::fs::read_to_string(&all[0]);
+    let files = std::fs::read_dir(all[0].parent().expect("its folder"));
+    let files = files.expect("its folder").count();
+    std::fs::remove_dir_all(&folder).expect("the folder goes");
+    assert_eq!((said.ok().as_deref(), files), (Some("said\n"), 1));
 }
 
 #[test]

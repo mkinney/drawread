@@ -4,7 +4,7 @@
 #![allow(dead_code)] // each example uses a part of it
 
 use std::io::Write;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 unsafe extern "C" {
@@ -22,11 +22,16 @@ pub const ASKED: &str = "asked.tsv";
 pub struct Asked {
     pub step: String,
     pub pack: String,
-    /// The options; `read` without any.
+    /// The options; `read` without any. With `again` the answer was there already.
     pub how: String,
     pub pages: usize,
     pub clock: f64,
     pub processor: f64,
+}
+
+/// Where `check.sh` wants the lines.
+pub fn folder() -> Option<PathBuf> {
+    std::env::var_os(FOLDER).map(PathBuf::from)
 }
 
 pub fn processor() -> f64 {
@@ -63,14 +68,20 @@ impl Asked {
 }
 
 /// Leaves the line of a call that is done, when `check.sh` wants it. One write for a line, as the steps run side by side.
-pub fn note(pack: &str, options: &[String], pages: usize, since: Instant) -> Result<(), String> {
-    let Some(folder) = std::env::var_os(FOLDER) else {
+pub fn note(
+    pack: &str,
+    options: &[String],
+    again: bool,
+    pages: usize,
+    since: Instant,
+) -> Result<(), String> {
+    let Some(folder) = folder() else {
         return Ok(());
     };
     let how = match options {
         [] => "read".to_string(),
         some => some.join(" "),
-    };
+    } + if again { ", again" } else { "" };
     let asked = Asked {
         step: std::env::var(STEP).unwrap_or_default(),
         pack: named(pack),
@@ -79,7 +90,7 @@ pub fn note(pack: &str, options: &[String], pages: usize, since: Instant) -> Res
         clock: since.elapsed().as_secs_f64(),
         processor: processor(),
     };
-    let file = Path::new(&folder).join(ASKED);
+    let file = folder.join(ASKED);
     std::fs::OpenOptions::new()
         .create(true)
         .append(true)

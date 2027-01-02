@@ -136,6 +136,8 @@ fi
 
 mkdir -p "$logs"
 rm -f "$logs"/*.failed "$logs"/*.time "$logs"/asked.tsv "$logs"/tests.tsv "$logs"/large-*.json
+# What `ask` said in a run before is of another program, or of other pages.
+rm -rf "$logs/asked"
 export CHECK_TIMES="$PWD/$logs"
 
 step packs-of-signs packs_of_signs &

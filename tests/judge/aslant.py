@@ -5,6 +5,8 @@
 
 Each page is read as the crate reads it, and once more by `ask --level`, which looks for no row aslant. A text that is sure has to be sure
 there too, with the same letters at the same place. There is no list of known faults: one is red.
+As many packs are read at a time as there are cores, the big ones first. In ./check.sh, `ask` gives the first reading again when another
+step has had it in the same run (examples/again).
 
 `--chance`: what stands so that signs of two texts look like one row aslant. A number of 3 or 4 signs with a level digit in line behind it;
 a number of 2 to 4 signs with a level text near its end; level digits that climb like stairs, by 10.5 to 15 degrees and by 20 to 70. The
@@ -15,8 +17,10 @@ no packages.
 
 import argparse
 import collections
+import concurrent.futures
 import json
 import math
+import os
 import pathlib
 import random
 import subprocess
@@ -84,6 +88,20 @@ def read(call):
     return [json.loads(line) for line in done.stdout.splitlines()]
 
 
+def size(pack):
+    """Bytes of its lines, where a page is about as much work as its ink; the pixels of its pictures take less time each."""
+    pixels = pathlib.Path(f"{pack}.bin")
+    return pack.stat().st_size + (pixels.stat().st_size // 8 if pixels.exists() else 0)
+
+
+def both(packs, here, there):
+    """(pack, its pages as they are read, and the same pages without the rows aslant), in the order of `packs`."""
+    calls = sorted(((pack, *call) for pack in packs for call in (here, there)), key=lambda call: -size(call[0]))
+    with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 1) as pool:
+        running = {call: pool.submit(read, [call[1], call[0], *call[2:]]) for call in calls}
+        return [(pack, running[pack, *here].result(), running[pack, *there].result()) for pack in packs]
+
+
 def sure(said):
     return collections.Counter((t["letters"], tuple(t["area"])) for t in said["texts"] if score.is_sure(t))
 
@@ -118,8 +136,7 @@ def main():
         packs[0].write_text("\n".join(lines) + "\n", encoding="utf-8")
     packs = packs or made()
     off, counts, many = [], collections.defaultdict(collections.Counter), 0
-    for pack in packs:
-        here, there = read([given.ask, pack]), read([given.other, pack] if given.other else [given.ask, pack, "--level"])
+    for pack, here, there in both(packs, (given.ask,), (given.other,) if given.other else (given.ask, "--level")):
         for i, (a, b) in enumerate(zip(here, there, strict=True)):
             many += 1
             more = new(a, b)
