@@ -13,6 +13,7 @@ mitcad-6 alone 8: 1,5 x45° is read as 1.5X45°
 mitcad-98 alone 8: .472 is read as 472
 mitcad-110 alone 8: .787 is read as 787
 mitcad-121 alone 8: .472 is read as 472
+mitcad-13 alone 9: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-65 alone 9: .236 is read as 236
 mitcad-85 alone 9: .315 is read as 315
 mitcad-98 alone 9: .472 is read as 472
@@ -22,7 +23,16 @@ mitcad-1 alone 10: .984 is read as 984
 mitcad-12 alone 10: 2x .787 is read as 2x ¦ 787
 mitcad-131 alone 10: .354 is read as 354
 mitcad-140 alone 10: .394 is read as 394
+mitcad-12 alone 11: 2x .787 is read as 2X ¦ .787
 mitcad-98 alone 11: .472 is read as 472
+mitcad-12 alone 12: 2x .787 is read as 2X ¦ .787
+mitcad-13 alone 12: 4x .787 x45° is read as 4X ¦ .787x45°
+mitcad-12 alone 13: 2x .787 is read as 2X ¦ .787
+mitcad-12 alone 18: 2x .787 is read as 2x ¦ .787
+mitcad-13 alone 20: 4x .787 x45° is read as 4X ¦ .787x45°
+mitcad-13 alone 22: 4x .787 x45° is read as 4X ¦ .787x45°
+mitcad-12 alone 24: 2x .787 is read as 2X ¦ .787
+mitcad-12 alone 27: 2x .787 is read as 2X ¦ .787
 mitcad-98 colour 8: .472 is read as 472
 mitcad-40 colour 9: .630 is read as 630
 mitcad-98 colour 9: .472 is read as 472
@@ -34,6 +44,7 @@ mitcad-278 smaller 8: 60 is read as 8
 mitcad-40 smaller 9: .630 is read as 630
 mitcad-85 smaller 10: .315 is read as 315
 mitcad-140 smaller 11: .394 is read as 394
+mitcad-12 smaller 12: 2x .787 is read as 2X ¦ .787
 mitcad-180 larger 10: 3.543, and beside it 7
 mitcad-224 larger 10: 5.315 is read as 5 ¦ 15
 mitcad-224 larger 12: 5.315 is read as 5. ¦ 15
@@ -55,15 +66,20 @@ mitcad-110 jpeg-low 8: .787 is read as 787
 mitcad-121 jpeg-low 8: .472 is read as 472
 mitcad-121 jpeg-low 9: .472 is read as 472
 mitcad-286 jpeg-low 9: 80 is read as 8
+mitcad-12 jpeg-low 20: 2x .787 is read as 2X ¦ .787
+mitcad-12 jpeg-low 22: 2x .787 is read as 2X ¦ .787
+mitcad-13 jpeg-low 27: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-110 light-grey 8: .787 is read as 787
 mitcad-121 light-grey 8: .472 is read as 472
 freecad-67 light-grey 8: 1.181 is read as 1. ¦ 81
 mitcad-110 light-grey 9: .787 is read as 787
 mitcad-40 light-grey 10: .630 is read as 630
 mitcad-180 light-grey 13: 3.543, and beside it 7
+mitcad-12 light-grey 20: 2x .787 is read as 2X ¦ .787
 mitcad-85 dark 8: .315 is read as 315
 mitcad-286 dark 8: 80 is read as 8
 mitcad-98 dark 9: .472 is read as 472
+mitcad-12 dark 11: 2x .787 is read as 2X ¦ .787
 mitcad-180 dark 11: 3.543, and beside it 7
 mitcad-180 dark 14: 3.543, and beside it 7
 mitcad-7 cut-start 8: 9.567 is read as 67
@@ -962,18 +978,29 @@ freecad-44 cut-end 29: 70 is read as 7
 freecad-47 cut-end 29: 48 is read as 4
 freecad-71 cut-end 29: 0.709 is read as 0.7
 freecad-77 cut-end 29: 6.4 is read as 6.
+mitcad-12 alone+colour 22: 2x .787 is read as 2X ¦ .787
+mitcad-13 alone+colour 24: 4x .787 x45° is read as 4X ¦ .787x45°
+mitcad-13 alone+colour 12: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-85 alone+colour 9: .315 is read as 315
 mitcad-121 alone+colour 8: .472 is read as 472
 mitcad-286 alone+colour 8: 80 is read as 8
+mitcad-12 alone+smaller 12: 2x .787 is read as 2X ¦ .787
+mitcad-13 alone+smaller 13: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-40 alone+smaller 10: .630 is read as 630
 mitcad-85 alone+smaller 10: .315 is read as 315
 mitcad-121 alone+smaller 9: .472 is read as 472
 mitcad-278 alone+larger 9: 60 is read as 8
+mitcad-12 alone+jpeg 14: 2x .787 is read as 2X ¦ .787
+mitcad-13 alone+jpeg 15: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-12 alone+jpeg-low 8: 2x .787 is read as 2x ¦ 787
+mitcad-12 alone+jpeg-low 15: 2x .787 is read as 2X ¦ .787
 mitcad-140 alone+jpeg-low 8: .394 is read as 394
+mitcad-13 alone+light-grey 18: 4x .787 x45° is read as 4x ¦ .787x45°
 mitcad-34 alone+light-grey 8: Ø5,5 is read as Ø5.5
 mitcad-110 alone+light-grey 9: .787 is read as 787
 mitcad-131 alone+light-grey 8: .354 is read as 354
+mitcad-13 alone+dark 11: 4x .787 x45° is read as 4X ¦ .787x45°
+mitcad-13 alone+dark 20: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-5 alone+cut-start 22: 12,8 is read as ,8
 mitcad-6 alone+cut-start 24: 1,5 x45° is read as x45°
 mitcad-11 alone+cut-start 10: 1.5 x45° is read as 45°

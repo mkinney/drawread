@@ -8,7 +8,8 @@
 Each dimension is painted as a screenshot has it, and read. The small set takes each dimension once, and all looks and heights in turn. The
 full one has each look alone at each height, and each two looks together at PAIRED heights that go round; what is cut off is there at a
 third of the heights, and at one. The same `--seed` gives the same pictures. What was not cut off is judged as tests/values/README.md says: a blank within a number and the end of a text there count, and
-`x` and `X` are one sign. A dimension that is cut off at the edge is no value: a sure text with a digit in it is WRONG there, whatever
+`x` and `X` are one sign. As in cad.py, some sure texts that only together say the dimension are WRONG, as a part alone would be used
+as a size; the tables say how many of the WRONG ones are of this kind (`in parts`). A dimension that is cut off at the edge is no value: a sure text with a digit in it is WRONG there, whatever
 it says. A sure text with a digit that stands beside the dimension was made of lines, and is WRONG too (`made up`).
 
 It is red when an answer of the small set is another one, better or worse, and when what is WRONG in the full set is not what the list
@@ -41,7 +42,7 @@ LIST, KNOWN = ROOT / "tests/answers/shots.tsv", HERE / "known-shots.txt"
 HEAD = "dimension\tlook\theight\tsays\tverdict\tread"
 GRADES = ("right", "right, marked", "wrong, marked", "WRONG", "nothing")
 OF_CUT = ("nothing", "marked", "WRONG")
-MADE_UP = "made up"
+MADE_UP, PARTS = "made up", "in parts"
 WHOLE, LARGER, CUT = "Whole dimensions, as they were painted or made smaller", "Whole dimensions that were made larger after painting", "Cut off at the edge: no value"
 
 
@@ -90,6 +91,7 @@ def grade(scene, look, said, box):
     if not any(c not in score.UNKNOWN + " ¦" for c in read):
         return "nothing", read, made_up
     good, sure = plain(" ".join(t["letters"] for t in texts)) == plain(scene["says"]), all(map(score.is_sure, texts))
+    good = good and not (sure and len(texts) > 1)
     return ("right" if sure else "right, marked") if good else ("WRONG" if sure else "wrong, marked"), read, made_up
 
 
@@ -113,19 +115,25 @@ def asked(jobs, seed, out, program):
                 yield scene, look, band, through, *grade(scene, look, json.loads(line), box)
 
 
+def in_parts(scene, look, verdict, read):
+    """Is it WRONG only because it came out as more than one text?"""
+    return "whole" in look and verdict == "WRONG" and plain(read.replace(" ¦ ", " ")) == plain(scene["says"])
+
+
 def table(title, counts, grades):
     """Rows of counts."""
-    head = (title, *grades, MADE_UP, "all")
-    rows = [head] + [(str(key), *(str(c[g]) for g in (*grades, MADE_UP)), str(sum(c[g] for g in grades))) for key, c in counts.items()]
+    more = (MADE_UP,) if grades == OF_CUT else (PARTS, MADE_UP)
+    head = (title, *grades, *more, "all")
+    rows = [head] + [(str(key), *(str(c[g]) for g in (*grades, *more)), str(sum(c[g] for g in grades))) for key, c in counts.items()]
     wide = [max(len(r[i]) for r in rows) for i in range(len(head))]
     return "\n".join("  ".join(v.ljust(w) if i == 0 else v.rjust(w) for i, (v, w) in enumerate(zip(r, wide))) for r in rows) + "\n"
 
 
-def trusted(by_height):
-    """The height from which on nothing is WRONG, and how many pictures say so; None: there is none."""
+def trusted(by_height, but=None):
+    """The height from which on nothing is WRONG (`but` of this kind), and how many pictures say so; None: there is none."""
     good = []
     for band in sorted(by_height, reverse=True):
-        if by_height[band]["WRONG"] or by_height[band][MADE_UP]:
+        if by_height[band]["WRONG"] - by_height[band][but] or by_height[band][MADE_UP]:
             break
         good.append(band)
     return (min(good), sum(by_height[b]["right"] for b in good)) if good else None
@@ -134,7 +142,7 @@ def trusted(by_height):
 def show(results):
     """Prints the tables."""
     tables = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
-    for _, look, band, through, verdict, _, made_up in results:
+    for scene, look, band, through, verdict, read, made_up in results:
         group = CUT if "whole" not in look else LARGER if "larger" in look else WHOLE
         keys = [(group, "height", band), (group, "look", looks.name(look))]
         if group == CUT:
@@ -142,13 +150,15 @@ def show(results):
         for *which, key in keys:
             tables[tuple(which)][key][verdict] += 1
             tables[tuple(which)][key][MADE_UP] += len(made_up)
+            tables[tuple(which)][key][PARTS] += in_parts(scene, look, verdict, read)
     for group in (WHOLE, LARGER, CUT):
         print(f"{group}\n")
         for (own, what), counts in tables.items():
             if own == group:
                 print(table(what, dict(sorted(counts.items())) if what == "height" else counts, OF_CUT if group == CUT else GRADES))
-        found = trusted(tables[group, "height"])
-        print(f"Nothing is WRONG from a capital of {found[0]} dots on" + ("" if group == CUT else f", where {found[1]} are right and sure") if found else "WRONG ones up to the largest height")
+        for but, kind in ((None, ""), (PARTS, " but what came out in parts"))[:1 if group == CUT else 2]:
+            found = trusted(tables[group, "height"], but)
+            print(f"Nothing{kind} is WRONG from a capital of {found[0]} dots on, where {found[1]} are right and sure" if found else f"WRONG ones{kind and ' beside'}{kind[4:]} up to the largest height")
         print()
 
 
