@@ -12,10 +12,7 @@ DEPTH, E or F, short, 2.6 mm at 150: DFPTH
 GAGE, G or C, thin, 3.5 mm at 100: GACE
 P-P, P or F, short, 2.6 mm at 150: P-F
 R12, R or P, pale, 3.2 mm at 100: P12
-R5, R or P, thin, 3.2 mm at 100: P5
 SIZE, Z or %, pale, 3.8 mm at 100: SIE
-THRU, R or P, pale, 3.0 mm at 100: THPU
-THRU, R or P, pale, 3.4 mm at 150: THPU
 Ø12, Ø or 0, pale, 2.6 mm at 200: 012
 Ø12, Ø or 0, pale, 3.0 mm at 100: 012
 Ø12, Ø or 0, thin, 2.8 mm at 150: 012

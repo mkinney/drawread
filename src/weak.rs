@@ -59,8 +59,10 @@ const IN_F: [Place; 2] = [
     place('E', [0.6, 0.9], [0.95, 0.9], [0.0, 0.1]),
     place('P', [0.85, 0.27], [0.85, 0.32], [0.2, 0.0]),
 ];
-const IN_P: [Place; 2] = [
+const IN_P: [Place; 3] = [
     place('R', [0.42, 0.6], [0.88, 0.97], [0.2, 0.0]),
+    // The steep leg of Arimo and Routed Gothic, beside which the line above has the leg itself on one side.
+    place('R', [0.6, 0.6], [0.8, 0.97], [0.2, 0.0]),
     place('R', [0.7, 0.85], [1.0, 0.85], [0.0, 0.1]),
 ];
 const IN_RING: [Place; 2] = [
@@ -267,6 +269,8 @@ mod tests {
         assert_eq!(shown('C', [1.0, 10.0], [8.0, 10.0], 0.3), Some('E'));
         assert_eq!(shown('F', [0.0, 19.0], [10.0, 19.0], 0.3), Some('E'));
         assert_eq!(shown('P', [5.0, 11.0], [10.0, 20.0], 0.3), Some('R'));
+        // The same with a steep leg.
+        assert_eq!(shown('P', [8.0, 11.0], [9.0, 20.0], 0.3), Some('R'));
         assert_eq!(shown('0', [0.0, 20.0], [10.0, 0.0], 0.3), Some('Ø'));
         assert_eq!(shown('3', [0.0, 0.0], [0.0, 20.0], 0.3), Some('8'));
         assert_eq!(shown('+', [0.0, 26.0], [10.0, 26.0], 0.3), Some('±'));

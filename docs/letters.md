@@ -73,7 +73,7 @@ The examples alone are nearly never sure. The network alone is right most often 
 
 One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at two doors. A zero among such letters is not sure now, and an O is a candidate. No other answer changed by it.
 
-**The large set,** each sign at each size, angle and trouble, is counted in the daily run, in four parts whose sum is compared. Of 108,441 cases 36,678 are right, 64,979 unsure, 6,563 none and **221 WRONG**. They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
+**The large set,** each sign at each size, angle and trouble, is counted in the daily run, in four parts whose sum is compared. Of 108,441 cases 36,676 are right, 64,981 unsure, 6,563 none and **221 WRONG**. They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
 
 ## The made-up sheets, with the true input
 
@@ -133,15 +133,15 @@ O and 0, I or l and 1 are the same ink in many hands; S and 5, B and 8, Z and 2,
 
 An E whose middle bar is pale is a C to both witnesses, because ink as pale as that is taken for paper before they see the sign. `weak.rs` looks at the picture itself. Where a sure sign of a picture is a letter that one more stroke makes another one, it asks whether the line where that stroke would be is darker than the lines on its two sides, by more than the grain of the paper. Ink of the signs beside it does not count. If it is, the sign is not sure, and the other letter is its first candidate. It does so for `C` (E, G), `F` (E, P), `P` (R), `0` (Ø, 8), `3` (8, B), `9` (8), `L` (I), `+` (±) and `1` (7). A point or a dash that stands inside such a letter can be what is left of its stroke, and is not sure either. This comes last, when the texts and their places are settled: it only takes "sure" away, and changes no letter. Strokes and filled shapes have no pale ink, and are left as they are.
 
-`tests/judge/weak.py` draws words by chance with a light pen, in narrow and usual letters, at 100, 150 and 200 pixels to the inch. In each, one letter has a stroke that is pale, thin, short or broken. Beside them stand the same words with that stroke whole, and with the other letter. Right / right with a mark / wrong with a mark / **WRONG** / nothing, counted on 2027-01-01:
+`tests/judge/weak.py` draws words by chance with a light pen, in narrow and usual letters, at 100, 150 and 200 pixels to the inch. In each, one letter has a stroke that is pale, thin, short or broken; the `R` comes with a slanted leg and with a steep one, as in Arimo and Routed Gothic. Beside them stand the same words with that stroke whole, and with the other letter. Right / right with a mark / wrong with a mark / **WRONG** / nothing, counted on 2027-01-02:
 
 | pages | without this rule | with it |
 |---|---|---|
-| seed 1, 3,000, on which the places were set | 1,311 / 636 / 771 / **229** / 53 | 1,307 / 640 / 975 / **25** / 53 |
-| seed 2, 6,000 | 2,637 / 1,230 / 1,567 / **461** / 105 | 2,635 / 1,232 / 1,958 / **70** / 105 |
-| seed 3, 6,000 | 2,672 / 1,234 / 1,556 / **457** / 81 | 2,672 / 1,234 / 1,959 / **54** / 81 |
+| seed 1, 3,216, on which the places were set | 1,401 / 681 / 814 / **262** / 58 | 1,397 / 685 / 1,054 / **22** / 58 |
+| seed 2, 6,432 | 2,801 / 1,322 / 1,656 / **534** / 119 | 2,798 / 1,325 / 2,120 / **70** / 119 |
+| seed 3, 6,432 | 2,839 / 1,317 / 1,663 / **519** / 94 | 2,838 / 1,318 / 2,132 / **50** / 94 |
 
-No page is newly wrong; 4, 2 and 0 right ones that were sure have a mark now. On the signs, the words, the sheets and the damaged sheets, none of the 14,933 texts that were sure lost that. On the large set 78 of 37,335 did: 36,738 right ones became 36,678, and 227 WRONG became 221. **Not solved,** by name in [known-weak.txt](../tests/judge/known-weak.txt): a thin or pale slash in a narrow `Ø`, mostly at 100 pixels to the inch, which still comes out as a sure `0`; and a `Z` whose slanted stroke is pale or broken, which can be lost from its word (`SIZE` as `SIE`). A sure `%` for a `Z` did not come up on any of these pages, so there is no rule for it.
+No page is newly wrong; 4, 3 and 1 right ones that were sure have a mark now. On the signs, the words, the sheets and the damaged sheets, none of the 14,933 texts that were sure lost that. On the large set 80 of 37,335 did: 36,738 right ones became 36,676, and 227 WRONG became 221. **Not solved,** by name in [known-weak.txt](../tests/judge/known-weak.txt): a thin or pale slash in a narrow `Ø`, mostly at 100 pixels to the inch, which still comes out as a sure `0`; and a `Z` whose slanted stroke is pale or broken, which can be lost from its word (`SIZE` as `SIE`). A sure `%` for a `Z` did not come up on any of these pages, so there is no rule for it.
 
 ### The room at a decimal point
 
