@@ -2,11 +2,13 @@
 //! Provenance: original code.
 
 use crate::doubt::Doubt;
+use crate::fraction::{level, or_fraction};
 use crate::ink::{Page, Refusal};
 use crate::limits::sizes;
 use crate::read::{Found, Read, Reader};
 use crate::seam::{Alt, Area, Margin};
 use crate::usual::or_usual;
+use crate::words::or_word;
 
 /// One text of the page.
 #[derive(Clone, Debug, PartialEq)]
@@ -35,21 +37,35 @@ impl Text {
         self.margin != Margin::Narrow && self.doubts.is_empty()
     }
 
-    /// A thread that is not in the list gets its doubt and the near ones that are, last of the `others`. Nothing else changes.
+    /// A thread, a fraction or a word that is not in its list gets its doubt and the near ones that are, last of the `others`. Nothing
+    /// else changes.
     fn looked_up(mut self) -> Self {
-        let near = match self.named {
-            true => None,
-            false => or_usual(&self.letters, &self.alts),
-        };
-        if let Some(mut near) = near {
-            self.doubts.push(Doubt::Unusual);
-            near.retain(|n| !self.others.contains(n));
-            self.others.append(&mut near);
-            if self.margin == Margin::Only && !self.others.is_empty() {
-                self.margin = Margin::Clear;
+        if self.named {
+            return self;
+        }
+        // What is sure has no other candidates: a name that was read well becomes no word by them.
+        let alts: &[Alt] = if self.is_sure() { &[] } else { &self.alts };
+        let found = [
+            (Doubt::Unusual, or_usual(&self.letters, &self.alts)),
+            (Doubt::Fraction, or_fraction(&self.letters, alts)),
+            (Doubt::Word, or_word(&self.letters, alts)),
+        ];
+        for (doubt, near) in found {
+            if let Some(near) = near {
+                self.doubted(doubt, near);
             }
         }
         self
+    }
+
+    /// One more doubt, and what the text can say instead.
+    pub(crate) fn doubted(&mut self, doubt: Doubt, mut near: Vec<String>) {
+        self.doubts.push(doubt);
+        near.retain(|n| !self.others.contains(n));
+        self.others.append(&mut near);
+        if self.margin == Margin::Only && !self.others.is_empty() {
+            self.margin = Margin::Clear;
+        }
     }
 }
 
@@ -84,10 +100,12 @@ impl From<Read> for Answer {
     fn from(read: Read) -> Self {
         let sizes = sizes(&read.texts);
         let texts = read.texts.into_iter().map(Text::from).zip(sizes);
+        let mut texts: Vec<Text> = texts
+            .map(|(text, limit_of)| Text { limit_of, ..text })
+            .collect();
+        level(&mut texts);
         Self {
-            texts: texts
-                .map(|(text, limit_of)| Text { limit_of, ..text })
-                .collect(),
+            texts,
             left: read.left,
         }
     }

@@ -20,7 +20,7 @@ const PAIRS: [(char, &str); 7] = [
 ];
 
 /// A longer text gets its mark and no proposals: each sign that is tried looks at the whole text again. A note is shorter.
-const LONGEST: usize = 200;
+pub const LONGEST: usize = 200;
 
 /// What else this sign can be.
 pub fn alike(c: char) -> impl Iterator<Item = char> {

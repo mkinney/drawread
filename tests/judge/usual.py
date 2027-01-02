@@ -1,5 +1,5 @@
-"""Each row of the lists of threads and drills (src/tables), written in two fonts: it comes out as itself, or with a mark, and none
-has the mark `Unusual` when it was read right.
+"""Each row of the lists of threads, drills and words (src/tables), and each fraction of an inch rule, written in two fonts: it comes out
+as itself, or with a mark, and none has the mark `Unusual`, `Word` or `Fraction` when it was read right.
 
     python3 -I tests/judge/usual.py [--write] [--ask <the example ask>]
 
@@ -25,6 +25,7 @@ import answers  # noqa: E402
 import doors  # noqa: E402
 
 FACES = ("plain", "narrow")
+OF_LISTS = ("Unusual", "Word", "Fraction")  # the doubts that the lists give
 BLANK = 0.6  # between two words, in heights of a capital
 KNOWN = doors.HERE / "known-usual.txt"
 
@@ -35,7 +36,7 @@ def rows(name):
 
 
 def words():
-    """(metric or inch, what a drawing writes)"""
+    """(metric, inch, word or fraction; what a drawing writes)"""
     for series, size, pitch, *_ in rows("threads.tsv"):
         if series in ("coarse", "fine"):
             yield "metric", f"{size}x{pitch}-6H"
@@ -48,6 +49,10 @@ def words():
             yield "inch", f"{number}{size}-{pitch} {series}-2B"
     for name, unit, _ in rows("drills.tsv"):
         yield "metric" if unit == "mm" else "inch", f"{name} DRILL"
+    for word, *_ in rows("words.tsv"):
+        yield "word", word
+    for below in (2, 4, 8, 16, 32, 64):
+        yield from (("fraction", f"{above}/{below}") for above in range(1, below, 2))
 
 
 def line_of(s, face, text):
@@ -97,10 +102,10 @@ def main():
         if grade == "WRONG":
             wrong.append(f"{face}: {text} is read as a sure {got}")
         # A row that was read in pieces has pieces that are in no list.
-        if grade.startswith("right") and len(said["texts"]) == 1 and any("Unusual" in t["doubts"] for t in said["texts"]):
-            marked.append(f"{face}: {text} is in the list and is called unusual")
+        if grade.startswith("right") and len(said["texts"]) == 1 and any(set(OF_LISTS) & set(t["doubts"]) for t in said["texts"]):
+            marked.append(f"{face}: {text} is in the list and has the mark of one that is not")
     pack.with_suffix(".both.jsonl").write_text(done.stdout, encoding="utf-8")
-    for kind in ("metric", "inch"):
+    for kind in ("metric", "inch", "word", "fraction"):
         of = ", ".join(f"{counts[kind, g]} {g}" for g in ("right", "right, marked", "marked", "WRONG"))
         print(f"usual: {sum(n for (k, _), n in counts.items() if k == kind)} {kind} rows in two fonts: {of}")
     off = doors.against(KNOWN, wrong, given.write)

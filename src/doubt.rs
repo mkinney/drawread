@@ -35,6 +35,12 @@ pub enum Doubt {
     /// is a special one. What one look-alike makes of it, where that is in the list, is among the `others`. Said only of what was read:
     /// a text that the file names itself has no such doubt.
     Unusual,
+    /// A word of the text is one look-alike away from a word of drawings (`words.rs`), and is none itself: `THRV`. The text with the
+    /// word of the list is among the `others`.
+    Word,
+    /// A fraction of the text is none of an inch rule (`fraction.rs`): `1/18`. What one look-alike makes of it, where that is a usual
+    /// one, is among the `others`. Some drawings have a `2/3`.
+    Fraction,
 }
 
 impl Doubt {
@@ -69,6 +75,12 @@ impl Doubt {
             }
             Self::Unusual => {
                 "This thread or drill is not in the list of the usual ones. It can be a special one. Compare it with the drawing."
+            }
+            Self::Word => {
+                "A word of this text is nearly one that drawings use. A letter of it can be read wrong. Compare it with the drawing."
+            }
+            Self::Fraction => {
+                "This fraction is none of the usual ones of an inch. It can be a special one. Compare it with the drawing."
             }
             Self::Crossed => {
                 "A line runs through this text, and a sign can be hidden in it. Compare it with the drawing."

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # All that has to hold before a pull request goes in. The CI runs the same on two computers, and its job `test` says how it ended.
 #
-#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the examples of the issues, the limits, the sheets, the room at a point, the dimensions of CAD programs, letters with a weak stroke, the fonts of CAD drawings, the list of threads and drills and the rule of a text aslant, and the count of the values
+#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the examples of the issues, the limits, the sheets, the room at a point, the dimensions of CAD programs, letters with a weak stroke, the fonts of CAD drawings, the lists of threads, drills and words and the rule of a text aslant, and the count of the values
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
 #     ./check.sh --only NAME...
 #                           some of its steps, with the rule of a text aslant for their pages: lint, page, tests, signs, sheets, limits, gaps, cad, weak, cadfonts, usual

@@ -37,6 +37,7 @@ mod doubt;
 mod draft;
 mod ends;
 mod form;
+mod fraction;
 mod frame;
 mod gap;
 mod heads;
@@ -76,14 +77,17 @@ mod twice;
 mod usual;
 mod weak;
 mod whole;
+mod words;
 
 pub use door::{Answer, Text};
 pub use doubt::Doubt;
+pub use fraction::odd_fraction;
 pub use ink::{Fill, Named, Page, Picture, Refusal, Stroke};
 pub use read::Reader;
 pub use seam::{Alt, Area, Margin, Point};
-pub use table::{Clearance, Drill, Thread, clearances, drills, threads};
+pub use table::{Clearance, Drill, Thread, Word, clearances, drills, threads, words};
 pub use usual::unusual;
+pub use words::near_word;
 
 /// What the teaching of the network and `examples/trace` use. Not for others: it changes without a word.
 #[cfg(feature = "inside")]

@@ -1,10 +1,11 @@
-//! The lists of the threads, drills and clearance holes that are usual on drawings, for `usual.rs` and for programs that use this
+//! The lists of the threads, drills and clearance holes that are usual on drawings, and the words, for `usual.rs`, `words.rs` and for programs that use this
 //! crate. Each block of rows names its sources in its file: src/tables.
 //! Provenance: original code. The numbers are facts of public standards and charts, in our own form.
 
 const THREADS: &str = include_str!("tables/threads.tsv");
 const DRILLS: &str = include_str!("tables/drills.tsv");
 const CLEARANCES: &str = include_str!("tables/clearance.tsv");
+const WORDS: &str = include_str!("tables/words.tsv");
 
 /// A usual thread.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -53,6 +54,20 @@ pub struct Clearance {
     pub free: f64,
 }
 
+/// A word or a short form that stands on drawings, in capitals.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Word {
+    pub word: &'static str,
+    /// Other true words that one look-alike makes of it, with a blank between two: `PIT` of `FIT`. They are no misreadings.
+    pub near: &'static str,
+}
+
+impl Word {
+    pub fn others(&self) -> impl Iterator<Item = &'static str> {
+        self.near.split(' ').filter(|w| !w.is_empty())
+    }
+}
+
 /// Above and between the rows stand remarks: a `#` alone or with a blank behind it. `#7` is a drill.
 fn is_row(line: &&str) -> bool {
     *line != "#" && !line.starts_with("# ")
@@ -96,6 +111,13 @@ pub fn clearances() -> impl Iterator<Item = Clearance> {
     })
 }
 
+pub fn words() -> impl Iterator<Item = Word> {
+    rows(WORDS).map(|[word, _, near]| Word {
+        word,
+        near: if near == "-" { "" } else { near },
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -109,6 +131,7 @@ mod tests {
         assert_eq!(threads().count(), written(THREADS));
         assert_eq!(drills().count(), written(DRILLS));
         assert_eq!(clearances().count(), written(CLEARANCES));
+        assert_eq!(words().count(), written(WORDS));
         assert_eq!(threads().filter(Thread::is_metric).count(), 96);
         let numbers = drills().filter(|d| d.name.starts_with('#'));
         assert_eq!(numbers.count(), 80);
