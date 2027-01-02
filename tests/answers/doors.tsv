@@ -15,7 +15,7 @@ beside/1115	3ca5c4f3ad033a80	R
 beside/1117	07941fd319847052	SØ?
 beside/1118	c5a310b5b3192832	SØ?
 beside/1119	9bb19f423971dede	SØ?
-beside/1120	b75e7769f35d70b7	SØ
+beside/1120	0db182366b21e34f	SØ?
 beside/1121	4d5de7f8de2dfac9	SØ
 beside/1122	c37721eee2925ea3	SØ
 beside/1123	69dbab9a37e48154	SØ
@@ -283,7 +283,7 @@ letters-filled/7	0ca7f93aa924a31c	1?
 letters-filled/11	92efe883ee9e9baf	2
 letters-filled/15	0f9ec0e6f26b5e78	3
 letters-filled/19	9b76df6efc51e2fa	4?
-letters-filled/27	979f7c9b608c45fc	6
+letters-filled/27	eaf2cf65bdbf1a69	6?
 letters-filled/31	d573f56f0ef067fa	7
 letters-filled/43	4d05dc46fc033351	A?
 letters-filled/73	3f974b6b28171a92	I?
@@ -390,14 +390,14 @@ letters-strokes/17	2d40dde145db865b	4?
 letters-strokes/18	cf93b387ffb7723c	4
 letters-strokes/22	65959c7ea27a7a27	5
 letters-strokes/23	3898ee00b8d97e4b	5
-letters-strokes/25	2bc639bc78618218	6
-letters-strokes/26	8ccd8f23117e039f	6
+letters-strokes/25	6b34bcf029291112	6?
+letters-strokes/26	7344b27bfaf24668	6?
 letters-strokes/28	c6483360c40038d4	7
 letters-strokes/30	87f74f9e83726b6b	7
 letters-strokes/34	ef99527fe8cd1de2	8
-letters-strokes/36	cf89c2e9e7847909	9
+letters-strokes/36	d8b8afd61460091a	9?
 letters-strokes/37	9fdcdfec187e6a66	9
-letters-strokes/38	aeb165047ac2fd81	9
+letters-strokes/38	407dbaa72d3bd45e	9?
 letters-strokes/42	342996d0a6654d40	A
 letters-strokes/46	2167f062fc542435	B
 letters-strokes/49	5776fb36d1ab639a	⌴?
@@ -451,7 +451,7 @@ letters-strokes/162	4c05b7a9b1690958	"?
 letters-strokes/163	c0575ba8ebe2961d	"?
 letters-strokes/167	1e58aab356b4a47d	3?
 letters-strokes/169	c7bf8b1ed230c5d2	/? ¦ 2? ¦ -?
-letters-strokes/171	0a524f7647255aa2	/? ¦ 2 ¦ -?
+letters-strokes/171	e7ccc3bd1c3c9449	/? ¦ 2? ¦ -?
 letters-strokes/175	0e37439181b909ce	Ø
 letters-strokes/177	b1ef2452e335b41e	R
 letters-strokes/179	c2aaae3bf21d3d5f	R
@@ -676,10 +676,10 @@ letters-strokes/800	f89502858db5b147	MD
 letters-strokes/801	fea5a7765eda3006	MD
 letters-strokes/804	40e24d66c2c07d64	LD
 letters-strokes/808	699450652e6b41c4	PD
-letters-strokes/811	ee1441feef2bb9c7	LE
+letters-strokes/811	5e6df307a2c9c152	LE?
 letters-strokes/812	61bf6492bc7f3947	LE
 letters-strokes/814	ee22902dfab31db1	EE
-letters-strokes/816	67622768c2981c0a	EE
+letters-strokes/816	875af5f0c86744d1	EE?
 letters-strokes/817	23b835f24f5c1cc0	
 letters-strokes/819	88b641f9c5835738	
 letters-strokes/820	bb61a6c62b05b49f	ERE
@@ -767,10 +767,10 @@ letters/20	4b6231aa4868a257	5
 letters/21	1cbfdd267b75a8ae	5
 letters/22	3edb5855d5fecebb	5
 letters/23	03bd528c68cfda12	5
-letters/24	f46db74ef88f22e2	6
-letters/25	f734e8de47ab65d8	6
-letters/26	c12c52017c088033	6
-letters/27	989358fa095cc091	6
+letters/24	e9a46a1272e04181	6?
+letters/25	af4eda6c84569328	6?
+letters/26	51168be3f11c38ab	6?
+letters/27	b1d2861e5a7338ba	6?
 letters/28	703ddcf38860f39a	7
 letters/29	ae2cc279264ba610	7
 letters/30	192f549f09c5a2f9	7
@@ -779,10 +779,10 @@ letters/32	6be3d8db2aeefe54	8
 letters/33	7aa41193308ee6da	8
 letters/34	80f53e6f31ea6b49	8
 letters/35	e6ad5e44c3aa8b59	8
-letters/36	57552fa6d36724bf	9
+letters/36	84adb46c6f7f09e3	9?
 letters/37	c7725f1877e544ac	9
 letters/38	d9374155ab34c4dd	9
-letters/39	a8b6146095f206e8	9
+letters/39	e81a696562bd87d0	9?
 letters/40	8c70a450eef003fa	.�A..?
 letters/41	a3fff044f0751f38	A
 letters/42	8529b3788471f263	A
@@ -914,7 +914,7 @@ letters/167	d4e7e88cc5571f45	3?
 letters/168	c584b20cdde36ce4	
 letters/169	4cfe7ab45745a2a3	/? ¦ 2? ¦ -?
 letters/170	2484faf872b4dd4f	�.'��.?
-letters/171	adc80239ef633db9	/? ¦ 2 ¦ '?
+letters/171	1fb097ae137b9fc6	/? ¦ 2? ¦ '?
 letters/172	40ba8f2ef3a7fca8	1 / 2?
 letters/173	cca34c34605223d1	Ø
 letters/174	65123aa7afd076b4	Ø
@@ -980,7 +980,7 @@ letters/233	87bfbbff3a2beebb	±
 letters/234	392f32a33e89cbf2	+'?
 letters/235	bd51bf5dd9debaab	-? ¦ ��?
 letters/236	782b6585412c6af2	A? ¦ +'? ¦ .?
-letters/237	88b43dde981cdfa4	2 ¦ +1? ¦ .? ¦ -?
+letters/237	e6948719ad4e605e	2? ¦ +1? ¦ .? ¦ -?
 letters/238	e3bf52eafe2e190c	2? ¦ +�? ¦ -?
 letters/239	6a86f597d0edabdc	(25)?
 letters/240	47311557db2dc119	(2�? ¦ .? ¦ .? ¦ .?
@@ -1476,13 +1476,13 @@ letters/806	f41ebdbb3c0eeade
 letters/807	49468f0fdc2180ef	
 letters/808	fb35d8bef36a4ce7	PD
 letters/809	808f2f04fc723a76	PD
-letters/810	4508e079992ece51	LE
+letters/810	84cada2e0bf2b0be	LE?
 letters/811	d5671189387a5deb	LE
 letters/812	4e966ae4a5b9108f	LE
 letters/813	4cb3ef29fedcec29	.��? ¦ L�?
 letters/814	76ef2ac4660033b9	EE
 letters/815	111d333321d4fb83	EE?
-letters/816	61c98a1e2f735efa	EE
+letters/816	4afa0fabe9494a90	EE?
 letters/817	0c44dccb0c48260b	EE
 letters/818	29d78bda81e35769	ER�.E?
 letters/819	468936bf08abb0f9	E?

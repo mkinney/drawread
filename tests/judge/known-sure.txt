@@ -1,0 +1,10 @@
+# Examples of tests/judge/sure.py, out of the open issues, that are sure and wrong today, or lost a text without a mark.
+# The aim is an empty list. ./check.sh is red when one is new, and when one went; ./check.sh --write makes it new.
+# A line: the issue, what stands there, its font and how it was drawn, its angle, the verdict, what was read.
+#19 7.|5 in Cousine, 0.6 extra at the bar, at 0 degrees: WRONG: 5 ¦ 7.
+#19 7.|5 in plain, 1 extra at the bar, at 0 degrees: WRONG: 5 ¦ 7.
+#19 7|.5 in Cousine, 0.5 extra at the bar, at 0 degrees: WRONG: .5 ¦ 7
+#24 2 .5 in stencil-slanted, its own blank, at 0 degrees: WRONG: 2.5
+#24 2 .5 in stencil-slanted, its own blank, at 90 degrees: WRONG: 2.5
+#24 7 .5 in stencil-slanted, its own blank, at 0 degrees: WRONG: 7.5
+#24 7 .5 in stencil-slanted, its own blank, at 90 degrees: WRONG: 7.5

@@ -75,7 +75,15 @@ fn one_and_seven() {
 #[test]
 fn six_and_eight() {
     let (all, right, wrong) = judged(&["6", "8"]);
-    assert_eq!((all, right, wrong.len()), (3, 3, 0));
+    assert_eq!((all, right, wrong.len()), (3, 1, 0), "the 8 is sure");
+    // A 6 alone on its page is a 9 from its other end, and nothing says which.
+    let reader = Reader::new().expect("the numbers of the crate are whole");
+    for case in cases().iter().filter(|c| c.words[0] == "6") {
+        let texts = reader.read(&case.page).expect("a small page is read").texts;
+        assert_eq!(texts[0].letters, "6");
+        assert!(texts[0].doubts.contains(&Doubt::Turned));
+        assert!(texts[0].others.iter().any(|o| o == "9"));
+    }
 }
 
 #[test]

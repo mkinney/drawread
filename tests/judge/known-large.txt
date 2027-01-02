@@ -131,9 +131,7 @@ letters: letters: E by hand, way 3, dirt: wanted E, got E.
 letters: letters: E in the font cad-narrow at 3.5 mm, rough, on its side: wanted E, got ⌴
 letters: letters: E in the font geometric at 1.0 mm, clean, on its side: wanted E, got ⌴
 letters: letters: E in the font mono at 1.5 mm, rough: wanted E, got E.
-letters: letters: J in the font serif at 1.5 mm, rough: wanted J, got I
 letters: letters: L by hand, way 1, dirt: wanted L, got L.
-letters: letters: L by hand, way 2, pencil: wanted L, got L'
 letters: letters: L in the font cad at 1.5 mm, clean, on its side: wanted L, got ⌴
 letters: letters: L in the font cad at 2.0 mm, clean, on its side: wanted L, got ⌴
 letters: letters: L in the font cad at 2.7 mm, clean, on its side: wanted L, got ⌴
@@ -163,14 +161,12 @@ letters: letters: diameter by hand, way 4, dirt: wanted Ø, got .Ø
 letters: letters: fraction-bar by hand, way 1, line through it: wanted 1/2, got Y
 letters: letters: number-sign by hand, way 2, dirt: wanted #, got .#..
 letters: letters: slanted-fraction-bar in the font signs at 1.5 mm, rough: wanted 1/2, got 112
-letters: letters: spotface by hand, way 3, slanted: wanted SF, got S
 letters: letters: square in the font hand-2 at 2.0 mm, rough: wanted □, got .□
 letters: letters: statistical by hand, way 4, ball pen: wanted ST, got (ST)
 letters: letters: times in the font cad at 1.5 mm, rough: wanted X, got X.
 letters: letters: weld-instruction by hand, way 3, ball pen: wanted no size, got 3
 letters: letters: word-CZR by hand, way 4, line through it: wanted no size, got R
 letters: letters: word-ERE by hand, way 3, dirt: wanted no size, got ERE.
-letters: letters: word-PD in the font signs-2 at 1.0 mm, rough, on its side: wanted no size, got 2
 letters: letters: word-SCS by hand, way 1, line through it: wanted no size, got SØ
 letters: letters: word-SEP-REQT in the font typewriter at 1.5 mm, clean, on its side: wanted no size, got REQTSEP
 letters: letters: word-SEP-REQT in the font typewriter at 2.0 mm, clean, on its side: wanted no size, got REQTSEP
@@ -196,12 +192,10 @@ words: words: 12,5 by hand, way 2, dirt: wanted 12,5, got 12.,5
 words: words: 12,5 in the font stencil-cut at 1.5 mm, rough, on its side: wanted 12,5, got 12.5
 words: words: 12,5 in the font stencil-narrow at 2.0 mm, rough: wanted 12,5, got 12.5
 words: words: 25±.1 by hand, way 1, ball pen: wanted 25±.1, got 25±1
-words: words: 25±.1 by hand, way 1, dirt: wanted 25±.1, got 25±...1
 words: words: 25±.1 in the font cad-narrow at 2.0 mm, rough, on its side: wanted 25±.1, got 25±1
 words: words: 45° by hand, way 1, dirt: wanted 45°, got .45°.
 words: words: SR.25 by hand, way 4, too thick: wanted SR.25, got S
 words: words: SR.25 in the font cad at 2.0 mm, rough: wanted SR.25, got SR25
-words: words: SR.25 in the font cad-narrow at 2.0 mm, rough: wanted SR.25, got SR..25
 words: words: SR.25 in the font cad-slanted at 2.0 mm, rough: wanted SR.25, got SR25
 words: words: ±.005 in the font cad-slanted at 2.0 mm, rough, on its side: wanted ±.005, got ±005
 words: words: ±.005 in the font signs at 1.5 mm, rough: wanted ±.005, got .±.005.
