@@ -58,7 +58,9 @@ impl Reader {
             let high = seen.and_then(|(_, high)| high);
             pixels = high.map(|h| pixels.map_or(h, |p| p.min(h))).or(pixels);
             thin.push(seen.is_some_and(|(input, _)| slim(&input)));
-            signs.push(seen.map_or(unknown.clone(), |(input, _)| self.judge.sign(&input)));
+            signs.push(seen.map_or(unknown.clone(), |(input, _)| {
+                sheet.once.sign(&self.judge, &input)
+            }));
         }
         // A point that is smaller than the points of this writing can be is dust as likely as a point.
         let cap = row.lines.cap().max(f64::MIN_POSITIVE);

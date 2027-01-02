@@ -1,10 +1,13 @@
-"""The parts of the long check, `./check.sh --daily`, which the CI runs as jobs side by side (.github/workflows/daily.yml).
+"""The parts of the long check, `./check.sh --daily`, and the steps of the short one, which the CI runs as jobs side by side
+(.github/workflows/daily.yml and ci.yml).
 
     python3 -I tests/judge/parts.py names                                  all parts
     python3 -I tests/judge/parts.py large NAME...                          all, some or none of the large parts in NAME...
     python3 -I tests/judge/parts.py made_of CHANGED                        which of the changed files the network is made of; CHANGED: a file with their names
     python3 -I tests/judge/parts.py sum target/check [--write] [--known F] adds up the parts of the large set, and compares them with known-large.txt
     python3 -I tests/judge/parts.py ended target/parts                     the last job: red when a part is red, was cancelled or is missing
+    python3 -I tests/judge/parts.py only NAME...                           all that `./check.sh --only NAME...` has to run
+    python3 -I tests/judge/parts.py ran target/parts                       the last job of the short check, which is called `test`: the same for its steps
 
 Only `taught` is ever left out, and only on a pull request that changes nothing of TAUGHT_OF; then its job leaves LEFT_OUT. A job whose
 parts are well leaves their logs in a folder of target/parts; `ended` looks for each of them, and at the result of the jobs in NEEDS.
@@ -16,6 +19,7 @@ import fnmatch
 import json
 import os
 import pathlib
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -26,6 +30,13 @@ import doors  # noqa: E402
 LARGE = [f"large-{i}" for i in range(1, doors.PARTS + 1)]
 NAMES = ["damaged", "chance", "sizes", *LARGE, "taught"]
 LEFT_OUT = "taught.left-out"  # daily.yml writes it
+# The steps of ./check.sh that can run alone, and the packs in target/letters that each one makes: aslant.py reads them once more.
+STEPS = {
+    "lint": (), "page": (), "tests": ("../../tests/*.pack",), "sheets": ("sheets/*.pack",), "limits": ("limits/*.pack",), "gaps": ("gaps/*.pack",),
+    "signs": ("doors/*.pack", "alike/*.pack", "turned/traps.pack", "beside/*.pack", "sure/*.pack"),
+    "cad": ("cad/*.pack",), "whole": ("whole/*.pack",), "lost": ("lost/*.pack",), "weak": ("weak/*.pack",), "cadfonts": ("cadfonts/*.pack",),
+}
+BEFORE = {"signs": "packs-of-signs", "sheets": "packs-of-sheets"}
 # What the network is made of: the program that teaches it with the modules that it reads, the shapes with all that draws them, and what
 # says how it is built and run. test_parts.py follows the imports, so that none is forgotten. src/lib.rs only names the modules.
 TAUGHT_OF = (
@@ -85,6 +96,29 @@ def faults(needs, folder, event):
     return out
 
 
+def only(chosen):
+    """These steps, and what has to run before and after them. None: there is no such step."""
+    if not chosen or not set(chosen) <= set(STEPS):
+        return None
+    before = [BEFORE[name] for name in chosen if name in BEFORE]
+    return [*dict.fromkeys(["build", *before, *chosen, *(["aslant"] if any(STEPS[name] for name in chosen) else [])])]
+
+
+def not_run(needs, folder):
+    """What is not well with the jobs and the steps of the short check, a line for each."""
+    result = needs.get("parts", {}).get("result", "missing")
+    out = [] if result == "success" else [f"the jobs of the steps: {result}"]
+    home = pathlib.Path(folder)
+    out += [f"the step {file.stem} is red" for file in sorted(home.glob("*/*.failed"))]
+    out += [f"the step {name} did not run" for name in STEPS if not list(home.glob(f"*/{name}.log"))]
+    said = "\n".join(file.read_text(encoding="utf-8") for file in sorted(home.glob("*/aslant.log")))
+    asked = {name for names in re.findall(r"^aslant of: (.*)$", said, re.M) for name in names.split()}
+    out += [f"the rule of a text aslant was not asked for the pages of {name}" for name, packs in STEPS.items() if packs and name not in asked]
+    counts = [[int(n) for n in found] for found in re.findall(r"^aslant: (\d+) pages in (\d+) packs", said, re.M)]
+    print(f"{len(STEPS)} steps; aslant: {sum(n for n, _ in counts)} pages in {sum(n for _, n in counts)} packs")
+    return out
+
+
 def main():
     what, more = (sys.argv[1:] or [""])[0], sys.argv[2:]
     if what == "names":
@@ -100,6 +134,14 @@ def main():
         ask.add_argument("--known", type=pathlib.Path, default=doors.HERE / "known-large.txt")
         given = ask.parse_args(more)
         sys.exit(add_up(given.folder, given.known, given.write))
+    elif what == "only":
+        steps = only(more)
+        print(*(steps or ["the steps are:", *STEPS]))
+        sys.exit(0 if steps else 1)
+    elif what == "ran" and more:
+        off = not_run(json.loads(os.environ["NEEDS"]), more[0])
+        print("\n".join(f"RED       {one}" for one in off) or "All is well")
+        sys.exit(1 if off else 0)
     elif what == "ended" and more:
         off = faults(json.loads(os.environ["NEEDS"]), more[0], os.environ.get("GITHUB_EVENT_NAME"))
         off += ["the large set"] if add_up(more[0]) else []

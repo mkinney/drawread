@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   pull_request:
     # All of TAUGHT_OF and all of src/ have to be covered here, on one line: tests/judge/test_parts.py reads it.
-    paths: [".github/workflows/daily.yml", "check.sh", "Cargo.toml", "Cargo.lock", "src/**", "examples/ask.rs", "examples/teach/**", "examples/pack/**", "tests/answers/damaged.tsv", "tests/judge/known*.txt", "tests/judge/answers.py", "tests/judge/aslant.py", "tests/judge/bysign.py", "tests/judge/damage.py", "tests/judge/doors.py", "tests/judge/parts.py", "tests/judge/run.py", "tests/judge/score.py", "tests/judge/shapes.py", "tests/judge/sheets.py", "tests/judge/sizes.py", "tests/judge/truepage.py", "tests/judge/turned.py", "tests/charts/**", "tests/fonts/**", "tests/signs/**", "tests/sheets/**"]
+    paths: [".github/workflows/daily.yml", "check.sh", "Cargo.toml", "Cargo.lock", "src/**", "examples/again/**", "examples/ask.rs", "examples/check/**", "examples/each/**", "examples/spent/**", "examples/teach/**", "examples/pack/**", "tests/answers/damaged.tsv", "tests/judge/known*.txt", "tests/judge/answers.py", "tests/judge/aslant.py", "tests/judge/bysign.py", "tests/judge/damage.py", "tests/judge/doors.py", "tests/judge/parts.py", "tests/judge/run.py", "tests/judge/score.py", "tests/judge/shapes.py", "tests/judge/sheets.py", "tests/judge/sizes.py", "tests/judge/truepage.py", "tests/judge/turned.py", "tests/charts/**", "tests/fonts/**", "tests/signs/**", "tests/sheets/**"]
 permissions: {contents: read}
 concurrency:
   group: daily-${{ github.ref }}
@@ -53,7 +53,7 @@ jobs:
         run: ./check.sh --daily ${{ matrix.parts }}
       # Only a job whose parts are well leaves something: the last job looks for it.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: {name: "parts-${{ strategy.job-index }}", path: target/check, if-no-files-found: error, overwrite: true, retention-days: 7}
+        with: {name: "parts-${{ strategy.job-index }}", path: "target/check\n!target/check/asked", if-no-files-found: error, overwrite: true, retention-days: 7}
   daily:
     needs: parts
     if: always()

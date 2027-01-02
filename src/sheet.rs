@@ -8,6 +8,7 @@ use crate::frame::{Frame, LEVEL, Lines, Span};
 use crate::ink::{Page, Refusal};
 use crate::look::Ink;
 use crate::net::INPUT;
+use crate::once::Once;
 use crate::pieces::{Piece, Pieces, largest, span};
 use crate::seam::Point;
 use crate::through::Through;
@@ -21,6 +22,8 @@ pub struct Sheet<'a> {
     blobs: Vec<Blobs>,
     pieces: Vec<Piece>,
     lines: Through,
+    /// What the witnesses said of the signs of this page.
+    pub once: Once,
 }
 
 impl<'a> Sheet<'a> {
@@ -39,6 +42,7 @@ impl<'a> Sheet<'a> {
                 blobs,
                 lines: Through::new(page, &pieces.lines),
                 pieces: pieces.list,
+                once: Once::default(),
             },
             pieces.large,
         ))
