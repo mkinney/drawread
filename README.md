@@ -59,6 +59,7 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 | 700 made-up pages with more than one text, text by text | 692 | 896 | 1,469 | not counted | **14** |
 | 6,488 texts on 273 made-up sheets | 3,629 | 1,181 | 179 | 1,498 | **1** |
 | 1,728 words with signs that look alike (0 and O, 1 and I) | 627 | 708 | 393 | – | **0** |
+| 2,458 signs and texts in 10 fonts that CAD drawings use | 1,205 | 786 | 372 | 84 | **11** |
 | 1,916 single signs | 705 | 1,122, right or wrong | | 89 | **0** |
 | 108,441 signs, the same at each size, angle and trouble | 35,746 | 65,915, right or wrong | | 6,563 | **217** |
 | 2,511 signs by hand, from books printed before 1931 and one of the US Navy | 406 | 1,015 | 642 | 386 | **62** |

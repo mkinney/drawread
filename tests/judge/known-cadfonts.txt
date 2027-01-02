@@ -1,0 +1,14 @@
+# What is read wrong without a mark today in the fonts that CAD drawings use. The aim is an empty list.
+# ./check.sh is red when one is new, and when one went. Made new by: python3 -I tests/judge/cadfonts.py --write
+# A line: a sign, a row of look-alikes or a text, its font (tests/cad/lettering.py), the pen of a stroke font, how it stands, what was read.
+sign j in txt, usual pen, level: got J'
+sign j in txt, usual pen, small: got J'
+sign p in duplex, usual pen, level: got P
+sign p in duplex, usual pen, small: got P
+sign w in letter-gothic, level: got W
+sign w in letter-gothic, small: got W
+sign y in duplex, usual pen, level: got Y
+sign y in duplex, usual pen, small: got Y
+text R.25 in letter-gothic, level: got R ¦ .25
+text R.25 in letter-gothic, small: got R ¦ .25
+text R.25 in letter-gothic, upright: got R ¦ .25

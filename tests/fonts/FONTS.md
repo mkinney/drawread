@@ -1,8 +1,8 @@
 # The fonts of the tests
 
-All fonts that the tests and the teaching use are in this folder, each once, **unchanged, byte for byte, as its makers gave it out,** with its licence text beside it. No run downloads a font. They are in the repository only: the published crate does not hold them.
+All fonts that the tests and the teaching use are in this folder, each once, **unchanged, byte for byte, as its makers gave it out** (but for the two files of Tinos, [below](#the-fonts-of-cad-drawings)), with its licence text beside it. No run downloads a font. They are in the repository only: the published crate does not hold them.
 
-**All 27 are under the SIL Open Font License 1.1,** which lets anyone copy them, pass them on with other work and embed them in a document. The licence text of each was read at the commit of its source on 2027-01-01. Each link leads to the file at that fixed commit: `google/fonts` at `d50d12f1`, `googlefonts/Arimo` at `22e482e2`, `dse/routed-gothic` at `365e340d`.
+**All 35 are under open licences:** 32 under the SIL Open Font License 1.1, which lets anyone copy them, pass them on with other work and embed them in a document, Smokum under the Apache License 2.0, and the two Hershey files under a notice of their own, which has to go with them. The licence text of each was read at the commit of its source, of the first 27 on 2027-01-01 and of the [fonts of CAD drawings](#the-fonts-of-cad-drawings) on 2027-01-02. Each link leads to the file at that fixed commit: `google/fonts` at `d50d12f1`, `googlefonts/Arimo` at `22e482e2`, `dse/routed-gothic` at `365e340d`.
 
 | File | Font | Kind | Name in the sign tests | Taught | Source | Licence, copyright |
 |---|---|---|---|---|---|---|
@@ -34,11 +34,33 @@ All fonts that the tests and the teaching use are in this folder, each once, **u
 | [ShareTechMono.ttf](ShareTechMono.ttf) | Share Tech Mono | monospace | `mono` | – | [google/fonts](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/sharetechmono/ShareTechMono-Regular.ttf) | [OFL 1.1](ShareTechMono.OFL.txt), 2012 Carrois Type Design, Ralph du Carrois |
 | [StardosStencil.ttf](StardosStencil.ttf) | Stardos Stencil | a stencil with bridges and serifs | `stencil-cut-2` | yes | [google/fonts](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/stardosstencil/StardosStencil-Regular.ttf) | [OFL 1.1](StardosStencil.OFL.txt), 2011 Vernon Adams |
 
-- **Name in the sign tests:** [fonts.py](../signs/fonts.py) has the SHA-256 of these 21 and takes a file only with the right one. `python3 -I tests/signs/fonts.py` prints each sum and which signs the font has.
+- **Name in the sign tests:** [fonts.py](../signs/fonts.py) has the SHA-256 of these 21, and of the 8 of the next table, and takes a file only with the right one. `python3 -I tests/signs/fonts.py` prints each sum and which signs the font has.
 - **Taught:** the reader was taught with these ten. They stand by name in [shapes.py](../judge/shapes.py), so a font that is added here for a test never teaches.
 - **For whole dimension texts only:** `narrow-2`, `typewriter-2`, `stencil-cut-2`, `slanted`, `hand-3` and `mono-dot`. They stand in `MORE` of fonts.py; the sign tests have no cases for them.
 - **Arimo is here as two different files:** the one with a changeable weight, of which the teaching uses the normal one, and the one with one weight, which the sign tests use.
 - **The values:** the outlines of our own values in [own.tsv](../values/own.tsv) are drawn with fourteen of these fonts. Other pictures made with them are not kept here.
+
+## The fonts of CAD drawings
+
+For [cadfonts.py](../judge/cadfonts.py) alone ([#45](https://github.com/mkinney/drawread/issues/45)): no other test draws with these eight, and **none of them teaches.** [lettering.py](../cad/lettering.py) draws them.
+
+| File | Font | Kind, and what it stands for | Name there | Taught | Source | Licence, copyright |
+|---|---|---|---|---|---|---|
+| [HersheySimplex.jhf](HersheySimplex.jhf) | Hershey Roman Simplex | one line for each stroke, as Roman Simplex | `simplex` | – | [OpenPlotFont](https://github.com/thierryc/OpenPlotFont/blob/3ab04ffd9a745e5aa18d1a7442bd0910e9aa56c2/vendor/hershey/rowmans.jhf) | [free for any purpose with its notice](Hershey.NOTICE.txt), A. V. Hershey; the form of the file James Hurt |
+| [HersheyDuplex.jhf](HersheyDuplex.jhf) | Hershey Roman Duplex | two lines side by side, as Roman Duplex | `duplex` | – | [OpenPlotFont](https://github.com/thierryc/OpenPlotFont/blob/3ab04ffd9a745e5aa18d1a7442bd0910e9aa56c2/vendor/hershey/rowmand.jhf) | the same |
+| [Tinos.ttf](Tinos.ttf) | Tinos, cut | serif, as Times New Roman | `times` | – | [google/fonts](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/tinos/Tinos-Regular.ttf) | [OFL 1.1](Tinos.OFL.txt) ([its source](https://github.com/googlefonts/tinos/blob/3b4482a99b80ea5fc75f187b1be3120a3f5905b3/OFL.txt)), 2026 The Tinos Project Authors |
+| [Tinos-Italic.ttf](Tinos-Italic.ttf) | Tinos Italic, cut | the same, italic | `times-italic` | – | [google/fonts](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/tinos/Tinos-Italic.ttf) | [OFL 1.1](Tinos-Italic.OFL.txt), the same |
+| [LibreBaskerville.ttf](LibreBaskerville.ttf) | Libre Baskerville, changeable weight | a wide serif, as Baskerville | `baskerville` | – | [google/fonts](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/librebaskerville/LibreBaskerville%5Bwght%5D.ttf) | [OFL 1.1](LibreBaskerville.OFL.txt), 2012 The Libre Baskerville Project Authors, with a Reserved Font Name |
+| [LibreBaskerville-Italic.ttf](LibreBaskerville-Italic.ttf) | Libre Baskerville Italic, changeable weight | the same, italic | `baskerville-italic` | – | [google/fonts](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/librebaskerville/LibreBaskerville-Italic%5Bwght%5D.ttf) | [OFL 1.1](LibreBaskerville-Italic.OFL.txt), the same |
+| [Lekton.ttf](Lekton.ttf) | Lekton | thin, all letters equally wide, a 0 without a mark, as Letter Gothic | `letter-gothic` | – | [google/fonts](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/lekton/Lekton-Regular.ttf) | [OFL 1.1](Lekton.OFL.txt), 2008-2010 Isia Urbino |
+| [Smokum.ttf](Smokum.ttf) | Smokum | narrow, with heavy heads and feet, as Playbill | `playbill` | – | [google/fonts](https://github.com/google/fonts/blob/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/smokum/Smokum-Regular.ttf) | [Apache 2.0](Smokum.Apache.txt), 2011 Astigmatic |
+
+- **Two more are in the set:** `plain` is Arimo, as Arial, from the first table. It is the only font of the set whose design the reader was taught with. `txt` is no file but [blocky.py](../cad/blocky.py), as AutoCAD's Txt: few straight strokes, and each round a box with its corners cut. It was thought out on a grid of our own from that description alone, so its shapes are others.
+- **How near they are** was judged by eye. No font of a CAD program (`.shx` and others) was opened, traced or measured.
+- **Tinos is cut** down to the 72 signs of the set and the blank, because its two files have 1.1 MB. Its licence reserves no name, so a cut may keep it. `python3 -I tests/cad/lettering.py cut IN.ttf OUT.ttf` makes the same bytes from the files at the links.
+- **Ø, ± and °:** each font has its own, but for the two Hershey files, which have only °. There the Ø is their O with a stroke through it, and the ± their + over their -.
+- **A font that may not come here** is tried by its path: `python3 -I tests/judge/cadfonts.py --font FILE`. Nothing of it is kept.
+- **Not taken:** for Letter Gothic, Overpass Mono and Red Hat Mono have a mark in the 0.
 
 ## Signs that a font does not have
 
@@ -61,7 +83,7 @@ All fonts that the tests and the teaching use are in this folder, each once, **u
 ## Faces that are no fonts
 
 - `cad`, `cad-slanted` and `cad-narrow` are the single strokes of [letters.txt](../signs/letters.txt), as a plotter writes them.
-- **A CAD font of single open strokes** is no TrueType font, and none is here. The letters of alphabet.py stand for that case and are named `strokes, ...`.
+- **CAD fonts of single open strokes** are no TrueType fonts: `simplex`, `duplex` and `txt` [above](#the-fonts-of-cad-drawings). In the charts the letters of alphabet.py stand for that case and are named `strokes, ...`.
 
 ## Not taken, and not found
 
