@@ -44,13 +44,15 @@ impl Reader {
             text.pieces.iter().for_each(|i| held[*i] = true);
         }
         // A page on which it is too much to look for rows aslant was read without them.
-        Ok(match self.pass(page, &sheet, Some(&held)) {
+        let mut read = match self.pass(page, &sheet, Some(&held)) {
             Ok(second) if second.texts.iter().any(|t| t.aslant) => Read {
                 texts: both(first.texts, second.texts),
                 left: first.left,
             },
             _ => first,
-        })
+        };
+        self.hold_rests(&sheet, &mut read.texts);
+        Ok(read)
     }
 }
 
