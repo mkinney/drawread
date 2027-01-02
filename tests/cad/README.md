@@ -52,14 +52,14 @@ After that more than 150 cuttings of FreeCAD and Mitcad were looked at beside th
 | Mitcad alone | 100 | 138 | 26 | 5 | 1 | 0 |
 | | 150 | 153 | 15 | 0 | 2 | 0 |
 | | 300 | 163 | 6 | 0 | 1 | 0 |
-| Mitcad beside its lines | 100 | 107 | 30 | 33 | 0 | 0 |
+| Mitcad beside its lines | 100 | 106 | 31 | 33 | 0 | 0 |
 | | 150 | 120 | 23 | 27 | 0 | 0 |
 | | 300 | 130 | 17 | 23 | 0 | 0 |
 | Onshape alone | 100 | 37 | 31 | 0 | 0 | 0 |
 | | 150 | 39 | 29 | 0 | 0 | 0 |
 | | 300 | 46 | 22 | 0 | 0 | 0 |
-| Onshape beside its lines | 100 | 27 | 19 | 17 | 1 | 4 |
-| | 150 | 33 | 21 | 12 | 0 | 2 |
+| Onshape beside its lines | 100 | 27 | 16 | 20 | 1 | 4 |
+| | 150 | 33 | 19 | 14 | 0 | 2 |
 | | 300 | 41 | 17 | 9 | 0 | 1 |
 
 **A dimension is one text.** Some sure texts that only together say it are WRONG, as a part alone would be used as a size: `2.` and `362` for `2.362`, and also a count beside its size. The four WRONG of Mitcad are of this kind: `2x .787` comes out as `2X` and `.787` at 100 and 150 dots per inch, and `4x .787 x45°` as `4x` and `.787x45°` at 150 and 300. When one of the texts has a doubt, the answer is marked.

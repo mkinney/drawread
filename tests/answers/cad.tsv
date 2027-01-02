@@ -1124,7 +1124,7 @@ mitcad 17	beside-300	2x R11	wrong, marked	2x R11-	0
 mitcad 18	alone-100	4x R0.709 in	right	4x R0.709in	0
 mitcad 18	alone-150	4x R0.709 in	right	4x R0.709in	0
 mitcad 18	alone-300	4x R0.709 in	right	4x R0.709in	0
-mitcad 18	beside-100	4x R0.709 in	right	4x R0.709in	0
+mitcad 18	beside-100	4x R0.709 in	right, marked	4x R0.709in	0
 mitcad 18	beside-150	4x R0.709 in	right	4x R0.709in	0
 mitcad 18	beside-300	4x R0.709 in	right	4x R0.709in	0
 mitcad 19	alone-100	6x Ø.551 EQ SP	right	6x Ø.551EQ SP	0
@@ -2078,7 +2078,7 @@ onshape 6	beside-300	Ø.945	right, marked	Ø.945	0
 onshape 7	alone-100	Ø32	right, marked	Ø32	0
 onshape 7	alone-150	Ø32	right, marked	Ø32	0
 onshape 7	alone-300	Ø32	right, marked	Ø32	0
-onshape 7	beside-100	Ø32	right, marked	Ø32	0
+onshape 7	beside-100	Ø32	wrong, marked	Ø32 ¦ � ¦ � ¦ Ø ¦ Ø	0
 onshape 7	beside-150	Ø32	right, marked	Ø32	0
 onshape 7	beside-300	Ø32	right, marked	Ø32	0
 onshape 8	alone-100	Ø6.6	right, marked	Ø6.6	0
@@ -2295,7 +2295,7 @@ onshape 43	alone-100	Ø15	right, marked	Ø15	0
 onshape 43	alone-150	Ø15	right, marked	Ø15	0
 onshape 43	alone-300	Ø15	right, marked	Ø15	0
 onshape 43	beside-100	Ø15	wrong, marked	Ø15 ¦ �	0
-onshape 43	beside-150	Ø15	right, marked	Ø15	0
+onshape 43	beside-150	Ø15	wrong, marked	Ø15 ¦ l ¦ l	0
 onshape 43	beside-300	Ø15	right, marked	Ø15	0
 onshape 44	alone-100	9	right, marked	9	0
 onshape 44	alone-150	9	right, marked	9	0
@@ -2318,7 +2318,7 @@ onshape 46	beside-300	66.5	right	66.5	0
 onshape 47	alone-100	Ø12	right, marked	Ø12	0
 onshape 47	alone-150	Ø12	right, marked	Ø12	0
 onshape 47	alone-300	Ø12	right, marked	Ø12	0
-onshape 47	beside-100	Ø12	right, marked	Ø12	0
+onshape 47	beside-100	Ø12	wrong, marked	Ø12 ¦ Ø ¦ � ¦ Ø	0
 onshape 47	beside-150	Ø12	wrong, marked	� ¦ Ø12	0
 onshape 47	beside-300	Ø12	right, marked	Ø12	0
 onshape 48	alone-100	82	right	82	0
@@ -2336,7 +2336,7 @@ onshape 49	beside-300	12	right, marked	12	0
 onshape 50	alone-100	Ø13	right, marked	Ø13	0
 onshape 50	alone-150	Ø13	right, marked	Ø13	0
 onshape 50	alone-300	Ø13	right, marked	Ø13	0
-onshape 50	beside-100	Ø13	right, marked	Ø13	0
+onshape 50	beside-100	Ø13	wrong, marked	Ø13 ¦ � ¦ Ø ¦ Ø	0
 onshape 50	beside-150	Ø13	wrong, marked	� ¦ Ø13	0
 onshape 50	beside-300	Ø13	right, marked	Ø13	0
 onshape 51	alone-100	90	right	90	0
@@ -2373,7 +2373,7 @@ onshape 56	alone-100	Ø70	right, marked	Ø70	0
 onshape 56	alone-150	Ø70	right, marked	Ø70	0
 onshape 56	alone-300	Ø70	right, marked	Ø70	0
 onshape 56	beside-100	Ø70	right, marked	Ø70	0
-onshape 56	beside-150	Ø70	right, marked	Ø70	0
+onshape 56	beside-150	Ø70	wrong, marked	Ø70 ¦ l	0
 onshape 56	beside-300	Ø70	right, marked	Ø70	0
 onshape 57	alone-100	18	right, marked	18	0
 onshape 57	alone-150	18	right, marked	18	0

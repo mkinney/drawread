@@ -1,7 +1,7 @@
 //! What the word itself vouches for, where the two witnesses leave a sign open and only one other reading stands against it that
 //! is never written so:
 //! - a Ø that can be a `#`, directly before a number with a point: `#` stands before the whole number of a drill or a screw;
-//! - a ring in a word of letters that can only be a circle of the drawing (`SLOT`): no circle stands in a word;
+//! - a ring in a word that drawings have (`SLOT`). Letters alone do not vouch for it: a zero stands in a code (`AB0CD`);
 //! - a ring behind a 1 with its flag (`10`): `1O` is no word and no size;
 //! - a slanted bar that can be a stroke, between the two numbers of an inch fraction (`1/4`): this one only changes what is read
 //!   first, and stays not sure, as 114 is a number too.
@@ -10,7 +10,7 @@
 //! Provenance: original code.
 
 use crate::decimal::{Place, in_number};
-use crate::form::{bar, known, letter, ring};
+use crate::form::{bar, is_word, letter, ring};
 use crate::frame::Span;
 use crate::judge::Sign;
 
@@ -29,14 +29,13 @@ fn diameter(word: &[Sign], i: usize) -> bool {
     only && word.len() > i + 1 && in_number(word)[i + 1] == Place::Number
 }
 
-/// A ring beside a clear letter, in a word of letters alone: two more of them are clear, or it is a short word of drawings.
+/// A ring beside a clear letter, in a word that drawings have.
 fn in_word(word: &[Sign], i: usize) -> bool {
     let rings = ring(word[i].letter) && word[i].alts.iter().all(|c| ring(*c));
     let is = |j: usize| word.get(j).is_some_and(|s| letter(s.letter) && clear(s));
     let beside = i > 0 && is(i - 1) || is(i + 1);
     let plain = |s: &Sign| s.letter.is_ascii_digit() && !ring(s.letter) && !bar(s.letter);
-    let many = (0..word.len()).filter(|j| is(*j)).count() > 1;
-    rings && beside && !word.iter().any(plain) && (many || known(word, word.len()))
+    rings && beside && !word.iter().any(plain) && is_word(word, i)
 }
 
 /// Before the row decides (`settle`): a word of it.
@@ -121,8 +120,8 @@ mod tests {
     }
 
     #[test]
-    fn a_ring_in_a_word_of_letters_is_no_circle() {
-        for (text, alts) in [("SLOT", "0"), ("BORE", "0o"), ("OUTLNE", "0"), ("OF", "0")] {
+    fn a_ring_in_a_word_of_drawings_is_an_o_and_in_a_code_it_can_be_a_zero() {
+        for (text, alts) in [("SLOT", "0"), ("BORE", "0o"), ("OUTER", "0"), ("OF", "0")] {
             assert!(sure(text, 'O', alts), "{text}");
         }
         for (text, alts) in [
@@ -130,6 +129,10 @@ mod tests {
             ("SLOT", "D"),
             ("O", "0"),
             ("RO", "0"),
+            ("TROH", "0"),
+            ("ABOCD", "0"),
+            ("PNOA", "0"),
+            ("KFOT", "0o"),
             ("R2O", "0"),
             ("O8X", "0"),
         ] {

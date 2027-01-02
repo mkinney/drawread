@@ -31,7 +31,6 @@ mod blobs;
 mod both;
 mod chain;
 mod claim;
-mod dashed;
 mod decimal;
 mod door;
 mod doubt;

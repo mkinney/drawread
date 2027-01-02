@@ -178,10 +178,9 @@ impl Blobs {
             all < DUST
         };
         let fits = |b: &Blob| extent(b) as f64 <= most;
-        // What is left of lines: the heads of arrows, dashes and circles (`arrow`, `dashed`).
+        // What is left of lines: the heads of arrows (`arrow`). Dashes and circles stay: each can be a 1, a minus or an O.
         let cap = long as f64 / LONG;
-        let dashes = crate::dashed::lines(&list, &torn, &plane, cap);
-        let drawn = |i: usize| dashes[i] || torn[i] && is_head(&list[i], &plane, 1.5 * cap);
+        let drawn = |i: usize| torn[i] && is_head(&list[i], &plane, 1.5 * cap);
         let drawn: Vec<bool> = (0..list.len()).map(drawn).collect();
         let keep = list.iter().zip(&drawn);
         let keep: Vec<bool> = keep.map(|(b, d)| fits(b) && !dust(b) && !d).collect();

@@ -29,8 +29,12 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	100	size	50	right	50
 01-four-hole-plate	100	size	26	right	26
 01-four-hole-plate	100	size	10	right	10
+01-four-hole-plate	100	-	233,103	junk, marked	1
+01-four-hole-plate	100	-	259,103	junk, marked	1
+01-four-hole-plate	100	-	392,103	junk, marked	1
 01-four-hole-plate	100	-	405,253	junk, marked	l
 01-four-hole-plate	100	-	405,264	junk, marked	l
+01-four-hole-plate	100	-	418,103	junk, marked	1
 01-four-hole-plate	100	-	778,520	junk, marked	�
 01-four-hole-plate	150	frame	A4	right	A4
 01-four-hole-plate	150	frame	1	right, marked	1
@@ -62,8 +66,12 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	150	size	50	right	50
 01-four-hole-plate	150	size	26	right	26
 01-four-hole-plate	150	size	10	right	10
+01-four-hole-plate	150	-	233,103	junk, marked	1
 01-four-hole-plate	150	-	245,242	junk, marked	T
+01-four-hole-plate	150	-	259,103	junk, marked	1
+01-four-hole-plate	150	-	392,103	junk, marked	1
 01-four-hole-plate	150	-	403,242	junk, marked	T
+01-four-hole-plate	150	-	418,103	junk, marked	1
 01-four-hole-plate	150	-	778,520	junk, marked	�
 01-four-hole-plate	200	frame	A4	right	A4
 01-four-hole-plate	200	frame	1	right, marked	1
@@ -95,8 +103,12 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	200	size	50	right	50
 01-four-hole-plate	200	size	26	right	26
 01-four-hole-plate	200	size	10	right	10
+01-four-hole-plate	200	-	234,103	junk, marked	1
+01-four-hole-plate	200	-	259,103	junk, marked	1
+01-four-hole-plate	200	-	392,103	junk, marked	1
 01-four-hole-plate	200	-	397,260	junk, marked	�
 01-four-hole-plate	200	-	409,257	junk, marked	�
+01-four-hole-plate	200	-	418,103	junk, marked	1
 01-four-hole-plate	200	-	778,520	junk, marked	�
 01-four-hole-plate	300	frame	A4	right	A4
 01-four-hole-plate	300	frame	1	right, marked	1
@@ -129,11 +141,15 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	300	size	26	right	26
 01-four-hole-plate	300	size	10	right	10
 01-four-hole-plate	300	-	228,259	junk, marked	�
+01-four-hole-plate	300	-	234,103	junk, marked	1
 01-four-hole-plate	300	-	245,121	junk, marked	T
+01-four-hole-plate	300	-	259,103	junk, marked	1
 01-four-hole-plate	300	-	387,256	junk, marked	�
+01-four-hole-plate	300	-	392,103	junk, marked	1
 01-four-hole-plate	300	-	397,260	junk, marked	�
 01-four-hole-plate	300	-	404,345	junk, marked	T
 01-four-hole-plate	300	-	408,257	junk, marked	�
+01-four-hole-plate	300	-	418,103	junk, marked	1
 01-four-hole-plate	300	-	778,520	junk, marked	�
 01-four-hole-plate	200-jpeg	frame	A4	right	A4
 01-four-hole-plate	200-jpeg	frame	1	right, marked	1
@@ -165,8 +181,12 @@ sheet	view	part	says	verdict	read
 01-four-hole-plate	200-jpeg	size	50	right	50
 01-four-hole-plate	200-jpeg	size	26	right	26
 01-four-hole-plate	200-jpeg	size	10	right	10
+01-four-hole-plate	200-jpeg	-	234,103	junk, marked	1
+01-four-hole-plate	200-jpeg	-	259,103	junk, marked	1
+01-four-hole-plate	200-jpeg	-	392,103	junk, marked	1
 01-four-hole-plate	200-jpeg	-	397,260	junk, marked	�
 01-four-hole-plate	200-jpeg	-	409,257	junk, marked	�
+01-four-hole-plate	200-jpeg	-	418,103	junk, marked	1
 01-four-hole-plate	200-jpeg	-	778,520	junk, marked	�
 02-round-corner-plate	100	frame	C	right, marked	C
 02-round-corner-plate	100	frame	D	right	D
@@ -222,7 +242,11 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	100	-	244,439	junk, marked	�H
 02-round-corner-plate	100	-	316,155	junk, marked	�
 02-round-corner-plate	100	-	316,245	junk, marked	�
+02-round-corner-plate	100	-	317,441	junk, marked	11l11
+02-round-corner-plate	100	-	317,457	junk, marked	Il
 02-round-corner-plate	100	-	333,431	junk, marked	w �
+02-round-corner-plate	100	-	333,457	junk, marked	lI
+02-round-corner-plate	100	-	396,199	junk, marked	�
 02-round-corner-plate	100	-	397,441	junk, marked	1I1
 02-round-corner-plate	100	-	407,212	junk, marked	I
 02-round-corner-plate	100	-	417,441	junk, marked	I
@@ -286,8 +310,16 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	150	-	245,212	junk, marked	l
 02-round-corner-plate	150	-	316,155	junk, marked	�
 02-round-corner-plate	150	-	316,245	junk, marked	�
+02-round-corner-plate	150	-	317,431	junk, marked	�w
+02-round-corner-plate	150	-	317,441	junk, marked	11I11
+02-round-corner-plate	150	-	324,423	junk, marked	+
+02-round-corner-plate	150	-	324,460	junk, marked	+
+02-round-corner-plate	150	-	396,441	junk, marked	1 I 1
+02-round-corner-plate	150	-	405,423	junk, marked	+
+02-round-corner-plate	150	-	405,460	junk, marked	+
 02-round-corner-plate	150	-	407,203	junk, marked	l
 02-round-corner-plate	150	-	407,212	junk, marked	l
+02-round-corner-plate	150	-	416,441	junk, marked	T
 02-round-corner-plate	150	-	503,255	junk, marked	+
 02-round-corner-plate	150	-	685,537	junk, marked	�
 02-round-corner-plate	200	frame	C	right, marked	C
@@ -344,6 +376,10 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	200	-	244,212	junk, marked	I
 02-round-corner-plate	200	-	316,154	junk, marked	�
 02-round-corner-plate	200	-	316,244	junk, marked	�
+02-round-corner-plate	200	-	316,431	junk, marked	IJ
+02-round-corner-plate	200	-	316,441	junk, marked	11I11
+02-round-corner-plate	200	-	333,457	junk, marked	1I
+02-round-corner-plate	200	-	334,431	junk, marked	I
 02-round-corner-plate	200	-	391,435	junk, marked	�
 02-round-corner-plate	200	-	393,199	junk, marked	Q
 02-round-corner-plate	200	-	396,441	junk, marked	IT1
@@ -405,6 +441,7 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	300	-	243,222	junk, marked	T
 02-round-corner-plate	300	-	316,155	junk, marked	�
 02-round-corner-plate	300	-	316,245	junk, marked	�
+02-round-corner-plate	300	-	317,440	junk, marked	11l11
 02-round-corner-plate	300	-	391,435	junk, marked	�
 02-round-corner-plate	300	-	396,440	junk, marked	IT1
 02-round-corner-plate	300	-	417,435	junk, marked	(
@@ -465,6 +502,9 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	200-jpeg	-	244,212	junk, marked	I
 02-round-corner-plate	200-jpeg	-	316,154	junk, marked	�
 02-round-corner-plate	200-jpeg	-	316,244	junk, marked	�
+02-round-corner-plate	200-jpeg	-	316,431	junk, marked	l
+02-round-corner-plate	200-jpeg	-	316,441	junk, marked	11I11
+02-round-corner-plate	200-jpeg	-	334,431	junk, marked	I
 02-round-corner-plate	200-jpeg	-	391,435	junk, marked	�
 02-round-corner-plate	200-jpeg	-	393,199	junk, marked	Q
 02-round-corner-plate	200-jpeg	-	396,446	junk, marked	1
@@ -490,7 +530,7 @@ sheet	view	part	says	verdict	read
 03-slot-and-pocket	100	frame	UNIT	right, marked	UNIT
 03-slot-and-pocket	100	frame	mm	right, marked	mm
 03-slot-and-pocket	100	frame	4	right	4
-03-slot-and-pocket	100	size	SLOT THRU	right	SLOTTHRU
+03-slot-and-pocket	100	size	SLOT THRU	right, marked	SLOTTHRU
 03-slot-and-pocket	100	frame	SCALE	right	SCALE
 03-slot-and-pocket	100	frame	1:1	wrong, marked	1 1
 03-slot-and-pocket	100	frame	NOTE	wrong, marked	NO↧E
@@ -509,7 +549,7 @@ sheet	view	part	says	verdict	read
 03-slot-and-pocket	100	size	70	right	70
 03-slot-and-pocket	100	size	40	right	40
 03-slot-and-pocket	100	size	12	right	12
-03-slot-and-pocket	100	-	189,429	junk, marked	L
+03-slot-and-pocket	100	-	189,429	junk, marked	L-
 03-slot-and-pocket	100	-	325,429	junk, marked	�
 03-slot-and-pocket	100	-	381,215	junk, marked	+
 03-slot-and-pocket	100	-	381,251	junk, marked	�
@@ -533,7 +573,7 @@ sheet	view	part	says	verdict	read
 03-slot-and-pocket	150	frame	UNIT	right, marked	UNIT
 03-slot-and-pocket	150	frame	mm	wrong, marked	�m
 03-slot-and-pocket	150	frame	4	right	4
-03-slot-and-pocket	150	size	SLOT THRU	right	SLOTTHRU
+03-slot-and-pocket	150	size	SLOT THRU	right, marked	SLOTTHRU
 03-slot-and-pocket	150	frame	SCALE	right	SCALE
 03-slot-and-pocket	150	frame	1:1	right	1:1
 03-slot-and-pocket	150	frame	NOTE	right	NOTE
@@ -717,22 +757,33 @@ sheet	view	part	says	verdict	read
 04-step-block	100	size	10	right	10
 04-step-block	100	size	40	right	40
 04-step-block	100	size	20	right	20
+04-step-block	100	-	212,107	junk, marked	-
+04-step-block	100	-	212,117	junk, marked	-
+04-step-block	100	-	212,128	junk, marked	-
+04-step-block	100	-	212,139	junk, marked	-
 04-step-block	100	-	212,150	junk, marked	�
 04-step-block	100	-	213,363	junk, marked	⌵
-04-step-block	100	-	220,143	junk, marked	(�
+04-step-block	100	-	220,143	junk, marked	'(�
+04-step-block	100	-	226,91	junk, marked	I
+04-step-block	100	-	226,99	junk, marked	�
+04-step-block	100	-	226,121	junk, marked	�
 04-step-block	100	-	226,357	junk, marked	l
 04-step-block	100	-	226,368	junk, marked	l
 04-step-block	100	-	233,150	junk, marked	�
 04-step-block	100	-	237,174	junk, marked	�
 04-step-block	100	-	237,404	junk, marked	�
-04-step-block	100	-	240,184	junk, marked	�
+04-step-block	100	-	240,107	junk, marked	-
+04-step-block	100	-	240,117	junk, marked	-
+04-step-block	100	-	240,184	junk, marked	1
 04-step-block	100	-	240,400	junk, marked	�
 04-step-block	100	-	240,420	junk, marked	#
-04-step-block	100	-	581,139	junk, marked	4
+04-step-block	100	-	581,139	junk, marked	�
 04-step-block	100	-	584,107	junk, marked	�
 04-step-block	100	-	586,118	junk, marked	-
 04-step-block	100	-	586,128	junk, marked	-
 04-step-block	100	-	586,150	junk, marked	�
+04-step-block	100	-	600,90	junk, marked	l
+04-step-block	100	-	600,120	junk, marked	-
 04-step-block	100	-	600,163	junk, marked	l
 04-step-block	100	-	608,150	junk, marked	�
 04-step-block	100	-	613,107	junk, marked	+
@@ -782,23 +833,41 @@ sheet	view	part	says	verdict	read
 04-step-block	150	size	10	right	10
 04-step-block	150	size	40	right	40
 04-step-block	150	size	20	right	20
+04-step-block	150	-	212,107	junk, marked	-
+04-step-block	150	-	212,118	junk, marked	-
+04-step-block	150	-	212,128	junk, marked	-
+04-step-block	150	-	212,139	junk, marked	-
 04-step-block	150	-	212,150	junk, marked	�
 04-step-block	150	-	219,142	junk, marked	(�
 04-step-block	150	-	225,346	junk, marked	T
 04-step-block	150	-	225,379	junk, marked	T
+04-step-block	150	-	227,90	junk, marked	I
+04-step-block	150	-	227,99	junk, marked	-
+04-step-block	150	-	227,120	junk, marked	-
 04-step-block	150	-	227,164	junk, marked	l
 04-step-block	150	-	232,150	junk, marked	�
 04-step-block	150	-	237,174	junk, marked	�
 04-step-block	150	-	237,404	junk, marked	�
-04-step-block	150	-	240,184	junk, marked	�
+04-step-block	150	-	240,107	junk, marked	-
+04-step-block	150	-	240,118	junk, marked	-
+04-step-block	150	-	240,128	junk, marked	-
+04-step-block	150	-	240,139	junk, marked	-
+04-step-block	150	-	240,184	junk, marked	1
 04-step-block	150	-	240,399	junk, marked	�
 04-step-block	150	-	240,420	junk, marked	�
-04-step-block	150	-	581,139	junk, marked	4
+04-step-block	150	-	581,139	junk, marked	�
+04-step-block	150	-	587,118	junk, marked	-
+04-step-block	150	-	587,128	junk, marked	-
 04-step-block	150	-	587,149	junk, marked	�
 04-step-block	150	-	592,141	junk, marked	(�
+04-step-block	150	-	600,90	junk, marked	l
+04-step-block	150	-	600,120	junk, marked	�
 04-step-block	150	-	600,164	junk, marked	l
 04-step-block	150	-	608,149	junk, marked	�
+04-step-block	150	-	613,107	junk, marked	+
 04-step-block	150	-	613,139	junk, marked	�
+04-step-block	150	-	615,118	junk, marked	-
+04-step-block	150	-	615,128	junk, marked	-
 04-step-block	150	-	646,164	junk, marked	I
 04-step-block	150	-	646,194	junk, marked	I
 04-step-block	150	-	778,520	junk, marked	�
@@ -840,18 +909,32 @@ sheet	view	part	says	verdict	read
 04-step-block	200	size	40	right	40
 04-step-block	200	size	20	right	20
 04-step-block	200	-	207,364	junk, marked	T
+04-step-block	200	-	212,107	junk, marked	-
+04-step-block	200	-	212,118	junk, marked	-
+04-step-block	200	-	212,128	junk, marked	-
+04-step-block	200	-	212,139	junk, marked	-
 04-step-block	200	-	212,149	junk, marked	�
 04-step-block	200	-	218,365	junk, marked	�
 04-step-block	200	-	225,376	junk, marked	T�
+04-step-block	200	-	226,90	junk, marked	I
+04-step-block	200	-	226,99	junk, marked	�
+04-step-block	200	-	226,121	junk, marked	�
 04-step-block	200	-	226,164	junk, marked	I
 04-step-block	200	-	233,149	junk, marked	�
 04-step-block	200	-	237,174	junk, marked	�
 04-step-block	200	-	237,404	junk, marked	�
+04-step-block	200	-	240,107	junk, marked	-
+04-step-block	200	-	240,118	junk, marked	-
 04-step-block	200	-	240,170	junk, marked	�
-04-step-block	200	-	240,184	junk, marked	-
+04-step-block	200	-	240,184	junk, marked	1
 04-step-block	200	-	240,399	junk, marked	�
 04-step-block	200	-	581,139	junk, marked	�
+04-step-block	200	-	585,107	junk, marked	+
+04-step-block	200	-	586,118	junk, marked	-
+04-step-block	200	-	586,128	junk, marked	-
 04-step-block	200	-	586,149	junk, marked	�
+04-step-block	200	-	600,90	junk, marked	I
+04-step-block	200	-	600,121	junk, marked	-
 04-step-block	200	-	600,164	junk, marked	I
 04-step-block	200	-	608,149	junk, marked	�
 04-step-block	200	-	613,139	junk, marked	�
@@ -897,25 +980,38 @@ sheet	view	part	says	verdict	read
 04-step-block	300	size	10	right	10
 04-step-block	300	size	40	right	40
 04-step-block	300	size	20	right	20
+04-step-block	300	-	212,107	junk, marked	-
+04-step-block	300	-	212,118	junk, marked	-
+04-step-block	300	-	212,128	junk, marked	-
+04-step-block	300	-	212,139	junk, marked	-
 04-step-block	300	-	212,150	junk, marked	�
 04-step-block	300	-	218,365	junk, marked	�
 04-step-block	300	-	225,346	junk, marked	�
+04-step-block	300	-	226,90	junk, marked	I
+04-step-block	300	-	226,99	junk, marked	�
+04-step-block	300	-	226,120	junk, marked	�
 04-step-block	300	-	226,164	junk, marked	I
 04-step-block	300	-	229,362	junk, marked	�
 04-step-block	300	-	233,150	junk, marked	�
 04-step-block	300	-	237,174	junk, marked	�
 04-step-block	300	-	237,404	junk, marked	�
+04-step-block	300	-	240,107	junk, marked	-
+04-step-block	300	-	240,118	junk, marked	-
 04-step-block	300	-	240,170	junk, marked	�
-04-step-block	300	-	240,184	junk, marked	-
+04-step-block	300	-	240,184	junk, marked	1
 04-step-block	300	-	240,399	junk, marked	�
 04-step-block	300	-	240,420	junk, marked	�
 04-step-block	300	-	581,139	junk, marked	�
 04-step-block	300	-	586,118	junk, marked	-
 04-step-block	300	-	586,128	junk, marked	-
 04-step-block	300	-	586,150	junk, marked	�
+04-step-block	300	-	600,90	junk, marked	I
+04-step-block	300	-	600,120	junk, marked	-
 04-step-block	300	-	600,164	junk, marked	l
 04-step-block	300	-	608,150	junk, marked	�
 04-step-block	300	-	613,139	junk, marked	�
+04-step-block	300	-	615,118	junk, marked	-
+04-step-block	300	-	615,128	junk, marked	-
 04-step-block	300	-	629,178	junk, marked	-I-
 04-step-block	300	-	778,520	junk, marked	�
 04-step-block	300	-	784,510	junk, marked	T
@@ -956,19 +1052,32 @@ sheet	view	part	says	verdict	read
 04-step-block	200-jpeg	size	10	right	10
 04-step-block	200-jpeg	size	40	right	40
 04-step-block	200-jpeg	size	20	right	20
+04-step-block	200-jpeg	-	212,107	junk, marked	-
+04-step-block	200-jpeg	-	212,118	junk, marked	-
+04-step-block	200-jpeg	-	212,128	junk, marked	-
+04-step-block	200-jpeg	-	212,139	junk, marked	-
 04-step-block	200-jpeg	-	212,149	junk, marked	�
 04-step-block	200-jpeg	-	218,365	junk, marked	�
-04-step-block	200-jpeg	-	219,142	junk, marked	(�
 04-step-block	200-jpeg	-	225,376	junk, marked	T�
+04-step-block	200-jpeg	-	226,90	junk, marked	I
+04-step-block	200-jpeg	-	226,99	junk, marked	�
+04-step-block	200-jpeg	-	226,121	junk, marked	�
 04-step-block	200-jpeg	-	226,164	junk, marked	I
 04-step-block	200-jpeg	-	233,149	junk, marked	�
 04-step-block	200-jpeg	-	237,174	junk, marked	�
 04-step-block	200-jpeg	-	237,404	junk, marked	�
+04-step-block	200-jpeg	-	240,107	junk, marked	-
+04-step-block	200-jpeg	-	240,118	junk, marked	-
 04-step-block	200-jpeg	-	240,170	junk, marked	�
-04-step-block	200-jpeg	-	240,184	junk, marked	-
+04-step-block	200-jpeg	-	240,184	junk, marked	1
 04-step-block	200-jpeg	-	240,399	junk, marked	t
 04-step-block	200-jpeg	-	581,139	junk, marked	�
+04-step-block	200-jpeg	-	585,107	junk, marked	+
+04-step-block	200-jpeg	-	586,118	junk, marked	-
+04-step-block	200-jpeg	-	586,128	junk, marked	-
 04-step-block	200-jpeg	-	586,149	junk, marked	�
+04-step-block	200-jpeg	-	600,90	junk, marked	I
+04-step-block	200-jpeg	-	600,121	junk, marked	-
 04-step-block	200-jpeg	-	600,164	junk, marked	I
 04-step-block	200-jpeg	-	608,149	junk, marked	�
 04-step-block	200-jpeg	-	613,139	junk, marked	�
@@ -1017,6 +1126,9 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	100	frame	D	right	D
 05-arc-link-with-boss	100	frame	A	right	A
 05-arc-link-with-boss	100	frame	B	right	B
+05-arc-link-with-boss	100	-	212,438	junk, marked	�
+05-arc-link-with-boss	100	-	235,202	junk, marked	1
+05-arc-link-with-boss	100	-	256,438	junk, marked	�
 05-arc-link-with-boss	100	-	451,212	junk, marked	l
 05-arc-link-with-boss	150	frame	C	right, marked	C
 05-arc-link-with-boss	150	frame	D	right	D
@@ -1059,13 +1171,16 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	150	frame	A	right	A
 05-arc-link-with-boss	150	frame	B	right	B
 05-arc-link-with-boss	150	-	212,438	junk, marked	t
-05-arc-link-with-boss	150	-	213,449	junk, marked	1
+05-arc-link-with-boss	150	-	236,203	junk, marked	I
 05-arc-link-with-boss	150	-	236,212	junk, marked	I
+05-arc-link-with-boss	150	-	257,438	junk, marked	t
+05-arc-link-with-boss	150	-	438,449	junk, marked	1
 05-arc-link-with-boss	150	-	439,205	junk, marked	⌵
 05-arc-link-with-boss	150	-	450,190	junk, marked	T
 05-arc-link-with-boss	150	-	450,466	junk, marked	�
 05-arc-link-with-boss	150	-	452,203	junk, marked	I
 05-arc-link-with-boss	150	-	452,212	junk, marked	I
+05-arc-link-with-boss	150	-	465,449	junk, marked	1
 05-arc-link-with-boss	200	frame	C	right, marked	C
 05-arc-link-with-boss	200	frame	D	right	D
 05-arc-link-with-boss	200	frame	A	right	A
@@ -1106,6 +1221,10 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	200	frame	D	right	D
 05-arc-link-with-boss	200	frame	A	right	A
 05-arc-link-with-boss	200	frame	B	right	B
+05-arc-link-with-boss	200	-	228,183	junk, marked	�
+05-arc-link-with-boss	200	-	235,202	junk, marked	I
+05-arc-link-with-boss	200	-	235,212	junk, marked	I
+05-arc-link-with-boss	200	-	257,438	junk, marked	t
 05-arc-link-with-boss	200	-	443,209	junk, marked	↧
 05-arc-link-with-boss	200	-	450,190	junk, marked	T
 05-arc-link-with-boss	200	-	450,221	junk, marked	T
@@ -1162,7 +1281,7 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	300	-	450,190	junk, marked	�
 05-arc-link-with-boss	300	-	450,220	junk, marked	�
 05-arc-link-with-boss	300	-	450,435	junk, marked	�
-05-arc-link-with-boss	300	-	450,466	junk, marked	T
+05-arc-link-with-boss	300	-	450,466	junk, marked	�
 05-arc-link-with-boss	300	-	455,205	junk, marked	±
 05-arc-link-with-boss	300	-	464,203	junk, marked	�
 05-arc-link-with-boss	200-jpeg	frame	C	right, marked	C
@@ -1205,12 +1324,15 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	200-jpeg	frame	D	right	D
 05-arc-link-with-boss	200-jpeg	frame	A	right	A
 05-arc-link-with-boss	200-jpeg	frame	B	right	B
+05-arc-link-with-boss	200-jpeg	-	235,202	junk, marked	I
+05-arc-link-with-boss	200-jpeg	-	235,212	junk, marked	I
 05-arc-link-with-boss	200-jpeg	-	255,249	junk, marked	Ø
+05-arc-link-with-boss	200-jpeg	-	257,438	junk, marked	t
 05-arc-link-with-boss	200-jpeg	-	443,209	junk, marked	↧
 05-arc-link-with-boss	200-jpeg	-	450,190	junk, marked	T
 05-arc-link-with-boss	200-jpeg	-	450,221	junk, marked	T
 05-arc-link-with-boss	200-jpeg	-	450,435	junk, marked	�
-05-arc-link-with-boss	200-jpeg	-	450,466	junk, marked	T
+05-arc-link-with-boss	200-jpeg	-	450,466	junk, marked	�
 05-arc-link-with-boss	200-jpeg	-	451,202	junk, marked	I
 05-arc-link-with-boss	200-jpeg	-	451,212	junk, marked	I
 05-arc-link-with-boss	200-jpeg	-	464,205	junk, marked	�
