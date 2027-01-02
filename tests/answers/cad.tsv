@@ -1,0 +1,2041 @@
+cutting	view	says	verdict	read	stray
+freecad 1	alone-100	210	right	210	0
+freecad 1	alone-150	210	right	210	0
+freecad 1	alone-300	210	right	210	0
+freecad 1	beside-100	210	right	210	0
+freecad 1	beside-150	210	right	210	0
+freecad 1	beside-300	210	right	210	0
+freecad 2	alone-100	36	right, marked	36	0
+freecad 2	alone-150	36	right, marked	36	0
+freecad 2	alone-300	36	right, marked	36	0
+freecad 2	beside-100	36	right, marked	36	0
+freecad 2	beside-150	36	right, marked	36	0
+freecad 2	beside-300	36	right, marked	36	0
+freecad 3	alone-100	3 x45°	right, marked	3 x45°	0
+freecad 3	alone-150	3 x45°	wrong, marked	3 x�5°	0
+freecad 3	alone-300	3 x45°	right, marked	3 x45°	0
+freecad 3	beside-100	3 x45°	right, marked	3 x45°	0
+freecad 3	beside-150	3 x45°	wrong, marked	3 x�5°	0
+freecad 3	beside-300	3 x45°	right, marked	3 x45°	0
+freecad 4	alone-100	2.165	right	2.165	0
+freecad 4	alone-150	2.165	right	2.165	0
+freecad 4	alone-300	2.165	right	2.165	0
+freecad 4	beside-100	2.165	right, marked	2.165	0
+freecad 4	beside-150	2.165	right, marked	2.165	0
+freecad 4	beside-300	2.165	right, marked	2.165	0
+freecad 5	alone-100	1.5 x45°	right	1.5 x45°	0
+freecad 5	alone-150	1.5 x45°	right, marked	1.5 x45°	0
+freecad 5	alone-300	1.5 x45°	wrong, marked	15 x45 ¦ �	0
+freecad 5	beside-100	1.5 x45°	right, marked	1.5 x45°	0
+freecad 5	beside-150	1.5 x45°	right, marked	1.5 x45°	0
+freecad 5	beside-300	1.5 x45°	wrong, marked	15 x45 ¦ �	0
+freecad 6	alone-100	2x 20	right, marked	2x 20	0
+freecad 6	alone-150	2x 20	right	2x 20	0
+freecad 6	alone-300	2x 20	right	2x 20	0
+freecad 6	beside-100	2x 20	right, marked	2x 20	0
+freecad 6	beside-150	2x 20	right	2x 20	0
+freecad 6	beside-300	2x 20	right	2x 20	0
+freecad 7	alone-100	2x 7	right, marked	2x 7	0
+freecad 7	alone-150	2x 7	right	2x 7	0
+freecad 7	alone-300	2x 7	right	2x 7	0
+freecad 7	beside-100	2x 7	right, marked	2x 7	0
+freecad 7	beside-150	2x 7	right	2x 7	0
+freecad 7	beside-300	2x 7	right	2x 7	0
+freecad 8	alone-100	4x 7 x45°	wrong, marked	�x 7 x45 ¦ �	0
+freecad 8	alone-150	4x 7 x45°	right, marked	4x 7 x45°	0
+freecad 8	alone-300	4x 7 x45°	wrong, marked	4x 7 x45 ¦ �	0
+freecad 8	beside-100	4x 7 x45°	wrong, marked	�x 7 x45 ¦ �	0
+freecad 8	beside-150	4x 7 x45°	right, marked	4x 7 x45°	0
+freecad 8	beside-300	4x 7 x45°	wrong, marked	4x 7 x�5 ¦ �	0
+freecad 9	alone-100	2x 0.276	right, marked	2x 0.276	0
+freecad 9	alone-150	2x 0.276	right	2x 0.276	0
+freecad 9	alone-300	2x 0.276	right	2x 0.276	0
+freecad 9	beside-100	2x 0.276	right, marked	2x 0.276	0
+freecad 9	beside-150	2x 0.276	right	2x 0.276	0
+freecad 9	beside-300	2x 0.276	right	2x 0.276	0
+freecad 10	alone-100	2x R11	right, marked	2x R11	0
+freecad 10	alone-150	2x R11	right, marked	2x R11	0
+freecad 10	alone-300	2x R11	right, marked	2x R11	0
+freecad 10	beside-100	2x R11	right, marked	2x R11	0
+freecad 10	beside-150	2x R11	right, marked	2x R11	0
+freecad 10	beside-300	2x R11	right, marked	2x R11	0
+freecad 11	alone-100	4x R0.236	wrong, marked	�x R0.236	0
+freecad 11	alone-150	4x R0.236	right, marked	4x R0.236	0
+freecad 11	alone-300	4x R0.236	right, marked	4x R0.236	0
+freecad 11	beside-100	4x R0.236	wrong, marked	�x R0.236	0
+freecad 11	beside-150	4x R0.236	right, marked	4x R0.236	0
+freecad 11	beside-300	4x R0.236	right, marked	4x R0.236	0
+freecad 12	alone-100	2x Ø11	wrong, marked	11Ø XZ	0
+freecad 12	alone-150	2x Ø11	wrong, marked	11Ø XZ	0
+freecad 12	alone-300	2x Ø11	wrong, marked	11Ø XZ	0
+freecad 12	beside-100	2x Ø11	wrong, marked	11Ø XZ	0
+freecad 12	beside-150	2x Ø11	wrong, marked	11Ø XZ	0
+freecad 12	beside-300	2x Ø11	wrong, marked	11Ø XZ	0
+freecad 13	alone-100	6x Ø14 EQ SP	right, marked	6x Ø14 EQ SP	0
+freecad 13	alone-150	6x Ø14 EQ SP	wrong, marked	6 ¦ x ¦ Ø14 ¦ EQ	0
+freecad 13	alone-300	6x Ø14 EQ SP	wrong, marked	6 ¦ x ¦ Ø14 ¦ EQ ¦ S�	0
+freecad 13	beside-100	6x Ø14 EQ SP	right, marked	6x Ø14 EQ SP	0
+freecad 13	beside-150	6x Ø14 EQ SP	wrong, marked	6 ¦ x ¦ Ø14 ¦ EQ	0
+freecad 13	beside-300	6x Ø14 EQ SP	wrong, marked	6 ¦ x ¦ Ø14 ¦ EQ ¦ S�	0
+freecad 14	alone-100	6x Ø14 EQ SP	wrong, marked	6x Ø1� EQ SP	0
+freecad 14	alone-150	6x Ø14 EQ SP	right, marked	6x Ø14 EQ SP	0
+freecad 14	alone-300	6x Ø14 EQ SP	right, marked	6x Ø14 EQ SP	0
+freecad 14	beside-100	6x Ø14 EQ SP	wrong, marked	6x Ø1� EQ SP	0
+freecad 14	beside-150	6x Ø14 EQ SP	right, marked	6x Ø14 EQ SP	0
+freecad 14	beside-300	6x Ø14 EQ SP	right, marked	6x Ø14 EQ SP	0
+freecad 15	alone-100	4x Ø6.6	wrong, marked	�X ¦ Ø6.6	0
+freecad 15	alone-150	4x Ø6.6	right, marked	4 ¦ x ¦ Ø6.6	0
+freecad 15	alone-300	4x Ø6.6	wrong, marked	�X ¦ Ø6.6	0
+freecad 15	beside-100	4x Ø6.6	wrong, marked	�X ¦ Ø6.6	0
+freecad 15	beside-150	4x Ø6.6	right, marked	4 ¦ x ¦ Ø6.6	0
+freecad 15	beside-300	4x Ø6.6	wrong, marked	�X ¦ Ø6.6	0
+freecad 16	alone-100	2x Ø1.417	right, marked	2x Ø1.417	0
+freecad 16	alone-150	2x Ø1.417	right, marked	2x Ø1.417	0
+freecad 16	alone-300	2x Ø1.417	right, marked	2x Ø1.417	0
+freecad 16	beside-100	2x Ø1.417	right, marked	2x Ø1.417	0
+freecad 16	beside-150	2x Ø1.417	right, marked	2x Ø1.417	0
+freecad 16	beside-300	2x Ø1.417	wrong, marked	�2x Ø1.417	0
+freecad 17	alone-100	4x Ø6.6 EQ SP	wrong, marked	4x Ø66 EQ SP	0
+freecad 17	alone-150	4x Ø6.6 EQ SP	right, marked	4x Ø6.6 EQ SP	0
+freecad 17	alone-300	4x Ø6.6 EQ SP	right, marked	4x Ø6.6 EQ SP	0
+freecad 17	beside-100	4x Ø6.6 EQ SP	wrong, marked	4x Ø66 EQ SP	0
+freecad 17	beside-150	4x Ø6.6 EQ SP	right, marked	4x Ø6.6 EQ SP	0
+freecad 17	beside-300	4x Ø6.6 EQ SP	right, marked	4x Ø6.6 EQ SP	0
+freecad 18	alone-100	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
+freecad 18	alone-150	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
+freecad 18	alone-300	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
+freecad 18	beside-100	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
+freecad 18	beside-150	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
+freecad 18	beside-300	4x Ø0.260 EQ SP	wrong, marked	4x Ø0.26�0 EQ SP	0
+freecad 19	alone-100	2x Ø13.5 THRU	wrong, marked	�X ¦ Ø13.5 ¦ THRU	0
+freecad 19	alone-150	2x Ø13.5 THRU	right, marked	2X ¦ Ø13.5 ¦ THRU	0
+freecad 19	alone-300	2x Ø13.5 THRU	wrong, marked	�X ¦ Ø13.5 ¦ THRU	0
+freecad 19	beside-100	2x Ø13.5 THRU	wrong, marked	�X ¦ Ø13.5 ¦ THRU	0
+freecad 19	beside-150	2x Ø13.5 THRU	right, marked	2X ¦ Ø13.5 ¦ THRU	0
+freecad 19	beside-300	2x Ø13.5 THRU	wrong, marked	�X ¦ Ø13.5 ¦ THRU	0
+freecad 20	alone-100	Ø7	right, marked	Ø7	0
+freecad 20	alone-150	Ø7	right, marked	Ø7	0
+freecad 20	alone-300	Ø7	right, marked	Ø7	0
+freecad 20	beside-100	Ø7	wrong, marked	� ¦ Ø7	0
+freecad 20	beside-150	Ø7	wrong, marked	� ¦ Ø7	0
+freecad 20	beside-300	Ø7	wrong, marked	� ¦ Ø7	0
+freecad 21	alone-100	Ø24	right, marked	Ø24	0
+freecad 21	alone-150	Ø24	right, marked	Ø24	0
+freecad 21	alone-300	Ø24	right, marked	Ø24	0
+freecad 21	beside-100	Ø24	right, marked	Ø24	0
+freecad 21	beside-150	Ø24	right, marked	Ø24	0
+freecad 21	beside-300	Ø24	right, marked	Ø24	0
+freecad 22	alone-100	Ø18	right	Ø18	0
+freecad 22	alone-150	Ø18	right	Ø18	0
+freecad 22	alone-300	Ø18	right	Ø18	0
+freecad 22	beside-100	Ø18	right	Ø18	0
+freecad 22	beside-150	Ø18	right	Ø18	0
+freecad 22	beside-300	Ø18	right	Ø18	0
+freecad 23	alone-100	Ø5.5	right, marked	Ø5.5	0
+freecad 23	alone-150	Ø5.5	right, marked	Ø5.5	0
+freecad 23	alone-300	Ø5.5	right, marked	Ø5.5	0
+freecad 23	beside-100	Ø5.5	right, marked	Ø5.5	0
+freecad 23	beside-150	Ø5.5	right, marked	Ø5.5	0
+freecad 23	beside-300	Ø5.5	right, marked	Ø5.5	0
+freecad 24	alone-100	Ø5.118	right	Ø5.118	0
+freecad 24	alone-150	Ø5.118	right	Ø5.118	0
+freecad 24	alone-300	Ø5.118	right, marked	Ø5.118	0
+freecad 24	beside-100	Ø5.118	right, marked	Ø5.118	0
+freecad 24	beside-150	Ø5.118	right, marked	Ø5.118	0
+freecad 24	beside-300	Ø5.118	wrong, marked	Ø5.118-	0
+freecad 25	alone-100	80	right	80	0
+freecad 25	alone-150	80	right	80	0
+freecad 25	alone-300	80	right	80	0
+freecad 25	beside-100	80	right	80	0
+freecad 25	beside-150	80	right	80	0
+freecad 25	beside-300	80	right	80	0
+freecad 26	alone-100	95	right	95	0
+freecad 26	alone-150	95	right, marked	95	0
+freecad 26	alone-300	95	right	95	0
+freecad 26	beside-100	95	right	95	0
+freecad 26	beside-150	95	right, marked	95	0
+freecad 26	beside-300	95	right	95	0
+freecad 27	alone-100	5 x45°	wrong, marked	5 x45 ¦ �	0
+freecad 27	alone-150	5 x45°	right, marked	5 x45°	0
+freecad 27	alone-300	5 x45°	right, marked	5 x45°	0
+freecad 27	beside-100	5 x45°	wrong, marked	5 x45 ¦ �	0
+freecad 27	beside-150	5 x45°	right, marked	5 x45°	0
+freecad 27	beside-300	5 x45°	right, marked	5 x45°	0
+freecad 28	alone-100	0.315	right	0.315	0
+freecad 28	alone-150	0.315	right	0.315	0
+freecad 28	alone-300	0.315	right, marked	0.315	0
+freecad 28	beside-100	0.315	wrong, marked	�0.315	0
+freecad 28	beside-150	0.315	right	0.315	0
+freecad 28	beside-300	0.315	right, marked	0.315	0
+freecad 29	alone-100	2x 12	right, marked	2x 12	0
+freecad 29	alone-150	2x 12	right	2x 12	0
+freecad 29	alone-300	2x 12	right, marked	2x 12	0
+freecad 29	beside-100	2x 12	right, marked	2x 12	0
+freecad 29	beside-150	2x 12	right	2x 12	0
+freecad 29	beside-300	2x 12	right	2x 12	0
+freecad 30	alone-100	2x 14	right, marked	2x 14	0
+freecad 30	alone-150	2x 14	right, marked	2x 14	0
+freecad 30	alone-300	2x 14	right, marked	2x 14	0
+freecad 30	beside-100	2x 14	right, marked	2x 14	0
+freecad 30	beside-150	2x 14	right, marked	2x 14	0
+freecad 30	beside-300	2x 14	right, marked	2x 14	0
+freecad 31	alone-100	4x 20 x45°	right, marked	4x 20 x45°	0
+freecad 31	alone-150	4x 20 x45°	right	4x 20 x45°	0
+freecad 31	alone-300	4x 20 x45°	right	4x 20 x45°	0
+freecad 31	beside-100	4x 20 x45°	right, marked	4x 20 x45°	0
+freecad 31	beside-150	4x 20 x45°	right, marked	4x 20 x45°	0
+freecad 31	beside-300	4x 20 x45°	right	4x 20 x45°	0
+freecad 32	alone-100	2x R35	right, marked	2x R35	0
+freecad 32	alone-150	2x R35	right, marked	2x R35	0
+freecad 32	alone-300	2x R35	right, marked	2x R35	0
+freecad 32	beside-100	2x R35	right, marked	2x R35	0
+freecad 32	beside-150	2x R35	right, marked	2x R35	0
+freecad 32	beside-300	2x R35	right, marked	2x R35	0
+freecad 33	alone-100	2x R0.433	wrong, marked	2x R0�33	0
+freecad 33	alone-150	2x R0.433	right, marked	2x R0.433	0
+freecad 33	alone-300	2x R0.433	right, marked	2x R0.433	0
+freecad 33	beside-100	2x R0.433	wrong, marked	2x R0�33	0
+freecad 33	beside-150	2x R0.433	right, marked	2x R0.433	0
+freecad 33	beside-300	2x R0.433	right, marked	2x R0.433	0
+freecad 34	alone-100	2x Ø11	right, marked	2x Ø11	0
+freecad 34	alone-150	2x Ø11	right, marked	2x Ø11	0
+freecad 34	alone-300	2x Ø11	right, marked	2x Ø11	0
+freecad 34	beside-100	2x Ø11	right, marked	2x Ø11	0
+freecad 34	beside-150	2x Ø11	right, marked	2x Ø11	0
+freecad 34	beside-300	2x Ø11	right, marked	2x Ø11	0
+freecad 35	alone-100	4x Ø13.5	wrong, marked	�X ¦ Ø13.5	0
+freecad 35	alone-150	4x Ø13.5	wrong, marked	�X ¦ Ø13.5	0
+freecad 35	alone-300	4x Ø13.5	wrong, marked	�X ¦ Ø13.5	0
+freecad 35	beside-100	4x Ø13.5	wrong, marked	�X ¦ Ø13.5	0
+freecad 35	beside-150	4x Ø13.5	wrong, marked	�X ¦ Ø13.5	0
+freecad 35	beside-300	4x Ø13.5	wrong, marked	�X ¦ Ø13.5	0
+freecad 36	alone-100	4x Ø0.177	wrong, marked	4x Ø0177	0
+freecad 36	alone-150	4x Ø0.177	right, marked	4x Ø0.177	0
+freecad 36	alone-300	4x Ø0.177	right, marked	4x Ø0.177	0
+freecad 36	beside-100	4x Ø0.177	wrong, marked	4x Ø0177	0
+freecad 36	beside-150	4x Ø0.177	right, marked	4x Ø0.177	0
+freecad 36	beside-300	4x Ø0.177	wrong, marked	4x Ø0�.177	0
+freecad 37	alone-100	4x Ø0.260 EQ SP	wrong, marked	�x Ø0.260 EQ SP	0
+freecad 37	alone-150	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
+freecad 37	alone-300	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
+freecad 37	beside-100	4x Ø0.260 EQ SP	wrong, marked	�x Ø0.260 EQ SP	0
+freecad 37	beside-150	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
+freecad 37	beside-300	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
+freecad 38	alone-100	2x Ø6.6 THRU	wrong, marked	� ¦ t ¦ e6 ¦ 6THRU	0
+freecad 38	alone-150	2x Ø6.6 THRU	wrong, marked	P ¦ + ¦ �G ¦ 6 ¦ THRU	0
+freecad 38	alone-300	2x Ø6.6 THRU	wrong, marked	P ¦ t ¦ �6 ¦ 6 ¦ THRU	0
+freecad 38	beside-100	2x Ø6.6 THRU	right, marked	2XØ6.6THRU	0
+freecad 38	beside-150	2x Ø6.6 THRU	right, marked	2x Ø6.6 THRU	0
+freecad 38	beside-300	2x Ø6.6 THRU	right, marked	2x Ø6.6 THRU	0
+freecad 39	alone-100	Ø60	right, marked	Ø60	0
+freecad 39	alone-150	Ø60	right, marked	Ø60	0
+freecad 39	alone-300	Ø60	right, marked	Ø60	0
+freecad 39	beside-100	Ø60	right, marked	Ø60	0
+freecad 39	beside-150	Ø60	right, marked	Ø60	0
+freecad 39	beside-300	Ø60	right, marked	Ø60	0
+freecad 40	alone-100	Ø64	right, marked	Ø64	0
+freecad 40	alone-150	Ø64	right, marked	Ø64	0
+freecad 40	alone-300	Ø64	right, marked	Ø64	0
+freecad 40	beside-100	Ø64	right, marked	Ø64	0
+freecad 40	beside-150	Ø64	right, marked	Ø64	0
+freecad 40	beside-300	Ø64	right, marked	Ø64	0
+freecad 41	alone-100	Ø30	right	Ø30	0
+freecad 41	alone-150	Ø30	right	Ø30	0
+freecad 41	alone-300	Ø30	right	Ø30	0
+freecad 41	beside-100	Ø30	right	Ø30	0
+freecad 41	beside-150	Ø30	right	Ø30	0
+freecad 41	beside-300	Ø30	right	Ø30	0
+freecad 42	alone-100	Ø1.181	right, marked	Ø1.181	0
+freecad 42	alone-150	Ø1.181	right, marked	Ø1.181	0
+freecad 42	alone-300	Ø1.181	right, marked	Ø1.181	0
+freecad 42	beside-100	Ø1.181	wrong, marked	Ø1.181-	0
+freecad 42	beside-150	Ø1.181	wrong, marked	Ø1.181-	0
+freecad 42	beside-300	Ø1.181	wrong, marked	Ø1.181-	0
+freecad 43	alone-100	64	right, marked	64	0
+freecad 43	alone-150	64	right, marked	64	0
+freecad 43	alone-300	64	right, marked	64	0
+freecad 43	beside-100	64	right, marked	64	0
+freecad 43	beside-150	64	right, marked	64	0
+freecad 43	beside-300	64	right, marked	64	0
+freecad 44	alone-100	38	right	38	0
+freecad 44	alone-150	38	right, marked	38	0
+freecad 44	alone-300	38	right, marked	38	0
+freecad 44	beside-100	38	right	38	0
+freecad 44	beside-150	38	right, marked	38	0
+freecad 44	beside-300	38	right	38	0
+freecad 45	alone-100	3 x45°	wrong, marked	3 x�5°	0
+freecad 45	alone-150	3 x45°	right, marked	3 x45°	0
+freecad 45	alone-300	3 x45°	wrong, marked	3 x45	0
+freecad 45	beside-100	3 x45°	wrong, marked	3 x�5°	0
+freecad 45	beside-150	3 x45°	right, marked	3 x45°	0
+freecad 45	beside-300	3 x45°	wrong, marked	3 x45	0
+freecad 46	alone-100	0.787	right	0.787	0
+freecad 46	alone-150	0.787	right	0.787	0
+freecad 46	alone-300	0.787	right	0.787	0
+freecad 46	beside-100	0.787	right	0.787	0
+freecad 46	beside-150	0.787	right	0.787	0
+freecad 46	beside-300	0.787	right	0.787	0
+freecad 47	alone-100	2x 8	right, marked	2x 8	0
+freecad 47	alone-150	2x 8	right, marked	2x 8	0
+freecad 47	alone-300	2x 8	right	2x 8	0
+freecad 47	beside-100	2x 8	right, marked	2x 8	0
+freecad 47	beside-150	2x 8	right, marked	2x 8	0
+freecad 47	beside-300	2x 8	right	2x 8	0
+freecad 48	alone-100	2x 7	right, marked	2x 7	0
+freecad 48	alone-150	2x 7	right	2x 7	0
+freecad 48	alone-300	2x 7	right	2x 7	0
+freecad 48	beside-100	2x 7	right, marked	2x 7	0
+freecad 48	beside-150	2x 7	right	2x 7	0
+freecad 48	beside-300	2x 7	right	2x 7	0
+freecad 49	alone-100	4x 20 x45°	wrong, marked	�x 20 x�5°	0
+freecad 49	alone-150	4x 20 x45°	right, marked	4x 20 x45°	0
+freecad 49	alone-300	4x 20 x45°	right, marked	4x 20 x45°	0
+freecad 49	beside-100	4x 20 x45°	wrong, marked	�x 20 x�5°	0
+freecad 49	beside-150	4x 20 x45°	right, marked	4x 20 x45°	0
+freecad 49	beside-300	4x 20 x45°	right, marked	4x 20 x45°	0
+freecad 50	alone-100	4x R18	wrong, marked	8�� x�	0
+freecad 50	alone-150	4x R18	wrong, marked	8�� x�	0
+freecad 50	alone-300	4x R18	wrong, marked	8�� x�	0
+freecad 50	beside-100	4x R18	wrong, marked	8�� x�	0
+freecad 50	beside-150	4x R18	wrong, marked	8�� x�	0
+freecad 50	beside-300	4x R18	wrong, marked	8�� x�	0
+freecad 51	alone-100	2x R1.378	right	2x R1.378	0
+freecad 51	alone-150	2x R1.378	right, marked	2x R1.378	0
+freecad 51	alone-300	2x R1.378	right, marked	2x R1.378	0
+freecad 51	beside-100	2x R1.378	wrong, marked	2x R1.378�	0
+freecad 51	beside-150	2x R1.378	wrong, marked	2x R1.378�	0
+freecad 51	beside-300	2x R1.378	wrong, marked	2x R1.378�	0
+freecad 52	alone-100	2x Ø20	right, marked	2x Ø20	0
+freecad 52	alone-150	2x Ø20	right, marked	2x Ø20	0
+freecad 52	alone-300	2x Ø20	right, marked	2x Ø20	0
+freecad 52	beside-100	2x Ø20	right, marked	2x Ø20	0
+freecad 52	beside-150	2x Ø20	right, marked	2x Ø20	0
+freecad 52	beside-300	2x Ø20	right, marked	2x Ø20	0
+freecad 53	alone-100	4x Ø4.5	wrong, marked	4x Ø45	0
+freecad 53	alone-150	4x Ø4.5	wrong, marked	4x Ø�5 ¦ 4x Ø�.5	0
+freecad 53	alone-300	4x Ø4.5	right, marked	4x Ø4.5	0
+freecad 53	beside-100	4x Ø4.5	wrong, marked	4x Ø45	0
+freecad 53	beside-150	4x Ø4.5	wrong, marked	4x Ø�.5	0
+freecad 53	beside-300	4x Ø4.5	right, marked	4x Ø4.5	0
+freecad 54	alone-100	2x Ø0.394	wrong, marked	2x Ø039�	0
+freecad 54	alone-150	2x Ø0.394	right, marked	2x Ø0.394	0
+freecad 54	alone-300	2x Ø0.394	right, marked	2x Ø0.394	0
+freecad 54	beside-100	2x Ø0.394	wrong, marked	2x Ø039�	0
+freecad 54	beside-150	2x Ø0.394	right, marked	2x Ø0.394	0
+freecad 54	beside-300	2x Ø0.394	wrong, marked	2x Ø0�.394	0
+freecad 55	alone-100	2x Ø6.6 THRU	wrong, marked	2x Ø66 THRU	0
+freecad 55	alone-150	2x Ø6.6 THRU	wrong, marked	8 ¦ + ¦ Ø ¦ 56 ¦ THRU	0
+freecad 55	alone-300	2x Ø6.6 THRU	wrong, marked	�+ ¦ Ø6 ¦ 6 ¦ THRU	0
+freecad 55	beside-100	2x Ø6.6 THRU	wrong, marked	2x Ø66 THRU	0
+freecad 55	beside-150	2x Ø6.6 THRU	wrong, marked	8 ¦ + ¦ Ø ¦ 56 ¦ THRU	0
+freecad 55	beside-300	2x Ø6.6 THRU	wrong, marked	�+ ¦ Ø6 ¦ 6 ¦ THRU	0
+freecad 56	alone-100	Ø14	wrong, marked	Ø1�	0
+freecad 56	alone-150	Ø14	right, marked	Ø14	0
+freecad 56	alone-300	Ø14	right, marked	Ø14	0
+freecad 56	beside-100	Ø14	wrong, marked	Ø1�	0
+freecad 56	beside-150	Ø14	right, marked	Ø14	0
+freecad 56	beside-300	Ø14	right, marked	Ø14	0
+freecad 57	alone-100	Ø200	right	Ø200	0
+freecad 57	alone-150	Ø200	right	Ø200	0
+freecad 57	alone-300	Ø200	right	Ø200	0
+freecad 57	beside-100	Ø200	right	Ø200	0
+freecad 57	beside-150	Ø200	right	Ø200	0
+freecad 57	beside-300	Ø200	right	Ø200	0
+freecad 58	alone-100	Ø32	right	Ø32	0
+freecad 58	alone-150	Ø32	right	Ø32	0
+freecad 58	alone-300	Ø32	right	Ø32	0
+freecad 58	beside-100	Ø32	right	Ø32	0
+freecad 58	beside-150	Ø32	right	Ø32	0
+freecad 58	beside-300	Ø32	right	Ø32	0
+freecad 59	alone-100	Ø0.512	wrong, marked	Ø0512	0
+freecad 59	alone-150	Ø0.512	right	Ø0.512	0
+freecad 59	alone-300	Ø0.512	right	Ø0.512	0
+freecad 59	beside-100	Ø0.512	wrong, marked	�Ø0512	0
+freecad 59	beside-150	Ø0.512	wrong, marked	�Ø0.512	0
+freecad 59	beside-300	Ø0.512	wrong, marked	�Ø0.512	0
+freecad 60	alone-100	90	right	90	0
+freecad 60	alone-150	90	right	90	0
+freecad 60	alone-300	90	right	90	0
+freecad 60	beside-100	90	right	90	0
+freecad 60	beside-150	90	right	90	0
+freecad 60	beside-300	90	right	90	0
+freecad 61	alone-100	22	right	22	0
+freecad 61	alone-150	22	right	22	0
+freecad 61	alone-300	22	right	22	0
+freecad 61	beside-100	22	wrong, marked	22 ¦ I 1	0
+freecad 61	beside-150	22	wrong, marked	I 1 ¦ 22	0
+freecad 61	beside-300	22	wrong, marked	I 1 ¦ 22	0
+freecad 62	alone-100	2 x45°	right, marked	2 x45°	0
+freecad 62	alone-150	2 x45°	right, marked	2 x45°	0
+freecad 62	alone-300	2 x45°	wrong, marked	2 x45 ¦ �	0
+freecad 62	beside-100	2 x45°	right, marked	2 x45°	0
+freecad 62	beside-150	2 x45°	right, marked	2 x45°	0
+freecad 62	beside-300	2 x45°	wrong, marked	2 x45 ¦ �	0
+freecad 63	alone-100	5.118	right	5.118	0
+freecad 63	alone-150	5.118	right	5.118	0
+freecad 63	alone-300	5.118	right	5.118	0
+freecad 63	beside-100	5.118	right, marked	5.118	0
+freecad 63	beside-150	5.118	right, marked	5.118	0
+freecad 63	beside-300	5.118	right, marked	5.118	0
+freecad 64	alone-100	2x 20	right, marked	2x 20	0
+freecad 64	alone-150	2x 20	right	2x 20	0
+freecad 64	alone-300	2x 20	right	2x 20	0
+freecad 64	beside-100	2x 20	right, marked	2x 20	0
+freecad 64	beside-150	2x 20	right	2x 20	0
+freecad 64	beside-300	2x 20	right	2x 20	0
+freecad 65	alone-100	4x R6	wrong, marked	9� X�	0
+freecad 65	alone-150	4x R6	wrong, marked	t ¦ 9	0
+freecad 65	alone-300	4x R6	wrong, marked	t ¦ 9	0
+freecad 65	beside-100	4x R6	wrong, marked	9� X�	0
+freecad 65	beside-150	4x R6	wrong, marked	�� ¦ t ¦ 9	0
+freecad 65	beside-300	4x R6	wrong, marked	�� ¦ t ¦ 9	0
+freecad 66	alone-100	2x Ø36	right, marked	2x Ø36	0
+freecad 66	alone-150	2x Ø36	right, marked	2x Ø36	0
+freecad 66	alone-300	2x Ø36	right, marked	2x Ø36	0
+freecad 66	beside-100	2x Ø36	right, marked	2x Ø36	0
+freecad 66	beside-150	2x Ø36	right, marked	2x Ø36	0
+freecad 66	beside-300	2x Ø36	right, marked	2x Ø36	0
+freecad 67	alone-100	4x Ø13.5	right, marked	4x Ø13.5	0
+freecad 67	alone-150	4x Ø13.5	right, marked	4x Ø13.5	0
+freecad 67	alone-300	4x Ø13.5	right, marked	4x Ø13.5	0
+freecad 67	beside-100	4x Ø13.5	right	4x Ø13.5	0
+freecad 67	beside-150	4x Ø13.5	right, marked	4x Ø13.5	0
+freecad 67	beside-300	4x Ø13.5	right, marked	4x Ø13.5	0
+freecad 68	alone-100	Ø24	nothing		0
+freecad 68	alone-150	Ø24	wrong, marked	�ZØ	0
+freecad 68	alone-300	Ø24	wrong, marked	�ZØ	0
+freecad 68	beside-100	Ø24	right, marked	Ø24	0
+freecad 68	beside-150	Ø24	wrong, marked	�ZØ	0
+freecad 68	beside-300	Ø24	wrong, marked	�ZØ	0
+freecad 69	alone-100	Ø150	right	Ø150	0
+freecad 69	alone-150	Ø150	right, marked	Ø150	0
+freecad 69	alone-300	Ø150	right	Ø150	0
+freecad 69	beside-100	Ø150	right	Ø150	0
+freecad 69	beside-150	Ø150	right, marked	Ø150	0
+freecad 69	beside-300	Ø150	right	Ø150	0
+freecad 70	alone-100	Ø70	right	Ø70	0
+freecad 70	alone-150	Ø70	right	Ø70	0
+freecad 70	alone-300	Ø70	right	Ø70	0
+freecad 70	beside-100	Ø70	right	Ø70	0
+freecad 70	beside-150	Ø70	right	Ø70	0
+freecad 70	beside-300	Ø70	right	Ø70	0
+freecad 71	alone-100	Ø2.756	right, marked	Ø2.756	0
+freecad 71	alone-150	Ø2.756	right, marked	Ø2.756	0
+freecad 71	alone-300	Ø2.756	right, marked	Ø2.756	0
+freecad 71	beside-100	Ø2.756	right, marked	Ø2.756	0
+freecad 71	beside-150	Ø2.756	right, marked	Ø2.756	0
+freecad 71	beside-300	Ø2.756	right, marked	Ø2.756	0
+freecad 72	alone-100	85	right	85	0
+freecad 72	alone-150	85	right	85	0
+freecad 72	alone-300	85	right	85	0
+freecad 72	beside-100	85	right	85	0
+freecad 72	beside-150	85	right	85	0
+freecad 72	beside-300	85	right	85	0
+freecad 73	alone-100	110	right, marked	110	0
+freecad 73	alone-150	110	right	110	0
+freecad 73	alone-300	110	right	110	0
+freecad 73	beside-100	110	right, marked	110	0
+freecad 73	beside-150	110	right, marked	110	0
+freecad 73	beside-300	110	right, marked	110	0
+freecad 74	alone-100	5 x45°	wrong, marked	5 x�5°	0
+freecad 74	alone-150	5 x45°	wrong, marked	5 x45 ¦ �	0
+freecad 74	alone-300	5 x45°	wrong, marked	5 x�5 ¦ �	0
+freecad 74	beside-100	5 x45°	wrong, marked	5 x�5°	0
+freecad 74	beside-150	5 x45°	wrong, marked	5 x45 ¦ �	0
+freecad 74	beside-300	5 x45°	wrong, marked	5 x45 ¦ �	0
+freecad 75	alone-100	1.024	right, marked	1.024	0
+freecad 75	alone-150	1.024	right	1.024	0
+freecad 75	alone-300	1.024	right	1.024	0
+freecad 75	beside-100	1.024	wrong, marked	-1.024	0
+freecad 75	beside-150	1.024	wrong, marked	-1.024	0
+freecad 75	beside-300	1.024	wrong, marked	-1.024	0
+freecad 76	alone-100	2x 40	right, marked	2x 40	0
+freecad 76	alone-150	2x 40	right, marked	2x 40	0
+freecad 76	alone-300	2x 40	right, marked	2x 40	0
+freecad 76	beside-100	2x 40	right, marked	2x 40	0
+freecad 76	beside-150	2x 40	right, marked	2x 40	0
+freecad 76	beside-300	2x 40	right, marked	2x 40	0
+freecad 77	alone-100	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
+freecad 77	alone-150	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
+freecad 77	alone-300	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
+freecad 77	beside-100	2x Ø10	right, marked	2 ¦ X ¦ Ø10	0
+freecad 77	beside-150	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
+freecad 77	beside-300	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
+freecad 78	alone-100	Ø25	right, marked	Ø25	0
+freecad 78	alone-150	Ø25	right, marked	Ø25	0
+freecad 78	alone-300	Ø25	right, marked	Ø25	0
+freecad 78	beside-100	Ø25	right, marked	Ø25	0
+freecad 78	beside-150	Ø25	right, marked	Ø25	0
+freecad 78	beside-300	Ø25	right, marked	Ø25	0
+freecad 79	alone-100	Ø8	right	Ø8	0
+freecad 79	alone-150	Ø8	right	Ø8	0
+freecad 79	alone-300	Ø8	right	Ø8	0
+freecad 79	beside-100	Ø8	right, marked	Ø8	0
+freecad 79	beside-150	Ø8	nothing		0
+freecad 79	beside-300	Ø8	nothing		0
+freecad 80	alone-100	Ø130	right	Ø130	0
+freecad 80	alone-150	Ø130	right	Ø130	0
+freecad 80	alone-300	Ø130	right	Ø130	0
+freecad 80	beside-100	Ø130	right	Ø130	0
+freecad 80	beside-150	Ø130	right	Ø130	0
+freecad 80	beside-300	Ø130	right	Ø130	0
+freecad 81	alone-100	Ø0.591	right	Ø0.591	0
+freecad 81	alone-150	Ø0.591	right	Ø0.591	0
+freecad 81	alone-300	Ø0.591	right	Ø0.591	0
+freecad 81	beside-100	Ø0.591	right	Ø0.591	0
+freecad 81	beside-150	Ø0.591	right	Ø0.591	0
+freecad 81	beside-300	Ø0.591	right	Ø0.591	0
+freecad 82	alone-100	12	right	12	0
+freecad 82	alone-150	12	right, marked	12	0
+freecad 82	alone-300	12	right, marked	12	0
+freecad 82	beside-100	12	right	12	0
+freecad 82	beside-150	12	right, marked	12	0
+freecad 82	beside-300	12	right, marked	12	0
+freecad 83	alone-100	150	right, marked	150	0
+freecad 83	alone-150	150	right	150	0
+freecad 83	alone-300	150	right	150	0
+freecad 83	beside-100	150	right, marked	150	0
+freecad 83	beside-150	150	right	150	0
+freecad 83	beside-300	150	right	150	0
+freecad 84	alone-100	0.551	right	0.551	0
+freecad 84	alone-150	0.551	right	0.551	0
+freecad 84	alone-300	0.551	right, marked	0.551	0
+freecad 84	beside-100	0.551	right	0.551	0
+freecad 84	beside-150	0.551	right	0.551	0
+freecad 84	beside-300	0.551	right, marked	0.551	0
+freecad 85	alone-100	2x 8	right, marked	2x 8	0
+freecad 85	alone-150	2x 8	right	2x 8	0
+freecad 85	alone-300	2x 8	right	2x 8	0
+freecad 85	beside-100	2x 8	right, marked	2x 8	0
+freecad 85	beside-150	2x 8	right	2x 8	0
+freecad 85	beside-300	2x 8	right	2x 8	0
+freecad 86	alone-100	4x Ø11	wrong, marked	�x Ø11	0
+freecad 86	alone-150	4x Ø11	right, marked	4x Ø11	0
+freecad 86	alone-300	4x Ø11	right, marked	4x Ø11	0
+freecad 86	beside-100	4x Ø11	wrong, marked	�x Ø11	0
+freecad 86	beside-150	4x Ø11	right, marked	4x Ø11	0
+freecad 86	beside-300	4x Ø11	right, marked	4x Ø11	0
+freecad 87	alone-100	Ø22	right, marked	Ø22	0
+freecad 87	alone-150	Ø22	right, marked	Ø22	0
+freecad 87	alone-300	Ø22	right, marked	Ø22	0
+freecad 87	beside-100	Ø22	right, marked	Ø22	0
+freecad 87	beside-150	Ø22	right, marked	Ø22	0
+freecad 87	beside-300	Ø22	right, marked	Ø22	0
+freecad 88	alone-100	Ø125	right, marked	Ø125	0
+freecad 88	alone-150	Ø125	right, marked	Ø125	0
+freecad 88	alone-300	Ø125	right, marked	Ø125	0
+freecad 88	beside-100	Ø125	right, marked	Ø125	0
+freecad 88	beside-150	Ø125	right, marked	Ø125	0
+freecad 88	beside-300	Ø125	right, marked	Ø125	0
+freecad 89	alone-100	Ø30	right	Ø30	0
+freecad 89	alone-150	Ø30	right	Ø30	0
+freecad 89	alone-300	Ø30	right	Ø30	0
+freecad 89	beside-100	Ø30	right	Ø30	0
+freecad 89	beside-150	Ø30	right	Ø30	0
+freecad 89	beside-300	Ø30	right	Ø30	0
+freecad 90	alone-100	Ø4.921	right, marked	Ø4.921	0
+freecad 90	alone-150	Ø4.921	wrong, marked	Ø�.921	0
+freecad 90	alone-300	Ø4.921	right, marked	Ø4.921	0
+freecad 90	beside-100	Ø4.921	wrong, marked	-Ø4.921	0
+freecad 90	beside-150	Ø4.921	wrong, marked	-Ø�.921	0
+freecad 90	beside-300	Ø4.921	wrong, marked	-Ø4.921	0
+freecad 91	alone-100	8	right	8	0
+freecad 91	alone-150	8	right	8	0
+freecad 91	alone-300	8	right	8	0
+freecad 91	beside-100	8	right, marked	8	0
+freecad 91	beside-150	8	right	8	0
+freecad 91	beside-300	8	right	8	0
+freecad 92	alone-100	55	right, marked	55	0
+freecad 92	alone-150	55	right, marked	55	0
+freecad 92	alone-300	55	right, marked	55	0
+freecad 92	beside-100	55	right, marked	55	0
+freecad 92	beside-150	55	right, marked	55	0
+freecad 92	beside-300	55	right, marked	55	0
+freecad 93	alone-100	2.362	right	2.362	0
+freecad 93	alone-150	2.362	right	2.362	0
+freecad 93	alone-300	2.362	right	2.362	0
+freecad 93	beside-100	2.362	wrong, marked	-2.362-	0
+freecad 93	beside-150	2.362	wrong, marked	�2.362-	0
+freecad 93	beside-300	2.362	wrong, marked	-2.362-	0
+freecad 94	alone-100	2x 12	right, marked	2x 12	0
+freecad 94	alone-150	2x 12	right	2x 12	0
+freecad 94	alone-300	2x 12	right	2x 12	0
+freecad 94	beside-100	2x 12	right, marked	2x 12	0
+freecad 94	beside-150	2x 12	right	2x 12	0
+freecad 94	beside-300	2x 12	right	2x 12	0
+freecad 95	alone-100	Ø30	right, marked	Ø30	0
+freecad 95	alone-150	Ø30	right, marked	Ø30	0
+freecad 95	alone-300	Ø30	right, marked	Ø30	0
+freecad 95	beside-100	Ø30	right, marked	Ø30	0
+freecad 95	beside-150	Ø30	right, marked	Ø30	0
+freecad 95	beside-300	Ø30	right, marked	Ø30	0
+freecad 96	alone-100	Ø70	right	Ø70	0
+freecad 96	alone-150	Ø70	right	Ø70	0
+freecad 96	alone-300	Ø70	right	Ø70	0
+freecad 96	beside-100	Ø70	right	Ø70	0
+freecad 96	beside-150	Ø70	right	Ø70	0
+freecad 96	beside-300	Ø70	right	Ø70	0
+freecad 97	alone-100	Ø16	right	Ø16	0
+freecad 97	alone-150	Ø16	right	Ø16	0
+freecad 97	alone-300	Ø16	right	Ø16	0
+freecad 97	beside-100	Ø16	right	Ø16	0
+freecad 97	beside-150	Ø16	right	Ø16	0
+freecad 97	beside-300	Ø16	right	Ø16	0
+freecad 98	alone-100	Ø0.709	right, marked	Ø0.709	0
+freecad 98	alone-150	Ø0.709	right, marked	Ø0.709	0
+freecad 98	alone-300	Ø0.709	right, marked	Ø0.709	0
+freecad 98	beside-100	Ø0.709	wrong, marked	rØ0.709	0
+freecad 98	beside-150	Ø0.709	wrong, marked	rØ0.709	0
+freecad 98	beside-300	Ø0.709	wrong, marked	rØ0.709	0
+freecad 99	alone-100	20	right	20	0
+freecad 99	alone-150	20	right	20	0
+freecad 99	alone-300	20	right	20	0
+freecad 99	beside-100	20	right	20	0
+freecad 99	beside-150	20	right	20	0
+freecad 99	beside-300	20	right	20	0
+freecad 100	alone-100	136	right	136	0
+freecad 100	alone-150	136	right	136	0
+freecad 100	alone-300	136	right	136	0
+freecad 100	beside-100	136	right	136	0
+freecad 100	beside-150	136	right	136	0
+freecad 100	beside-300	136	right	136	0
+freecad 101	alone-100	0.551	right	0.551	0
+freecad 101	alone-150	0.551	right	0.551	0
+freecad 101	alone-300	0.551	right	0.551	0
+freecad 101	beside-100	0.551	right	0.551	0
+freecad 101	beside-150	0.551	right	0.551	0
+freecad 101	beside-300	0.551	right	0.551	0
+freecad 102	alone-100	Ø72	right, marked	Ø72	0
+freecad 102	alone-150	Ø72	right, marked	Ø72	0
+freecad 102	alone-300	Ø72	right, marked	Ø72	0
+freecad 102	beside-100	Ø72	right, marked	Ø72	0
+freecad 102	beside-150	Ø72	right, marked	Ø72	0
+freecad 102	beside-300	Ø72	right, marked	Ø72	0
+freecad 103	alone-100	Ø80	right	Ø80	0
+freecad 103	alone-150	Ø80	right	Ø80	0
+freecad 103	alone-300	Ø80	right	Ø80	0
+freecad 103	beside-100	Ø80	right	Ø80	0
+freecad 103	beside-150	Ø80	right	Ø80	0
+freecad 103	beside-300	Ø80	right	Ø80	0
+freecad 104	alone-100	Ø200	right	Ø200	0
+freecad 104	alone-150	Ø200	right	Ø200	0
+freecad 104	alone-300	Ø200	right	Ø200	0
+freecad 104	beside-100	Ø200	right	Ø200	0
+freecad 104	beside-150	Ø200	right	Ø200	0
+freecad 104	beside-300	Ø200	right	Ø200	0
+freecad 105	alone-100	Ø3.307	wrong, marked	Ø3307	0
+freecad 105	alone-150	Ø3.307	right	Ø3.307	0
+freecad 105	alone-300	Ø3.307	right	Ø3.307	0
+freecad 105	beside-100	Ø3.307	wrong, marked	Ø3307	0
+freecad 105	beside-150	Ø3.307	right, marked	Ø3.307	0
+freecad 105	beside-300	Ø3.307	right, marked	Ø3.307	0
+freecad 106	alone-100	140	right, marked	140	0
+freecad 106	alone-150	140	right, marked	140	0
+freecad 106	alone-300	140	right, marked	140	0
+freecad 106	beside-100	140	wrong, marked	1�0	0
+freecad 106	beside-150	140	right, marked	140	0
+freecad 106	beside-300	140	right, marked	140	0
+freecad 107	alone-100	60	right, marked	60	0
+freecad 107	alone-150	60	right, marked	60	0
+freecad 107	alone-300	60	right, marked	60	0
+freecad 107	beside-100	60	right, marked	60	0
+freecad 107	beside-150	60	right, marked	60	0
+freecad 107	beside-300	60	right, marked	60	0
+freecad 108	alone-100	3.543	right	3.543	0
+freecad 108	alone-150	3.543	right, marked	3.543	0
+freecad 108	alone-300	3.543	right, marked	3.543	0
+freecad 108	beside-100	3.543	right, marked	3.543	0
+freecad 108	beside-150	3.543	wrong, marked	3.543-	0
+freecad 108	beside-300	3.543	wrong, marked	3.543-	0
+freecad 109	alone-100	Ø64	wrong, marked	Ø ¦ b ¦ �	0
+freecad 109	alone-150	Ø64	wrong, marked	Ø ¦ b ¦ �	0
+freecad 109	alone-300	Ø64	right, marked	Ø64	0
+freecad 109	beside-100	Ø64	wrong, marked	Ø ¦ b ¦ �	0
+freecad 109	beside-150	Ø64	wrong, marked	Ø ¦ b ¦ �	0
+freecad 109	beside-300	Ø64	right, marked	Ø64	0
+freecad 110	alone-100	Ø45	right, marked	Ø45	0
+freecad 110	alone-150	Ø45	right, marked	Ø45	0
+freecad 110	alone-300	Ø45	right, marked	Ø45	0
+freecad 110	beside-100	Ø45	right, marked	Ø45	0
+freecad 110	beside-150	Ø45	right, marked	Ø45	0
+freecad 110	beside-300	Ø45	right, marked	Ø45	0
+freecad 111	alone-100	Ø40	right	Ø40	0
+freecad 111	alone-150	Ø40	wrong, marked	Ø�0	0
+freecad 111	alone-300	Ø40	right, marked	Ø40	0
+freecad 111	beside-100	Ø40	right	Ø40	0
+freecad 111	beside-150	Ø40	wrong, marked	Ø�0	0
+freecad 111	beside-300	Ø40	right, marked	Ø40	0
+freecad 112	alone-100	Ø0.984	right, marked	Ø0.984	0
+freecad 112	alone-150	Ø0.984	right, marked	Ø0.984	0
+freecad 112	alone-300	Ø0.984	right, marked	Ø0.984	0
+freecad 112	beside-100	Ø0.984	right, marked	Ø0.984	0
+freecad 112	beside-150	Ø0.984	right, marked	Ø0.984	0
+freecad 112	beside-300	Ø0.984	right, marked	Ø0.984	0
+freecad 113	alone-100	24	wrong, marked	2�	0
+freecad 113	alone-150	24	wrong, marked	2�	0
+freecad 113	alone-300	24	right, marked	24	0
+freecad 113	beside-100	24	wrong, marked	2�	0
+freecad 113	beside-150	24	right, marked	24	0
+freecad 113	beside-300	24	right, marked	24	0
+freecad 114	alone-100	48	right, marked	48	0
+freecad 114	alone-150	48	right, marked	48	0
+freecad 114	alone-300	48	right, marked	48	0
+freecad 114	beside-100	48	right, marked	48	0
+freecad 114	beside-150	48	right, marked	48	0
+freecad 114	beside-300	48	right, marked	48	0
+freecad 115	alone-100	0.197	right	0.197	0
+freecad 115	alone-150	0.197	right, marked	0.197	0
+freecad 115	alone-300	0.197	right	0.197	0
+freecad 115	beside-100	0.197	wrong, marked	-0.197	0
+freecad 115	beside-150	0.197	wrong, marked	-0.197	0
+freecad 115	beside-300	0.197	wrong, marked	�0.197	0
+freecad 116	alone-100	Ø60	right, marked	Ø60	0
+freecad 116	alone-150	Ø60	right, marked	Ø60	0
+freecad 116	alone-300	Ø60	right, marked	Ø60	0
+freecad 116	beside-100	Ø60	right, marked	Ø60	0
+freecad 116	beside-150	Ø60	right, marked	Ø60	0
+freecad 116	beside-300	Ø60	right, marked	Ø60	0
+freecad 117	alone-100	Ø50	right, marked	Ø50	0
+freecad 117	alone-150	Ø50	right, marked	Ø50	0
+freecad 117	alone-300	Ø50	right, marked	Ø50	0
+freecad 117	beside-100	Ø50	right, marked	Ø50	0
+freecad 117	beside-150	Ø50	right, marked	Ø50	0
+freecad 117	beside-300	Ø50	right, marked	Ø50	0
+freecad 118	alone-100	Ø25	wrong, marked	SZØ	0
+freecad 118	alone-150	Ø25	right	Ø25	0
+freecad 118	alone-300	Ø25	right, marked	Ø25	0
+freecad 118	beside-100	Ø25	wrong, marked	SZØ	0
+freecad 118	beside-150	Ø25	right	Ø25	0
+freecad 118	beside-300	Ø25	right	Ø25	0
+freecad 119	alone-100	Ø0.787	wrong, marked	Ø0787	0
+freecad 119	alone-150	Ø0.787	right, marked	Ø0.787	0
+freecad 119	alone-300	Ø0.787	right	Ø0.787	0
+freecad 119	beside-100	Ø0.787	wrong, marked	Ø0787	0
+freecad 119	beside-150	Ø0.787	right, marked	Ø0.787	0
+freecad 119	beside-300	Ø0.787	right	Ø0.787	0
+freecad 120	alone-100	110	right	110	0
+freecad 120	alone-150	110	right	110	0
+freecad 120	alone-300	110	right	110	0
+freecad 120	beside-100	110	right	110	0
+freecad 120	beside-150	110	right	110	0
+freecad 120	beside-300	110	right	110	0
+freecad 121	alone-100	180	right	180	0
+freecad 121	alone-150	180	right	180	0
+freecad 121	alone-300	180	right	180	0
+freecad 121	beside-100	180	right	180	0
+freecad 121	beside-150	180	right	180	0
+freecad 121	beside-300	180	right	180	0
+freecad 122	alone-100	1.181	right	1.181	0
+freecad 122	alone-150	1.181	right	1.181	0
+freecad 122	alone-300	1.181	right	1.181	0
+freecad 122	beside-100	1.181	right	1.181	0
+freecad 122	beside-150	1.181	right	1.181	0
+freecad 122	beside-300	1.181	right	1.181	0
+freecad 123	alone-100	Ø16	right	Ø16	0
+freecad 123	alone-150	Ø16	right	Ø16	0
+freecad 123	alone-300	Ø16	right	Ø16	0
+freecad 123	beside-100	Ø16	right	Ø16	0
+freecad 123	beside-150	Ø16	right	Ø16	0
+freecad 123	beside-300	Ø16	right	Ø16	0
+freecad 124	alone-100	Ø22	right	Ø22	0
+freecad 124	alone-150	Ø22	right	Ø22	0
+freecad 124	alone-300	Ø22	right	Ø22	0
+freecad 124	beside-100	Ø22	right	Ø22	0
+freecad 124	beside-150	Ø22	right	Ø22	0
+freecad 124	beside-300	Ø22	right	Ø22	0
+freecad 125	alone-100	Ø0.354	right, marked	Ø0.354	0
+freecad 125	alone-150	Ø0.354	right, marked	Ø0.354	0
+freecad 125	alone-300	Ø0.354	right, marked	Ø0.354	0
+freecad 125	beside-100	Ø0.354	right, marked	Ø0.354	0
+freecad 125	beside-150	Ø0.354	right, marked	Ø0.354	0
+freecad 125	beside-300	Ø0.354	right, marked	Ø0.354	0
+freecad 126	alone-100	260	right	260	0
+freecad 126	alone-150	260	right	260	0
+freecad 126	alone-300	260	right	260	0
+freecad 126	beside-100	260	right	260	0
+freecad 126	beside-150	260	right	260	0
+freecad 126	beside-300	260	right	260	0
+freecad 127	alone-100	28	right	28	0
+freecad 127	alone-150	28	right	28	0
+freecad 127	alone-300	28	right	28	0
+freecad 127	beside-100	28	right	28	0
+freecad 127	beside-150	28	right	28	0
+freecad 127	beside-300	28	right	28	0
+freecad 128	alone-100	2.441	right	2.441	0
+freecad 128	alone-150	2.441	right	2.441	0
+freecad 128	alone-300	2.441	right	2.441	0
+freecad 128	beside-100	2.441	wrong, marked	-2.441-	0
+freecad 128	beside-150	2.441	wrong, marked	-2.441-	0
+freecad 128	beside-300	2.441	wrong, marked	-2.441-	0
+freecad 129	alone-100	Ø13	right, marked	Ø13	0
+freecad 129	alone-150	Ø13	right, marked	Ø13	0
+freecad 129	alone-300	Ø13	right, marked	Ø13	0
+freecad 129	beside-100	Ø13	right, marked	Ø13	0
+freecad 129	beside-150	Ø13	right, marked	Ø13	0
+freecad 129	beside-300	Ø13	right, marked	Ø13	0
+freecad 130	alone-100	Ø65	right	Ø65	0
+freecad 130	alone-150	Ø65	right	Ø65	0
+freecad 130	alone-300	Ø65	right	Ø65	0
+freecad 130	beside-100	Ø65	right	Ø65	0
+freecad 130	beside-150	Ø65	right	Ø65	0
+freecad 130	beside-300	Ø65	right	Ø65	0
+freecad 131	alone-100	Ø0.984	right, marked	Ø0.984	0
+freecad 131	alone-150	Ø0.984	right, marked	Ø0.984	0
+freecad 131	alone-300	Ø0.984	right, marked	Ø0.984	0
+freecad 131	beside-100	Ø0.984	right, marked	Ø0.984	0
+freecad 131	beside-150	Ø0.984	right, marked	Ø0.984	0
+freecad 131	beside-300	Ø0.984	right, marked	Ø0.984	0
+freecad 132	alone-100	18	right	18	0
+freecad 132	alone-150	18	right	18	0
+freecad 132	alone-300	18	right	18	0
+freecad 132	beside-100	18	right, marked	18	0
+freecad 132	beside-150	18	right, marked	18	0
+freecad 132	beside-300	18	right, marked	18	0
+freecad 133	alone-100	40	wrong, marked	�0	0
+freecad 133	alone-150	40	wrong, marked	�0	0
+freecad 133	alone-300	40	right, marked	40	0
+freecad 133	beside-100	40	wrong, marked	�0	0
+freecad 133	beside-150	40	wrong, marked	�0	0
+freecad 133	beside-300	40	right, marked	40	0
+freecad 134	alone-100	0.157	right	0.157	0
+freecad 134	alone-150	0.157	right, marked	0.157	0
+freecad 134	alone-300	0.157	right	0.157	0
+freecad 134	beside-100	0.157	right, marked	0.157	0
+freecad 134	beside-150	0.157	right, marked	0.157	0
+freecad 134	beside-300	0.157	right, marked	0.157	0
+freecad 135	alone-100	Ø50	right	Ø50	0
+freecad 135	alone-150	Ø50	right, marked	Ø50	0
+freecad 135	alone-300	Ø50	right, marked	Ø50	0
+freecad 135	beside-100	Ø50	right	Ø50	0
+freecad 135	beside-150	Ø50	right, marked	Ø50	0
+freecad 135	beside-300	Ø50	right, marked	Ø50	0
+freecad 136	alone-100	Ø32	right, marked	Ø32	0
+freecad 136	alone-150	Ø32	wrong, marked	ZEØ	0
+freecad 136	alone-300	Ø32	right, marked	Ø32	0
+freecad 136	beside-100	Ø32	right, marked	Ø32	0
+freecad 136	beside-150	Ø32	wrong, marked	ZEØ	0
+freecad 136	beside-300	Ø32	right, marked	Ø32	0
+freecad 137	alone-100	Ø0.276	right	Ø0.276	0
+freecad 137	alone-150	Ø0.276	right	Ø0.276	0
+freecad 137	alone-300	Ø0.276	right	Ø0.276	0
+freecad 137	beside-100	Ø0.276	right	Ø0.276	0
+freecad 137	beside-150	Ø0.276	right	Ø0.276	0
+freecad 137	beside-300	Ø0.276	right	Ø0.276	0
+freecad 138	alone-100	160	right	160	0
+freecad 138	alone-150	160	right	160	0
+freecad 138	alone-300	160	right	160	0
+freecad 138	beside-100	160	right	160	0
+freecad 138	beside-150	160	right	160	0
+freecad 138	beside-300	160	right	160	0
+freecad 139	alone-100	24	wrong, marked	2�	0
+freecad 139	alone-150	24	right, marked	24	0
+freecad 139	alone-300	24	right, marked	24	0
+freecad 139	beside-100	24	wrong, marked	2�	0
+freecad 139	beside-150	24	right, marked	24	0
+freecad 139	beside-300	24	right, marked	24	0
+freecad 140	alone-100	0.157	right	0.157	0
+freecad 140	alone-150	0.157	right	0.157	0
+freecad 140	alone-300	0.157	right	0.157	0
+freecad 140	beside-100	0.157	right, marked	0.157	0
+freecad 140	beside-150	0.157	right, marked	0.157	0
+freecad 140	beside-300	0.157	right, marked	0.157	0
+freecad 141	alone-100	Ø8	right, marked	Ø8	0
+freecad 141	alone-150	Ø8	right, marked	Ø8	0
+freecad 141	alone-300	Ø8	right, marked	Ø8	0
+freecad 141	beside-100	Ø8	wrong, marked	Ø ¦ �	0
+freecad 141	beside-150	Ø8	wrong, marked	° ¦ �	0
+freecad 141	beside-300	Ø8	wrong, marked	Ø ¦ �	0
+freecad 142	alone-100	Ø110	right	Ø110	0
+freecad 142	alone-150	Ø110	right	Ø110	0
+freecad 142	alone-300	Ø110	right	Ø110	0
+freecad 142	beside-100	Ø110	right	Ø110	0
+freecad 142	beside-150	Ø110	right	Ø110	0
+freecad 142	beside-300	Ø110	right	Ø110	0
+freecad 143	alone-100	Ø0.866	right	Ø0.866	0
+freecad 143	alone-150	Ø0.866	right	Ø0.866	0
+freecad 143	alone-300	Ø0.866	right	Ø0.866	0
+freecad 143	beside-100	Ø0.866	wrong, marked	Ø0.866�	0
+freecad 143	beside-150	Ø0.866	wrong, marked	Ø0.866�	0
+freecad 143	beside-300	Ø0.866	wrong, marked	Ø0.866�	0
+freecad 144	alone-100	100	right	100	0
+freecad 144	alone-150	100	right	100	0
+freecad 144	alone-300	100	right	100	0
+freecad 144	beside-100	100	right	100	0
+freecad 144	beside-150	100	right	100	0
+freecad 144	beside-300	100	right	100	0
+freecad 145	alone-100	21	right	21	0
+freecad 145	alone-150	21	right	21	0
+freecad 145	alone-300	21	right	21	0
+freecad 145	beside-100	21	right	21	0
+freecad 145	beside-150	21	right	21	0
+freecad 145	beside-300	21	right	21	0
+freecad 146	alone-100	2.953	right	2.953	0
+freecad 146	alone-150	2.953	right	2.953	0
+freecad 146	alone-300	2.953	right	2.953	0
+freecad 146	beside-100	2.953	wrong, marked	-2.953-	0
+freecad 146	beside-150	2.953	wrong, marked	-2.953-	0
+freecad 146	beside-300	2.953	wrong, marked	-2.953-	0
+freecad 147	alone-100	Ø22	right	Ø22	0
+freecad 147	alone-150	Ø22	right	Ø22	0
+freecad 147	alone-300	Ø22	right	Ø22	0
+freecad 147	beside-100	Ø22	right	Ø22	0
+freecad 147	beside-150	Ø22	right	Ø22	0
+freecad 147	beside-300	Ø22	right	Ø22	0
+freecad 148	alone-100	Ø78	right, marked	Ø78	0
+freecad 148	alone-150	Ø78	right, marked	Ø78	0
+freecad 148	alone-300	Ø78	right, marked	Ø78	0
+freecad 148	beside-100	Ø78	right, marked	Ø78	0
+freecad 148	beside-150	Ø78	right, marked	Ø78	0
+freecad 148	beside-300	Ø78	right, marked	Ø78	0
+freecad 149	alone-100	Ø0.984	right, marked	Ø0.984	0
+freecad 149	alone-150	Ø0.984	right, marked	Ø0.984	0
+freecad 149	alone-300	Ø0.984	right, marked	Ø0.984	0
+freecad 149	beside-100	Ø0.984	right, marked	Ø0.984	0
+freecad 149	beside-150	Ø0.984	right, marked	Ø0.984	0
+freecad 149	beside-300	Ø0.984	right, marked	Ø0.984	0
+freecad 150	alone-100	9	right	9	0
+freecad 150	alone-150	9	right	9	0
+freecad 150	alone-300	9	right	9	0
+freecad 150	beside-100	9	right	9	0
+freecad 150	beside-150	9	right	9	0
+freecad 150	beside-300	9	right	9	0
+freecad 151	alone-100	160	right	160	0
+freecad 151	alone-150	160	right	160	0
+freecad 151	alone-300	160	right	160	0
+freecad 151	beside-100	160	right	160	0
+freecad 151	beside-150	160	right	160	0
+freecad 151	beside-300	160	right	160	0
+freecad 152	alone-100	0.236	right	0.236	0
+freecad 152	alone-150	0.236	right, marked	0.236	0
+freecad 152	alone-300	0.236	right, marked	0.236	0
+freecad 152	beside-100	0.236	wrong, marked	-0.236	0
+freecad 152	beside-150	0.236	wrong, marked	-0.236	0
+freecad 152	beside-300	0.236	wrong, marked	-0.236	0
+freecad 153	alone-100	Ø150	right	Ø150	0
+freecad 153	alone-150	Ø150	right, marked	Ø150	0
+freecad 153	alone-300	Ø150	right, marked	Ø150	0
+freecad 153	beside-100	Ø150	right	Ø150	0
+freecad 153	beside-150	Ø150	right, marked	Ø150	0
+freecad 153	beside-300	Ø150	right, marked	Ø150	0
+freecad 154	alone-100	Ø125	right, marked	Ø125	0
+freecad 154	alone-150	Ø125	right	Ø125	0
+freecad 154	alone-300	Ø125	right	Ø125	0
+freecad 154	beside-100	Ø125	right, marked	Ø125	0
+freecad 154	beside-150	Ø125	right	Ø125	0
+freecad 154	beside-300	Ø125	right	Ø125	0
+freecad 155	alone-100	Ø2.520	right	Ø2.520	0
+freecad 155	alone-150	Ø2.520	right	Ø2.520	0
+freecad 155	alone-300	Ø2.520	right	Ø2.520	0
+freecad 155	beside-100	Ø2.520	wrong, marked	�Ø2.520	0
+freecad 155	beside-150	Ø2.520	wrong, marked	�Ø2.520	0
+freecad 155	beside-300	Ø2.520	wrong, marked	�Ø2.520	0
+freecad 156	alone-100	18	right	18	0
+freecad 156	alone-150	18	right	18	0
+freecad 156	alone-300	18	right	18	0
+freecad 156	beside-100	18	right	18	0
+freecad 156	beside-150	18	right	18	0
+freecad 156	beside-300	18	right	18	0
+freecad 157	alone-100	25	right	25	0
+freecad 157	alone-150	25	right, marked	25	0
+freecad 157	alone-300	25	right	25	0
+freecad 157	beside-100	25	right	25	0
+freecad 157	beside-150	25	right	25	0
+freecad 157	beside-300	25	right	25	0
+freecad 158	alone-100	1.496	right	1.496	0
+freecad 158	alone-150	1.496	right, marked	1.496	0
+freecad 158	alone-300	1.496	right	1.496	0
+freecad 158	beside-100	1.496	right	1.496	0
+freecad 158	beside-150	1.496	right, marked	1.496	0
+freecad 158	beside-300	1.496	right	1.496	0
+freecad 159	alone-100	Ø9	right, marked	Ø9	0
+freecad 159	alone-150	Ø9	right, marked	Ø9	0
+freecad 159	alone-300	Ø9	right, marked	Ø9	0
+freecad 159	beside-100	Ø9	right, marked	Ø9	0
+freecad 159	beside-150	Ø9	right, marked	Ø9	0
+freecad 159	beside-300	Ø9	right, marked	Ø9	0
+freecad 160	alone-100	Ø45	wrong, marked	Ø�5	0
+freecad 160	alone-150	Ø45	right, marked	Ø45	0
+freecad 160	alone-300	Ø45	right, marked	Ø45	0
+freecad 160	beside-100	Ø45	wrong, marked	Ø�5	0
+freecad 160	beside-150	Ø45	right, marked	Ø45	0
+freecad 160	beside-300	Ø45	right, marked	Ø45	0
+freecad 161	alone-100	Ø1.969	right, marked	Ø1.969	0
+freecad 161	alone-150	Ø1.969	right, marked	Ø1.969	0
+freecad 161	alone-300	Ø1.969	right, marked	Ø1.969	0
+freecad 161	beside-100	Ø1.969	right, marked	Ø1.969	0
+freecad 161	beside-150	Ø1.969	right, marked	Ø1.969	0
+freecad 161	beside-300	Ø1.969	right, marked	Ø1.969	0
+freecad 162	alone-100	22	right	22	0
+freecad 162	alone-150	22	right	22	0
+freecad 162	alone-300	22	right	22	0
+freecad 162	beside-100	22	right	22	0
+freecad 162	beside-150	22	right	22	0
+freecad 162	beside-300	22	right	22	0
+freecad 163	alone-100	30	right	30	0
+freecad 163	alone-150	30	right	30	0
+freecad 163	alone-300	30	right	30	0
+freecad 163	beside-100	30	right	30	0
+freecad 163	beside-150	30	right	30	0
+freecad 163	beside-300	30	right	30	0
+freecad 164	alone-100	1.102	wrong, marked	1 102	0
+freecad 164	alone-150	1.102	right	1.102	0
+freecad 164	alone-300	1.102	right	1.102	0
+freecad 164	beside-100	1.102	wrong, marked	1 102	0
+freecad 164	beside-150	1.102	right	1.102	0
+freecad 164	beside-300	1.102	right	1.102	0
+freecad 165	alone-100	Ø18	right, marked	Ø18	0
+freecad 165	alone-150	Ø18	right, marked	Ø18	0
+freecad 165	alone-300	Ø18	right, marked	Ø18	0
+freecad 165	beside-100	Ø18	right, marked	Ø18	0
+freecad 165	beside-150	Ø18	right, marked	Ø18	0
+freecad 165	beside-300	Ø18	right, marked	Ø18	0
+freecad 166	alone-100	Ø20	right	Ø20	0
+freecad 166	alone-150	Ø20	right	Ø20	0
+freecad 166	alone-300	Ø20	right	Ø20	0
+freecad 166	beside-100	Ø20	right	Ø20	0
+freecad 166	beside-150	Ø20	right	Ø20	0
+freecad 166	beside-300	Ø20	right	Ø20	0
+freecad 167	alone-100	Ø1.969	right	Ø1.969	0
+freecad 167	alone-150	Ø1.969	right	Ø1.969	0
+freecad 167	alone-300	Ø1.969	right	Ø1.969	0
+freecad 167	beside-100	Ø1.969	wrong, marked	-Ø1.969	0
+freecad 167	beside-150	Ø1.969	wrong, marked	�Ø1.969	0
+freecad 167	beside-300	Ø1.969	wrong, marked	-Ø1.969	0
+freecad 168	alone-100	60	right	60	0
+freecad 168	alone-150	60	right	60	0
+freecad 168	alone-300	60	right	60	0
+freecad 168	beside-100	60	right	60	0
+freecad 168	beside-150	60	right	60	0
+freecad 168	beside-300	60	right	60	0
+freecad 169	alone-100	120	right	120	0
+freecad 169	alone-150	120	right	120	0
+freecad 169	alone-300	120	right	120	0
+freecad 169	beside-100	120	right	120	0
+freecad 169	beside-150	120	right	120	0
+freecad 169	beside-300	120	right	120	0
+freecad 170	alone-100	1.890	right	1.890	0
+freecad 170	alone-150	1.890	right	1.890	0
+freecad 170	alone-300	1.890	right	1.890	0
+freecad 170	beside-100	1.890	wrong, marked	-1.890-	0
+freecad 170	beside-150	1.890	wrong, marked	-1.890-	0
+freecad 170	beside-300	1.890	wrong, marked	-1.890-	0
+mitcad 1	alone-100	.984	right	.984	0
+mitcad 1	alone-150	.984	right	.984	0
+mitcad 1	alone-300	.984	right	.984	0
+mitcad 1	beside-100	.984	right, marked	.984	0
+mitcad 1	beside-150	.984	right, marked	.984	0
+mitcad 1	beside-300	.984	right, marked	.984	0
+mitcad 2	alone-100	30	right	30	0
+mitcad 2	alone-150	30	right	30	0
+mitcad 2	alone-300	30	right	30	0
+mitcad 2	beside-100	30	right	30	0
+mitcad 2	beside-150	30	right	30	0
+mitcad 2	beside-300	30	right	30	0
+mitcad 3	alone-100	24	right	24	0
+mitcad 3	alone-150	24	right	24	0
+mitcad 3	alone-300	24	right	24	0
+mitcad 3	beside-100	24	right	24	0
+mitcad 3	beside-150	24	right	24	0
+mitcad 3	beside-300	24	right	24	0
+mitcad 4	alone-100	3 x45°	right	3x45°	0
+mitcad 4	alone-150	3 x45°	right	3x45°	0
+mitcad 4	alone-300	3 x45°	right	3x45°	0
+mitcad 4	beside-100	3 x45°	right	3x45°	0
+mitcad 4	beside-150	3 x45°	right	3x45°	0
+mitcad 4	beside-300	3 x45°	right	3x45°	0
+mitcad 5	alone-100	12,8	right, marked	12,8	0
+mitcad 5	alone-150	12,8	right	12,8	0
+mitcad 5	alone-300	12,8	right	12,8	0
+mitcad 5	beside-100	12,8	wrong, marked	�2��.	0
+mitcad 5	beside-150	12,8	wrong, marked	2,	0
+mitcad 5	beside-300	12,8	wrong, marked	2,	0
+mitcad 6	alone-100	1,5 x45°	right	1,5x45°	0
+mitcad 6	alone-150	1,5 x45°	right	1,5x45°	0
+mitcad 6	alone-300	1,5 x45°	right	1,5x45°	0
+mitcad 6	beside-100	1,5 x45°	right	1,5x45°	0
+mitcad 6	beside-150	1,5 x45°	right	1,5x45°	0
+mitcad 6	beside-300	1,5 x45°	right	1,5x45°	0
+mitcad 7	alone-100	9.567	right	9.567	0
+mitcad 7	alone-150	9.567	right	9.567	0
+mitcad 7	alone-300	9.567	right	9.567	0
+mitcad 7	beside-100	9.567	wrong, marked	-9.567-	0
+mitcad 7	beside-150	9.567	wrong, marked	�9.567�	0
+mitcad 7	beside-300	9.567	wrong, marked	�9.567�	0
+mitcad 8	alone-100	3.543 in	right	3.543in	0
+mitcad 8	alone-150	3.543 in	right	3.543in	0
+mitcad 8	alone-300	3.543 in	right	3.543in	0
+mitcad 8	beside-100	3.543 in	right	3.543in	0
+mitcad 8	beside-150	3.543 in	right	3.543in	0
+mitcad 8	beside-300	3.543 in	right	3.543in	0
+mitcad 9	alone-100	3.543 in	right	3.543in	0
+mitcad 9	alone-150	3.543 in	right	3.543in	0
+mitcad 9	alone-300	3.543 in	right	3.543in	0
+mitcad 9	beside-100	3.543 in	right	3.543in	0
+mitcad 9	beside-150	3.543 in	right	3.543in	0
+mitcad 9	beside-300	3.543 in	right	3.543in	0
+mitcad 10	alone-100	0.118 in x45°	right	0.118inx45°	0
+mitcad 10	alone-150	0.118 in x45°	right	0.118inx45°	0
+mitcad 10	alone-300	0.118 in x45°	right	0.118inx45°	0
+mitcad 10	beside-100	0.118 in x45°	right	0.118inx45°	0
+mitcad 10	beside-150	0.118 in x45°	wrong, marked	0.118.inx45°	0
+mitcad 10	beside-300	0.118 in x45°	right	0.118inx45°	0
+mitcad 11	alone-100	1.5 x45°	right	1.5x45°	0
+mitcad 11	alone-150	1.5 x45°	right	1.5x45°	0
+mitcad 11	alone-300	1.5 x45°	right	1.5x45°	0
+mitcad 11	beside-100	1.5 x45°	right	1.5x45°	0
+mitcad 11	beside-150	1.5 x45°	right	1.5x45°	0
+mitcad 11	beside-300	1.5 x45°	right	1.5x45°	0
+mitcad 12	alone-100	2x .787	right	2X ¦ .787	0
+mitcad 12	alone-150	2x .787	right	2X ¦ .787	0
+mitcad 12	alone-300	2x .787	right, marked	2X ¦ .787	0
+mitcad 12	beside-100	2x .787	right, marked	2X ¦ .787	0
+mitcad 12	beside-150	2x .787	right, marked	2X ¦ .787	0
+mitcad 12	beside-300	2x .787	right, marked	2X ¦ .787	0
+mitcad 13	alone-100	4x .787 x45°	right, marked	4X ¦ .787X45°	0
+mitcad 13	alone-150	4x .787 x45°	right	4x ¦ .787x45°	0
+mitcad 13	alone-300	4x .787 x45°	right	4X ¦ .787x45°	0
+mitcad 13	beside-100	4x .787 x45°	right, marked	4X ¦ .787X45°	0
+mitcad 13	beside-150	4x .787 x45°	wrong, marked	-4x ¦ .787x45°	0
+mitcad 13	beside-300	4x .787 x45°	right, marked	4X ¦ .787x45°	0
+mitcad 14	alone-100	2x 12	right, marked	2x 12	0
+mitcad 14	alone-150	2x 12	right, marked	2x 12	0
+mitcad 14	alone-300	2x 12	right	2x 12	0
+mitcad 14	beside-100	2x 12	wrong, marked	2x 12-	0
+mitcad 14	beside-150	2x 12	wrong, marked	2x 12-	0
+mitcad 14	beside-300	2x 12	wrong, marked	2x 12-	0
+mitcad 15	alone-100	2x 7	right, marked	2x 7	0
+mitcad 15	alone-150	2x 7	right, marked	2x 7	0
+mitcad 15	alone-300	2x 7	right	2x 7	0
+mitcad 15	beside-100	2x 7	right, marked	2x 7	0
+mitcad 15	beside-150	2x 7	right, marked	2x 7	0
+mitcad 15	beside-300	2x 7	right	2x 7	0
+mitcad 16	alone-100	4x 20 x45°	right, marked	4X 20x45°	0
+mitcad 16	alone-150	4x 20 x45°	right, marked	4x 20x45°	0
+mitcad 16	alone-300	4x 20 x45°	right	4x 20x45°	0
+mitcad 16	beside-100	4x 20 x45°	right, marked	4X 20x45°	0
+mitcad 16	beside-150	4x 20 x45°	right, marked	4x 20x45°	0
+mitcad 16	beside-300	4x 20 x45°	right	4x 20x45°	0
+mitcad 17	alone-100	2x R11	right	2x R11	0
+mitcad 17	alone-150	2x R11	right	2x R11	0
+mitcad 17	alone-300	2x R11	right	2x R11	0
+mitcad 17	beside-100	2x R11	wrong, marked	2x R11-	0
+mitcad 17	beside-150	2x R11	wrong, marked	2x R11-	0
+mitcad 17	beside-300	2x R11	wrong, marked	2x R11-	0
+mitcad 18	alone-100	4x R0.709 in	right	4x R0.709in	0
+mitcad 18	alone-150	4x R0.709 in	right	4x R0.709in	0
+mitcad 18	alone-300	4x R0.709 in	right	4x R0.709in	0
+mitcad 18	beside-100	4x R0.709 in	right, marked	4x R0.709in	0
+mitcad 18	beside-150	4x R0.709 in	right	4x R0.709in	0
+mitcad 18	beside-300	4x R0.709 in	right	4x R0.709in	0
+mitcad 19	alone-100	6x Ø.551 EQ SP	right	6x Ø.551EQ SP	0
+mitcad 19	alone-150	6x Ø.551 EQ SP	right	6x Ø.551EQ SP	0
+mitcad 19	alone-300	6x Ø.551 EQ SP	right	6x Ø.551EQ SP	0
+mitcad 19	beside-100	6x Ø.551 EQ SP	wrong, marked	�6x Ø.551EQ SP	0
+mitcad 19	beside-150	6x Ø.551 EQ SP	wrong, marked	�6x Ø.551EQ SP	0
+mitcad 19	beside-300	6x Ø.551 EQ SP	wrong, marked	�6x Ø.551EQ SP	0
+mitcad 20	alone-100	2x Ø20	right	2x Ø20	0
+mitcad 20	alone-150	2x Ø20	right	2x Ø20	0
+mitcad 20	alone-300	2x Ø20	right	2x Ø20	0
+mitcad 20	beside-100	2x Ø20	right	2xØ20	0
+mitcad 20	beside-150	2x Ø20	right	2x Ø20	0
+mitcad 20	beside-300	2x Ø20	right	2x Ø20	0
+mitcad 21	alone-100	6x Ø14 EQ SP	right	6x Ø14EQ SP	0
+mitcad 21	alone-150	6x Ø14 EQ SP	right	6x Ø14EQ SP	0
+mitcad 21	alone-300	6x Ø14 EQ SP	right	6x Ø14EQ SP	0
+mitcad 21	beside-100	6x Ø14 EQ SP	right, marked	6x Ø14EQ SP	0
+mitcad 21	beside-150	6x Ø14 EQ SP	right, marked	6x Ø14EQ SP	0
+mitcad 21	beside-300	6x Ø14 EQ SP	right, marked	6x Ø14EQ SP	0
+mitcad 22	alone-100	4x Ø6,6	right, marked	4x Ø6,6	0
+mitcad 22	alone-150	4x Ø6,6	right	4x Ø6,6	0
+mitcad 22	alone-300	4x Ø6,6	right	4x Ø6,6	0
+mitcad 22	beside-100	4x Ø6,6	right, marked	4x Ø6,6	0
+mitcad 22	beside-150	4x Ø6,6	right	4x Ø6,6	0
+mitcad 22	beside-300	4x Ø6,6	right	4x Ø6,6	0
+mitcad 23	alone-100	4x Ø6,6 EQ SP	right	4x Ø6,6EQ SP	0
+mitcad 23	alone-150	4x Ø6,6 EQ SP	right	4x Ø6,6EQ SP	0
+mitcad 23	alone-300	4x Ø6,6 EQ SP	right	4x Ø6,6EQ SP	0
+mitcad 23	beside-100	4x Ø6,6 EQ SP	wrong, marked	4xØ6,6EO SP	0
+mitcad 23	beside-150	4x Ø6,6 EQ SP	wrong, marked	4x Ø6,6E� SP	0
+mitcad 23	beside-300	4x Ø6,6 EQ SP	right, marked	4x Ø6,6EQ SP	0
+mitcad 24	alone-100	2x Ø13,5 THRU	right, marked	2x Ø13,5THRU	0
+mitcad 24	alone-150	2x Ø13,5 THRU	right	2x Ø13,5THRU	0
+mitcad 24	alone-300	2x Ø13,5 THRU	right	2x Ø13,5THRU	0
+mitcad 24	beside-100	2x Ø13,5 THRU	right, marked	2x Ø13,5THRU	0
+mitcad 24	beside-150	2x Ø13,5 THRU	right	2x Ø13,5THRU	0
+mitcad 24	beside-300	2x Ø13,5 THRU	right	2x Ø13,5THRU	0
+mitcad 25	alone-100	4x Ø6.6	right	4x Ø6.6	0
+mitcad 25	alone-150	4x Ø6.6	right	4x Ø6.6	0
+mitcad 25	alone-300	4x Ø6.6	right	4x Ø6.6	0
+mitcad 25	beside-100	4x Ø6.6	right	4x Ø6.6	0
+mitcad 25	beside-150	4x Ø6.6	right	4x Ø6.6	0
+mitcad 25	beside-300	4x Ø6.6	right	4x Ø6.6	0
+mitcad 26	alone-100	4x Ø6.6 EQ SP	right	4x Ø6.6EQ SP	0
+mitcad 26	alone-150	4x Ø6.6 EQ SP	right	4x Ø6.6EQ SP	0
+mitcad 26	alone-300	4x Ø6.6 EQ SP	right	4x Ø6.6EQ SP	0
+mitcad 26	beside-100	4x Ø6.6 EQ SP	right, marked	4xØ6.6EQ SP	0
+mitcad 26	beside-150	4x Ø6.6 EQ SP	right, marked	4x Ø6.6EQ SP	0
+mitcad 26	beside-300	4x Ø6.6 EQ SP	right, marked	4x Ø6.6EQ SP	0
+mitcad 27	alone-100	2x Ø6.6 THRU	right	2x Ø6.6THRU	0
+mitcad 27	alone-150	2x Ø6.6 THRU	right	2x Ø6.6THRU	0
+mitcad 27	alone-300	2x Ø6.6 THRU	right	2x Ø6.6THRU	0
+mitcad 27	beside-100	2x Ø6.6 THRU	right	2x Ø6.6THRU	0
+mitcad 27	beside-150	2x Ø6.6 THRU	right	2x Ø6.6THRU	0
+mitcad 27	beside-300	2x Ø6.6 THRU	right	2x Ø6.6THRU	0
+mitcad 28	alone-100	4x Ø0.433 in	right	4xØ0.433in	0
+mitcad 28	alone-150	4x Ø0.433 in	right	4x Ø0.433in	0
+mitcad 28	alone-300	4x Ø0.433 in	right	4x Ø0.433in	0
+mitcad 28	beside-100	4x Ø0.433 in	wrong, marked	,4xØ0.433in	0
+mitcad 28	beside-150	4x Ø0.433 in	right	4x Ø0.433in	0
+mitcad 28	beside-300	4x Ø0.433 in	right	4x Ø0.433in	0
+mitcad 29	alone-100	6x Ø0.551 in EQ SP	wrong, marked	6x Ø0.551'nEQ SP	0
+mitcad 29	alone-150	6x Ø0.551 in EQ SP	right	6x Ø0.551inEQ SP	0
+mitcad 29	alone-300	6x Ø0.551 in EQ SP	right	6x Ø0.551inEQ SP	0
+mitcad 29	beside-100	6x Ø0.551 in EQ SP	wrong, marked	6x Ø0.551'nE� SP	0
+mitcad 29	beside-150	6x Ø0.551 in EQ SP	right, marked	6x Ø0.551inEQ SP	0
+mitcad 29	beside-300	6x Ø0.551 in EQ SP	right, marked	6x Ø0.551inEQ SP	0
+mitcad 30	alone-100	Ø.354	right	Ø.354	0
+mitcad 30	alone-150	Ø.354	right	Ø.354	0
+mitcad 30	alone-300	Ø.354	right	Ø.354	0
+mitcad 30	beside-100	Ø.354	wrong, marked	Ø.354�	0
+mitcad 30	beside-150	Ø.354	wrong, marked	Ø.354�	0
+mitcad 30	beside-300	Ø.354	wrong, marked	Ø.354�	0
+mitcad 31	alone-100	Ø13	right	Ø13	0
+mitcad 31	alone-150	Ø13	right	Ø13	0
+mitcad 31	alone-300	Ø13	right	Ø13	0
+mitcad 31	beside-100	Ø13	right	Ø13	0
+mitcad 31	beside-150	Ø13	right	Ø13	0
+mitcad 31	beside-300	Ø13	right	Ø13	0
+mitcad 32	alone-100	Ø130	right	Ø130	0
+mitcad 32	alone-150	Ø130	right	Ø130	0
+mitcad 32	alone-300	Ø130	right	Ø130	0
+mitcad 32	beside-100	Ø130	right	Ø130	0
+mitcad 32	beside-150	Ø130	right	Ø130	0
+mitcad 32	beside-300	Ø130	right	Ø130	0
+mitcad 33	alone-100	Ø50 B.C.	right, marked	Ø50B.C.	0
+mitcad 33	alone-150	Ø50 B.C.	right, marked	Ø50B.C.	0
+mitcad 33	alone-300	Ø50 B.C.	right, marked	Ø50B.C.	0
+mitcad 33	beside-100	Ø50 B.C.	wrong, marked	-Ø50B.C.	0
+mitcad 33	beside-150	Ø50 B.C.	wrong, marked	-Ø50B.C.	0
+mitcad 33	beside-300	Ø50 B.C.	wrong, marked	-Ø50B.C.	0
+mitcad 34	alone-100	Ø5,5	right	Ø5,5	0
+mitcad 34	alone-150	Ø5,5	right	Ø5,5	0
+mitcad 34	alone-300	Ø5,5	right	Ø5,5	0
+mitcad 34	beside-100	Ø5,5	wrong, marked	Ø5�5	0
+mitcad 34	beside-150	Ø5,5	right, marked	Ø5,5	0
+mitcad 34	beside-300	Ø5,5	right, marked	Ø5,5	0
+mitcad 35	alone-100	Ø3.071	right	Ø3.071	0
+mitcad 35	alone-150	Ø3.071	right	Ø3.071	0
+mitcad 35	alone-300	Ø3.071	right	Ø3.071	0
+mitcad 35	beside-100	Ø3.071	right	Ø3.071	0
+mitcad 35	beside-150	Ø3.071	right	Ø3.071	0
+mitcad 35	beside-300	Ø3.071	right	Ø3.071	0
+mitcad 36	alone-100	Ø5.906 B.C.	right	Ø5.906B.C.	0
+mitcad 36	alone-150	Ø5.906 B.C.	right	Ø5.906B.C.	0
+mitcad 36	alone-300	Ø5.906 B.C.	right	Ø5.906B.C.	0
+mitcad 36	beside-100	Ø5.906 B.C.	wrong, marked	�Ø5.906B.C.	0
+mitcad 36	beside-150	Ø5.906 B.C.	wrong, marked	�Ø5.906B.C.	0
+mitcad 36	beside-300	Ø5.906 B.C.	wrong, marked	�Ø5.906B.C.	0
+mitcad 37	alone-100	Ø3.150 in	right	Ø3.150in	0
+mitcad 37	alone-150	Ø3.150 in	right	Ø3.150in	0
+mitcad 37	alone-300	Ø3.150 in	right	Ø3.150in	0
+mitcad 37	beside-100	Ø3.150 in	right	Ø3.150in	0
+mitcad 37	beside-150	Ø3.150 in	right	Ø3.150in	0
+mitcad 37	beside-300	Ø3.150 in	right	Ø3.150in	0
+mitcad 38	alone-100	Ø0.984 in	right	Ø0.984in	0
+mitcad 38	alone-150	Ø0.984 in	right	Ø0.984in	0
+mitcad 38	alone-300	Ø0.984 in	right	Ø0.984in	0
+mitcad 38	beside-100	Ø0.984 in	right	Ø0.984in	0
+mitcad 38	beside-150	Ø0.984 in	right	Ø0.984in	0
+mitcad 38	beside-300	Ø0.984 in	right	Ø0.984in	0
+mitcad 39	alone-100	Ø5.906 in B.C.	right, marked	Ø5.906inB.C.	0
+mitcad 39	alone-150	Ø5.906 in B.C.	right	Ø5.906inB.C.	0
+mitcad 39	alone-300	Ø5.906 in B.C.	right	Ø5.906inB.C.	0
+mitcad 39	beside-100	Ø5.906 in B.C.	right, marked	Ø5.906inB.C.	0
+mitcad 39	beside-150	Ø5.906 in B.C.	right	Ø5.906inB.C.	0
+mitcad 39	beside-300	Ø5.906 in B.C.	right	Ø5.906inB.C.	0
+mitcad 40	alone-100	.630	right	.630	0
+mitcad 40	alone-150	.630	right	.630	0
+mitcad 40	alone-300	.630	right	.630	0
+mitcad 40	beside-100	.630	right	.630	0
+mitcad 40	beside-150	.630	right	.630	0
+mitcad 40	beside-300	.630	right	.630	0
+mitcad 41	alone-100	210	right	210	0
+mitcad 41	alone-150	210	right	210	0
+mitcad 41	alone-300	210	right	210	0
+mitcad 41	beside-100	210	right	210	0
+mitcad 41	beside-150	210	right	210	0
+mitcad 41	beside-300	210	right	210	0
+mitcad 42	alone-100	42	right	42	0
+mitcad 42	alone-150	42	right	42	0
+mitcad 42	alone-300	42	right	42	0
+mitcad 42	beside-100	42	right	42	0
+mitcad 42	beside-150	42	right	42	0
+mitcad 42	beside-300	42	right	42	0
+mitcad 43	alone-100	5 x45°	right	5x45°	0
+mitcad 43	alone-150	5 x45°	right	5x45°	0
+mitcad 43	alone-300	5 x45°	right	5x45°	0
+mitcad 43	beside-100	5 x45°	right	5x45°	0
+mitcad 43	beside-150	5 x45°	right	5x45°	0
+mitcad 43	beside-300	5 x45°	right	5x45°	0
+mitcad 44	alone-100	3.346	right	3.346	0
+mitcad 44	alone-150	3.346	right	3.346	0
+mitcad 44	alone-300	3.346	right	3.346	0
+mitcad 44	beside-100	3.346	right	3.346	0
+mitcad 44	beside-150	3.346	right	3.346	0
+mitcad 44	beside-300	3.346	right	3.346	0
+mitcad 45	alone-100	0.591 in	right	0.591in	0
+mitcad 45	alone-150	0.591 in	right	0.591in	0
+mitcad 45	alone-300	0.591 in	right	0.591in	0
+mitcad 45	beside-100	0.591 in	right	0.591in	0
+mitcad 45	beside-150	0.591 in	right	0.591in	0
+mitcad 45	beside-300	0.591 in	right	0.591in	0
+mitcad 46	alone-100	3.937 in	right	3.937in	0
+mitcad 46	alone-150	3.937 in	right	3.937in	0
+mitcad 46	alone-300	3.937 in	right	3.937in	0
+mitcad 46	beside-100	3.937 in	right	3.937in	0
+mitcad 46	beside-150	3.937 in	right	3.937in	0
+mitcad 46	beside-300	3.937 in	right	3.937in	0
+mitcad 47	alone-100	0.197 in x45°	right	0.197inx45°	0
+mitcad 47	alone-150	0.197 in x45°	right	0.197inx45°	0
+mitcad 47	alone-300	0.197 in x45°	right	0.197inx45°	0
+mitcad 47	beside-100	0.197 in x45°	right	0.197inx45°	0
+mitcad 47	beside-150	0.197 in x45°	wrong, marked	0.197.inx45°	0
+mitcad 47	beside-300	0.197 in x45°	right	0.197inx45°	0
+mitcad 48	alone-100	2x 7	right, marked	2x 7	0
+mitcad 48	alone-150	2x 7	right, marked	2x 7	0
+mitcad 48	alone-300	2x 7	right	2x 7	0
+mitcad 48	beside-100	2x 7	right, marked	2x 7	0
+mitcad 48	beside-150	2x 7	right, marked	2x 7	0
+mitcad 48	beside-300	2x 7	right	2x 7	0
+mitcad 49	alone-100	2x 14	right, marked	2x 14	0
+mitcad 49	alone-150	2x 14	right, marked	2x 14	0
+mitcad 49	alone-300	2x 14	right	2x 14	0
+mitcad 49	beside-100	2x 14	right, marked	2x 14	0
+mitcad 49	beside-150	2x 14	right, marked	2x 14	0
+mitcad 49	beside-300	2x 14	right	2x 14	0
+mitcad 50	alone-100	4x 7 x45°	right, marked	4x 7x45°	0
+mitcad 50	alone-150	4x 7 x45°	right, marked	4x 7x45°	0
+mitcad 50	alone-300	4x 7 x45°	right	4x 7x45°	0
+mitcad 50	beside-100	4x 7 x45°	right, marked	4X7X45°	0
+mitcad 50	beside-150	4x 7 x45°	right, marked	4x 7x45°	0
+mitcad 50	beside-300	4x 7 x45°	right	4x 7x45°	0
+mitcad 51	alone-100	4x R6	right, marked	4x R6	0
+mitcad 51	alone-150	4x R6	right	4x R6	0
+mitcad 51	alone-300	4x R6	right	4x R6	0
+mitcad 51	beside-100	4x R6	wrong, marked	4x R6-	0
+mitcad 51	beside-150	4x R6	wrong, marked	4x R6-	0
+mitcad 51	beside-300	4x R6	wrong, marked	4x R6-	0
+mitcad 52	alone-100	2x R1.378 in	right	2x R1.378in	0
+mitcad 52	alone-150	2x R1.378 in	right	2x R1.378in	0
+mitcad 52	alone-300	2x R1.378 in	right	2x R1.378in	0
+mitcad 52	beside-100	2x R1.378 in	right	2x R1.378in	0
+mitcad 52	beside-150	2x R1.378 in	right	2x R1.378in	0
+mitcad 52	beside-300	2x R1.378 in	right	2x R1.378in	0
+mitcad 53	alone-100	4x Ø11	right	4x Ø11	0
+mitcad 53	alone-150	4x Ø11	right	4x Ø11	0
+mitcad 53	alone-300	4x Ø11	right	4x Ø11	0
+mitcad 53	beside-100	4x Ø11	right	4x Ø11	0
+mitcad 53	beside-150	4x Ø11	right	4x Ø11	0
+mitcad 53	beside-300	4x Ø11	right	4x Ø11	0
+mitcad 54	alone-100	4x Ø4.5	right	4x Ø4.5	0
+mitcad 54	alone-150	4x Ø4.5	right	4x Ø4.5	0
+mitcad 54	alone-300	4x Ø4.5	right	4x Ø4.5	0
+mitcad 54	beside-100	4x Ø4.5	wrong, marked	�4x Ø4.5	0
+mitcad 54	beside-150	4x Ø4.5	wrong, marked	�4x Ø4.5	0
+mitcad 54	beside-300	4x Ø4.5	wrong, marked	-4x Ø4.5	0
+mitcad 55	alone-100	4x Ø6.6 EQ SP	right	4XØ6.6EQ SP	0
+mitcad 55	alone-150	4x Ø6.6 EQ SP	right	4x Ø6.6EQ SP	0
+mitcad 55	alone-300	4x Ø6.6 EQ SP	right	4x Ø6.6EQ SP	0
+mitcad 55	beside-100	4x Ø6.6 EQ SP	wrong, marked	�4XØ6.6EQ SP	0
+mitcad 55	beside-150	4x Ø6.6 EQ SP	wrong, marked	�4x Ø6.6EQ SP	0
+mitcad 55	beside-300	4x Ø6.6 EQ SP	wrong, marked	�4x Ø6.6EQ SP	0
+mitcad 56	alone-100	2x Ø13.5 THRU	right	2x Ø13.5THRU	0
+mitcad 56	alone-150	2x Ø13.5 THRU	right	2x Ø13.5THRU	0
+mitcad 56	alone-300	2x Ø13.5 THRU	right	2x Ø13.5THRU	0
+mitcad 56	beside-100	2x Ø13.5 THRU	right	2x Ø13.5THRU	0
+mitcad 56	beside-150	2x Ø13.5 THRU	right	2x Ø13.5THRU	0
+mitcad 56	beside-300	2x Ø13.5 THRU	right	2x Ø13.5THRU	0
+mitcad 57	alone-100	2x Ø1.417 in	right	2x Ø1.417in	0
+mitcad 57	alone-150	2x Ø1.417 in	right	2x Ø1.417in	0
+mitcad 57	alone-300	2x Ø1.417 in	right	2x Ø1.417in	0
+mitcad 57	beside-100	2x Ø1.417 in	right, marked	2x Ø1.417in	0
+mitcad 57	beside-150	2x Ø1.417 in	right	2x Ø1.417in	0
+mitcad 57	beside-300	2x Ø1.417 in	right	2x Ø1.417in	0
+mitcad 58	alone-100	Ø.276	right	Ø.276	0
+mitcad 58	alone-150	Ø.276	right	Ø.276	0
+mitcad 58	alone-300	Ø.276	right	Ø.276	0
+mitcad 58	beside-100	Ø.276	right, marked	Ø.276	0
+mitcad 58	beside-150	Ø.276	right, marked	Ø.276	0
+mitcad 58	beside-300	Ø.276	right, marked	Ø.276	0
+mitcad 59	alone-100	Ø80	right	Ø80	0
+mitcad 59	alone-150	Ø80	right	Ø80	0
+mitcad 59	alone-300	Ø80	right	Ø80	0
+mitcad 59	beside-100	Ø80	right	Ø80	0
+mitcad 59	beside-150	Ø80	right	Ø80	0
+mitcad 59	beside-300	Ø80	right	Ø80	0
+mitcad 60	alone-100	Ø78	right, marked	Ø78	0
+mitcad 60	alone-150	Ø78	right, marked	Ø78	0
+mitcad 60	alone-300	Ø78	right	Ø78	0
+mitcad 60	beside-100	Ø78	right, marked	Ø78	0
+mitcad 60	beside-150	Ø78	right, marked	Ø78	0
+mitcad 60	beside-300	Ø78	right	Ø78	0
+mitcad 61	alone-100	Ø150 B.C.	right, marked	Ø150B.C.	0
+mitcad 61	alone-150	Ø150 B.C.	right, marked	Ø150B.C.	0
+mitcad 61	alone-300	Ø150 B.C.	right, marked	Ø150B.C.	0
+mitcad 61	beside-100	Ø150 B.C.	right, marked	Ø150B.C.	0
+mitcad 61	beside-150	Ø150 B.C.	right, marked	Ø150B.C.	0
+mitcad 61	beside-300	Ø150 B.C.	right, marked	Ø150B.C.	0
+mitcad 62	alone-100	Ø5.5	right	Ø5.5	0
+mitcad 62	alone-150	Ø5.5	right	Ø5.5	0
+mitcad 62	alone-300	Ø5.5	right	Ø5.5	0
+mitcad 62	beside-100	Ø5.5	right	Ø5.5	0
+mitcad 62	beside-150	Ø5.5	right	Ø5.5	0
+mitcad 62	beside-300	Ø5.5	right	Ø5.5	0
+mitcad 63	alone-100	Ø1.024 in	right	Ø1.024in	0
+mitcad 63	alone-150	Ø1.024 in	right	Ø1.024in	0
+mitcad 63	alone-300	Ø1.024 in	right	Ø1.024in	0
+mitcad 63	beside-100	Ø1.024 in	right	Ø1.024in	0
+mitcad 63	beside-150	Ø1.024 in	right	Ø1.024in	0
+mitcad 63	beside-300	Ø1.024 in	right	Ø1.024in	0
+mitcad 64	alone-100	Ø0.866 in	right	Ø0.866in	0
+mitcad 64	alone-150	Ø0.866 in	right	Ø0.866in	0
+mitcad 64	alone-300	Ø0.866 in	right	Ø0.866in	0
+mitcad 64	beside-100	Ø0.866 in	right	Ø0.866in	0
+mitcad 64	beside-150	Ø0.866 in	right	Ø0.866in	0
+mitcad 64	beside-300	Ø0.866 in	right	Ø0.866in	0
+mitcad 65	alone-100	.236	right	.236	0
+mitcad 65	alone-150	.236	right	.236	0
+mitcad 65	alone-300	.236	right	.236	0
+mitcad 65	beside-100	.236	wrong, marked	-.236	0
+mitcad 65	beside-150	.236	right	.236	0
+mitcad 65	beside-300	.236	right	.236	0
+mitcad 66	alone-100	8	right	8	0
+mitcad 66	alone-150	8	right	8	0
+mitcad 66	alone-300	8	right	8	0
+mitcad 66	beside-100	8	right, marked	8	0
+mitcad 66	beside-150	8	right, marked	8	0
+mitcad 66	beside-300	8	right, marked	8	0
+mitcad 67	alone-100	14	right	14	0
+mitcad 67	alone-150	14	right	14	0
+mitcad 67	alone-300	14	right	14	0
+mitcad 67	beside-100	14	wrong, marked	� 14�	0
+mitcad 67	beside-150	14	right, marked	14	0
+mitcad 67	beside-300	14	right, marked	14	0
+mitcad 68	alone-100	2 x45°	right	2x45°	0
+mitcad 68	alone-150	2 x45°	right	2x45°	0
+mitcad 68	alone-300	2 x45°	right	2x45°	0
+mitcad 68	beside-100	2 x45°	right	2x45°	0
+mitcad 68	beside-150	2 x45°	right	2x45°	0
+mitcad 68	beside-300	2 x45°	right	2x45°	0
+mitcad 69	alone-100	7.874	right	7.874	0
+mitcad 69	alone-150	7.874	right	7.874	0
+mitcad 69	alone-300	7.874	right	7.874	0
+mitcad 69	beside-100	7.874	right	7.874	0
+mitcad 69	beside-150	7.874	wrong, marked	-7.874-	0
+mitcad 69	beside-300	7.874	wrong, marked	-7.874-	0
+mitcad 70	alone-100	0.984 in	right	0.984in	0
+mitcad 70	alone-150	0.984 in	right	0.984in	0
+mitcad 70	alone-300	0.984 in	right	0.984in	0
+mitcad 70	beside-100	0.984 in	right	0.984in	0
+mitcad 70	beside-150	0.984 in	right	0.984in	0
+mitcad 70	beside-300	0.984 in	right	0.984in	0
+mitcad 71	alone-100	3.937 in	right	3.937in	0
+mitcad 71	alone-150	3.937 in	right	3.937in	0
+mitcad 71	alone-300	3.937 in	right	3.937in	0
+mitcad 71	beside-100	3.937 in	right	3.937in	0
+mitcad 71	beside-150	3.937 in	right	3.937in	0
+mitcad 71	beside-300	3.937 in	right	3.937in	0
+mitcad 72	alone-100	2x 20	right, marked	2x 20	0
+mitcad 72	alone-150	2x 20	right, marked	2x 20	0
+mitcad 72	alone-300	2x 20	right	2x 20	0
+mitcad 72	beside-100	2x 20	right, marked	2x 20	0
+mitcad 72	beside-150	2x 20	right, marked	2x 20	0
+mitcad 72	beside-300	2x 20	right, marked	2x 20	0
+mitcad 73	alone-100	2x 7	right, marked	2x 7	0
+mitcad 73	alone-150	2x 7	right	2x 7	0
+mitcad 73	alone-300	2x 7	right	2x 7	0
+mitcad 73	beside-100	2x 7	right, marked	2x 7	0
+mitcad 73	beside-150	2x 7	right	2x 7	0
+mitcad 73	beside-300	2x 7	right	2x 7	0
+mitcad 74	alone-100	2x R35	right	2x R35	0
+mitcad 74	alone-150	2x R35	right	2x R35	0
+mitcad 74	alone-300	2x R35	right	2x R35	0
+mitcad 74	beside-100	2x R35	right	2x R35	0
+mitcad 74	beside-150	2x R35	right	2x R35	0
+mitcad 74	beside-300	2x R35	right	2x R35	0
+mitcad 75	alone-100	2x Ø36	right	2xØ36	0
+mitcad 75	alone-150	2x Ø36	right	2x Ø36	0
+mitcad 75	alone-300	2x Ø36	right	2x Ø36	0
+mitcad 75	beside-100	2x Ø36	right	2xØ36	0
+mitcad 75	beside-150	2x Ø36	right	2x Ø36	0
+mitcad 75	beside-300	2x Ø36	right	2x Ø36	0
+mitcad 76	alone-100	4x Ø13.5	right, marked	4x Ø13.5	0
+mitcad 76	alone-150	4x Ø13.5	right	4x Ø13.5	0
+mitcad 76	alone-300	4x Ø13.5	right	4x Ø13.5	0
+mitcad 76	beside-100	4x Ø13.5	right, marked	4x Ø13.5	0
+mitcad 76	beside-150	4x Ø13.5	right	4x Ø13.5	0
+mitcad 76	beside-300	4x Ø13.5	right	4x Ø13.5	0
+mitcad 77	alone-100	4x Ø0.531 in	right	4x Ø0.531in	0
+mitcad 77	alone-150	4x Ø0.531 in	right	4x Ø0.531in	0
+mitcad 77	alone-300	4x Ø0.531 in	right	4x Ø0.531in	0
+mitcad 77	beside-100	4x Ø0.531 in	right	4x Ø0.531in	0
+mitcad 77	beside-150	4x Ø0.531 in	right	4x Ø0.531in	0
+mitcad 77	beside-300	4x Ø0.531 in	right	4x Ø0.531in	0
+mitcad 78	alone-100	Ø.945	right	Ø.945	0
+mitcad 78	alone-150	Ø.945	right	Ø.945	0
+mitcad 78	alone-300	Ø.945	right	Ø.945	0
+mitcad 78	beside-100	Ø.945	wrong, marked	-Ø.945	0
+mitcad 78	beside-150	Ø.945	wrong, marked	-Ø.945	0
+mitcad 78	beside-300	Ø.945	wrong, marked	-Ø.945	0
+mitcad 79	alone-100	Ø22	right	Ø22	0
+mitcad 79	alone-150	Ø22	right	Ø22	0
+mitcad 79	alone-300	Ø22	right	Ø22	0
+mitcad 79	beside-100	Ø22	right	Ø22	0
+mitcad 79	beside-150	Ø22	right	Ø22	0
+mitcad 79	beside-300	Ø22	right	Ø22	0
+mitcad 80	alone-100	Ø24	right	Ø24	0
+mitcad 80	alone-150	Ø24	right	Ø24	0
+mitcad 80	alone-300	Ø24	right	Ø24	0
+mitcad 80	beside-100	Ø24	right	Ø24	0
+mitcad 80	beside-150	Ø24	right	Ø24	0
+mitcad 80	beside-300	Ø24	right	Ø24	0
+mitcad 81	alone-100	Ø50 B.C.	right	Ø50B.C.	0
+mitcad 81	alone-150	Ø50 B.C.	right, marked	Ø50B.C.	0
+mitcad 81	alone-300	Ø50 B.C.	right, marked	Ø50B.C.	0
+mitcad 81	beside-100	Ø50 B.C.	right	Ø50B.C.	0
+mitcad 81	beside-150	Ø50 B.C.	right, marked	Ø50B.C.	0
+mitcad 81	beside-300	Ø50 B.C.	right, marked	Ø50B.C.	0
+mitcad 82	alone-100	Ø2.520	right	Ø2.520	0
+mitcad 82	alone-150	Ø2.520	right	Ø2.520	0
+mitcad 82	alone-300	Ø2.520	right	Ø2.520	0
+mitcad 82	beside-100	Ø2.520	right	Ø2.520	0
+mitcad 82	beside-150	Ø2.520	right	Ø2.520	0
+mitcad 82	beside-300	Ø2.520	right	Ø2.520	0
+mitcad 83	alone-100	Ø0.709 in	right	Ø0.709in	0
+mitcad 83	alone-150	Ø0.709 in	right	Ø0.709in	0
+mitcad 83	alone-300	Ø0.709 in	right	Ø0.709in	0
+mitcad 83	beside-100	Ø0.709 in	right	Ø0.709in	0
+mitcad 83	beside-150	Ø0.709 in	right	Ø0.709in	0
+mitcad 83	beside-300	Ø0.709 in	right	Ø0.709in	0
+mitcad 84	alone-100	Ø0.709 in	right	Ø0.709in	0
+mitcad 84	alone-150	Ø0.709 in	right	Ø0.709in	0
+mitcad 84	alone-300	Ø0.709 in	right	Ø0.709in	0
+mitcad 84	beside-100	Ø0.709 in	right	Ø0.709in	0
+mitcad 84	beside-150	Ø0.709 in	right	Ø0.709in	0
+mitcad 84	beside-300	Ø0.709 in	right	Ø0.709in	0
+mitcad 85	alone-100	.315	right	.315	0
+mitcad 85	alone-150	.315	right	.315	0
+mitcad 85	alone-300	.315	right	.315	0
+mitcad 85	beside-100	.315	wrong, marked	-.315	0
+mitcad 85	beside-150	.315	right	.315	0
+mitcad 85	beside-300	.315	right	.315	0
+mitcad 86	alone-100	75	right	75	0
+mitcad 86	alone-150	75	right	75	0
+mitcad 86	alone-300	75	right	75	0
+mitcad 86	beside-100	75	right	75	0
+mitcad 86	beside-150	75	right	75	0
+mitcad 86	beside-300	75	right	75	0
+mitcad 87	alone-100	21	right	21	0
+mitcad 87	alone-150	21	right	21	0
+mitcad 87	alone-300	21	right	21	0
+mitcad 87	beside-100	21	right	21	0
+mitcad 87	beside-150	21	right	21	0
+mitcad 87	beside-300	21	right	21	0
+mitcad 88	alone-100	7.087	right	7.087	0
+mitcad 88	alone-150	7.087	right	7.087	0
+mitcad 88	alone-300	7.087	right	7.087	0
+mitcad 88	beside-100	7.087	wrong, marked	�7.087�	0
+mitcad 88	beside-150	7.087	wrong, marked	�7.087�	0
+mitcad 88	beside-300	7.087	wrong, marked	�7.087�	0
+mitcad 89	alone-100	2.165 in	right	2.165in	0
+mitcad 89	alone-150	2.165 in	right	2.165in	0
+mitcad 89	alone-300	2.165 in	right	2.165in	0
+mitcad 89	beside-100	2.165 in	right	2.165in	0
+mitcad 89	beside-150	2.165 in	right	2.165in	0
+mitcad 89	beside-300	2.165 in	right	2.165in	0
+mitcad 90	alone-100	0.551 in	right	0.551in	0
+mitcad 90	alone-150	0.551 in	right	0.551in	0
+mitcad 90	alone-300	0.551 in	right	0.551in	0
+mitcad 90	beside-100	0.551 in	right	0.551in	0
+mitcad 90	beside-150	0.551 in	right	0.551in	0
+mitcad 90	beside-300	0.551 in	right	0.551in	0
+mitcad 91	alone-100	2x 12	right, marked	2x 12	0
+mitcad 91	alone-150	2x 12	right	2x 12	0
+mitcad 91	alone-300	2x 12	right	2x 12	0
+mitcad 91	beside-100	2x 12	right, marked	2x 12	0
+mitcad 91	beside-150	2x 12	right	2x 12	0
+mitcad 91	beside-300	2x 12	right	2x 12	0
+mitcad 92	alone-100	4x R18	right	4x R18	0
+mitcad 92	alone-150	4x R18	right	4x R18	0
+mitcad 92	alone-300	4x R18	right	4x R18	0
+mitcad 92	beside-100	4x R18	right	4x R18	0
+mitcad 92	beside-150	4x R18	right	4x R18	0
+mitcad 92	beside-300	4x R18	right	4x R18	0
+mitcad 93	alone-100	2x Ø10	right	2x Ø10	0
+mitcad 93	alone-150	2x Ø10	right	2x Ø10	0
+mitcad 93	alone-300	2x Ø10	right	2x Ø10	0
+mitcad 93	beside-100	2x Ø10	wrong, marked	-2x Ø10	0
+mitcad 93	beside-150	2x Ø10	wrong, marked	-2x Ø10	0
+mitcad 93	beside-300	2x Ø10	wrong, marked	-2x Ø10	0
+mitcad 94	alone-100	Ø18	right	Ø18	0
+mitcad 94	alone-150	Ø18	right	Ø18	0
+mitcad 94	alone-300	Ø18	right	Ø18	0
+mitcad 94	beside-100	Ø18	right	Ø18	0
+mitcad 94	beside-150	Ø18	right	Ø18	0
+mitcad 94	beside-300	Ø18	right	Ø18	0
+mitcad 95	alone-100	Ø20	right	Ø20	0
+mitcad 95	alone-150	Ø20	right	Ø20	0
+mitcad 95	alone-300	Ø20	right	Ø20	0
+mitcad 95	beside-100	Ø20	right	Ø20	0
+mitcad 95	beside-150	Ø20	right	Ø20	0
+mitcad 95	beside-300	Ø20	right	Ø20	0
+mitcad 96	alone-100	Ø3.543	right	Ø3.543	0
+mitcad 96	alone-150	Ø3.543	right	Ø3.543	0
+mitcad 96	alone-300	Ø3.543	right	Ø3.543	0
+mitcad 96	beside-100	Ø3.543	right	Ø3.543	0
+mitcad 96	beside-150	Ø3.543	right	Ø3.543	0
+mitcad 96	beside-300	Ø3.543	right	Ø3.543	0
+mitcad 97	alone-100	Ø2.756 in	wrong, marked	Ø2.756'n	0
+mitcad 97	alone-150	Ø2.756 in	right	Ø2.756in	0
+mitcad 97	alone-300	Ø2.756 in	right	Ø2.756in	0
+mitcad 97	beside-100	Ø2.756 in	wrong, marked	Ø2.756'n	0
+mitcad 97	beside-150	Ø2.756 in	right	Ø2.756in	0
+mitcad 97	beside-300	Ø2.756 in	right	Ø2.756in	0
+mitcad 98	alone-100	.472	right	.472	0
+mitcad 98	alone-150	.472	right	.472	0
+mitcad 98	alone-300	.472	right	.472	0
+mitcad 98	beside-100	.472	wrong, marked	�.472	0
+mitcad 98	beside-150	.472	right	.472	0
+mitcad 98	beside-300	.472	right	.472	0
+mitcad 99	alone-100	173	right	173	0
+mitcad 99	alone-150	173	right	173	0
+mitcad 99	alone-300	173	right	173	0
+mitcad 99	beside-100	173	right	173	0
+mitcad 99	beside-150	173	right	173	0
+mitcad 99	beside-300	173	right	173	0
+mitcad 100	alone-100	25	right, marked	25	0
+mitcad 100	alone-150	25	right	25	0
+mitcad 100	alone-300	25	right	25	0
+mitcad 100	beside-100	25	right, marked	25	0
+mitcad 100	beside-150	25	right, marked	25	0
+mitcad 100	beside-300	25	right, marked	25	0
+mitcad 101	alone-100	5.906	right	5.906	0
+mitcad 101	alone-150	5.906	right	5.906	0
+mitcad 101	alone-300	5.906	right	5.906	0
+mitcad 101	beside-100	5.906	wrong, marked	-5.906-	0
+mitcad 101	beside-150	5.906	wrong, marked	-5.906-	0
+mitcad 101	beside-300	5.906	wrong, marked	-5.906-	0
+mitcad 102	alone-100	8.268 in	wrong, marked	8 268In	0
+mitcad 102	alone-150	8.268 in	right	8.268in	0
+mitcad 102	alone-300	8.268 in	right	8.268in	0
+mitcad 102	beside-100	8.268 in	wrong, marked	8.268'n	0
+mitcad 102	beside-150	8.268 in	right	8.268in	0
+mitcad 102	beside-300	8.268 in	right	8.268in	0
+mitcad 103	alone-100	5.906 in	right	5.906in	0
+mitcad 103	alone-150	5.906 in	right	5.906in	0
+mitcad 103	alone-300	5.906 in	right	5.906in	0
+mitcad 103	beside-100	5.906 in	right	5.906in	0
+mitcad 103	beside-150	5.906 in	right	5.906in	0
+mitcad 103	beside-300	5.906 in	right	5.906in	0
+mitcad 104	alone-100	2x 8	right, marked	2x 8	0
+mitcad 104	alone-150	2x 8	right, marked	2x 8	0
+mitcad 104	alone-300	2x 8	right	2x 8	0
+mitcad 104	beside-100	2x 8	right, marked	2x 8	0
+mitcad 104	beside-150	2x 8	right, marked	2x 8	0
+mitcad 104	beside-300	2x 8	right	2x 8	0
+mitcad 105	alone-100	2x Ø11	right	2x Ø11	0
+mitcad 105	alone-150	2x Ø11	right	2x Ø11	0
+mitcad 105	alone-300	2x Ø11	right	2x Ø11	0
+mitcad 105	beside-100	2x Ø11	right	2x Ø11	0
+mitcad 105	beside-150	2x Ø11	right	2x Ø11	0
+mitcad 105	beside-300	2x Ø11	right	2x Ø11	0
+mitcad 106	alone-100	Ø18	right	Ø18	0
+mitcad 106	alone-150	Ø18	right	Ø18	0
+mitcad 106	alone-300	Ø18	right	Ø18	0
+mitcad 106	beside-100	Ø18	right	Ø18	0
+mitcad 106	beside-150	Ø18	right	Ø18	0
+mitcad 106	beside-300	Ø18	right	Ø18	0
+mitcad 107	alone-100	Ø40	right	Ø40	0
+mitcad 107	alone-150	Ø40	right	Ø40	0
+mitcad 107	alone-300	Ø40	right	Ø40	0
+mitcad 107	beside-100	Ø40	right	Ø40	0
+mitcad 107	beside-150	Ø40	right	Ø40	0
+mitcad 107	beside-300	Ø40	right	Ø40	0
+mitcad 108	alone-100	Ø2.520	right	Ø2.520	0
+mitcad 108	alone-150	Ø2.520	right	Ø2.520	0
+mitcad 108	alone-300	Ø2.520	right	Ø2.520	0
+mitcad 108	beside-100	Ø2.520	wrong, marked	�Ø2.520	0
+mitcad 108	beside-150	Ø2.520	wrong, marked	-Ø2.520	0
+mitcad 108	beside-300	Ø2.520	wrong, marked	-Ø2.520	0
+mitcad 109	alone-100	Ø7.874 in	wrong, marked	Ø7.874'n	0
+mitcad 109	alone-150	Ø7.874 in	right	Ø7.874in	0
+mitcad 109	alone-300	Ø7.874 in	right	Ø7.874in	0
+mitcad 109	beside-100	Ø7.874 in	wrong, marked	Ø7.874'n	0
+mitcad 109	beside-150	Ø7.874 in	right	Ø7.874in	0
+mitcad 109	beside-300	Ø7.874 in	right	Ø7.874in	0
+mitcad 110	alone-100	.787	right	.787	0
+mitcad 110	alone-150	.787	right	.787	0
+mitcad 110	alone-300	.787	right	.787	0
+mitcad 110	beside-100	.787	right, marked	.787	0
+mitcad 110	beside-150	.787	right, marked	.787	0
+mitcad 110	beside-300	.787	right, marked	.787	0
+mitcad 111	alone-100	220	right	220	0
+mitcad 111	alone-150	220	right	220	0
+mitcad 111	alone-300	220	right	220	0
+mitcad 111	beside-100	220	right	220	0
+mitcad 111	beside-150	220	right	220	0
+mitcad 111	beside-300	220	right	220	0
+mitcad 112	alone-100	36	right	36	0
+mitcad 112	alone-150	36	right	36	0
+mitcad 112	alone-300	36	right	36	0
+mitcad 112	beside-100	36	right	36	0
+mitcad 112	beside-150	36	right	36	0
+mitcad 112	beside-300	36	right	36	0
+mitcad 113	alone-100	3.150	right	3.150	0
+mitcad 113	alone-150	3.150	right	3.150	0
+mitcad 113	alone-300	3.150	right	3.150	0
+mitcad 113	beside-100	3.150	right	3.150	0
+mitcad 113	beside-150	3.150	right	3.150	0
+mitcad 113	beside-300	3.150	right	3.150	0
+mitcad 114	alone-100	0.709 in	right	0.709in	0
+mitcad 114	alone-150	0.709 in	right	0.709in	0
+mitcad 114	alone-300	0.709 in	right	0.709in	0
+mitcad 114	beside-100	0.709 in	right	0.709in	0
+mitcad 114	beside-150	0.709 in	right	0.709in	0
+mitcad 114	beside-300	0.709 in	right	0.709in	0
+mitcad 115	alone-100	1.378 in	right	1.378in	0
+mitcad 115	alone-150	1.378 in	right	1.378in	0
+mitcad 115	alone-300	1.378 in	right	1.378in	0
+mitcad 115	beside-100	1.378 in	right	1.378in	0
+mitcad 115	beside-150	1.378 in	right	1.378in	0
+mitcad 115	beside-300	1.378 in	right	1.378in	0
+mitcad 116	alone-100	2x 40	right, marked	2x 40	0
+mitcad 116	alone-150	2x 40	right, marked	2x 40	0
+mitcad 116	alone-300	2x 40	right	2x40	0
+mitcad 116	beside-100	2x 40	right, marked	2x 40	0
+mitcad 116	beside-150	2x 40	right, marked	2x 40	0
+mitcad 116	beside-300	2x 40	right, marked	2x40	0
+mitcad 117	alone-100	Ø14	right	Ø14	0
+mitcad 117	alone-150	Ø14	right	Ø14	0
+mitcad 117	alone-300	Ø14	right	Ø14	0
+mitcad 117	beside-100	Ø14	right	Ø14	0
+mitcad 117	beside-150	Ø14	right	Ø14	0
+mitcad 117	beside-300	Ø14	right	Ø14	0
+mitcad 118	alone-100	Ø125	right	Ø125	0
+mitcad 118	alone-150	Ø125	right	Ø125	0
+mitcad 118	alone-300	Ø125	right	Ø125	0
+mitcad 118	beside-100	Ø125	right	Ø125	0
+mitcad 118	beside-150	Ø125	right	Ø125	0
+mitcad 118	beside-300	Ø125	right	Ø125	0
+mitcad 119	alone-100	Ø2.047	right	Ø2.047	0
+mitcad 119	alone-150	Ø2.047	right	Ø2.047	0
+mitcad 119	alone-300	Ø2.047	right	Ø2.047	0
+mitcad 119	beside-100	Ø2.047	right	Ø2.047	0
+mitcad 119	beside-150	Ø2.047	right	Ø2.047	0
+mitcad 119	beside-300	Ø2.047	right	Ø2.047	0
+mitcad 120	alone-100	Ø1.181 in	right	Ø1.181in	0
+mitcad 120	alone-150	Ø1.181 in	right	Ø1.181in	0
+mitcad 120	alone-300	Ø1.181 in	right	Ø1.181in	0
+mitcad 120	beside-100	Ø1.181 in	right	Ø1.181in	0
+mitcad 120	beside-150	Ø1.181 in	right	Ø1.181in	0
+mitcad 120	beside-300	Ø1.181 in	right	Ø1.181in	0
+mitcad 121	alone-100	.472	right	.472	0
+mitcad 121	alone-150	.472	right	.472	0
+mitcad 121	alone-300	.472	right	.472	0
+mitcad 121	beside-100	.472	right	.472	0
+mitcad 121	beside-150	.472	right	.472	0
+mitcad 121	beside-300	.472	right	.472	0
+mitcad 122	alone-100	9	right	9	0
+mitcad 122	alone-150	9	right	9	0
+mitcad 122	alone-300	9	right	9	0
+mitcad 122	beside-100	9	right	9	0
+mitcad 122	beside-150	9	right	9	0
+mitcad 122	beside-300	9	right	9	0
+mitcad 123	alone-100	85	right	85	0
+mitcad 123	alone-150	85	right	85	0
+mitcad 123	alone-300	85	right	85	0
+mitcad 123	beside-100	85	right	85	0
+mitcad 123	beside-150	85	right	85	0
+mitcad 123	beside-300	85	right	85	0
+mitcad 124	alone-100	12.8	right	12.8	0
+mitcad 124	alone-150	12.8	right	12.8	0
+mitcad 124	alone-300	12.8	right	12.8	0
+mitcad 124	beside-100	12.8	wrong, marked	2.	0
+mitcad 124	beside-150	12.8	wrong, marked	2.	0
+mitcad 124	beside-300	12.8	wrong, marked	2.	0
+mitcad 125	alone-100	2.362 in	right	2.362in	0
+mitcad 125	alone-150	2.362 in	right	2.362in	0
+mitcad 125	alone-300	2.362 in	right	2.362in	0
+mitcad 125	beside-100	2.362 in	right	2.362in	0
+mitcad 125	beside-150	2.362 in	right	2.362in	0
+mitcad 125	beside-300	2.362 in	right	2.362in	0
+mitcad 126	alone-100	0.984 in	right	0.984in	0
+mitcad 126	alone-150	0.984 in	right	0.984in	0
+mitcad 126	alone-300	0.984 in	right	0.984in	0
+mitcad 126	beside-100	0.984 in	right	0.984in	0
+mitcad 126	beside-150	0.984 in	right	0.984in	0
+mitcad 126	beside-300	0.984 in	right	0.984in	0
+mitcad 127	alone-100	Ø30	right, marked	Ø30	0
+mitcad 127	alone-150	Ø30	right	Ø30	0
+mitcad 127	alone-300	Ø30	right	Ø30	0
+mitcad 127	beside-100	Ø30	right	Ø30	0
+mitcad 127	beside-150	Ø30	right	Ø30	0
+mitcad 127	beside-300	Ø30	right	Ø30	0
+mitcad 128	alone-100	Ø22	right, marked	Ø22	0
+mitcad 128	alone-150	Ø22	right	Ø22	0
+mitcad 128	alone-300	Ø22	right	Ø22	0
+mitcad 128	beside-100	Ø22	right, marked	Ø22	0
+mitcad 128	beside-150	Ø22	right	Ø22	0
+mitcad 128	beside-300	Ø22	right	Ø22	0
+mitcad 129	alone-100	Ø4.921	right	Ø4.921	0
+mitcad 129	alone-150	Ø4.921	right	Ø4.921	0
+mitcad 129	alone-300	Ø4.921	right	Ø4.921	0
+mitcad 129	beside-100	Ø4.921	right	Ø4.921	0
+mitcad 129	beside-150	Ø4.921	right	Ø4.921	0
+mitcad 129	beside-300	Ø4.921	right	Ø4.921	0
+mitcad 130	alone-100	Ø1.772 in	right	Ø1.772in	0
+mitcad 130	alone-150	Ø1.772 in	right	Ø1.772in	0
+mitcad 130	alone-300	Ø1.772 in	right	Ø1.772in	0
+mitcad 130	beside-100	Ø1.772 in	right	Ø1.772in	0
+mitcad 130	beside-150	Ø1.772 in	right	Ø1.772in	0
+mitcad 130	beside-300	Ø1.772 in	right	Ø1.772in	0
+mitcad 131	alone-100	.354	right	.354	0
+mitcad 131	alone-150	.354	right	.354	0
+mitcad 131	alone-300	.354	right	.354	0
+mitcad 131	beside-100	.354	right	.354	0
+mitcad 131	beside-150	.354	right	.354	0
+mitcad 131	beside-300	.354	right	.354	0
+mitcad 132	alone-100	22	right	22	0
+mitcad 132	alone-150	22	right	22	0
+mitcad 132	alone-300	22	right	22	0
+mitcad 132	beside-100	22	right	22	0
+mitcad 132	beside-150	22	right	22	0
+mitcad 132	beside-300	22	right	22	0
+mitcad 133	alone-100	22	right	22	0
+mitcad 133	alone-150	22	right	22	0
+mitcad 133	alone-300	22	right	22	0
+mitcad 133	beside-100	22	right	22	0
+mitcad 133	beside-150	22	right	22	0
+mitcad 133	beside-300	22	right	22	0
+mitcad 134	alone-100	6.4	right	6.4	0
+mitcad 134	alone-150	6.4	right	6.4	0
+mitcad 134	alone-300	6.4	right	6.4	0
+mitcad 134	beside-100	6.4	wrong, marked	� ¦ 4	0
+mitcad 134	beside-150	6.4	wrong, marked	6 4	0
+mitcad 134	beside-300	6.4	wrong, marked	6 4	0
+mitcad 135	alone-100	8.504 in	wrong, marked	8.5041n	0
+mitcad 135	alone-150	8.504 in	right	8.504in	0
+mitcad 135	alone-300	8.504 in	right	8.504in	0
+mitcad 135	beside-100	8.504 in	wrong, marked	8.5041n	0
+mitcad 135	beside-150	8.504 in	right	8.504in	0
+mitcad 135	beside-300	8.504 in	right	8.504in	0
+mitcad 136	alone-100	2.165 in	right	2.165in	0
+mitcad 136	alone-150	2.165 in	right	2.165in	0
+mitcad 136	alone-300	2.165 in	right	2.165in	0
+mitcad 136	beside-100	2.165 in	right	2.165in	0
+mitcad 136	beside-150	2.165 in	right	2.165in	0
+mitcad 136	beside-300	2.165 in	right	2.165in	0
+mitcad 137	alone-100	Ø8	right	Ø8	0
+mitcad 137	alone-150	Ø8	right	Ø8	0
+mitcad 137	alone-300	Ø8	right	Ø8	0
+mitcad 137	beside-100	Ø8	right	Ø8	0
+mitcad 137	beside-150	Ø8	wrong, marked	Ø	0
+mitcad 137	beside-300	Ø8	wrong, marked	Ø8 ¦ �	0
+mitcad 138	alone-100	Ø15	right	Ø15	0
+mitcad 138	alone-150	Ø15	right	Ø15	0
+mitcad 138	alone-300	Ø15	right	Ø15	0
+mitcad 138	beside-100	Ø15	right	Ø15	0
+mitcad 138	beside-150	Ø15	right	Ø15	0
+mitcad 138	beside-300	Ø15	right	Ø15	0
+mitcad 139	alone-100	Ø3.150	right	Ø3.150	0
+mitcad 139	alone-150	Ø3.150	right	Ø3.150	0
+mitcad 139	alone-300	Ø3.150	right	Ø3.150	0
+mitcad 139	beside-100	Ø3.150	wrong, marked	Ø3.150�	0
+mitcad 139	beside-150	Ø3.150	wrong, marked	Ø3.150�	0
+mitcad 139	beside-300	Ø3.150	wrong, marked	Ø3.150�	0
+mitcad 140	alone-100	.394	right	.394	0
+mitcad 140	alone-150	.394	right	.394	0
+mitcad 140	alone-300	.394	right	.394	0
+mitcad 140	beside-100	.394	right	.394	0
+mitcad 140	beside-150	.394	right	.394	0
+mitcad 140	beside-300	.394	right	.394	0
+mitcad 141	alone-100	16	right	16	0
+mitcad 141	alone-150	16	right	16	0
+mitcad 141	alone-300	16	right	16	0
+mitcad 141	beside-100	16	right, marked	16	0
+mitcad 141	beside-150	16	right	16	0
+mitcad 141	beside-300	16	right	16	0
+mitcad 142	alone-100	31	right	31	0
+mitcad 142	alone-150	31	right	31	0
+mitcad 142	alone-300	31	right	31	0
+mitcad 142	beside-100	31	right	31	0
+mitcad 142	beside-150	31	right	31	0
+mitcad 142	beside-300	31	right	31	0
+mitcad 143	alone-100	2.362	right	2.362	0
+mitcad 143	alone-150	2.362	right	2.362	0
+mitcad 143	alone-300	2.362	right	2.362	0
+mitcad 143	beside-100	2.362	wrong, marked	-2.362-	0
+mitcad 143	beside-150	2.362	wrong, marked	�2.362�	0
+mitcad 143	beside-300	2.362	wrong, marked	�2.362�	0
+mitcad 144	alone-100	2.953 in	right	2.953in	0
+mitcad 144	alone-150	2.953 in	right	2.953in	0
+mitcad 144	alone-300	2.953 in	right	2.953in	0
+mitcad 144	beside-100	2.953 in	right	2.953in	0
+mitcad 144	beside-150	2.953 in	right	2.953in	0
+mitcad 144	beside-300	2.953 in	right	2.953in	0
+mitcad 145	alone-100	3.543 in	right	3.543in	0
+mitcad 145	alone-150	3.543 in	right	3.543in	0
+mitcad 145	alone-300	3.543 in	right	3.543in	0
+mitcad 145	beside-100	3.543 in	right	3.543in	0
+mitcad 145	beside-150	3.543 in	right	3.543in	0
+mitcad 145	beside-300	3.543 in	right	3.543in	0
+mitcad 146	alone-100	Ø9	right	Ø9	0
+mitcad 146	alone-150	Ø9	right	Ø9	0
+mitcad 146	alone-300	Ø9	right	Ø9	0
+mitcad 146	beside-100	Ø9	wrong, marked	Ø9-	0
+mitcad 146	beside-150	Ø9	wrong, marked	Ø9�	0
+mitcad 146	beside-300	Ø9	wrong, marked	Ø9-	0
+mitcad 147	alone-100	Ø32	right	Ø32	0
+mitcad 147	alone-150	Ø32	right	Ø32	0
+mitcad 147	alone-300	Ø32	right	Ø32	0
+mitcad 147	beside-100	Ø32	right	Ø32	0
+mitcad 147	beside-150	Ø32	right	Ø32	0
+mitcad 147	beside-300	Ø32	right	Ø32	0
+mitcad 148	alone-100	Ø7.874	right	Ø7.874	0
+mitcad 148	alone-150	Ø7.874	right	Ø7.874	0
+mitcad 148	alone-300	Ø7.874	right	Ø7.874	0
+mitcad 148	beside-100	Ø7.874	right	Ø7.874	0
+mitcad 148	beside-150	Ø7.874	right	Ø7.874	0
+mitcad 148	beside-300	Ø7.874	right	Ø7.874	0
+mitcad 149	alone-100	270	right	270	0
+mitcad 149	alone-150	270	right	270	0
+mitcad 149	alone-300	270	right	270	0
+mitcad 149	beside-100	270	right	270	0
+mitcad 149	beside-150	270	right	270	0
+mitcad 149	beside-300	270	right	270	0
+mitcad 150	alone-100	20	right	20	0
+mitcad 150	alone-150	20	right	20	0
+mitcad 150	alone-300	20	right	20	0
+mitcad 150	beside-100	20	right	20	0
+mitcad 150	beside-150	20	right	20	0
+mitcad 150	beside-300	20	right	20	0
+mitcad 151	alone-100	2.362	right	2.362	0
+mitcad 151	alone-150	2.362	right	2.362	0
+mitcad 151	alone-300	2.362	right	2.362	0
+mitcad 151	beside-100	2.362	right	2.362	0
+mitcad 151	beside-150	2.362	right	2.362	0
+mitcad 151	beside-300	2.362	right	2.362	0
+mitcad 152	alone-100	10.236 in	right	10.236in	0
+mitcad 152	alone-150	10.236 in	right	10.236in	0
+mitcad 152	alone-300	10.236 in	right	10.236in	0
+mitcad 152	beside-100	10.236 in	right	10.236in	0
+mitcad 152	beside-150	10.236 in	right	10.236in	0
+mitcad 152	beside-300	10.236 in	right	10.236in	0
+mitcad 153	alone-100	4.331 in	right	4.331in	0
+mitcad 153	alone-150	4.331 in	right	4.331in	0
+mitcad 153	alone-300	4.331 in	right	4.331in	0
+mitcad 153	beside-100	4.331 in	right	4.331in	0
+mitcad 153	beside-150	4.331 in	right	4.331in	0
+mitcad 153	beside-300	4.331 in	right	4.331in	0
+mitcad 154	alone-100	Ø25	right	Ø25	0
+mitcad 154	alone-150	Ø25	right	Ø25	0
+mitcad 154	alone-300	Ø25	right	Ø25	0
+mitcad 154	beside-100	Ø25	right	Ø25	0
+mitcad 154	beside-150	Ø25	right	Ø25	0
+mitcad 154	beside-300	Ø25	right	Ø25	0
+mitcad 155	alone-100	Ø32	right	Ø32	0
+mitcad 155	alone-150	Ø32	right	Ø32	0
+mitcad 155	alone-300	Ø32	right	Ø32	0
+mitcad 155	beside-100	Ø32	right	Ø32	0
+mitcad 155	beside-150	Ø32	right	Ø32	0
+mitcad 155	beside-300	Ø32	right	Ø32	0
+mitcad 156	alone-100	Ø1.969	right	Ø1.969	0
+mitcad 156	alone-150	Ø1.969	right	Ø1.969	0
+mitcad 156	alone-300	Ø1.969	right	Ø1.969	0
+mitcad 156	beside-100	Ø1.969	wrong, marked	-Ø1.969	0
+mitcad 156	beside-150	Ø1.969	wrong, marked	-Ø1.969	0
+mitcad 156	beside-300	Ø1.969	wrong, marked	-Ø1.969	0
+mitcad 157	alone-100	50	right	50	0
+mitcad 157	alone-150	50	right	50	0
+mitcad 157	alone-300	50	right	50	0
+mitcad 157	beside-100	50	right	50	0
+mitcad 157	beside-150	50	right	50	0
+mitcad 157	beside-300	50	right	50	0
+mitcad 158	alone-100	9	right, marked	9	0
+mitcad 158	alone-150	9	right, marked	9	0
+mitcad 158	alone-300	9	right, marked	9	0
+mitcad 158	beside-100	9	right, marked	9	0
+mitcad 158	beside-150	9	right, marked	9	0
+mitcad 158	beside-300	9	right, marked	9	0
+mitcad 159	alone-100	4.724	right	4.724	0
+mitcad 159	alone-150	4.724	right	4.724	0
+mitcad 159	alone-300	4.724	right	4.724	0
+mitcad 159	beside-100	4.724	right, marked	4.724	0
+mitcad 159	beside-150	4.724	right, marked	4.724	0
+mitcad 159	beside-300	4.724	right, marked	4.724	0
+mitcad 160	alone-100	4.331 in	right	4.331in	0
+mitcad 160	alone-150	4.331 in	right	4.331in	0
+mitcad 160	alone-300	4.331 in	right	4.331in	0
+mitcad 160	beside-100	4.331 in	right	4.331in	0
+mitcad 160	beside-150	4.331 in	right	4.331in	0
+mitcad 160	beside-300	4.331 in	right	4.331in	0
+mitcad 161	alone-100	5.118 in	right	5.118in	0
+mitcad 161	alone-150	5.118 in	right	5.118in	0
+mitcad 161	alone-300	5.118 in	right	5.118in	0
+mitcad 161	beside-100	5.118 in	right	5.118in	0
+mitcad 161	beside-150	5.118 in	right	5.118in	0
+mitcad 161	beside-300	5.118 in	right	5.118in	0
+mitcad 162	alone-100	Ø16	right	Ø16	0
+mitcad 162	alone-150	Ø16	right	Ø16	0
+mitcad 162	alone-300	Ø16	right	Ø16	0
+mitcad 162	beside-100	Ø16	right	Ø16	0
+mitcad 162	beside-150	Ø16	right	Ø16	0
+mitcad 162	beside-300	Ø16	right	Ø16	0
+mitcad 163	alone-100	Ø65	right	Ø65	0
+mitcad 163	alone-150	Ø65	right	Ø65	0
+mitcad 163	alone-300	Ø65	right	Ø65	0
+mitcad 163	beside-100	Ø65	right	Ø65	0
+mitcad 163	beside-150	Ø65	right	Ø65	0
+mitcad 163	beside-300	Ø65	right	Ø65	0
+mitcad 164	alone-100	25	right	25	0
+mitcad 164	alone-150	25	right	25	0
+mitcad 164	alone-300	25	right	25	0
+mitcad 164	beside-100	25	right	25	0
+mitcad 164	beside-150	25	right	25	0
+mitcad 164	beside-300	25	right	25	0
+mitcad 165	alone-100	12	right	12	0
+mitcad 165	alone-150	12	right	12	0
+mitcad 165	alone-300	12	right	12	0
+mitcad 165	beside-100	12	right	12	0
+mitcad 165	beside-150	12	right	12	0
+mitcad 165	beside-300	12	right	12	0
+mitcad 166	alone-100	2.953	right	2.953	0
+mitcad 166	alone-150	2.953	right	2.953	0
+mitcad 166	alone-300	2.953	right	2.953	0
+mitcad 166	beside-100	2.953	right	2.953	0
+mitcad 166	beside-150	2.953	wrong, marked	-2.953-	0
+mitcad 166	beside-300	2.953	wrong, marked	-2.953-	0
+mitcad 167	alone-100	5.118 in	right	5.118in	0
+mitcad 167	alone-150	5.118 in	right	5.118in	0
+mitcad 167	alone-300	5.118 in	right	5.118in	0
+mitcad 167	beside-100	5.118 in	right	5.118in	0
+mitcad 167	beside-150	5.118 in	right	5.118in	0
+mitcad 167	beside-300	5.118 in	right	5.118in	0
+mitcad 168	alone-100	7.087 in	right	7.087in	0
+mitcad 168	alone-150	7.087 in	right	7.087in	0
+mitcad 168	alone-300	7.087 in	right	7.087in	0
+mitcad 168	beside-100	7.087 in	right	7.087in	0
+mitcad 168	beside-150	7.087 in	right	7.087in	0
+mitcad 168	beside-300	7.087 in	right	7.087in	0
+mitcad 169	alone-100	Ø25	right	Ø25	0
+mitcad 169	alone-150	Ø25	right	Ø25	0
+mitcad 169	alone-300	Ø25	right	Ø25	0
+mitcad 169	beside-100	Ø25	wrong, marked	-Ø25	0
+mitcad 169	beside-150	Ø25	wrong, marked	-Ø25	0
+mitcad 169	beside-300	Ø25	wrong, marked	-Ø25	0
+mitcad 170	alone-100	Ø200	right	Ø200	0
+mitcad 170	alone-150	Ø200	right	Ø200	0
+mitcad 170	alone-300	Ø200	right	Ø200	0
+mitcad 170	beside-100	Ø200	right	Ø200	0
+mitcad 170	beside-150	Ø200	right	Ø200	0
+mitcad 170	beside-300	Ø200	right	Ø200	0
