@@ -1,8 +1,8 @@
 """Reads the sheet that a CAD program wrote as a PDF (issue #47): its letters with their place, direction and outline, and its lines.
 
 Only what such programs write: one page, objects that stand open in the file, streams that are plain or Flate, TrueType fonts inside the
-file with a table of their letters (ToUnicode), or Helvetica without a file. For Helvetica Arimo is painted, which is as wide (a viewer
-puts a font of its own there too). Anything else ends with a word about it, so that no sheet is read half in silence.
+file with a table of their letters (ToUnicode), fonts whose letters are filled outlines in the PDF itself (Type 3), or Helvetica without a
+file. For Helvetica Arimo is painted, which is as wide (a viewer puts a font of its own there too). Anything else ends with a word about it, so that no sheet is read half in silence.
 
 Provenance: original code after ISO 32000-1 (8.4, 8.5, 9.4, 9.7, 9.10), no packages. The letters come through tests/charts/typeface.py.
 """
@@ -66,6 +66,42 @@ def table_of(data):
             continue
         stack = []
     return out
+
+
+class Drawn:
+    """A font whose letters are little pages of their own (Type 3, 9.6.5): only filled outlines, each letter in one colour."""
+
+    def __init__(self, file, font, name):
+        self.name, self.double, self.signs = name, False, {}
+        says, code, to = table_of(file.stream(font["ToUnicode"])), 0, file.get(font["FontMatrix"])
+        shapes, wides, first = file.get(font["CharProcs"]), file.get(font["Widths"]), int(font["FirstChar"])
+        for one in file.get(font["Encoding"])["Differences"]:
+            if isinstance(one, float):
+                code = int(one)
+                continue
+            wide = wides[code - first] * to[0]
+            self.signs[code] = says[code], wide, [[over(to, p) for p in ring] for ring in self.rings(Tokens(file.stream(shapes[one])))]
+            code += 1
+
+    def rings(self, words):
+        out, a = [], []
+        while (word := words.next()) is not None:
+            if not isinstance(word, Word):
+                a.append(word)
+                continue
+            if word == "m":
+                out.append([tuple(a)])
+            elif word == "l":
+                out[-1].append(tuple(a))
+            elif word == "c":
+                out[-1] += curve(out[-1][-1], a[:2], a[2:4], a[4:])
+            elif word not in ("h", "f", "d1"):
+                raise Unread(f"the word {word} in a letter of the font {self.name}")
+            a = []
+        return out
+
+    def letters(self, text):
+        return [self.signs[c] for c in text]
 
 
 class Font:
@@ -179,11 +215,15 @@ class Sheet:
         if left or low:
             raise Unread("a page that begins elsewhere")
         self.letters, self.lines, self.drawn = [], [], 0
-        self.fonts = {name: Font(self.file, font) for name, font in self.file.get(self.file.get(page["Resources"]).get("Font", {})).items()}
+        self.fonts = {name: self.font(name, font) for name, font in self.file.get(self.file.get(page["Resources"]).get("Font", {})).items()}
         parts = page["Contents"]
         whole = self.file.get(parts)
         parts = whole if isinstance(whole, list) else [parts]
         self.run(Tokens(b"\n".join(self.file.stream(p) for p in parts)))
+
+    def font(self, name, ref):
+        font = self.file.get(ref)
+        return Drawn(self.file, font, name) if font["Subtype"] == "Type3" else Font(self.file, font)
 
     def run(self, words):
         now, kept, stack, path, text, row = dict(START), [], [], [], None, None
