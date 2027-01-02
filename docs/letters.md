@@ -347,6 +347,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
     python3 -I tests/judge/limits.py [--seed 1]                             a degree sign or a limit of 0, by chance
     python3 -I tests/judge/sizes.py [--seed 1] [--other ASK]                sizes with two limits, by chance, level and aslant
     python3 -I tests/judge/aslant.py [PACK...] [--chance] [--other ASK]     no text is sure only with the rows aslant
+    python3 -I tests/judge/shots.py [--daily] [--seed 1]                    screenshots of dimensions, by the height of a capital (tests/shots/README.md)
     python3 -I tests/judge/sheets.py pack                                   the sheets, into target/letters/sheets
     python3 -I tests/judge/damage.py --seed 1                               the damaged sheets, for `--damaged 1`
     python3 -I tests/judge/run.py sheets [--damaged 1] [--worn faint] [--known tests/judge/known.txt]

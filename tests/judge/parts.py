@@ -24,7 +24,7 @@ sys.path.insert(0, str(HERE))
 import doors  # noqa: E402
 
 LARGE = [f"large-{i}" for i in range(1, doors.PARTS + 1)]
-NAMES = ["damaged", "chance", "sizes", *LARGE, "taught"]
+NAMES = ["damaged", "chance", "sizes", "screenshots", *LARGE, "taught"]
 LEFT_OUT = "taught.left-out"  # daily.yml writes it
 # What the network is made of: the program that teaches it with the modules that it reads, the shapes with all that draws them, and what
 # says how it is built and run. test_parts.py follows the imports, so that none is forgotten. src/lib.rs only names the modules.
