@@ -9,8 +9,6 @@ sign w in letter-gothic, level: got W
 sign w in letter-gothic, small: got W
 sign y in duplex, usual pen, level: got Y
 sign y in duplex, usual pen, small: got Y
-text .500±.005 in letter-gothic, level: got .500 ¦ ± ¦ .005
-text .500±.005 in letter-gothic, small: got .500 ¦ ± ¦ .005
 text R.25 in letter-gothic, level: got R ¦ .25
 text R.25 in letter-gothic, small: got R ¦ .25
 text R.25 in letter-gothic, upright: got R ¦ .25

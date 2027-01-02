@@ -9,9 +9,9 @@ Each dimension is painted as a screenshot has it, and read. The small set takes 
 full one has each look alone at each height, and each two looks together at PAIRED heights that go round; what is cut off is there at a
 third of the heights, and at one. The same `--seed` gives the same pictures. What was not cut off is judged by `verdict` of cad.py: a sure
 text that is false is WRONG, also beside one with a mark, and so are some sure texts that only together say the dimension; the tables say
-how many of the WRONG ones are only of this second kind (`in parts`). A dimension that is cut off at the edge is no value: a sure text with
-a digit in it is WRONG there, whatever it says. A sure text with a digit that stands beside the dimension was made of lines; it is counted
-apart (`made up`), and is in the list of what is WRONG too.
+how many of the WRONG ones are only of this second kind (`in parts`). The heights that it prints are for text level or on its side, and not
+aslant. A dimension that is cut off at the edge is no value: a sure text with a digit in it is WRONG there, whatever it says. A sure text
+with a digit that stands beside the dimension was made of lines; it is counted apart (`made up`), and is in the list of what is WRONG too.
 
 It is red when an answer of the small set is another one, better or worse, and when what is WRONG in the full set is not what the list
 says. It shares no code with the reader. Original code, no packages.
@@ -131,6 +131,7 @@ def show(results):
             tables[tuple(which)][key][verdict] += 1
             tables[tuple(which)][key][MADE_UP] += len(made_up)
             tables[tuple(which)][key][PARTS] += parts
+    aslant = collections.Counter(LARGER if "larger" in look else WHOLE for scene, look, *_ in results if "whole" in look and cad.turn(scene["way"]) == "aslant")
     for group in (WHOLE, LARGER, CUT):
         print(f"{group}\n")
         for (own, what), counts in tables.items():
@@ -139,6 +140,8 @@ def show(results):
         for but, kind in ((None, ""), (PARTS, " but what came out in parts"))[:1 if group == CUT else 2]:
             found = trusted(tables[group, "height"], but)
             print(f"Nothing{kind} is WRONG from a capital of {found[0]} dots on, where {found[1]} are right and sure" if found else f"WRONG ones{kind and ' beside'}{kind[4:]} up to the largest height")
+        if group != CUT:
+            print(f"These heights are for text level or on its side. Aslant ({aslant[group]} pictures here) no safe height is known: tests/shots/README.md")
         print()
 
 

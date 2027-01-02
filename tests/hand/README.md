@@ -55,18 +55,18 @@ Of the 426 sizes of `truth.json` with a place here, 84 are not cut because their
 
 | open books | right | right, marked | wrong, marked | WRONG without a mark | nothing | all |
 |---|---|---|---|---|---|---|
-| sign | 339 | 753 | 520 | 59 | 323 | 1,994 |
+| sign | 288 | 804 | 522 | 57 | 323 | 1,994 |
 | touch | 0 | 0 | 10 | 0 | 43 | 53 |
-| near | 36 | 109 | 221 | 1 | 37 | 404 |
+| near | 34 | 111 | 221 | 1 | 37 | 404 |
 | fraction | 0 | 3 | 115 | 0 | 11 | 129 |
 | word | 7 | 31 | 125 | 0 | 8 | 171 |
 | row | 0 | 2 | 24 | 0 | 1 | 27 |
 | number | 4 | 27 | 55 | 0 | 3 | 89 |
-| size | 6 | 9 | 222 | 0 | 9 | 246 |
+| size | 5 | 10 | 222 | 0 | 9 | 246 |
 
 | books for the test only | right | right, marked | wrong, marked | WRONG without a mark | nothing | all |
 |---|---|---|---|---|---|---|
-| sign | 124 | 205 | 120 | 5 | 63 | 517 |
+| sign | 118 | 211 | 120 | 5 | 63 | 517 |
 | touch | 0 | 0 | 1 | 1 | 7 | 9 |
 | near | 36 | 68 | 103 | 1 | 5 | 213 |
 | fraction | 0 | 0 | 15 | 0 | 1 | 16 |

@@ -1,18 +1,12 @@
 # Screenshots of dimensions (tests/judge/shots.py --daily, seed 1) whose answer is wrong without a mark. The aim is an empty list.
 # ./check.sh --daily screenshots is red when one is new, and when one went; with --write it makes the list new.
 # A line: the dimension, its look, the height of a capital in dots, what it says, what was read. What is cut off (cut-) is no value at all.
-# So many: 144 whole dimensions, 2351 that are cut off, and 10 sure numbers beside one.
-mitcad-65 plain 8: .236 is read as 236
+# So many: 104 whole dimensions, 2146 that are cut off, and 8 sure numbers beside one.
 mitcad-278 plain 8: 60 is read as 8
 mitcad-12 plain 9: 2x .787 is read as 2X ¦ 787
-mitcad-98 plain 9: .472 is read as 472
 mitcad-110 plain 9: .787 is read as 787
 mitcad-12 plain 10: 2x .787 is read as -2x ¦ 787
 mitcad-13 plain 10: 4x .787 x45° is read as -4x ¦ 787x45°
-mitcad-131 plain 10: .354 is read as 354
-mitcad-121 plain 11: .472 is read as 472
-mitcad-85 plain 12: .315 is read as 315
-freecad-11 plain 12: 2x Ø6.6 THRU is read as � ¦ + ¦ 9e ¦ 6 ¦ THRU
 mitcad-1 alone 8: .984 is read as 984
 mitcad-6 alone 8: 1,5 x45° is read as 1.5X45°
 mitcad-98 alone 8: .472 is read as 472
@@ -41,72 +35,44 @@ mitcad-12 alone 27: 2x .787 is read as 2X ¦ .787
 mitcad-12 colour 8: 2x .787 is read as 2X ¦ 787
 mitcad-98 colour 8: .472 is read as 472
 mitcad-12 colour 9: 2x .787 is read as 2X ¦ 787
-mitcad-40 colour 9: .630 is read as 630
 mitcad-98 colour 9: .472 is read as 472
-mitcad-121 colour 9: .472 is read as 472
 mitcad-180 colour 9: 3.543, and beside it 7
-freecad-67 colour 9: 1.181 is read as 1. ¦ y ¦ 81
 mitcad-110 colour 10: .787 is read as 787
-mitcad-121 colour 10: .472 is read as 472
 mitcad-278 smaller 8: 60 is read as 8
 mitcad-12 smaller 9: 2x .787 is read as 2X ¦ 787
-mitcad-40 smaller 9: .630 is read as 630
-mitcad-85 smaller 10: .315 is read as 315
 mitcad-12 smaller 11: 2x .787 is read as 2X ¦ 787
 mitcad-140 smaller 11: .394 is read as 394
-mitcad-12 smaller 12: 2x .787 is read as 2X ¦ .787
 mitcad-119 larger 8: Ø2.047 is read as Ø ¦ � ¦ 7
 freecad-3 larger 8: 2.165 is read as 2. ¦ 5
 freecad-3 larger 9: 2.165 is read as 2 ¦ 5
 mitcad-180 larger 10: 3.543, and beside it 7
 mitcad-224 larger 10: 5.315 is read as 5 ¦ 15
 mitcad-224 larger 12: 5.315 is read as 5. ¦ 15
-freecad-52 larger 12: Ø1.181 is read as Ø1 ¦ 81 ¦ �
-freecad-67 larger 12: 1.181 is read as l� ¦ 81
 freecad-67 larger 13: 1.181 is read as I ¦ y ¦ 81
 freecad-3 larger 14: 2.165 is read as 2. ¦ 5
 mitcad-6 larger 16: 1,5 x45° is read as 1.5x45°
 mitcad-180 larger 16: 3.543, and beside it 7
 mitcad-180 larger 18: 3.543, and beside it 7
-mitcad-180 larger 20: 3.543, and beside it 7
 mitcad-85 jpeg 8: .315 is read as 315
 mitcad-98 jpeg 8: .472 is read as 472
 mitcad-110 jpeg 8: .787 is read as 787
-mitcad-121 jpeg 8: .472 is read as 472
 mitcad-122 jpeg 8: 9 is read as g
 freecad-67 jpeg 8: 1.181 is read as 1 ¦ 81
 mitcad-110 jpeg 9: .787 is read as 787
-mitcad-121 jpeg 9: .472 is read as 472
-mitcad-121 jpeg 10: .472 is read as 472
-mitcad-140 jpeg 10: .394 is read as 394
-freecad-52 jpeg 11: Ø1.181 is read as Ø1 ¦ L ¦ 81
 mitcad-110 jpeg-low 8: .787 is read as 787
-mitcad-121 jpeg-low 8: .472 is read as 472
-mitcad-121 jpeg-low 9: .472 is read as 472
 mitcad-286 jpeg-low 9: 80 is read as 8
 freecad-22 jpeg-low 10: Ø2.756 is read as Ø2 ¦ 56
-mitcad-12 jpeg-low 20: 2x .787 is read as 2X ¦ .787
-mitcad-12 jpeg-low 22: 2x .787 is read as 2X ¦ .787
-mitcad-13 jpeg-low 27: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-110 light-grey 8: .787 is read as 787
-mitcad-121 light-grey 8: .472 is read as 472
 freecad-67 light-grey 8: 1.181 is read as 1. ¦ 81
 mitcad-110 light-grey 9: .787 is read as 787
-mitcad-40 light-grey 10: .630 is read as 630
 mitcad-180 light-grey 13: 3.543, and beside it 7
-mitcad-12 light-grey 20: 2x .787 is read as 2X ¦ .787
 mitcad-12 dark 8: 2x .787 is read as 2X ¦ 787
 mitcad-85 dark 8: .315 is read as 315
 mitcad-224 dark 8: 5.315 is read as 5 ¦ 15
 mitcad-286 dark 8: 80 is read as 8
 freecad-22 dark 8: Ø2.756 is read as Ø2 ¦ 56
-freecad-52 dark 8: Ø1.181 is read as Ø1 ¦ 81
-mitcad-98 dark 9: .472 is read as 472
-mitcad-12 dark 11: 2x .787 is read as 2X ¦ .787
 mitcad-180 dark 11: 3.543, and beside it 7
 mitcad-12 dark 12: 2x .787 is read as XZ ¦ 787
-mitcad-180 dark 14: 3.543, and beside it 7
-mitcad-7 cut-start 8: 9.567 is read as 67
 mitcad-49 cut-start 8: 2x 14 is read as 2X
 mitcad-58 cut-start 8: Ø.276 is read as 276
 mitcad-82 cut-start 8: Ø2.520 is read as 520
@@ -118,11 +84,8 @@ mitcad-190 cut-start 8: Ø15 is read as 15
 mitcad-256 cut-start 8: Ø16 is read as Ø1
 mitcad-310 cut-start 8: 160 is read as 50
 mitcad-313 cut-start 8: 14 is read as 4
-mitcad-316 cut-start 8: 36 is read as 6
-mitcad-340 cut-start 8: 66 is read as 6
 freecad-4 cut-start 8: 2x 20 is read as 20
 freecad-37 cut-start 8: Ø0.984 is read as 984
-freecad-67 cut-start 8: 1.181 is read as 81
 mitcad-12 cut-start 9: 2x .787 is read as 787
 mitcad-15 cut-start 9: 2x 7 is read as 2x
 mitcad-78 cut-start 9: Ø.945 is read as 945
@@ -130,7 +93,6 @@ mitcad-99 cut-start 9: 173 is read as 73
 mitcad-105 cut-start 9: 2x Ø11 is read as 11
 mitcad-108 cut-start 9: Ø2.520 is read as 20
 mitcad-129 cut-start 9: Ø4.921 is read as 921
-mitcad-141 cut-start 9: 16 is read as 6
 mitcad-246 cut-start 9: 55 is read as 5
 mitcad-261 cut-start 9: 24 is read as 4
 mitcad-267 cut-start 9: 28 is read as 8
@@ -160,12 +122,10 @@ mitcad-269 cut-start 10: 15 is read as 5
 mitcad-275 cut-start 10: 22 is read as 2
 mitcad-305 cut-start 10: 243 is read as 3
 mitcad-311 cut-start 10: 54 is read as 4
-mitcad-326 cut-start 10: 26 is read as 6
 mitcad-338 cut-start 10: 130 is read as 30
 freecad-5 cut-start 10: 2x 7 is read as 2X
 freecad-38 cut-start 10: 35 is read as 5
 freecad-47 cut-start 10: 48 is read as 8
-freecad-50 cut-start 10: 56 is read as 6
 freecad-56 cut-start 10: 15 is read as 5
 freecad-77 cut-start 10: 6.4 is read as 4
 mitcad-13 cut-start 11: 4x .787 x45° is read as 7X45°
@@ -173,20 +133,17 @@ mitcad-49 cut-start 11: 2x 14 is read as 2X
 mitcad-82 cut-start 11: Ø2.520 is read as 520
 mitcad-85 cut-start 11: .315 is read as 15
 mitcad-91 cut-start 11: 2x 12 is read as 12
-mitcad-94 cut-start 11: Ø18 is read as L8
 mitcad-97 cut-start 11: Ø2.756 in is read as Ø2.7
 mitcad-109 cut-start 11: Ø7.874 in is read as Ø7.8
 mitcad-121 cut-start 11: .472 is read as 72
 mitcad-130 cut-start 11: Ø1.772 in is read as Ø1.7
 mitcad-151 cut-start 11: 2.362 is read as 62
 mitcad-178 cut-start 11: 45 is read as 5
-mitcad-190 cut-start 11: Ø15 is read as L5
 mitcad-199 cut-start 11: 55 is read as 5'
 mitcad-220 cut-start 11: Ø20 is read as 20
 mitcad-250 cut-start 11: Ø12 is read as 12
 mitcad-295 cut-start 11: 240 is read as 40
 mitcad-310 cut-start 11: 160 is read as 50
-mitcad-316 cut-start 11: 36 is read as 6
 mitcad-322 cut-start 11: 64 is read as 4
 mitcad-343 cut-start 11: 14 is read as 4
 freecad-19 cut-start 11: 2x 12 is read as 12
@@ -213,13 +170,10 @@ mitcad-198 cut-start 12: 190 is read as 90
 mitcad-246 cut-start 12: 55 is read as 5
 mitcad-261 cut-start 12: 24 is read as 4
 mitcad-267 cut-start 12: 28 is read as 8
-mitcad-312 cut-start 12: 56 is read as 6
 mitcad-315 cut-start 12: 62 is read as 2
 mitcad-318 cut-start 12: 25 is read as 5
-mitcad-321 cut-start 12: 38 is read as 8
 mitcad-327 cut-start 12: 216 is read as 16
 mitcad-342 cut-start 12: 85 is read as 5
-freecad-9 cut-start 12: 2x Ø1.417 is read as .417
 freecad-33 cut-start 12: Ø0.984 is read as 84
 freecad-42 cut-start 12: 0.157 is read as 57
 freecad-48 cut-start 12: 0.236 is read as 36
@@ -246,8 +200,6 @@ mitcad-275 cut-start 13: 22 is read as 2
 mitcad-281 cut-start 13: 12 is read as 2
 mitcad-311 cut-start 13: 54 is read as 4
 mitcad-314 cut-start 13: 140 is read as 40
-mitcad-326 cut-start 13: 26 is read as 6
-freecad-11 cut-start 13: 2x Ø6.6 THRU is read as � ¦ t ¦ �6 ¦ 6
 freecad-47 cut-start 13: 48 is read as 8
 freecad-56 cut-start 13: 15 is read as 5
 freecad-59 cut-start 13: 0.157 is read as L57
@@ -283,18 +235,12 @@ mitcad-289 cut-start 14: 75 is read as 5
 mitcad-295 cut-start 14: 240 is read as 40
 mitcad-313 cut-start 14: 14 is read as 4
 mitcad-322 cut-start 14: 64 is read as 4
-mitcad-334 cut-start 14: 96 is read as 6
-mitcad-340 cut-start 14: 66 is read as 6
 mitcad-343 cut-start 14: 14 is read as 4
 freecad-4 cut-start 14: 2x 20 is read as 20
 freecad-25 cut-start 14: 1.024 is read as 24
 freecad-37 cut-start 14: Ø0.984 is read as 984
-freecad-40 cut-start 14: Ø1.969 is read as 969
-freecad-43 cut-start 14: Ø0.866 is read as 66
-freecad-46 cut-start 14: Ø0.866 is read as 166
 freecad-55 cut-start 14: Ø0.709 is read as 709
 freecad-61 cut-start 14: 0.551 is read as 551
-freecad-79 cut-start 14: 96 is read as 6
 freecad-82 cut-start 14: 28 is read as 8
 mitcad-18 cut-start 15: 4x R0.709 in is read as .709in
 mitcad-54 cut-start 15: 4x Ø4.5 is read as 4.5
@@ -311,16 +257,13 @@ mitcad-129 cut-start 15: Ø4.921 is read as 921
 mitcad-132 cut-start 15: 22 is read as 2
 mitcad-144 cut-start 15: 2.953 in is read as 53in
 mitcad-153 cut-start 15: 4.331 in is read as 4.33
-mitcad-156 cut-start 15: Ø1.969 is read as 969
 mitcad-162 cut-start 15: Ø16 is read as .6
 mitcad-171 cut-start 15: 28 is read as 8
 mitcad-183 cut-start 15: Ø70 is read as 70
 mitcad-234 cut-start 15: 72 is read as 2
 mitcad-246 cut-start 15: 55 is read as 5
 mitcad-261 cut-start 15: 24 is read as 4
-mitcad-267 cut-start 15: 28 is read as '8
 mitcad-297 cut-start 15: 15 is read as 5
-mitcad-312 cut-start 15: 56 is read as 6
 mitcad-315 cut-start 15: 62 is read as 2
 mitcad-321 cut-start 15: 38 is read as 8
 mitcad-327 cut-start 15: 216 is read as 16
@@ -336,7 +279,6 @@ mitcad-35 cut-start 16: Ø3.071 is read as .071
 mitcad-38 cut-start 16: Ø0.984 in is read as Ø0.9
 mitcad-47 cut-start 16: 0.197 in x45° is read as x45°
 mitcad-56 cut-start 16: 2x Ø13.5 THRU is read as 3.5THRU
-mitcad-65 cut-start 16: .236 is read as 16
 mitcad-68 cut-start 16: 2 x45° is read as 5°
 mitcad-77 cut-start 16: 4x Ø0.531 in is read as 531in
 mitcad-86 cut-start 16: 75 is read as 5
@@ -356,11 +298,9 @@ mitcad-287 cut-start 16: 54 is read as 4
 mitcad-299 cut-start 16: 65 is read as 5
 mitcad-311 cut-start 16: 54 is read as 4
 mitcad-314 cut-start 16: 140 is read as 40
-mitcad-341 cut-start 16: 155 is read as i5
 mitcad-344 cut-start 16: 48 is read as 8
 freecad-5 cut-start 16: 2x 7 is read as 2X
 freecad-23 cut-start 16: 12 is read as 2
-freecad-50 cut-start 16: 56 is read as 6
 freecad-56 cut-start 16: 15 is read as 5
 freecad-59 cut-start 16: 0.157 is read as L57
 freecad-74 cut-start 16: 25 is read as 5
@@ -387,19 +327,14 @@ mitcad-172 cut-start 18: 140 is read as 14
 mitcad-175 cut-start 18: 1.181 in is read as 1.1
 mitcad-190 cut-start 18: Ø15 is read as .5
 mitcad-220 cut-start 18: Ø20 is read as 20
-mitcad-250 cut-start 18: Ø12 is read as L2
 mitcad-265 cut-start 18: 64 is read as i4
 mitcad-283 cut-start 18: 170 is read as 70
 mitcad-313 cut-start 18: 14 is read as 4
-mitcad-316 cut-start 18: 36 is read as 6
-mitcad-334 cut-start 18: 96 is read as 6
-mitcad-340 cut-start 18: 66 is read as 6
 mitcad-343 cut-start 18: 14 is read as 4
 freecad-4 cut-start 18: 2x 20 is read as 20
 freecad-10 cut-start 18: 4x Ø0.260 EQ SP is read as 60 EQ SP
 freecad-22 cut-start 18: Ø2.756 is read as 756
 freecad-55 cut-start 18: Ø0.709 is read as .709
-freecad-79 cut-start 18: 96 is read as 6
 freecad-82 cut-start 18: 28 is read as 8
 freecad-85 cut-start 18: 150 is read as 50
 mitcad-24 cut-start 20: 2x Ø13,5 THRU is read as ,5THRU
@@ -416,10 +351,8 @@ mitcad-246 cut-start 20: 55 is read as 5
 mitcad-261 cut-start 20: 24 is read as 4
 mitcad-270 cut-start 20: 160 is read as 16
 mitcad-297 cut-start 20: 15 is read as 5
-mitcad-312 cut-start 20: 56 is read as 6
 mitcad-318 cut-start 20: 25 is read as 5
 mitcad-321 cut-start 20: 38 is read as 8
-mitcad-327 cut-start 20: 216 is read as 6
 mitcad-342 cut-start 20: 85 is read as 5
 freecad-33 cut-start 20: Ø0.984 is read as 84
 freecad-42 cut-start 20: 0.157 is read as 57
@@ -445,16 +378,13 @@ mitcad-191 cut-start 22: Ø25 is read as Ø2
 mitcad-224 cut-start 22: 5.315 is read as 15
 mitcad-239 cut-start 22: Ø110 is read as Ø1
 mitcad-269 cut-start 22: 15 is read as 5
-mitcad-281 cut-start 22: 12 is read as 2
 mitcad-287 cut-start 22: 54 is read as 4
 mitcad-299 cut-start 22: 65 is read as 5
 mitcad-311 cut-start 22: 54 is read as 4
 mitcad-314 cut-start 22: 140 is read as 40
-mitcad-326 cut-start 22: 26 is read as 6
 mitcad-338 cut-start 22: 130 is read as 30
 mitcad-341 cut-start 22: 155 is read as 55
 mitcad-344 cut-start 22: 48 is read as 8
-freecad-50 cut-start 22: 56 is read as 6
 freecad-56 cut-start 22: 15 is read as 5
 mitcad-43 cut-start 24: 5 x45° is read as 4.5°
 mitcad-49 cut-start 24: 2x 14 is read as 2X
@@ -479,17 +409,11 @@ mitcad-277 cut-start 24: 33 is read as 13
 mitcad-289 cut-start 24: 75 is read as 5
 mitcad-295 cut-start 24: 240 is read as 40
 mitcad-313 cut-start 24: 14 is read as 4
-mitcad-316 cut-start 24: 36 is read as 6
 mitcad-322 cut-start 24: 64 is read as 4
-mitcad-334 cut-start 24: 96 is read as 6
-mitcad-343 cut-start 24: 14 is read as 4
-freecad-19 cut-start 24: 2x 12 is read as L2
 freecad-22 cut-start 24: Ø2.756 is read as .756
 freecad-28 cut-start 24: Ø0.709 is read as 709
 freecad-31 cut-start 24: 0.551 is read as 551
 freecad-37 cut-start 24: Ø0.984 is read as 84
-freecad-40 cut-start 24: Ø1.969 is read as 969
-freecad-43 cut-start 24: Ø0.866 is read as 866
 freecad-55 cut-start 24: Ø0.709 is read as 709
 freecad-85 cut-start 24: 150 is read as 50
 mitcad-9 cut-start 27: 3.543 in is read as 3.54:
@@ -501,7 +425,6 @@ mitcad-90 cut-start 27: 0.551 in is read as 0.55
 mitcad-96 cut-start 27: Ø3.543 is read as 543
 mitcad-105 cut-start 27: 2x Ø11 is read as 11
 mitcad-120 cut-start 27: Ø1.181 in is read as Ø1.18
-mitcad-156 cut-start 27: Ø1.969 is read as 969
 mitcad-168 cut-start 27: 7.087 in is read as 7.08
 mitcad-171 cut-start 27: 28 is read as 8
 mitcad-183 cut-start 27: Ø70 is read as 70
@@ -512,8 +435,6 @@ mitcad-261 cut-start 27: 24 is read as 4
 mitcad-267 cut-start 27: 28 is read as 8
 mitcad-315 cut-start 27: 62 is read as 2
 mitcad-318 cut-start 27: 25 is read as 5
-mitcad-327 cut-start 27: 216 is read as L6
-mitcad-333 cut-start 27: 18 is read as 8
 mitcad-342 cut-start 27: 85 is read as 5
 freecad-3 cut-start 27: 2.165 is read as 65
 freecad-33 cut-start 27: Ø0.984 is read as .984
@@ -538,7 +459,6 @@ mitcad-239 cut-start 29: Ø110 is read as Ø1:
 mitcad-242 cut-start 29: 1.772 is read as 72
 mitcad-299 cut-start 29: 65 is read as i5
 mitcad-311 cut-start 29: 54 is read as 4
-mitcad-326 cut-start 29: 26 is read as 6
 mitcad-344 cut-start 29: 48 is read as 8
 freecad-5 cut-start 29: 2x 7 is read as 2x
 freecad-38 cut-start 29: 35 is read as 5
@@ -549,17 +469,12 @@ mitcad-82 cut-end 8: Ø2.520 is read as Ø2
 mitcad-91 cut-end 8: 2x 12 is read as 2X
 mitcad-94 cut-end 8: Ø18 is read as Ø1
 mitcad-118 cut-end 8: Ø125 is read as 25
-mitcad-121 cut-end 8: .472 is read as 47
 mitcad-139 cut-end 8: Ø3.150 is read as Ø3.
 mitcad-151 cut-end 8: 2.362 is read as 2
 mitcad-178 cut-end 8: 45 is read as 4
 mitcad-184 cut-end 8: Ø70 is read as 70
 mitcad-256 cut-end 8: Ø16 is read as 16
-mitcad-265 cut-end 8: 64 is read as 6
-mitcad-271 cut-end 8: 90 is read as 9
-mitcad-334 cut-end 8: 96 is read as 9
 freecad-1 cut-end 8: 80 is read as 8
-freecad-70 cut-end 8: 90 is read as 9
 mitcad-21 cut-end 9: 6x Ø14 EQ SP is read as 6xØ14
 mitcad-51 cut-end 9: 4x R6 is read as 4X
 mitcad-57 cut-end 9: 2x Ø1.417 in is read as 2x Ø
@@ -573,14 +488,12 @@ mitcad-177 cut-end 9: Ø45 is read as 45
 mitcad-204 cut-end 9: 70 is read as 7
 mitcad-237 cut-end 9: 6.299 in is read as 6.29
 mitcad-270 cut-end 9: 160 is read as 50
-mitcad-315 cut-end 9: 62 is read as 6
 mitcad-318 cut-end 9: 25 is read as 2
 mitcad-321 cut-end 9: 38 is read as 3
 mitcad-339 cut-end 9: 200 is read as 2C
 freecad-66 cut-end 9: 75 is read as 7
 freecad-72 cut-end 9: 190 is read as 19
 mitcad-14 cut-end 10: 2x 12 is read as 2X
-mitcad-17 cut-end 10: 2x R11 is read as 2X R
 mitcad-35 cut-end 10: Ø3.071 is read as Ø3
 mitcad-41 cut-end 10: 210 is read as 21
 mitcad-47 cut-end 10: 0.197 in x45° is read as 0.19
@@ -625,17 +538,13 @@ mitcad-193 cut-end 11: 28 is read as '8
 mitcad-235 cut-end 11: 130 is read as 30
 mitcad-250 cut-end 11: Ø12 is read as Ø1
 mitcad-256 cut-end 11: Ø16 is read as 16
-mitcad-271 cut-end 11: 90 is read as 9
 mitcad-277 cut-end 11: 33 is read as 3
 mitcad-319 cut-end 11: 180 is read as 18
-mitcad-322 cut-end 11: 64 is read as 6
-mitcad-334 cut-end 11: 96 is read as 9
 freecad-4 cut-end 11: 2x 20 is read as 2X
 freecad-19 cut-end 11: 2x 12 is read as 2X
 freecad-31 cut-end 11: 0.551 is read as 0. ¦ l
 freecad-58 cut-end 11: 200 is read as 2C
 freecad-67 cut-end 11: 1.181 is read as 1.
-freecad-70 cut-end 11: 90 is read as 9
 mitcad-24 cut-end 12: 2x Ø13,5 THRU is read as 2xØ1
 mitcad-45 cut-end 12: 0.591 in is read as 0.5
 mitcad-51 cut-end 12: 4x R6 is read as 4X
@@ -660,7 +569,6 @@ mitcad-255 cut-end 12: Ø72 is read as Ø7
 mitcad-261 cut-end 12: 24 is read as 2
 mitcad-279 cut-end 12: 30 is read as 3
 mitcad-312 cut-end 12: 56 is read as 5
-mitcad-315 cut-end 12: 62 is read as 6:
 mitcad-318 cut-end 12: 25 is read as 2
 mitcad-327 cut-end 12: 216 is read as 21
 mitcad-339 cut-end 12: 200 is read as 2C
@@ -694,13 +602,10 @@ mitcad-203 cut-end 13: Ø30 is read as 30
 mitcad-215 cut-end 13: Ø40 is read as 40
 mitcad-227 cut-end 13: Ø12 is read as 12
 mitcad-254 cut-end 13: 3.740 is read as 3.
-mitcad-257 cut-end 13: 90 is read as 9
 mitcad-299 cut-end 13: 65 is read as 6'
-mitcad-317 cut-end 13: 60 is read as 6
 freecad-26 cut-end 13: 2x 8 is read as 2x
 freecad-44 cut-end 13: 70 is read as 7
 freecad-47 cut-end 13: 48 is read as 4
-freecad-77 cut-end 13: 6.4 is read as 6
 mitcad-31 cut-end 14: Ø13 is read as Ø1
 mitcad-37 cut-end 14: Ø3.150 in is read as Ø3.
 mitcad-43 cut-end 14: 5 x45° is read as 5x4
@@ -720,8 +625,6 @@ mitcad-181 cut-end 14: 2.362 in is read as 2.3E
 mitcad-190 cut-end 14: Ø15 is read as Ø1
 mitcad-232 cut-end 14: Ø78 is read as Ø7
 mitcad-256 cut-end 14: Ø16 is read as 16
-mitcad-265 cut-end 14: 64 is read as 6
-mitcad-271 cut-end 14: 90 is read as 9
 mitcad-283 cut-end 14: 170 is read as 17
 mitcad-289 cut-end 14: 75 is read as 7
 mitcad-304 cut-end 14: 136 is read as 36
@@ -731,9 +634,6 @@ freecad-1 cut-end 14: 80 is read as 8
 freecad-4 cut-end 14: 2x 20 is read as 2x ¦ �
 freecad-19 cut-end 14: 2x 12 is read as 2x
 freecad-49 cut-end 14: Ø1.024 is read as Ø1
-freecad-64 cut-end 14: 60 is read as 6
-freecad-70 cut-end 14: 90 is read as 9
-freecad-79 cut-end 14: 96 is read as 9
 freecad-82 cut-end 14: 28 is read as 2
 mitcad-18 cut-end 15: 4x R0.709 in is read as 4x R0.7
 mitcad-21 cut-end 15: 6x Ø14 EQ SP is read as 6x Ø14
@@ -766,7 +666,6 @@ mitcad-255 cut-end 15: Ø72 is read as Ø ¦ 7
 mitcad-261 cut-end 15: 24 is read as 2
 mitcad-267 cut-end 15: 28 is read as 2
 mitcad-270 cut-end 15: 160 is read as 50
-mitcad-315 cut-end 15: 62 is read as 6
 mitcad-321 cut-end 15: 38 is read as 3
 mitcad-327 cut-end 15: 216 is read as 21
 mitcad-342 cut-end 15: 85 is read as 8
@@ -802,9 +701,7 @@ mitcad-233 cut-end 16: Ø30 is read as 30
 mitcad-239 cut-end 16: Ø110 is read as .10
 mitcad-242 cut-end 16: 1.772 is read as 1.7
 mitcad-251 cut-end 16: Ø52 is read as 52
-mitcad-257 cut-end 16: 90 is read as 9
 mitcad-260 cut-end 16: Ø24 is read as 24
-mitcad-317 cut-end 16: 60 is read as 6
 mitcad-326 cut-end 16: 26 is read as 2
 mitcad-332 cut-end 16: 40 is read as 4
 mitcad-338 cut-end 16: 130 is read as 13
@@ -826,21 +723,16 @@ mitcad-148 cut-end 18: Ø7.874 is read as Ø7
 mitcad-151 cut-end 18: 2.362 is read as 2.3
 mitcad-157 cut-end 18: 50 is read as 5
 mitcad-184 cut-end 18: Ø70 is read as 70
-mitcad-229 cut-end 18: 95 is read as '5
 mitcad-256 cut-end 18: Ø16 is read as i16
 mitcad-274 cut-end 18: 135 is read as 35
 mitcad-310 cut-end 18: 160 is read as 16
 mitcad-319 cut-end 18: 180 is read as 18
-mitcad-322 cut-end 18: 64 is read as 6
 freecad-1 cut-end 18: 80 is read as 8
 freecad-4 cut-end 18: 2x 20 is read as 2x
 freecad-7 cut-end 18: 2x R1.378 is read as 2x R
 freecad-31 cut-end 18: 0.551 is read as 0.5
 freecad-58 cut-end 18: 200 is read as 20
-freecad-64 cut-end 18: 60 is read as 6
 freecad-67 cut-end 18: 1.181 is read as 1.1
-freecad-70 cut-end 18: 90 is read as 9
-freecad-79 cut-end 18: 96 is read as 9
 freecad-82 cut-end 18: 28 is read as 2
 mitcad-24 cut-end 20: 2x Ø13,5 THRU is read as 2x Ø1:
 mitcad-27 cut-end 20: 2x Ø6.6 THRU is read as 2x Ø6.6
@@ -893,11 +785,8 @@ mitcad-227 cut-end 22: Ø12 is read as 12
 mitcad-242 cut-end 22: 1.772 is read as 1.7
 mitcad-245 cut-end 22: Ø64 is read as 64
 mitcad-254 cut-end 22: 3.740 is read as 3.7
-mitcad-257 cut-end 22: 90 is read as 9
 mitcad-260 cut-end 22: Ø24 is read as 24
 mitcad-275 cut-end 22: 22 is read as 2
-mitcad-299 cut-end 22: 65 is read as 6
-mitcad-317 cut-end 22: 60 is read as 6
 mitcad-326 cut-end 22: 26 is read as 2
 mitcad-329 cut-end 22: 80 is read as 8
 mitcad-332 cut-end 22: 40 is read as 4
@@ -905,7 +794,6 @@ mitcad-344 cut-end 22: 48 is read as 4
 freecad-26 cut-end 22: 2x 8 is read as 2X
 freecad-47 cut-end 22: 48 is read as 4
 freecad-59 cut-end 22: 0.157 is read as 0.
-freecad-71 cut-end 22: 0.709 is read as 0.7
 freecad-74 cut-end 22: 25 is read as 2
 freecad-77 cut-end 22: 6.4 is read as 6.
 mitcad-10 cut-end 24: 0.118 in x45° is read as 0.118ir
@@ -924,16 +812,13 @@ mitcad-178 cut-end 24: 45 is read as 4
 mitcad-184 cut-end 24: Ø70 is read as 70
 mitcad-220 cut-end 24: Ø20 is read as Ø2
 mitcad-235 cut-end 24: 130 is read as 30
-mitcad-265 cut-end 24: 64 is read as 6
 mitcad-277 cut-end 24: 33 is read as 3
 mitcad-289 cut-end 24: 75 is read as 7
 mitcad-295 cut-end 24: 240 is read as 24
 mitcad-310 cut-end 24: 160 is read as 16
-mitcad-322 cut-end 24: 64 is read as 6
 freecad-4 cut-end 24: 2x 20 is read as 2x
 freecad-19 cut-end 24: 2x 12 is read as 2x
 freecad-31 cut-end 24: 0.551 is read as 0. ¦ E
-freecad-61 cut-end 24: 0.551 is read as 0.5
 freecad-67 cut-end 24: 1.181 is read as 1.
 freecad-82 cut-end 24: 28 is read as 2
 mitcad-6 cut-end 27: 1,5 x45° is read as 1,5
@@ -960,7 +845,6 @@ mitcad-249 cut-end 27: 8.268 in is read as 8.2
 mitcad-264 cut-end 27: Ø84 is read as 84
 mitcad-267 cut-end 27: 28 is read as 2
 mitcad-273 cut-end 27: 20 is read as 2
-mitcad-315 cut-end 27: 62 is read as 6
 mitcad-318 cut-end 27: 25 is read as 2
 mitcad-321 cut-end 27: 38 is read as 3
 mitcad-342 cut-end 27: 85 is read as 8
@@ -1000,7 +884,6 @@ freecad-26 cut-end 29: 2x 8 is read as 2x
 freecad-38 cut-end 29: 35 is read as 3
 freecad-44 cut-end 29: 70 is read as 7
 freecad-47 cut-end 29: 48 is read as 4
-freecad-71 cut-end 29: 0.709 is read as 0.7
 freecad-77 cut-end 29: 6.4 is read as 6.
 mitcad-12 alone+colour 22: 2x .787 is read as 2X ¦ .787
 mitcad-13 alone+colour 24: 4x .787 x45° is read as 4X ¦ .787x45°
@@ -1014,7 +897,6 @@ mitcad-40 alone+smaller 10: .630 is read as 630
 mitcad-85 alone+smaller 10: .315 is read as 315
 mitcad-121 alone+smaller 9: .472 is read as 472
 mitcad-278 alone+larger 9: 60 is read as 8
-freecad-11 alone+larger 24: 2x Ø6.6 THRU is read as � ¦ + ¦ �6 ¦ 6 THRU
 mitcad-12 alone+jpeg 14: 2x .787 is read as 2X ¦ .787
 mitcad-13 alone+jpeg 15: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-12 alone+jpeg-low 8: 2x .787 is read as 2x ¦ 787
@@ -1026,7 +908,6 @@ mitcad-110 alone+light-grey 9: .787 is read as 787
 mitcad-131 alone+light-grey 8: .354 is read as 354
 mitcad-13 alone+dark 11: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-13 alone+dark 20: 4x .787 x45° is read as 4X ¦ .787x45°
-freecad-11 alone+dark 16: 2x Ø6.6 THRU is read as �+ ¦ �6 ¦ 6THRU
 mitcad-5 alone+cut-start 22: 12,8 is read as ,8
 mitcad-6 alone+cut-start 24: 1,5 x45° is read as x45°
 mitcad-11 alone+cut-start 10: 1.5 x45° is read as 45°
@@ -1061,7 +942,6 @@ mitcad-94 alone+cut-start 20: Ø18 is read as 18
 mitcad-96 alone+cut-start 24: Ø3.543 is read as 543
 mitcad-98 alone+cut-start 29: .472 is read as 72
 mitcad-104 alone+cut-start 13: 2x 8 is read as 8
-mitcad-106 alone+cut-start 15: Ø18 is read as L8
 mitcad-108 alone+cut-start 18: Ø2.520 is read as 520
 mitcad-117 alone+cut-start 11: Ø14 is read as 14
 mitcad-118 alone+cut-start 12: Ø125 is read as Ø1
@@ -1074,9 +954,7 @@ mitcad-131 alone+cut-start 10: .354 is read as 54
 mitcad-132 alone+cut-start 11: 22 is read as 2
 mitcad-134 alone+cut-start 13: 6.4 is read as 4
 mitcad-139 alone+cut-start 20: Ø3.150 is read as 150
-mitcad-141 alone+cut-start 24: 16 is read as 6
 mitcad-143 alone+cut-start 29: 2.362 is read as 62
-mitcad-146 alone+cut-start 10: Ø9 is read as 9
 mitcad-151 alone+cut-start 15: 2.362 is read as 62
 mitcad-153 alone+cut-start 18: 4.331 in is read as 4.3
 mitcad-154 alone+cut-start 20: Ø25 is read as 25
@@ -1090,7 +968,6 @@ mitcad-175 alone+cut-start 9: 1.181 in is read as 1.18
 mitcad-178 alone+cut-start 12: 45 is read as 5
 mitcad-182 alone+cut-start 16: 5.354 in is read as 5.35
 mitcad-183 alone+cut-start 18: Ø70 is read as 70
-mitcad-185 alone+cut-start 22: 56 is read as 6
 mitcad-187 alone+cut-start 27: 3.150 is read as .50
 mitcad-190 alone+cut-start 9: Ø15 is read as 15
 mitcad-194 alone+cut-start 13: 1.378 is read as 78
@@ -1106,7 +983,6 @@ mitcad-230 alone+cut-start 22: 6.4 is read as 4
 mitcad-234 alone+cut-start 8: 72 is read as 2
 mitcad-237 alone+cut-start 11: 6.299 in is read as '9in
 mitcad-244 alone+cut-start 20: Ø13 is read as L3
-mitcad-246 alone+cut-start 24: 55 is read as i5
 mitcad-250 alone+cut-start 9: Ø12 is read as L2
 mitcad-254 alone+cut-start 13: 3.740 is read as 740
 mitcad-259 alone+cut-start 20: Ø60 is read as 60
@@ -1131,7 +1007,6 @@ mitcad-315 alone+cut-start 14: 62 is read as 2
 mitcad-318 alone+cut-start 18: 25 is read as 5
 mitcad-322 alone+cut-start 27: 64 is read as 4
 mitcad-324 alone+cut-start 8: 55 is read as 5
-mitcad-327 alone+cut-start 11: 216 is read as 6
 mitcad-331 alone+cut-start 15: 230 is read as 30
 mitcad-335 alone+cut-start 22: 48 is read as 8
 mitcad-337 alone+cut-start 27: 35 is read as 15
@@ -1142,7 +1017,6 @@ freecad-4 alone+cut-start 20: 2x 20 is read as 20
 freecad-6 alone+cut-start 24: 4x 20 x45° is read as x45°
 freecad-9 alone+cut-start 8: 2x Ø1.417 is read as 417
 freecad-13 alone+cut-start 12: Ø24 is read as 24
-freecad-15 alone+cut-start 14: Ø1.181 is read as 81
 freecad-16 alone+cut-start 15: 85 is read as 5
 freecad-19 alone+cut-start 20: 2x 12 is read as 12
 freecad-21 alone+cut-start 24: Ø64 is read as 64
@@ -1153,7 +1027,6 @@ freecad-31 alone+cut-start 15: 0.551 is read as 51
 freecad-33 alone+cut-start 18: Ø0.984 is read as 984
 freecad-38 alone+cut-start 29: 35 is read as 5
 freecad-39 alone+cut-start 8: 2.441 is read as 41
-freecad-40 alone+cut-start 9: Ø1.969 is read as 969
 freecad-42 alone+cut-start 11: 0.157 is read as 157
 freecad-46 alone+cut-start 15: Ø0.866 is read as .866
 freecad-47 alone+cut-start 16: 48 is read as 8
@@ -1168,7 +1041,6 @@ freecad-74 alone+cut-start 13: 25 is read as 5
 freecad-75 alone+cut-start 14: 4.331 is read as 31
 freecad-77 alone+cut-start 16: 6.4 is read as .4
 freecad-78 alone+cut-start 18: 12 is read as 2
-freecad-79 alone+cut-start 20: 96 is read as 6
 freecad-80 alone+cut-start 22: 14 is read as 4
 freecad-82 alone+cut-start 27: 28 is read as 8
 freecad-85 alone+cut-start 9: 150 is read as 50
@@ -1247,22 +1119,15 @@ mitcad-250 alone+cut-end 10: Ø12 is read as Ø1
 mitcad-256 alone+cut-end 16: Ø16 is read as 16
 mitcad-261 alone+cut-end 27: 24 is read as 2
 mitcad-264 alone+cut-end 9: Ø84 is read as 84
-mitcad-265 alone+cut-end 10: 64 is read as 6
 mitcad-267 alone+cut-end 12: 28 is read as 2
 mitcad-275 alone+cut-end 24: 22 is read as 2
 mitcad-287 alone+cut-end 18: 54 is read as 5
 mitcad-289 alone+cut-end 22: 75 is read as 7
-mitcad-299 alone+cut-end 14: 65 is read as 6
-mitcad-301 alone+cut-end 16: 60 is read as 6
 mitcad-314 alone+cut-end 14: 140 is read as 14
-mitcad-315 alone+cut-end 15: 62 is read as 6
 mitcad-316 alone+cut-end 16: 36 is read as 3
-mitcad-317 alone+cut-end 18: 60 is read as 6
-mitcad-322 alone+cut-end 29: 64 is read as 6
 mitcad-326 alone+cut-end 11: 26 is read as 2
 mitcad-327 alone+cut-end 12: 216 is read as 2:
 mitcad-329 alone+cut-end 14: 80 is read as 8
-mitcad-334 alone+cut-end 22: 96 is read as 9
 mitcad-337 alone+cut-end 29: 35 is read as 3
 mitcad-339 alone+cut-end 9: 200 is read as 2
 mitcad-342 alone+cut-end 12: 85 is read as 8
@@ -1275,21 +1140,17 @@ freecad-19 alone+cut-end 22: 2x 12 is read as 2x
 freecad-31 alone+cut-end 16: 0.551 is read as 0. ¦ i
 freecad-36 alone+cut-end 27: 3.543 is read as 3.5
 freecad-38 alone+cut-end 8: 35 is read as 3'
-freecad-41 alone+cut-end 11: 90 is read as 9
 freecad-42 alone+cut-end 12: 0.157 is read as 0.
 freecad-44 alone+cut-end 14: 70 is read as 7
 freecad-45 alone+cut-end 15: 2.953 is read as 2.9
 freecad-47 alone+cut-end 18: 48 is read as 4
 freecad-48 alone+cut-end 20: 0.236 is read as 0.2
 freecad-58 alone+cut-end 13: 200 is read as 2C
-freecad-64 alone+cut-end 22: 60 is read as 6
 freecad-65 alone+cut-end 24: 0.315 is read as 0.
 freecad-66 alone+cut-end 27: 75 is read as 7
 freecad-68 alone+cut-end 8: 40 is read as 4
-freecad-70 alone+cut-end 10: 90 is read as 9
 freecad-73 alone+cut-end 13: 6.693 is read as 6.6
 freecad-74 alone+cut-end 14: 25 is read as 2
-freecad-77 alone+cut-end 18: 6.4 is read as 6
 freecad-79 alone+cut-end 22: 96 is read as 9
 freecad-82 alone+cut-end 29: 28 is read as 2
 freecad-84 alone+cut-end 9: 20 is read as 2
@@ -1299,10 +1160,7 @@ freecad-78 alone+cut-side 22: 12 is read as 7T
 mitcad-110 colour+larger 8: .787 is read as 787
 mitcad-214 colour+larger 14: Ø16 is read as 16
 mitcad-224 colour+larger 9: 5.315 is read as 5 ¦ 15
-mitcad-65 colour+jpeg 9: .236 is read as 236
 mitcad-12 colour+light-grey 10: 2x .787 is read as XZ ¦ 787
-mitcad-65 colour+light-grey 11: .236 is read as 236
-mitcad-140 colour+light-grey 11: .394 is read as 394
 mitcad-121 colour+dark 8: .472 is read as 472
 mitcad-9 colour+cut-start 18: 3.543 in is read as 3.5
 mitcad-11 colour+cut-start 22: 1.5 x45° is read as 45°
@@ -1352,7 +1210,6 @@ mitcad-173 colour+cut-start 16: 1.575 is read as 75
 mitcad-175 colour+cut-start 20: 1.181 in is read as 1.18.
 mitcad-178 colour+cut-start 27: 45 is read as 5
 mitcad-183 colour+cut-start 11: Ø70 is read as 70
-mitcad-190 colour+cut-start 20: Ø15 is read as L5
 mitcad-192 colour+cut-start 24: 150 is read as 50
 mitcad-220 colour+cut-start 20: Ø20 is read as 20
 mitcad-238 colour+cut-start 27: Ø30 is read as 30
@@ -1374,14 +1231,10 @@ mitcad-299 colour+cut-start 29: 65 is read as 5
 mitcad-310 colour+cut-start 20: 160 is read as 60
 mitcad-311 colour+cut-start 22: 54 is read as 4
 mitcad-315 colour+cut-start 8: 62 is read as 2
-mitcad-316 colour+cut-start 9: 36 is read as 6
 mitcad-322 colour+cut-start 15: 64 is read as 4
-mitcad-326 colour+cut-start 22: 26 is read as 6
 mitcad-327 colour+cut-start 24: 216 is read as 16
 mitcad-331 colour+cut-start 9: 230 is read as 30
-mitcad-334 colour+cut-start 12: 96 is read as 6
 mitcad-336 colour+cut-start 14: 280 is read as 80
-mitcad-340 colour+cut-start 20: 66 is read as 6
 mitcad-341 colour+cut-start 22: 155 is read as 55
 mitcad-343 colour+cut-start 27: 14 is read as 4
 freecad-4 colour+cut-start 12: 2x 20 is read as 20
@@ -1401,7 +1254,6 @@ freecad-61 colour+cut-start 9: 0.551 is read as 51
 freecad-66 colour+cut-start 14: 75 is read as 5
 freecad-67 colour+cut-start 15: 1.181 is read as .81
 freecad-71 colour+cut-start 22: 0.709 is read as 709
-freecad-79 colour+cut-start 12: 96 is read as 6
 freecad-82 colour+cut-start 15: 28 is read as 8
 mitcad-2 colour+cut-end 11: 30 is read as 3
 mitcad-5 colour+cut-end 14: 12,8 is read as 12
@@ -1435,7 +1287,6 @@ mitcad-106 colour+cut-end 10: Ø18 is read as Ø1
 mitcad-118 colour+cut-end 29: Ø125 is read as 25
 mitcad-128 colour+cut-end 18: Ø22 is read as 22
 mitcad-129 colour+cut-end 20: Ø4.921 is read as Ø4.
-mitcad-138 colour+cut-end 12: Ø15 is read as L5
 mitcad-139 colour+cut-end 13: Ø3.150 is read as Ø3.
 mitcad-144 colour+cut-end 20: 2.953 in is read as 2.9
 mitcad-163 colour+cut-end 29: Ø65 is read as 55
@@ -1450,46 +1301,35 @@ mitcad-190 colour+cut-end 22: Ø15 is read as Ø1
 mitcad-191 colour+cut-end 24: Ø25 is read as 2.5
 mitcad-201 colour+cut-end 15: 3.150 in is read as 3.15
 mitcad-225 colour+cut-end 9: 6.693 in is read as 6.6
-mitcad-227 colour+cut-end 11: Ø12 is read as L2
 mitcad-234 colour+cut-end 20: 72 is read as 7
 mitcad-254 colour+cut-end 8: 3.740 is read as 3
-mitcad-257 colour+cut-end 11: 90 is read as 9
 mitcad-261 colour+cut-end 15: 24 is read as 2
 mitcad-262 colour+cut-end 16: 120 is read as 20
-mitcad-265 colour+cut-end 22: 64 is read as 6
 mitcad-267 colour+cut-end 27: 28 is read as 2
-mitcad-271 colour+cut-end 10: 90 is read as 9
 mitcad-279 colour+cut-end 20: 30 is read as 3
 mitcad-284 colour+cut-end 8: 150 is read as 50
 mitcad-289 colour+cut-end 13: 75 is read as 7
-mitcad-299 colour+cut-end 8: 65 is read as 6
 mitcad-314 colour+cut-end 8: 140 is read as 14
 mitcad-316 colour+cut-end 10: 36 is read as 3
 mitcad-318 colour+cut-end 12: 25 is read as 2
 mitcad-321 colour+cut-end 15: 38 is read as 3
 mitcad-327 colour+cut-end 27: 216 is read as 21
 mitcad-332 colour+cut-end 11: 40 is read as 4
-mitcad-334 colour+cut-end 13: 96 is read as 9
 mitcad-342 colour+cut-end 27: 85 is read as 8
 freecad-1 colour+cut-end 10: 80 is read as 8
-freecad-4 colour+cut-end 13: 2x 20 is read as 2x
 freecad-14 colour+cut-end 8: Ø32 is read as 32
 freecad-18 colour+cut-end 12: 5.118 is read as 5.
 freecad-26 colour+cut-end 24: 2x 8 is read as 2x
 freecad-36 colour+cut-end 15: 3.543 is read as 3.5
 freecad-50 colour+cut-end 14: 56 is read as 5
 freecad-51 colour+cut-end 15: 1.496 is read as 1.4
-freecad-64 colour+cut-end 13: 60 is read as 6
 freecad-66 colour+cut-end 15: 75 is read as 7
 freecad-74 colour+cut-end 8: 25 is read as 2
 freecad-84 colour+cut-end 20: 20 is read as 2
-mitcad-65 smaller+jpeg 8: .236 is read as 236
-mitcad-98 smaller+jpeg 11: .472 is read as 472
 mitcad-176 smaller+jpeg-low 8: Ø22 is read as 22
 mitcad-180 larger+jpeg 13: 3.543, and beside it 7
 freecad-52 larger+jpeg 12: Ø1.181 is read as Ø1 ¦ 81
 freecad-3 larger+jpeg-low 9: 2.165 is read as 2 ¦ S
-mitcad-121 smaller+dark 9: .472 is read as 472
 mitcad-180 smaller+dark 8: 3.543, and beside it 7
 mitcad-278 smaller+dark 9: 60 is read as 8
 mitcad-286 smaller+dark 9: 80 is read as 8
@@ -1535,11 +1375,9 @@ mitcad-127 smaller+cut-start 11: Ø30 is read as 30
 mitcad-129 smaller+cut-start 13: Ø4.921 is read as 921
 mitcad-132 smaller+cut-start 16: 22 is read as 2
 mitcad-136 smaller+cut-start 24: 2.165 in is read as 2.1
-mitcad-141 smaller+cut-start 10: 16 is read as 6
 mitcad-145 smaller+cut-start 14: 3.543 in is read as 3.54
 mitcad-148 smaller+cut-start 18: Ø7.874 is read as '.874
 mitcad-151 smaller+cut-start 24: 2.362 is read as 52
-mitcad-156 smaller+cut-start 10: Ø1.969 is read as 969
 mitcad-161 smaller+cut-start 15: 5.118 in is read as 5.1
 mitcad-170 smaller+cut-start 9: Ø200 is read as Ø2
 mitcad-171 smaller+cut-start 10: 28 is read as 8
@@ -1567,14 +1405,10 @@ mitcad-297 smaller+cut-start 16: 15 is read as 5
 mitcad-304 smaller+cut-start 8: 136 is read as 13
 mitcad-310 smaller+cut-start 14: 160 is read as 50
 mitcad-311 smaller+cut-start 15: 54 is read as 4
-mitcad-312 smaller+cut-start 16: 56 is read as 6
 mitcad-313 smaller+cut-start 18: 14 is read as 4
 mitcad-314 smaller+cut-start 20: 140 is read as 40
-mitcad-316 smaller+cut-start 24: 36 is read as 6
 mitcad-318 smaller+cut-start 29: 25 is read as 5
 mitcad-321 smaller+cut-start 10: 38 is read as 8
-mitcad-326 smaller+cut-start 15: 26 is read as 6
-mitcad-340 smaller+cut-start 14: 66 is read as 6
 mitcad-342 smaller+cut-start 16: 85 is read as 5
 mitcad-343 smaller+cut-start 18: 14 is read as 4
 mitcad-344 smaller+cut-start 20: 48 is read as 8
@@ -1589,7 +1423,6 @@ freecad-37 smaller+cut-start 11: Ø0.984 is read as .984
 freecad-40 smaller+cut-start 14: Ø1.969 is read as 69
 freecad-42 smaller+cut-start 16: 0.157 is read as .57
 freecad-47 smaller+cut-start 27: 48 is read as 8
-freecad-50 smaller+cut-start 9: 56 is read as 6
 freecad-51 smaller+cut-start 10: 1.496 is read as 96
 freecad-52 smaller+cut-start 11: Ø1.181 is read as L81
 freecad-54 smaller+cut-start 13: 0.118 is read as 18
@@ -1641,7 +1474,6 @@ mitcad-181 smaller+cut-end 27: 2.362 in is read as 2.3E
 mitcad-184 smaller+cut-end 9: Ø70 is read as 70
 mitcad-194 smaller+cut-end 22: 1.378 is read as 1.:
 mitcad-195 smaller+cut-end 24: 0.551 in is read as 0.5E
-mitcad-197 smaller+cut-end 29: Ø18 is read as L8
 mitcad-201 smaller+cut-end 11: 3.150 in is read as 3.1
 mitcad-203 smaller+cut-end 13: Ø30 is read as 30
 mitcad-204 smaller+cut-end 14: 70 is read as 7
@@ -1658,12 +1490,10 @@ mitcad-256 smaller+cut-end 27: Ø16 is read as 16
 mitcad-260 smaller+cut-end 10: Ø24 is read as 24
 mitcad-261 smaller+cut-end 11: 24 is read as 2
 mitcad-267 smaller+cut-end 18: 28 is read as 2
-mitcad-271 smaller+cut-end 27: 90 is read as 9
 mitcad-277 smaller+cut-end 12: 33 is read as 3
 mitcad-279 smaller+cut-end 14: 30 is read as 3
 mitcad-283 smaller+cut-end 20: 170 is read as 17
 mitcad-284 smaller+cut-end 22: 150 is read as 50
-mitcad-299 smaller+cut-end 22: 65 is read as 6
 mitcad-312 smaller+cut-end 18: 56 is read as 5
 mitcad-339 smaller+cut-end 14: 200 is read as 2C
 mitcad-342 smaller+cut-end 18: 85 is read as 8
@@ -1675,9 +1505,6 @@ freecad-36 smaller+cut-end 11: 3.543 is read as 3.5
 freecad-47 smaller+cut-end 29: 48 is read as 4
 freecad-50 smaller+cut-end 10: 56 is read as 5
 freecad-58 smaller+cut-end 20: 200 is read as 2C
-freecad-61 smaller+cut-end 27: 0.551 is read as 0.5
-freecad-77 smaller+cut-end 29: 6.4 is read as 6
-freecad-79 smaller+cut-end 9: 96 is read as 9
 freecad-82 smaller+cut-end 12: 28 is read as 2
 freecad-84 smaller+cut-end 14: 20 is read as 2
 mitcad-13 larger+cut-start 24: 4x .787 x45° is read as x45°
@@ -1691,7 +1518,6 @@ mitcad-68 larger+cut-start 15: 2 x45° is read as .5°
 mitcad-71 larger+cut-start 20: 3.937 in is read as 3.93
 mitcad-74 larger+cut-start 27: 2x R35 is read as R35
 mitcad-82 larger+cut-start 14: Ø2.520 is read as 520
-mitcad-85 larger+cut-start 18: .315 is read as L5
 mitcad-91 larger+cut-start 8: 2x 12 is read as 12
 mitcad-98 larger+cut-start 15: .472 is read as 72
 mitcad-99 larger+cut-start 16: 173 is read as 3
@@ -1702,7 +1528,6 @@ mitcad-130 larger+cut-start 18: Ø1.772 in is read as Ø1.77
 mitcad-131 larger+cut-start 20: .354 is read as 54
 mitcad-132 larger+cut-start 22: 22 is read as 2
 mitcad-145 larger+cut-start 18: 3.543 in is read as 3.54:
-mitcad-156 larger+cut-start 13: Ø1.969 is read as 969
 mitcad-175 larger+cut-start 18: 1.181 in is read as 1.1E
 mitcad-180 larger+cut-start 29: 3.543 is read as 43
 mitcad-190 larger+cut-start 18: Ø15 is read as 15
@@ -1718,12 +1543,10 @@ mitcad-250 larger+cut-start 18: Ø12 is read as .2
 mitcad-267 larger+cut-start 22: 28 is read as 8
 mitcad-297 larger+cut-start 22: 15 is read as 5
 mitcad-311 larger+cut-start 20: 54 is read as i4
-mitcad-312 larger+cut-start 22: 56 is read as 6
 mitcad-313 larger+cut-start 24: 14 is read as 4
 mitcad-322 larger+cut-start 14: 64 is read as i4
 mitcad-326 larger+cut-start 20: 26 is read as :6
 mitcad-327 larger+cut-start 22: 216 is read as 16
-mitcad-340 larger+cut-start 18: 66 is read as 6
 mitcad-342 larger+cut-start 22: 85 is read as 5
 mitcad-343 larger+cut-start 24: 14 is read as 4
 mitcad-344 larger+cut-start 27: 48 is read as 8
@@ -1732,7 +1555,6 @@ freecad-19 larger+cut-start 11: 2x 12 is read as 12
 freecad-25 larger+cut-start 18: 1.024 is read as 24
 freecad-28 larger+cut-start 24: Ø0.709 is read as .709
 freecad-37 larger+cut-start 14: Ø0.984 is read as .984
-freecad-40 larger+cut-start 18: Ø1.969 is read as 969
 freecad-42 larger+cut-start 22: 0.157 is read as .57
 freecad-46 larger+cut-start 8: Ø0.866 is read as .866
 freecad-51 larger+cut-start 13: 1.496 is read as 96
@@ -1797,7 +1619,6 @@ mitcad-262 larger+cut-end 15: 120 is read as 20
 mitcad-275 larger+cut-end 13: 22 is read as 2
 mitcad-283 larger+cut-end 27: 170 is read as 17
 mitcad-289 larger+cut-end 12: 75 is read as 7
-mitcad-299 larger+cut-end 29: 65 is read as 6
 mitcad-310 larger+cut-end 20: 160 is read as 16
 mitcad-316 larger+cut-end 9: 36 is read as 3
 mitcad-332 larger+cut-end 10: 40 is read as 4
@@ -1805,11 +1626,9 @@ mitcad-342 larger+cut-end 24: 85 is read as 8
 freecad-4 larger+cut-end 12: 2x 20 is read as 2X
 freecad-7 larger+cut-end 15: 2x R1.378 is read as 2X R1.
 freecad-44 larger+cut-end 29: 70 is read as 7
-freecad-70 larger+cut-end 20: 90 is read as 9
 freecad-82 larger+cut-end 15: 28 is read as 2
 mitcad-140 jpeg+dark 8: .394 is read as 394
 mitcad-110 jpeg-low+light-grey 9: .787 is read as 787
-freecad-52 jpeg-low+light-grey 11: Ø1.181 is read as Ø1 ¦ 81
 mitcad-214 jpeg-low+dark 9: Ø16 is read as 16
 mitcad-13 jpeg+cut-start 12: 4x .787 x45° is read as x45°
 mitcad-15 jpeg+cut-start 14: 2x 7 is read as 2x
@@ -1855,7 +1674,6 @@ mitcad-224 jpeg+cut-start 13: 5.315 is read as 15
 mitcad-239 jpeg+cut-start 13: Ø110 is read as Ø1
 mitcad-242 jpeg+cut-start 16: 1.772 is read as 772
 mitcad-246 jpeg+cut-start 24: 55 is read as 5
-mitcad-250 jpeg+cut-start 9: Ø12 is read as L2
 mitcad-254 jpeg+cut-start 13: 3.740 is read as 740
 mitcad-261 jpeg+cut-start 24: 24 is read as 4
 mitcad-269 jpeg+cut-start 13: 15 is read as 5
@@ -1865,14 +1683,11 @@ mitcad-287 jpeg+cut-start 16: 54 is read as 4
 mitcad-289 jpeg+cut-start 20: 75 is read as 5
 mitcad-295 jpeg+cut-start 9: 240 is read as 40
 mitcad-299 jpeg+cut-start 13: 65 is read as 5
-mitcad-312 jpeg+cut-start 11: 56 is read as 6
 mitcad-313 jpeg+cut-start 12: 14 is read as .4
 mitcad-314 jpeg+cut-start 13: 140 is read as 40
-mitcad-316 jpeg+cut-start 15: 36 is read as 6
 mitcad-318 jpeg+cut-start 18: 25 is read as 5
 mitcad-322 jpeg+cut-start 27: 64 is read as i4
 mitcad-327 jpeg+cut-start 11: 216 is read as 16
-mitcad-334 jpeg+cut-start 20: 96 is read as 6
 mitcad-338 jpeg+cut-start 29: 130 is read as 30
 mitcad-342 jpeg+cut-start 11: 85 is read as 5
 mitcad-344 jpeg+cut-start 13: 48 is read as .8
@@ -1886,14 +1701,12 @@ freecad-37 jpeg+cut-start 27: Ø0.984 is read as 984
 freecad-42 jpeg+cut-start 11: 0.157 is read as L57
 freecad-43 jpeg+cut-start 12: Ø0.866 is read as .866
 freecad-46 jpeg+cut-start 15: Ø0.866 is read as .866
-freecad-50 jpeg+cut-start 22: 56 is read as 6
 freecad-54 jpeg+cut-start 8: 0.118 is read as .18
 freecad-55 jpeg+cut-start 9: Ø0.709 is read as 709
 freecad-59 jpeg+cut-start 13: 0.157 is read as 57
 freecad-60 jpeg+cut-start 14: 120 is read as 20
 freecad-61 jpeg+cut-start 15: 0.551 is read as 51
 freecad-66 jpeg+cut-start 24: 75 is read as 5
-freecad-69 jpeg+cut-start 8: 0.787 is read as 787
 freecad-82 jpeg+cut-start 27: 28 is read as 8
 mitcad-4 jpeg+cut-end 22: 3 x45° is read as 3X
 mitcad-6 jpeg+cut-end 27: 1,5 x45° is read as 1,5
@@ -1949,26 +1762,18 @@ mitcad-215 jpeg+cut-end 24: Ø40 is read as 40
 mitcad-216 jpeg+cut-end 27: 260 is read as 2E
 mitcad-221 jpeg+cut-end 11: Ø50 is read as 50
 mitcad-224 jpeg+cut-end 14: 5.315 is read as 5.:
-mitcad-227 jpeg+cut-end 18: Ø12 is read as L2
 mitcad-231 jpeg+cut-end 27: 0.394 in is read as 0.39
 mitcad-234 jpeg+cut-end 9: 72 is read as 7
 mitcad-240 jpeg+cut-end 15: 20 is read as 2
 mitcad-254 jpeg+cut-end 14: 3.740 is read as 3.
-mitcad-257 jpeg+cut-end 18: 90 is read as 9
-mitcad-265 jpeg+cut-end 10: 64 is read as 6
 mitcad-273 jpeg+cut-end 20: 20 is read as 2
-mitcad-299 jpeg+cut-end 14: 65 is read as 6
 mitcad-311 jpeg+cut-end 11: 54 is read as 5
 mitcad-312 jpeg+cut-end 12: 56 is read as 5
-mitcad-315 jpeg+cut-end 15: 62 is read as 6
-mitcad-317 jpeg+cut-end 18: 60 is read as 6
 mitcad-318 jpeg+cut-end 20: 25 is read as 2'
 mitcad-319 jpeg+cut-end 22: 180 is read as 18
 mitcad-321 jpeg+cut-end 27: 38 is read as 3
-mitcad-322 jpeg+cut-end 29: 64 is read as 6
 mitcad-327 jpeg+cut-end 12: 216 is read as 2
 mitcad-332 jpeg+cut-end 18: 40 is read as 4
-mitcad-341 jpeg+cut-end 11: 155 is read as 2 ¦ 1
 mitcad-342 jpeg+cut-end 12: 85 is read as 8
 mitcad-344 jpeg+cut-end 14: 48 is read as 4
 freecad-1 jpeg+cut-end 16: 80 is read as 8
@@ -1982,11 +1787,8 @@ freecad-34 jpeg+cut-end 22: 50 is read as 5
 freecad-44 jpeg+cut-end 14: 70 is read as 71
 freecad-47 jpeg+cut-end 18: 48 is read as 4
 freecad-51 jpeg+cut-end 27: 1.496 is read as 1.4
-freecad-64 jpeg+cut-end 22: 60 is read as 6
 freecad-66 jpeg+cut-end 27: 75 is read as 7
-freecad-72 jpeg+cut-end 12: 190 is read as 19
 freecad-77 jpeg+cut-end 18: 6.4 is read as 6.
-freecad-79 jpeg+cut-end 22: 96 is read as 9
 mitcad-4 jpeg-low+cut-start 27: 3 x45° is read as 5°
 mitcad-12 jpeg-low+cut-start 14: 2x .787 is read as 787
 mitcad-20 jpeg-low+cut-start 29: 2x Ø20 is read as Ø20
@@ -2002,7 +1804,6 @@ mitcad-74 jpeg-low+cut-start 16: 2x R35 is read as R35
 mitcad-75 jpeg-low+cut-start 18: 2x Ø36 is read as Ø36
 mitcad-77 jpeg-low+cut-start 22: 4x Ø0.531 in is read as 531in
 mitcad-82 jpeg-low+cut-start 9: Ø2.520 is read as 520
-mitcad-85 jpeg-low+cut-start 12: .315 is read as L5
 mitcad-86 jpeg-low+cut-start 13: 75 is read as 5
 mitcad-91 jpeg-low+cut-start 20: 2x 12 is read as 12
 mitcad-93 jpeg-low+cut-start 24: 2x Ø10 is read as Ø10
@@ -2017,7 +1818,6 @@ mitcad-121 jpeg-low+cut-start 20: .472 is read as 72
 mitcad-130 jpeg-low+cut-start 12: Ø1.772 in is read as Ø1.7
 mitcad-132 jpeg-low+cut-start 14: 22 is read as 2
 mitcad-140 jpeg-low+cut-start 29: .394 is read as 94
-mitcad-141 jpeg-low+cut-start 8: 16 is read as 6
 mitcad-151 jpeg-low+cut-start 20: 2.362 is read as 62
 mitcad-152 jpeg-low+cut-start 22: 10.236 in is read as 236in
 mitcad-153 jpeg-low+cut-start 24: 4.331 in is read as 4.33
@@ -2044,12 +1844,9 @@ mitcad-302 jpeg-low+cut-start 22: 100 is read as 1C
 mitcad-311 jpeg-low+cut-start 13: 54 is read as 4
 mitcad-313 jpeg-low+cut-start 15: 14 is read as 4
 mitcad-315 jpeg-low+cut-start 18: 62 is read as 2
-mitcad-316 jpeg-low+cut-start 20: 36 is read as 6
 mitcad-318 jpeg-low+cut-start 24: 25 is read as 5
-mitcad-326 jpeg-low+cut-start 13: 26 is read as 6
 mitcad-327 jpeg-low+cut-start 14: 216 is read as 16
 mitcad-331 jpeg-low+cut-start 20: 230 is read as 30
-mitcad-334 jpeg-low+cut-start 27: 96 is read as 6
 mitcad-342 jpeg-low+cut-start 14: 85 is read as 5
 mitcad-343 jpeg-low+cut-start 15: 14 is read as 4
 mitcad-344 jpeg-low+cut-start 16: 48 is read as 8
@@ -2059,8 +1856,6 @@ freecad-27 jpeg-low+cut-start 14: Ø125 is read as L25
 freecad-38 jpeg-low+cut-start 10: 35 is read as 5
 freecad-40 jpeg-low+cut-start 12: Ø1.969 is read as 69
 freecad-42 jpeg-low+cut-start 14: 0.157 is read as 57
-freecad-43 jpeg-low+cut-start 15: Ø0.866 is read as 66
-freecad-46 jpeg-low+cut-start 20: Ø0.866 is read as 866
 freecad-48 jpeg-low+cut-start 24: 0.236 is read as 36
 freecad-55 jpeg-low+cut-start 12: Ø0.709 is read as 709
 freecad-56 jpeg-low+cut-start 13: 15 is read as 5
@@ -2093,7 +1888,6 @@ mitcad-118 jpeg-low+cut-end 16: Ø125 is read as 25
 mitcad-119 jpeg-low+cut-end 18: Ø2.047 is read as Ø2
 mitcad-130 jpeg-low+cut-end 13: Ø1.772 in is read as 772in
 mitcad-132 jpeg-low+cut-end 15: 22 is read as 2:
-mitcad-138 jpeg-low+cut-end 27: Ø15 is read as L5
 mitcad-144 jpeg-low+cut-end 12: 2.953 in is read as 2.9
 mitcad-148 jpeg-low+cut-end 16: Ø7.874 is read as Ø7
 mitcad-151 jpeg-low+cut-end 22: 2.362 is read as 2.:
@@ -2114,16 +1908,10 @@ mitcad-239 jpeg-low+cut-end 18: Ø110 is read as 10
 mitcad-246 jpeg-low+cut-end 9: 55 is read as 5'
 mitcad-249 jpeg-low+cut-end 12: 8.268 in is read as 8.26
 mitcad-251 jpeg-low+cut-end 14: Ø52 is read as 52
-mitcad-256 jpeg-low+cut-end 22: Ø16 is read as L6
-mitcad-257 jpeg-low+cut-end 24: 90 is read as 9
-mitcad-265 jpeg-low+cut-end 13: 64 is read as 6
 mitcad-267 jpeg-low+cut-end 15: 28 is read as 2
-mitcad-271 jpeg-low+cut-end 22: 90 is read as 9
 mitcad-274 jpeg-low+cut-end 29: 135 is read as 35
 mitcad-279 jpeg-low+cut-end 12: 30 is read as 3
 mitcad-283 jpeg-low+cut-end 16: 170 is read as 17
-mitcad-299 jpeg-low+cut-end 18: 65 is read as 6
-mitcad-315 jpeg-low+cut-end 20: 62 is read as 6
 mitcad-316 jpeg-low+cut-end 22: 36 is read as 3
 mitcad-318 jpeg-low+cut-end 27: 25 is read as 2
 mitcad-321 jpeg-low+cut-end 9: 38 is read as 3
@@ -2145,10 +1933,7 @@ freecad-47 jpeg-low+cut-end 24: 48 is read as 4
 freecad-58 jpeg-low+cut-end 16: 200 is read as 20
 freecad-66 jpeg-low+cut-end 9: 75 is read as 7
 freecad-67 jpeg-low+cut-end 10: 1.181 is read as 1. ¦ q ¦ 1
-freecad-77 jpeg-low+cut-end 24: 6.4 is read as 6
-freecad-79 jpeg-low+cut-end 29: 96 is read as 9
 freecad-85 jpeg-low+cut-end 13: 150 is read as 1.
-freecad-11 jpeg-low+cut-side 15: 2x Ø6.6 THRU is read as D ¦ 6 ¦ T ¦ HRU ¦ l
 mitcad-4 light-grey+cut-start 9: 3 x45° is read as 45°
 mitcad-12 light-grey+cut-start 18: 2x .787 is read as .787
 mitcad-20 light-grey+cut-start 10: 2x Ø20 is read as Ø20
@@ -2175,7 +1960,6 @@ mitcad-86 light-grey+cut-start 16: 75 is read as 5
 mitcad-90 light-grey+cut-start 24: 0.551 in is read as 0.5
 mitcad-91 light-grey+cut-start 27: 2x 12 is read as 12
 mitcad-93 light-grey+cut-start 8: 2x Ø10 is read as Ø10
-mitcad-94 light-grey+cut-start 9: Ø18 is read as L8
 mitcad-96 light-grey+cut-start 11: Ø3.543 is read as 543
 mitcad-97 light-grey+cut-start 12: Ø2.756 in is read as Ø2.75
 mitcad-99 light-grey+cut-start 14: 173 is read as 73
@@ -2188,7 +1972,6 @@ mitcad-130 light-grey+cut-start 15: Ø1.772 in is read as Ø1.7
 mitcad-131 light-grey+cut-start 16: .354 is read as 54
 mitcad-132 light-grey+cut-start 18: 22 is read as 2
 mitcad-136 light-grey+cut-start 27: 2.165 in is read as 2.1
-mitcad-137 light-grey+cut-start 29: Ø8 is read as i8
 mitcad-151 light-grey+cut-start 27: 2.362 is read as 362
 mitcad-161 light-grey+cut-start 16: 5.118 in is read as 5.11
 mitcad-170 light-grey+cut-start 10: Ø200 is read as Ø2
@@ -2198,7 +1981,6 @@ mitcad-175 light-grey+cut-start 15: 1.181 in is read as 1.1
 mitcad-178 light-grey+cut-start 20: 45 is read as 5
 mitcad-208 light-grey+cut-start 20: Ø26 is read as 26
 mitcad-220 light-grey+cut-start 15: Ø20 is read as 20
-mitcad-224 light-grey+cut-start 22: 5.315 is read as L5
 mitcad-234 light-grey+cut-start 14: 72 is read as 2
 mitcad-239 light-grey+cut-start 22: Ø110 is read as Ø1
 mitcad-250 light-grey+cut-start 15: Ø12 is read as 12
@@ -2209,13 +1991,11 @@ mitcad-281 light-grey+cut-start 16: 12 is read as 2
 mitcad-287 light-grey+cut-start 29: 54 is read as 4
 mitcad-289 light-grey+cut-start 9: 75 is read as 5
 mitcad-311 light-grey+cut-start 16: 54 is read as 4
-mitcad-312 light-grey+cut-start 18: 56 is read as 6
 mitcad-315 light-grey+cut-start 24: 62 is read as 2
 mitcad-318 light-grey+cut-start 8: 25 is read as 5
 mitcad-321 light-grey+cut-start 11: 38 is read as 8
 mitcad-327 light-grey+cut-start 18: 216 is read as 16
 mitcad-336 light-grey+cut-start 11: 280 is read as 80
-mitcad-340 light-grey+cut-start 15: 66 is read as 6
 mitcad-341 light-grey+cut-start 16: 155 is read as 55
 mitcad-342 light-grey+cut-start 18: 85 is read as 5
 mitcad-343 light-grey+cut-start 20: 14 is read as 4
@@ -2227,8 +2007,6 @@ freecad-22 light-grey+cut-start 12: Ø2.756 is read as .756
 freecad-31 light-grey+cut-start 27: 0.551 is read as 551
 freecad-37 light-grey+cut-start 12: Ø0.984 is read as .984
 freecad-42 light-grey+cut-start 18: 0.157 is read as 57
-freecad-43 light-grey+cut-start 20: Ø0.866 is read as 866
-freecad-46 light-grey+cut-start 27: Ø0.866 is read as 866
 freecad-47 light-grey+cut-start 29: 48 is read as 8
 freecad-59 light-grey+cut-start 22: 0.157 is read as 57
 freecad-61 light-grey+cut-start 27: 0.551 is read as 551
@@ -2264,7 +2042,6 @@ mitcad-70 light-grey+cut-end 16: 0.984 in is read as 0.98
 mitcad-74 light-grey+cut-end 24: 2x R35 is read as 2X
 mitcad-75 light-grey+cut-end 27: 2x Ø36 is read as 2X
 mitcad-83 light-grey+cut-end 14: Ø0.709 in is read as Ø0.71
-mitcad-85 light-grey+cut-end 16: .315 is read as .3:
 mitcad-89 light-grey+cut-end 24: 2.165 in is read as 2.1
 mitcad-91 light-grey+cut-end 29: 2x 12 is read as 2X
 mitcad-95 light-grey+cut-end 11: Ø20 is read as 20
@@ -2288,7 +2065,6 @@ mitcad-177 light-grey+cut-end 20: Ø45 is read as 45
 mitcad-184 light-grey+cut-end 10: Ø70 is read as 70
 mitcad-194 light-grey+cut-end 24: 1.378 is read as 1.:
 mitcad-195 light-grey+cut-end 27: 0.551 in is read as 0.55
-mitcad-197 light-grey+cut-end 8: Ø18 is read as L8
 mitcad-204 light-grey+cut-end 15: 70 is read as 7
 mitcad-207 light-grey+cut-end 20: 1.772 in is read as 1.77.
 mitcad-219 light-grey+cut-end 15: 0.866 in is read as 0.86
@@ -2302,7 +2078,6 @@ mitcad-249 light-grey+cut-end 15: 8.268 in is read as 8.26
 mitcad-256 light-grey+cut-end 29: Ø16 is read as 16
 mitcad-260 light-grey+cut-end 11: Ø24 is read as 24
 mitcad-261 light-grey+cut-end 12: 24 is read as 2
-mitcad-271 light-grey+cut-end 29: 90 is read as 9
 mitcad-275 light-grey+cut-end 11: 22 is read as 2
 mitcad-277 light-grey+cut-end 13: 33 is read as 3
 mitcad-279 light-grey+cut-end 15: 30 is read as 3
@@ -2312,11 +2087,7 @@ mitcad-302 light-grey+cut-end 8: 100 is read as 00
 mitcad-305 light-grey+cut-end 11: 243 is read as 2
 mitcad-311 light-grey+cut-end 18: 54 is read as 5
 mitcad-312 light-grey+cut-end 20: 56 is read as 5
-mitcad-315 light-grey+cut-end 27: 62 is read as 6
-mitcad-317 light-grey+cut-end 8: 60 is read as 6
-mitcad-322 light-grey+cut-end 13: 64 is read as 6
 mitcad-326 light-grey+cut-end 18: 26 is read as 2
-mitcad-327 light-grey+cut-end 20: 216 is read as 2:
 mitcad-332 light-grey+cut-end 8: 40 is read as 4
 freecad-4 light-grey+cut-end 10: 2x 20 is read as 2x
 freecad-7 light-grey+cut-end 13: 2x R1.378 is read as 2x F
@@ -2325,12 +2096,8 @@ freecad-34 light-grey+cut-end 10: 50 is read as 5'
 freecad-50 light-grey+cut-end 11: 56 is read as 5
 freecad-58 light-grey+cut-end 22: 200 is read as 20
 freecad-66 light-grey+cut-end 12: 75 is read as 7
-freecad-70 light-grey+cut-end 16: 90 is read as 9
-freecad-77 light-grey+cut-end 8: 6.4 is read as 6
-freecad-79 light-grey+cut-end 10: 96 is read as 9
 freecad-82 light-grey+cut-end 13: 28 is read as 2
 freecad-84 light-grey+cut-end 15: 20 is read as 2
-freecad-85 light-grey+cut-side 18: 150 is read as 7
 mitcad-8 dark+cut-start 16: 3.543 in is read as 3in
 mitcad-12 dark+cut-start 24: 2x .787 is read as 787
 mitcad-15 dark+cut-start 8: 2x 7 is read as 2X
@@ -2388,15 +2155,12 @@ mitcad-289 dark+cut-start 12: 75 is read as 5
 mitcad-299 dark+cut-start 29: 65 is read as 5
 mitcad-302 dark+cut-start 10: 100 is read as 1C
 mitcad-310 dark+cut-start 20: 160 is read as 60
-mitcad-312 dark+cut-start 24: 56 is read as 6
 mitcad-313 dark+cut-start 27: 14 is read as 4
 mitcad-314 dark+cut-start 29: 140 is read as 40
 mitcad-315 dark+cut-start 8: 62 is read as 2
 mitcad-318 dark+cut-start 11: 25 is read as '5
 mitcad-321 dark+cut-start 14: 38 is read as 8
 mitcad-322 dark+cut-start 15: 64 is read as 4
-mitcad-326 dark+cut-start 22: 26 is read as 6
-mitcad-334 dark+cut-start 12: 96 is read as 6
 mitcad-342 dark+cut-start 24: 85 is read as 5
 mitcad-343 dark+cut-start 27: 14 is read as 4
 mitcad-344 dark+cut-start 29: 48 is read as 8
@@ -2406,15 +2170,12 @@ freecad-25 dark+cut-start 20: 1.024 is read as 024
 freecad-26 dark+cut-start 22: 2x 8 is read as 8
 freecad-28 dark+cut-start 27: Ø0.709 is read as 709
 freecad-33 dark+cut-start 11: Ø0.984 is read as 984
-freecad-40 dark+cut-start 20: Ø1.969 is read as 969
 freecad-42 dark+cut-start 24: 0.157 is read as 57
-freecad-46 dark+cut-start 9: Ø0.866 is read as 66
 freecad-51 dark+cut-start 14: 1.496 is read as 96
 freecad-56 dark+cut-start 22: 15 is read as 5
 freecad-59 dark+cut-start 29: 0.157 is read as 57
 freecad-66 dark+cut-start 14: 75 is read as 5
 freecad-77 dark+cut-start 10: 6.4 is read as 4
-freecad-79 dark+cut-start 12: 96 is read as 6
 freecad-82 dark+cut-start 15: 28 is read as 8
 mitcad-5 dark+cut-end 14: 12,8 is read as 12
 mitcad-13 dark+cut-end 29: 4x .787 x45° is read as 4X ¦ .78
@@ -2478,19 +2239,15 @@ mitcad-232 dark+cut-end 16: Ø78 is read as Ø ¦ 7
 mitcad-234 dark+cut-end 20: 72 is read as 7
 mitcad-243 dark+cut-end 12: 9.055 in is read as 9.05
 mitcad-246 dark+cut-end 15: 55 is read as 5
-mitcad-256 dark+cut-end 10: Ø16 is read as L6
 mitcad-260 dark+cut-end 14: Ø24 is read as 24
 mitcad-261 dark+cut-end 15: 24 is read as 2
 mitcad-267 dark+cut-end 27: 28 is read as 2
-mitcad-271 dark+cut-end 10: 90 is read as 9
 mitcad-273 dark+cut-end 12: 20 is read as 2
 mitcad-289 dark+cut-end 13: 75 is read as 7
 mitcad-295 dark+cut-end 22: 240 is read as 24
 mitcad-312 dark+cut-end 27: 56 is read as 5
 mitcad-321 dark+cut-end 15: 38 is read as 3
-mitcad-322 dark+cut-end 16: 64 is read as 6
 mitcad-327 dark+cut-end 27: 216 is read as 2:
-mitcad-334 dark+cut-end 13: 96 is read as 9
 mitcad-338 dark+cut-end 18: 130 is read as 13
 mitcad-339 dark+cut-end 20: 200 is read as 2C
 mitcad-342 dark+cut-end 27: 85 is read as 8
@@ -2500,10 +2257,6 @@ freecad-26 dark+cut-end 24: 2x 8 is read as 2X
 freecad-34 dark+cut-end 13: 50 is read as 5
 freecad-50 dark+cut-end 14: 56 is read as 5
 freecad-66 dark+cut-end 15: 75 is read as 7
-freecad-70 dark+cut-end 22: 90 is read as 9
-freecad-77 dark+cut-end 11: 6.4 is read as 6
-freecad-79 dark+cut-end 13: 96 is read as 9
 freecad-82 dark+cut-end 16: 28 is read as 2
 freecad-84 dark+cut-end 20: 20 is read as 2
-freecad-11 dark+cut-side 27: 2x Ø6.6 THRU is read as O ¦ 6 ¦ THRU
 freecad-78 dark+cut-side 13: 12 is read as 7T
