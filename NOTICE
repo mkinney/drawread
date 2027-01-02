@@ -9,11 +9,11 @@ them, with the page and the day they were read: Commercial Standard CS24-43 and 
 (works of the US government), IS 4218, IS 10952 and IS 1821 of the Bureau of Indian Standards, Wikipedia, and charts of Fastenal and
 LittleMachineShop.com. No text and no layout of them was copied.
 
-These files are only for the tests, and are not ours:
+These files are only for the tests, and are not ours. They are in the repository and not in the packed crate:
 
 - tests/fonts: 27 font files under the SIL Open Font License 1.1, unchanged. Each has its licence text with its copyright
   line beside it; tests/fonts/FONTS.md links the source of each, at a fixed commit. They are in the repository
-  (https://github.com/mkinney/drawread) and not in the published crate.
+  (https://github.com/mkinney/drawread).
 - tests/values/draftforge.tsv: 50 sizes cut out of DraftForge by Siddhartha Datta, Creative Commons Attribution 4.0
   International (https://creativecommons.org/licenses/by/4.0/), changed. tests/values/README.md has the source, the changes
   and the wish of the author that it is not used to teach a model. Its letters are outlines of DejaVu Sans: Copyright (c)
