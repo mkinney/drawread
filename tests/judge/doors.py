@@ -121,20 +121,21 @@ def own_strokes(s, c):
     return None
 
 
-def drawn(number, strokes=(), shapes=(), turned=False, half=0.05):
-    """The lines of a case whose ink is strokes [(nib, points)] and filled shapes [[outlines]]: a capital is 1 high and y goes up."""
+def drawn(number, strokes=(), shapes=(), turned=False, half=0.05, cap=CAP):
+    """The lines of a case whose ink is strokes [(nib, points)] and filled shapes [[outlines]]: a capital is 1 high and y goes up.
+    `cap`: how many points that is on the page."""
     places = [p for _, points in strokes for p in points] + [p for shape in shapes for k in shape for p in k]
     if not places:
-        return [f"case {number}", "size 1 1", f"cap {CAP:g}", "end"]
+        return [f"case {number}", "size 1 1", f"cap {cap:g}", "end"]
     xs, ys = zip(*places)
     left, top = min(xs), max(ys)
-    w, h = (max(xs) - left) * CAP + 2 * ROOM, (top - min(ys)) * CAP + 2 * ROOM
-    level = lambda p: ((p[0] - left) * CAP + ROOM, (top - p[1]) * CAP + ROOM)
+    w, h = (max(xs) - left) * cap + 2 * ROOM, (top - min(ys)) * cap + 2 * ROOM
+    level = lambda p: ((p[0] - left) * cap + ROOM, (top - p[1]) * cap + ROOM)
     # on its left side, as paint.quarter lays a picture: what was at x, y is at y, w - x, and the row is read from below
     at = (lambda p: (level(p)[1], w - level(p)[0])) if turned else level
     say = lambda points: " ".join(f"{x:.3f},{y:.3f}" for x, y in map(at, points))
-    out = [f"case {number}", f"size {h:.3f} {w:.3f}" if turned else f"size {w:.3f} {h:.3f}", f"cap {CAP:g}"]
-    out += [f"s {2 * half * nib * CAP:.3f} {say(points)}" if nib else f"f {say(points)}" for nib, points in strokes if len(points) > 1 or not nib]
+    out = [f"case {number}", f"size {h:.3f} {w:.3f}" if turned else f"size {w:.3f} {h:.3f}", f"cap {cap:g}"]
+    out += [f"s {2 * half * nib * cap:.3f} {say(points)}" if nib else f"f {say(points)}" for nib, points in strokes if len(points) > 1 or not nib]
     out += ["f " + " ; ".join(say(k) for k in shape) for shape in shapes]
     return out + ["end"]
 

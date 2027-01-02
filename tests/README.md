@@ -3,12 +3,13 @@
 | folder | what it is | source, licence |
 |---|---|---|
 | [values.tsv](values.tsv), [values](values/README.md) | one value, one test | our own in free fonts, and 50 sizes of DraftForge (CC BY 4.0, not for teaching): [values/README.md](values/README.md) |
-| [answers](answers) | each answer of today to the signs, the words, the sheets and the damaged sheets, one line for a page; `turned.tsv`: each value of `values.tsv` at one other angle; `limits.tsv`: counts of degree signs and limits by chance | made by `judge/answers.py`, the first ones with the crate in pdf2sc; `turned.tsv` by `values.rs`, `limits.tsv` by `judge/limits.py` |
+| [answers](answers) | each answer of today to the signs, the words, the fonts of CAD drawings, the sheets and the damaged sheets, one line for a page; `turned.tsv`: each value of `values.tsv` at one other angle; `limits.tsv`: counts of degree signs and limits by chance | made by `judge/answers.py`, the first ones with the crate in pdf2sc; `turned.tsv` by `values.rs`, `limits.tsv` by `judge/limits.py` |
 | [judge](judge) | makes the packs, asks the reader and judges. `judge/known*.txt` name what is wrong without a mark today (`known-before.txt` for a blank before a point, `known-rows.txt` for pages with more than one text), and `known-gaps.txt` also what lacks a reading. `judge/aslant.py` has no list: it asks of all pages that no text is sure only because rows aslant are looked for | our own, Apache-2.0 |
 | [signs](signs) | the single signs: our own strokes, a hand, and 15 of the fonts | our own, Apache-2.0 |
 | [sheets](sheets) | draws the made-up sheets | our own, Apache-2.0 |
 | [charts](charts) | strokes of our own, and the reader of a typeface | our own, Apache-2.0 |
-| [fonts](fonts) | all fonts of the tests, 27 files | [fonts/FONTS.md](fonts/FONTS.md) links the source of each: SIL Open Font License 1.1, each with its licence text |
+| [fonts](fonts) | all fonts of the tests, 35 files | [fonts/FONTS.md](fonts/FONTS.md) links the source of each: SIL Open Font License 1.1, one under Apache-2.0 and two Hershey fonts under their own notice, each with its licence text |
+| [cad](cad) | the fonts that CAD drawings use, for `judge/cadfonts.py`: how they are drawn, and a blocky stroke font | our own, Apache-2.0; the font files are in [fonts](fonts) |
 | [hand](hand/README.md) | real lettering by hand, cut out of old plates | public domain, below |
 | [pairs.pack](pairs.pack) | signs that are easily taken for each other | our own, Apache-2.0 |
 | [beside.pack](beside.pack) | 196 and 93 on their head beside a level 25, in the ink and named by the file | written by `judge/beside.py --case`; the letters are outlines of Courier Prime, SIL Open Font License 1.1: [fonts/FONTS.md](fonts/FONTS.md) |
