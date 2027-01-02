@@ -24,6 +24,8 @@ pub struct Row {
     pub guests: Vec<usize>,
     /// It was found by its own direction (`aslant`).
     pub aslant: bool,
+    /// Three signs or more of it agree on one direction, one height and one spacing (`aslant`).
+    pub agree: bool,
     /// Signs of it can belong to another row, or signs of another row to it, as one of the two stands aslant.
     pub torn: bool,
     /// The limit of a size: a piece of that size.

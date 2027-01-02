@@ -4,6 +4,7 @@
 //! Provenance: original code. The bounds are measured on our own values and sheets.
 
 use crate::alike::doubtful;
+use crate::aslant::agree;
 use crate::draft::Draft;
 use crate::form::{bar, digit_like, letter, plain_digit, ring};
 use crate::frame::{Frame, LEVEL, Lines, Span};
@@ -76,10 +77,13 @@ fn in_two(d: &Draft, span: SpanOf, reads: Reads) -> Option<[Draft; 2]> {
     let tilt = (d.frame.turned() - d.base.turned()).abs();
     let frame = if tilt < TILT { d.base } else { d.frame };
     let (size, limit) = d.members.split_at(cut);
-    let [size, limit] = [size, limit].map(|some| Draft {
-        aslant: d.aslant,
-        torn: d.torn,
-        ..Draft::new(some.to_vec(), frame, span)
+    let [size, limit] = [size, limit].map(|some| {
+        let own = Draft::new(some.to_vec(), frame, span);
+        Draft {
+            aslant: d.aslant,
+            agree: d.aslant && agree(&own),
+            ..own
+        }
     });
     (is_size(&size, reads) && is_limit(&limit, reads)).then_some([size, limit])
 }
@@ -188,9 +192,8 @@ pub fn apart(
         rows.retain(|i| is_limit(&drafts[*i], reads));
         let mut new = gathered(size, &loose, span, reads);
         for d in new.iter_mut() {
-            d.aslant = size.aslant;
-            let mut from = drafts.iter().filter(|o| o.torn);
-            d.torn = from.any(|o| o.members.iter().any(|i| d.members.contains(i)));
+            // Each by its own signs: that those of the size agree says nothing of its limit.
+            (d.aslant, d.agree) = (size.aslant, size.aslant && agree(d));
         }
         for piece in new.iter().flat_map(|d| &d.members) {
             drafts.iter_mut().for_each(|d| d.take_out(*piece));

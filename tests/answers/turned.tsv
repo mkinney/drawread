@@ -5,7 +5,7 @@ name	angle	verdict	read
 0.05 in RoutedGothic	305	wrong, marked	. ¦ SO O
 Ø9.5 in RoutedGothic	310	right, marked	Ø9.5
 Ø120 in RoutedGothic	315	right, marked	Ø120
-R2 in RoutedGothic	320	right	R2
+R2 in RoutedGothic	320	right, marked	R2
 SR9 in RoutedGothic	325	right	SR9
 C2 in RoutedGothic	330	wrong, marked	CP
 C1.5 in RoutedGothic	335	right	C1.5
@@ -17,17 +17,17 @@ M12x1.25 in RoutedGothic	355	wrong, marked	Ml2X1.25
 2-C1 in RoutedGothic	10	right	2-C1
 M5 ↧ 10 in RoutedGothic	15	wrong, marked	M5 ↧ lO
 Ø12 ↧ 2 in RoutedGothic	20	right	Ø12 ↧ 2
-4xØ6.6 ⏎ ⌴ Ø11 ↧ 6.5 in RoutedGothic	25	wrong, marked	�� ¦ Ø6.6 ¦ Ø11↧ 6.5
-Ø4.2 ↧ 13 ⏎ M5-6H ↧ 10 in RoutedGothic	30	wrong, marked	M ¦ 5 ¦ Ø4.2 ¦ - ¦ 6� ¦ ↧ ¦ l� ¦ l0
-6.5±0.2 in RoutedGothic	35	right, marked	6.5±0.2
+4xØ6.6 ⏎ ⌴ Ø11 ↧ 6.5 in RoutedGothic	25	wrong, marked	�� ¦ E ¦ Ø6.6 ¦ Ø11↧ 6.5
+Ø4.2 ↧ 13 ⏎ M5-6H ↧ 10 in RoutedGothic	30	wrong, marked	Ø4.2 ¦ - ¦ 6� ¦ l� ¦ l0
+6.5±0.2 in RoutedGothic	35	wrong, marked	6 ¦ . ¦ 6 ¦ X ¦ ' ¦ O ¦ .
 140±0.5 in RoutedGothic	40	right, marked	140±0.5
 36 ¦ +0.1 ¦ -0.2 in RoutedGothic	45	right, marked	36 ¦ +0.1 ¦ -0.2
-Ø30 ¦ 0 ¦ -0.03 in RoutedGothic	50	right, marked	Ø30 ¦ 0 ¦ -0.03
+Ø30 ¦ 0 ¦ -0.03 in RoutedGothic	50	wrong, marked	Ø30 ¦ , ¦ °0 ¦ . ¦ o
 4 ¦ 0 in RoutedGothic	55	wrong, marked	°
 25 ¦ 0 in RoutedGothic	60	right, marked	25 ¦ 0
 Ø35k6 in RoutedGothic	65	right	Ø35k6
 Ø50h7 in RoutedGothic	70	wrong, marked	Ø5Oh7
-√3.2 in RoutedGothic	75	WRONG	3.2
+√3.2 in RoutedGothic	75	wrong, marked	3.2
 √12.5 in RoutedGothic	80	WRONG	12.5
 ∀1.6 in RoutedGothic	85	wrong, marked	. ¦ 16
 ∀50 in RoutedGothic	90	wrong, marked	50
@@ -44,7 +44,7 @@ M5 ↧ 10 in RoutedGothic	15	wrong, marked	M5 ↧ lO
 ◺4 in RoutedGothic	145	nothing	�
 ◺6 in RoutedGothic	150	nothing	
 4-Ø5 贯穿 in RoutedGothic	155	wrong, marked	4-Ø5 ¦ �c� ¦ '
-3-Ø4 完全贯穿 in RoutedGothic	160	wrong, marked	3-Ø4 ¦ R ¦ �c� ¦ �
+3-Ø4 完全贯穿 in RoutedGothic	160	wrong, marked	3-Ø4 ¦ � �Ø ¦ �c� ¦ �
 B-B in RoutedGothic	165	right, marked	B-B
 E-E in RoutedGothic	170	right, marked	E-E
 1․6 in RoutedGothic	175	wrong, marked	. ¦ 9
@@ -69,15 +69,15 @@ M3 in PathwayGothicOne	250	wrong, marked	E�
 4-M4 ↧ 9 in PathwayGothicOne	270	right, marked	4-M4↧ 9
 Ø5.5 ⏎ ⌴ Ø10 ↧ 5 in PathwayGothicOne	275	wrong, marked	Ø55 ¦ . ¦ Ø10↧ 5
 3xØ3.4 ⏎ ⌴ Ø6.5 ↧ 3.5 in PathwayGothicOne	280	wrong, marked	3xØ3.4 ¦ Ø6.5↧ 3.5
-24±0.1 in PathwayGothicOne	285	wrong, marked	± ¦ 24 0.1
-90±0.3 in PathwayGothicOne	290	wrong, marked	± ¦ EO 06 ¦ .
+24±0.1 in PathwayGothicOne	285	wrong, marked	'+ ¦ 24 0.1
+90±0.3 in PathwayGothicOne	290	wrong, marked	,+ ¦ EO 06 ¦ .
 Ø22 ¦ -0.02 ¦ -0.04 in PathwayGothicOne	295	wrong, marked	�°° ZZØ ¦ . ¦ . ¦ . ¦ zo�o
 12.5 ¦ +0.2 ¦ 0 in PathwayGothicOne	300	wrong, marked	. ¦ 1250 ¦ X ¦ . ¦ zo
 2xØ4 ¦ 0 in PathwayGothicOne	305	wrong, marked	2xØ40
-Ø7.5 ¦ 0 in PathwayGothicOne	310	right, marked	Ø7.5 ¦ 0
-Ø20H7 in PathwayGothicOne	315	wrong, marked	LHO�Ø
-10P9 in PathwayGothicOne	320	right	10P9
-√0.8 in PathwayGothicOne	325	wrong, marked	. ¦ 08
+Ø7.5 ¦ 0 in PathwayGothicOne	310	wrong, marked	"� ¦ . ¦ 05
+Ø20H7 in PathwayGothicOne	315	right, marked	Ø ¦ 20H7
+10P9 in PathwayGothicOne	320	right, marked	10P9
+√0.8 in PathwayGothicOne	325	wrong, marked	0. ¦ 8
 √0.4 in PathwayGothicOne	330	wrong, marked	0.4
 ∀25 in PathwayGothicOne	335	wrong, marked	8S
 ∀6.3 in PathwayGothicOne	340	wrong, marked	6.3
@@ -95,10 +95,10 @@ M3 in PathwayGothicOne	250	wrong, marked	E�
 ◺8 in PathwayGothicOne	45	nothing	
 Ø6 完全贯穿 in PathwayGothicOne	50	wrong, marked	fR ¦ ' ¦ �7 ¦ �c� ¦ -
 其余 √ in PathwayGothicOne	55	wrong, marked	' ¦ - ¦ L
-C-C in PathwayGothicOne	60	right	C-C
-F-F in PathwayGothicOne	65	right	F-F
-7․5 in PathwayGothicOne	70	right	7. 5
-R1․5 in PathwayGothicOne	75	wrong, marked	R1. ¦ 5
+C-C in PathwayGothicOne	60	right, marked	C-C
+F-F in PathwayGothicOne	65	right, marked	F-F
+7․5 in PathwayGothicOne	70	right, marked	7. 5
+R1․5 in PathwayGothicOne	75	right	R1. 5
 46 in Arimo	80	right	46
 1250 in Arimo	85	right	1250
 3.5 in Arimo	90	right	3.5
@@ -106,10 +106,10 @@ R1․5 in PathwayGothicOne	75	wrong, marked	R1. ¦ 5
 Ø4 in Arimo	100	right, marked	Ø4
 Ø32.4 in Arimo	105	right	Ø32.4
 R12.5 in Arimo	110	right	R12.5
-R8 in Arimo	115	right	R8
+R8 in Arimo	115	right, marked	R8
 C0.5 in Arimo	120	right, marked	C0.5
-2.5x45° in Arimo	125	right	2.5x45°
-30° in Arimo	130	right	30°
+2.5x45° in Arimo	125	right, marked	2.5x45°
+30° in Arimo	130	right, marked	30°
 120° in Arimo	135	right, marked	120°
 M8-6H in Arimo	140	right, marked	M8-6H
 M20-6g in Arimo	145	right, marked	M20-6g
@@ -144,11 +144,11 @@ M8-6H ↧ 16 in Arimo	165	right, marked	M8-6H ↧ 16
 (8) in Arimo	290	nothing	
 ◺3 in Arimo	295	wrong, marked	3
 ◺10 in Arimo	300	wrong, marked	�O�
-M4-6H 完全贯穿 in Arimo	305	wrong, marked	� ¦ ��� H9 �� ¦ ⌴⌵ ¦ -
+M4-6H 完全贯穿 in Arimo	305	wrong, marked	� ¦ ��� H9 �� ¦ -⌴��⌵- ¦ ⌴⌵ ¦ -
 2-M3 贯穿 in Arimo	310	wrong, marked	2-M3 ��
-A-A in Arimo	315	right	A-A
-D-D in Arimo	320	right	D-D
-32․5 in Arimo	325	wrong, marked	32. ¦ 5
+A-A in Arimo	315	right, marked	A-A
+D-D in Arimo	320	right, marked	D-D
+32․5 in Arimo	325	wrong, marked	32. ¦ Ø
 Ø5․50 in Arimo	330	wrong, marked	Ø5. ¦ 50
 7 in Questrial	335	wrong, marked	⌵
 105 in Questrial	340	right	105
@@ -158,17 +158,17 @@ D-D in Arimo	320	right	D-D
 Ø120 in Questrial	5	right	Ø120
 R2 in Questrial	10	right	R2
 SR9 in Questrial	15	right	SR9
-C2 in Questrial	20	right	C2
+C2 in Questrial	20	right, marked	C2
 C1.5 in Questrial	25	right	C1.5
-45° in Questrial	30	right	45°
-60° in Questrial	35	right	60°
-M6 in Questrial	40	right	M6
-M12x1.25 in Questrial	45	right	M12X1.25
-6-M4 in Questrial	50	right	6-M4
+45° in Questrial	30	right, marked	45°
+60° in Questrial	35	right, marked	60°
+M6 in Questrial	40	right, marked	M6
+M12x1.25 in Questrial	45	right, marked	M12X1.25
+6-M4 in Questrial	50	right, marked	6-M4
 2-C1 in Questrial	55	right	2-C1
 M5 ↧ 10 in Questrial	60	right, marked	M5 ↧ 10
-Ø12 ↧ 2 in Questrial	65	right	Ø12 ↧ 2
-4xØ6.6 ⏎ ⌴ Ø11 ↧ 6.5 in Questrial	70	wrong, marked	4xØ6.6 ¦ Ø1 1 ↧ 6.5
+Ø12 ↧ 2 in Questrial	65	right, marked	Ø12 ↧ ¦ 2
+4xØ6.6 ⏎ ⌴ Ø11 ↧ 6.5 in Questrial	70	wrong, marked	E ¦ 4xØ6.6 ¦ Ø1 1 ↧ 6.5
 Ø4.2 ↧ 13 ⏎ M5-6H ↧ 10 in Questrial	75	right, marked	Ø4.2 ↧ 13 ¦ M5-6H ↧ 10
 6.5±0.2 in Questrial	80	right	6.5±0.2
 140±0.5 in Questrial	85	right	140±0.5
@@ -184,8 +184,8 @@ M5 ↧ 10 in Questrial	60	right, marked	M5 ↧ 10
 ∀50 in Questrial	135	wrong, marked	50
 ✓1.6 in Questrial	140	wrong, marked	1.6
 ✓25 in Questrial	145	wrong, marked	25
-[⏥][0.05] in Questrial	150	wrong, marked	□ ¦ 0.05
-[⌖][Ø0.2][A][B] in Questrial	155	wrong, marked	Ø0.2 ¦ A
+[⏥][0.05] in Questrial	150	wrong, marked	� ¦ 0.05
+[⌖][Ø0.2][A][B] in Questrial	155	wrong, marked	Ø0.2
 [A] in Questrial	160	nothing	�
 [D] in Questrial	165	wrong, marked	D
 [Ø60] in Questrial	170	wrong, marked	□ ¦ 09Ø
@@ -195,7 +195,7 @@ M5 ↧ 10 in Questrial	60	right, marked	M5 ↧ 10
 ◺4 in Questrial	190	nothing	
 ◺6 in Questrial	195	wrong, marked	9
 4-Ø5 贯穿 in Questrial	200	wrong, marked	- ¦ � SØ � ¦ ⌴� ¦ -
-3-Ø4 完全贯穿 in Questrial	205	wrong, marked	3-Ø4 ¦ �( ⌴ ¦ � ¦ -
+3-Ø4 完全贯穿 in Questrial	205	wrong, marked	3-Ø4 ¦ 'R ¦ �( ⌴ ¦ � ¦ -
 B-B in Questrial	210	right, marked	B-B
 E-E in Questrial	215	right, marked	E-E
 1․6 in Questrial	220	wrong, marked	. ¦ 0
@@ -217,11 +217,11 @@ M3 in OldStandard	295	wrong, marked	c�
 4-Ø5.5 in OldStandard	300	right, marked	4-Ø5.5
 8xR3 in OldStandard	305	wrong, marked	�HX8
 Ø3.3 ↧ 8.5 in OldStandard	310	right, marked	Ø3.3 ↧ 8.5
-4-M4 ↧ 9 in OldStandard	315	right	4-M4 ↧ 9
-Ø5.5 ⏎ ⌴ Ø10 ↧ 5 in OldStandard	320	wrong, marked	Ø5.5 ¦ Ø10 ↧ 5
+4-M4 ↧ 9 in OldStandard	315	right, marked	4-M4 ↧ 9
+Ø5.5 ⏎ ⌴ Ø10 ↧ 5 in OldStandard	320	wrong, marked	C ¦ Ø5.5 ¦ Ø10 ↧ 5
 3xØ3.4 ⏎ ⌴ Ø6.5 ↧ 3.5 in OldStandard	325	wrong, marked	� ¦ C ¦ +0 ¦ � ¦ 0 ¦ . ¦ . ¦ ↧ 3.5
-24±0.1 in OldStandard	330	wrong, marked	� ¦ 24+0.1
-90±0.3 in OldStandard	335	wrong, marked	� ¦ 90+0.3
+24±0.1 in OldStandard	330	wrong, marked	1X ¦ O ¦ .
+90±0.3 in OldStandard	335	wrong, marked	�0 ¦ l+ ¦ 0.
 Ø22 ¦ -0.02 ¦ -0.04 in OldStandard	340	right	Ø22 ¦ -0.04 ¦ -0.02
 12.5 ¦ +0.2 ¦ 0 in OldStandard	345	right, marked	12.5 ¦ 0 ¦ +0.2
 2xØ4 ¦ 0 in OldStandard	350	right, marked	2xØ4 ¦ 0
@@ -230,12 +230,12 @@ M3 in OldStandard	295	wrong, marked	c�
 10P9 in OldStandard	10	right	10P9
 √0.8 in OldStandard	15	wrong, marked	0.8 ¦ P
 √0.4 in OldStandard	20	wrong, marked	0.4 ¦ P
-∀25 in OldStandard	25	WRONG	25
-∀6.3 in OldStandard	30	WRONG	6.3
+∀25 in OldStandard	25	wrong, marked	�b
+∀6.3 in OldStandard	30	wrong, marked	6.3
 ✓3.2 in OldStandard	35	wrong, marked	3.2 ¦ J
 ✓12.5 in OldStandard	40	wrong, marked	12.5 ¦ J
-[∥][0.1][B] in OldStandard	45	wrong, marked	ll ¦ 0 ¦ 0.1 ¦ B
-[⟂][0.05][C] in OldStandard	50	wrong, marked	T ¦ 0.05 ¦ C
+[∥][0.1][B] in OldStandard	45	wrong, marked	ll ¦ 0 ¦ 0.1
+[⟂][0.05][C] in OldStandard	50	wrong, marked	� ¦ 0.05 ¦ O
 [B] in OldStandard	55	nothing	
 [E] in OldStandard	60	nothing	
 [40] in OldStandard	65	wrong, marked	O ¦ 40
@@ -247,15 +247,15 @@ M3 in OldStandard	295	wrong, marked	c�
 Ø6 完全贯穿 in OldStandard	95	wrong, marked	- ¦ Ø6 �E�� ¦ '
 其余 √ in OldStandard	100	wrong, marked	�� ¦ ,� ¦ P
 C-C in OldStandard	105	wrong, marked	' ¦ C C
-F-F in OldStandard	110	right	F-F
+F-F in OldStandard	110	right, marked	F-F
 7․5 in OldStandard	115	wrong, marked	. ¦ b
-R1․5 in OldStandard	120	wrong, marked	R1. ¦ 5
+R1․5 in OldStandard	120	wrong, marked	R1. ¦ �
 46 in CourierPrime	125	right, marked	46
 1250 in CourierPrime	130	right, marked	1250
 3.5 in CourierPrime	135	wrong, marked	e ¦ .
-107.5 in CourierPrime	140	wrong, marked	107. ¦ S
+107.5 in CourierPrime	140	wrong, marked	107. ¦ �
 Ø4 in CourierPrime	145	right, marked	Ø4
-Ø32.4 in CourierPrime	150	wrong, marked	Ø32. ¦ 4
+Ø32.4 in CourierPrime	150	wrong, marked	Ø32.
 R12.5 in CourierPrime	155	wrong, marked	R12. ¦ S
 R8 in CourierPrime	160	right, marked	R8
 C0.5 in CourierPrime	165	wrong, marked	OD ¦ . ¦ S
@@ -268,12 +268,12 @@ M20-6g in CourierPrime	190	wrong, marked	o�w ¦ - ¦ �9
 3xM5 in CourierPrime	200	wrong, marked	SWxE
 Ø6 ↧ 14 in CourierPrime	205	right, marked	Ø6 ↧ 14
 M8-6H ↧ 16 in CourierPrime	210	wrong, marked	M8 ¦ ' ¦ 6H↧ 16
-2xØ9 ⏎ ⌴ Ø15 ↧ 8.6 in CourierPrime	215	wrong, marked	2xØ9 ¦ Ø15 ↧ 8. ¦ 9
-Ø7 ⏎ ⌴ Ø11 ↧ 7 in CourierPrime	220	wrong, marked	LØ ¦ Ø11 ↧ 7
+2xØ9 ⏎ ⌴ Ø15 ↧ 8.6 in CourierPrime	215	wrong, marked	� ¦ Ø + ¦ Ø ¦ 6 ¦ 9 ¦ 0 ¦ 9°
+Ø7 ⏎ ⌴ Ø11 ↧ 7 in CourierPrime	220	wrong, marked	c ¦ LØ ¦ Ø11 ↧ 7
 Ø18±0.05 in CourierPrime	225	wrong, marked	Ø18±0 ¦ .05
 45°±1° in CourierPrime	230	right, marked	45 ¦ ° ±1°
-Ø14 ¦ +0.03 ¦ 0 in CourierPrime	235	wrong, marked	° �↧Ø ¦ x ¦ ° ¦ . ¦ so
-8 ¦ +0.05 ¦ -0.05 in CourierPrime	240	wrong, marked	e ¦ + ¦ - ¦ ° ¦ ° ¦ . ¦ . ¦ so ¦ so
+Ø14 ¦ +0.03 ¦ 0 in CourierPrime	235	wrong, marked	� ¦ � ¦ x ¦ oo ¦ . ¦ so
+8 ¦ +0.05 ¦ -0.05 in CourierPrime	240	wrong, marked	e ¦ x ¦ ' ¦ ° ¦ ° ¦ . ¦ . ¦ so ¦ so
 104 ¦ 0 ¦ 0 in CourierPrime	245	wrong, marked	° �0↧ ¦ °
 Ø16 ¦ 0 in CourierPrime	250	wrong, marked	° 9↧Ø
 60 ¦ 0 in CourierPrime	255	wrong, marked	° 09
@@ -285,12 +285,12 @@ M8-6H ↧ 16 in CourierPrime	210	wrong, marked	M8 ¦ ' ¦ 6H↧ 16
 ∀3.2 in CourierPrime	285	wrong, marked	3 ¦ . ¦ z
 ✓6.3 in CourierPrime	290	wrong, marked	9 ¦ . ¦ 3
 ✓0.8 in CourierPrime	295	wrong, marked	o ¦ .
-[⟂][0.02][A] in CourierPrime	300	wrong, marked	� ¦ o ¦ g ¦ .02 ¦ A
-[◎][Ø0.03][A] in CourierPrime	305	wrong, marked	° ¦ Ø0. ¦ � ¦ 03 ¦ A
+[⟂][0.02][A] in CourierPrime	300	wrong, marked	� ¦ o ¦ g ¦ .02
+[◎][Ø0.03][A] in CourierPrime	305	wrong, marked	° ¦ Ø0. ¦ � ¦ 03
 [C] in CourierPrime	310	nothing	�
 [F] in CourierPrime	315	nothing	
-[12.5] in CourierPrime	320	wrong, marked	12. ¦ � ¦ 5
-[30°] in CourierPrime	325	wrong, marked	30 ¦ °
+[12.5] in CourierPrime	320	wrong, marked	12. ¦ �
+[30°] in CourierPrime	325	wrong, marked	°0
 (3) in CourierPrime	330	nothing	
 (8) in CourierPrime	335	wrong, marked	e
 ◺3 in CourierPrime	340	wrong, marked	3
@@ -301,7 +301,7 @@ A-A in CourierPrime	5	right	A- ¦ A
 D-D in CourierPrime	10	right, marked	D ¦ -D
 32․5 in CourierPrime	15	wrong, marked	32 ¦ . ¦ 5
 Ø5․50 in CourierPrime	20	wrong, marked	Ø5 ¦ . ¦ 50
-70 on eyebolt-1500195-d0 at 474.8,375.7	340	right	70
+70 on eyebolt-1500195-d0 at 474.8,375.7	340	right, marked	70
 180 on eyebolt-1500195-d0 at 395.0,390.2	345	right	180
 M24x3 on eyebolt-1500195-d0 at 532.1,355.9	350	right, marked	M24x3
 SØ62 on eyebolt-1500195-d0 at 207.6,322.3	355	right	SØ62
@@ -312,25 +312,25 @@ SØ62 on eyebolt-1500195-d0 at 207.6,322.3	355	right	SØ62
 3 on key-1800472-d0 at 461.2,238.2	25	right	3
 2 on key-1800472-d0 at 505.4,200.9	30	right, marked	2
 5 on key-1800472-d0 at 505.3,84.4	35	wrong, marked	B
-32 on key-1800472-d0 at 260.9,26.5	40	right	32
+32 on key-1800472-d0 at 260.9,26.5	40	right, marked	32
 67.0 on link-2600073-d0 at 400.7,207.2	45	right	67.0
-9.0 on link-2600073-d0 at 556.9,271.2	50	right	9.0
+9.0 on link-2600073-d0 at 556.9,271.2	50	right, marked	9.0
 Ø18.0 on link-2600073-d0 at 246.8,271.2	55	right	Ø18.0
-Ø11.0 H7 on link-2600073-d0 at 251.6,295.2	60	right	Ø11.0 H7
+Ø11.0 H7 on link-2600073-d0 at 251.6,295.2	60	right, marked	Ø11.0 H7
 Ø32.0 on link-2600073-d0 at 561.3,300.9	65	right	Ø32.0
 Ø13.0 on link-2600073-d0 at 550.3,230.6	70	right	Ø13.0
-7.0 on link-2600073-d0 at 268.2,377.4	75	right	7.0
+7.0 on link-2600073-d0 at 268.2,377.4	75	right, marked	7.0
 14.0 on link-2600073-d0 at 248.6,367.5	80	right	14.0
 13.0 on link-2600073-d0 at 554.8,368.9	85	right	13.0
 4 on locknut-1400071-d0 at 278.4,296.8	90	right, marked	4
 0.5 x 45° on locknut-1400071-d0 at 303.6,302.0	95	right	0.5 X 45°
 4X 3 on locknut-1400071-d0 at 166.4,354.2	100	right	4X 3
-1.5 on locknut-1400071-d0 at 204.8,373.3	105	right	1.5
+1.5 on locknut-1400071-d0 at 204.8,373.3	105	right, marked	1.5
 Ø17 on locknut-1400071-d0 at 236.1,351.3	110	right	Ø17
 M10x0.75 on locknut-1400071-d0 at 242.3,318.3	115	wrong, marked	M10xO 75 ¦ .
-2.5 on pin-1600038-d0 at 212.4,230.7	120	right	2.5
-29 on pin-1600038-d0 at 317.5,246.8	125	right	29
-Ø2 on pin-1600038-d0 at 214.9,176.8	130	right	Ø2
+2.5 on pin-1600038-d0 at 212.4,230.7	120	right, marked	2.5
+29 on pin-1600038-d0 at 317.5,246.8	125	right, marked	29
+Ø2 on pin-1600038-d0 at 214.9,176.8	130	right, marked	Ø2
 Ø3 on pin-1600038-d0 at 199.0,202.6	135	right, marked	Ø3
 1.5 on pin-1600092-d0 at 194.4,209.7	140	wrong, marked	S I ¦ .
 6.5 on pin-1600092-d0 at 591.6,209.7	145	wrong, marked	S�9
@@ -353,11 +353,11 @@ R0.4 on pin-1600092-d0 at 183.2,339.6	170	right, marked	R0.4
 2250 on shaft-800272-d0 at 259.0,295.2	230	right, marked	2250
 25 ¦ ±0.2 in RoutedGothic, small digits	25	right, marked	25 ¦ ±0.2
 25 ¦ ±0.2 turned in RoutedGothic, small digits	30	right, marked	25 ¦ ±0.2
-30 ¦ +0.2 ¦ +0.1 in RoutedGothic, small digits	35	right, marked	30 ¦ +0.1 ¦ +0.2
-30 ¦ +0.2 ¦ +0.1 turned in RoutedGothic, small digits	40	right, marked	+0.2 ¦ 30 ¦ +0.1
+30 ¦ +0.2 ¦ +0.1 in RoutedGothic, small digits	35	wrong, marked	30 ¦ X ¦ X o ¦ . ¦ . ¦ ° � ¦ '
+30 ¦ +0.2 ¦ +0.1 turned in RoutedGothic, small digits	40	wrong, marked	X ¦ . ¦ o X ¦ e o ¦ 30 ¦ ' ¦ .
 18 ¦ -0.1 ¦ -0.3 in RoutedGothic, small digits	45	right, marked	18 ¦ -0.1 ¦ -0.3
-18 ¦ -0.1 ¦ -0.3 turned in RoutedGothic, small digits	50	wrong, marked	o ¦ 1 ¦ , ¦ . ¦ E° 81 ¦ , ¦ .
-42 ¦ 0 ¦ -0.2 in RoutedGothic, small digits	55	right, marked	42 ¦ 0 ¦ -0.2
+18 ¦ -0.1 ¦ -0.3 turned in RoutedGothic, small digits	50	wrong, marked	o ¦ ' ¦ , ¦ . ¦ E° 81 ¦ , ¦ .
+42 ¦ 0 ¦ -0.2 in RoutedGothic, small digits	55	wrong, marked	eo ¦ -0.2
 42 ¦ 0 ¦ -0.2 turned in RoutedGothic, small digits	60	wrong, marked	o �� ¦ ° ¦ 8 ¦ .
 16 ¦ +0.3 ¦ 0 in RoutedGothic, small digits	65	right, marked	16 ¦ 0 ¦ +0.3
 16 ¦ +0.3 ¦ 0 turned in RoutedGothic, small digits	70	wrong, marked	E.o+ ¦ °91
@@ -367,34 +367,34 @@ R0.4 on pin-1600092-d0 at 183.2,339.6	170	right, marked	R0.4
 4 ¦ 0 turned in RoutedGothic, foot line	90	wrong, marked	°�
 25 ¦ ±0.2 in Arimo, small digits	95	right	25 ¦ ±0.2
 25 ¦ ±0.2 turned in Arimo, small digits	100	wrong, marked	�o+S� ¦ . ¦ -
-30 ¦ +0.2 ¦ +0.1 in Arimo, small digits	105	right	30 ¦ +0.1 ¦ +0.2
+30 ¦ +0.2 ¦ +0.1 in Arimo, small digits	105	right, marked	30 ¦ +0.1 ¦ +0.2
 30 ¦ +0.2 ¦ +0.1 turned in Arimo, small digits	110	wrong, marked	zo+ ¦ 30 ¦ �io+
 18 ¦ -0.1 ¦ -0.3 in Arimo, small digits	115	right	18 ¦ -0.3 ¦ -0.1
 18 ¦ -0.1 ¦ -0.3 turned in Arimo, small digits	120	wrong, marked	�o ¦ - ¦ . ¦ EO 8↧ ¦ - ¦ .
 42 ¦ 0 ¦ -0.2 in Arimo, small digits	125	right, marked	42 ¦ 0 ¦ -0.2
 42 ¦ 0 ¦ -0.2 turned in Arimo, small digits	130	wrong, marked	o ¦ �0 Z� ¦ � ¦ .
-16 ¦ +0.3 ¦ 0 in Arimo, small digits	135	wrong, marked	09↧ ¦ +0.3
+16 ¦ +0.3 ¦ 0 in Arimo, small digits	135	wrong, marked	X ¦ oo ¦ . ¦ e
 16 ¦ +0.3 ¦ 0 turned in Arimo, small digits	140	wrong, marked	s�o+ ¦ 09↧
-Ø20H7 ¦ +0.02 ¦ 0 in Arimo, small digits	145	wrong, marked	0LH0ZØ ¦ zo�o+
-Ø20H7 ¦ +0.02 ¦ 0 turned in Arimo, small digits	150	wrong, marked	zo�o+ ¦ 0LH0�Ø
+Ø20H7 ¦ +0.02 ¦ 0 in Arimo, small digits	145	wrong, marked	�LH0ZØ ¦ o� ¦ o ¦ e
+Ø20H7 ¦ +0.02 ¦ 0 turned in Arimo, small digits	150	wrong, marked	zo�o+ ¦ LHOZ ¦ Ø ¦ o
 4 ¦ 0 in Arimo, foot line	155	wrong, marked	o
 4 ¦ 0 turned in Arimo, foot line	160	wrong, marked	o
-25 ¦ ±0.2 in Questrial, small digits	165	wrong, marked	S8 ¦ ± ¦ . ¦ zo
+25 ¦ ±0.2 in Questrial, small digits	165	wrong, marked	S8 ¦ - ¦ zo+ ¦ .
 25 ¦ ±0.2 turned in Questrial, small digits	170	wrong, marked	25 ¦ zo+ ¦ . ¦ -
 30 ¦ +0.2 ¦ +0.1 in Questrial, small digits	175	wrong, marked	30 ¦ L.�O+ ¦ 80+
 30 ¦ +0.2 ¦ +0.1 turned in Questrial, small digits	180	wrong, marked	z�o+ ¦ 30 ¦ L�O+
 18 ¦ -0.1 ¦ -0.3 in Questrial, small digits	185	wrong, marked	�° 8L ¦ - ¦ - ¦ LO ¦ . ¦ .
 18 ¦ -0.1 ¦ -0.3 turned in Questrial, small digits	190	wrong, marked	�o ¦ - ¦ . ¦ �° 8L ¦ - ¦ .
 42 ¦ 0 ¦ -0.2 in Questrial, small digits	195	wrong, marked	42-0.2 ¦ o
-42 ¦ 0 ¦ -0.2 turned in Questrial, small digits	200	wrong, marked	o ¦ �0 �� ¦ - ¦ .
+42 ¦ 0 ¦ -0.2 turned in Questrial, small digits	200	wrong, marked	o ¦ 42-0.2
 16 ¦ +0.3 ¦ 0 in Questrial, small digits	205	wrong, marked	° 9L ¦ + ¦ . ¦ �°
 16 ¦ +0.3 ¦ 0 turned in Questrial, small digits	210	wrong, marked	o ¦ 3 ¦ X ¦ . ¦ ° 9L
-Ø20H7 ¦ +0.02 ¦ 0 in Questrial, small digits	215	wrong, marked	H0�Ø ¦ o � ¦ X ¦ o ¦ . ¦ zo
-Ø20H7 ¦ +0.02 ¦ 0 turned in Questrial, small digits	220	wrong, marked	+0.02 ¦ 0 LH0�Ø
+Ø20H7 ¦ +0.02 ¦ 0 in Questrial, small digits	215	wrong, marked	H0�Ø ¦ o � ¦ X ¦ ° ¦ . ¦ zo
+Ø20H7 ¦ +0.02 ¦ 0 turned in Questrial, small digits	220	wrong, marked	o ¦ e ¦ X ¦ . ¦ oo ¦ o
 4 ¦ 0 in Questrial, foot line	225	wrong, marked	o
 4 ¦ 0 turned in Questrial, foot line	230	wrong, marked	o
 45° in RoutedGothicNarrow, sign 0.24 behind, 1.3 times as large	235	right, marked	45°
-45° turned in RoutedGothicNarrow, sign 0.24 behind, 1.3 times as large	240	right	45°
+45° turned in RoutedGothicNarrow, sign 0.24 behind, 1.3 times as large	240	right, marked	45°
 45° in RoutedGothicNarrow, sign 0.26 behind	245	wrong, marked	S� ¦ °
 45° turned in RoutedGothicNarrow, sign 0.26 behind	250	right	45°
 45° in RoutedGothicNarrow, sign 0.30 behind	255	right, marked	45 ¦ °
@@ -415,20 +415,20 @@ R0.4 on pin-1600092-d0 at 183.2,339.6	170	right, marked	R0.4
 45° turned in PTSansNarrow, sign 0.33 behind, 1.3 times as large	330	right, marked	45°
 118° in PTSansNarrow, sign 0.33 behind, 1.3 times as large	335	right, marked	118°
 118° turned in PTSansNarrow, sign 0.33 behind, 1.3 times as large	340	right, marked	118°
-30° in SairaExtraCondensed, sign 0.30 behind, 1.3 times as large	345	right, marked	30 ¦ °
+30° in SairaExtraCondensed, sign 0.30 behind, 1.3 times as large	345	right, marked	30°
 30° turned in SairaExtraCondensed, sign 0.30 behind, 1.3 times as large	350	right, marked	30°
 7.5° in SairaExtraCondensed, sign 0.33 behind, 1.3 times as large	355	right, marked	7.5°
 7.5° turned in SairaExtraCondensed, sign 0.33 behind, 1.3 times as large	5	right, marked	7.5°
 45 ¦ 0 ¦ -0.2 in RoutedGothicNarrow, small digits	10	wrong, marked	45° ¦ -0.2
 45 ¦ 0 ¦ -0.2 turned in RoutedGothicNarrow, small digits	15	wrong, marked	° ¦ 45 ¦ -0.2
-45 ¦ 0 ¦ -0.2 in RoutedGothicNarrow, limits 1.0 behind	20	wrong, marked	�5 ¦ ° ¦ -0.2
+45 ¦ 0 ¦ -0.2 in RoutedGothicNarrow, limits 1.0 behind	20	wrong, marked	�5 ¦ o ¦ -0.2
 45 ¦ 0 ¦ -0.2 turned in RoutedGothicNarrow, limits 1.0 behind	25	right, marked	0 ¦ 45 ¦ -0.2
-45 ¦ 0 ¦ -1 in RoutedGothicNarrow, the 0 above the 1	30	wrong, marked	45. ¦ 0 ¦ -
-45 ¦ 0 ¦ -1 turned in RoutedGothicNarrow, the 0 above the 1	35	wrong, marked	0 ¦ 45. ¦ -
+45 ¦ 0 ¦ -1 in RoutedGothicNarrow, the 0 above the 1	30	wrong, marked	45. ¦ 0 ¦ '
+45 ¦ 0 ¦ -1 turned in RoutedGothicNarrow, the 0 above the 1	35	wrong, marked	0 ¦ 45. ¦ '
 45° ¦ ±1 in SairaExtraCondensed, sign 0.35 behind, 1.3 times as large	40	wrong, marked	45 ¦ 0 + ¦ ��
-45° ¦ ±1 turned in SairaExtraCondensed, sign 0.35 behind, 1.3 times as large	45	wrong, marked	1 ¦ 45°±
+45° ¦ ±1 turned in SairaExtraCondensed, sign 0.35 behind, 1.3 times as large	45	wrong, marked	' ¦ 45°±
 45 ¦ 0 in PTSansNarrow, one 0 at the head, 1.0 behind	50	wrong, marked	45 °
-45 ¦ 0 turned in PTSansNarrow, one 0 at the head, 1.0 behind	55	wrong, marked	° ¦ 45
+45 ¦ 0 turned in PTSansNarrow, one 0 at the head, 1.0 behind	55	wrong, marked	o ¦ 45
 64 ¦ -0.1 ¦ -0.3 in RoutedGothic	60	right, marked	64 ¦ -0.1 ¦ -0.3
 40 ¦ +0.1 ¦ -0.2 in CourierPrime	65	right, marked	40 ¦ +0.1 ¦ -0.2
 25 ¦ +0.2 ¦ 0 in Arimo	70	right, marked	25 ¦ 0 ¦ +0.2
@@ -437,3 +437,13 @@ R8 ¦ 0 ¦ -0.4 in CourierPrime	75	right, marked	R8 ¦ 0 ¦ -0.4
 37 ¦ +0.1 ¦ -0.2 in CourierPrime	85	right, marked	37 ¦ +0.1 ¦ -0.2
 25 ¦ 0.05 ¦ 0.02 in CourierPrime	90	right, marked	25 ¦ 0.02 ¦ 0.05
 52 ¦ -0.1 ¦ -0.3 in RoutedGothic	95	right, marked	52 ¦ -0.1 ¦ -0.3
+8 ¦ +0.4 ¦ 0 in NotoSansSymbols	100	wrong, marked	80 ¦ +0.4
+6 ¦ +0.9 ¦ 0 in strokes of our own	105	WRONG	60 ¦ +0.9
+9 ¦ 0 ¦ -0.9 in strokes of our own	110	wrong, marked	9 ¦ O ¦ -0.9
+6x ¦ +0.05 ¦ 0 in Arimo	115	wrong, marked	6X0 ¦ +0.05
+8x ¦ M8 ¦ 6 in NotoSansSymbols	120	wrong, marked	8X 6 ¦ M ¦ 8
+4x ¦ +0.05 ¦ 0 in Arimo	125	wrong, marked	4X 0 ¦ + ¦ o ¦ . ¦ 05
+p6 ¦ +0.02 ¦ 0 in Arimo	130	wrong, marked	6 0 ¦ X ¦ O ¦ .02
+62 ¦ 4, the first at 330 degrees in CourierPrime	135	wrong, marked	62
+38 ¦ 7, the first at 30 degrees in Arimo	140	wrong, marked	38
+g6 ¦ +0.02 ¦ 0 in PTSerif	145	wrong, marked	+ 9� ¦ 0 ¦ 0.02

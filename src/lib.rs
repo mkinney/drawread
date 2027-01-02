@@ -27,6 +27,7 @@ mod alone;
 mod arcs;
 mod aslant;
 mod blobs;
+mod both;
 mod chain;
 mod claim;
 mod decimal;

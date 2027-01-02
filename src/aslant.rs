@@ -12,7 +12,7 @@ use crate::net::NONE;
 use crate::pieces::LARGEST;
 use crate::rows::{FLAT, GAP, SpanOf, count_pair, count_pairs};
 use crate::signs::plain;
-use crate::slope::{STEEP, flush, on_lines, pair, quarter};
+use crate::slope::{flush, leans, on_lines, pair, quarter};
 
 /// Two pieces that are lower than this part of the signs of a row beside them are no row of their own.
 const SMALL: f64 = 0.7;
@@ -20,22 +20,35 @@ const SMALL: f64 = 0.7;
 pub const ALIKE: f64 = 0.9;
 /// The signs of a row that was written aslant miss its lines by at most this part of a capital. Level ones miss them by more.
 const EXACT: f64 = 0.06;
+/// The room between its signs differs by at most this part of a capital: between two of them a point can stand.
+const EVEN: f64 = 0.5;
 /// Fewer than one of so many signs of a row may be no sign at all.
 const UNKNOWN: usize = 3;
 /// To find the direction of a pair costs as much as so many looks at a pair.
 const COST: usize = 50;
 
-/// Do all signs of this row stand on both of its lines?
-fn exact(row: &Draft) -> bool {
-    let Lines { top, base, .. } = row.lines;
-    let off = |s: &Span| (s.v0 - top).abs().max((s.v1 - base).abs());
-    row.spans.iter().all(|s| off(s) <= EXACT * row.high())
+/// Are all these signs of one height?
+fn alike(signs: &[Span]) -> bool {
+    let highs = || signs.iter().map(Span::high);
+    highs().fold(f64::MAX, f64::min) >= ALIKE * highs().fold(0.0, f64::max)
 }
 
-/// Are all signs of this row of one height?
-fn alike(row: &Draft) -> bool {
-    let highs = || row.spans.iter().map(Span::high);
-    highs().fold(f64::MAX, f64::min) >= ALIKE * highs().fold(0.0, f64::max)
+/// Do three signs or more agree on one direction that is neither level nor on its side, one height and one spacing? Two signs that
+/// stand level beside each other are no two of them, when their middles are 0.6 of a capital apart or more: along such a direction one
+/// of them misses its lines.
+pub fn agree(row: &Draft) -> bool {
+    let (Lines { top, base, .. }, most) = (row.lines, EXACT * row.high());
+    // The bar of a Ø stands out of its row at the head and at the foot: three others have to agree.
+    let out = |s: &Span| s.v0 < top - most && s.v1 > base + most;
+    let signs: Vec<Span> = row.spans.iter().filter(|s| !out(s)).copied().collect();
+    let off = |s: &Span| (s.v0 - top).abs().max((s.v1 - base).abs());
+    let gaps = || row.spans.windows(2).map(|w| w[1].u0 - w[0].u1);
+    let uneven = gaps().fold(f64::MIN, f64::max) - gaps().fold(f64::MAX, f64::min);
+    signs.len() > 2
+        && leans(&row.frame)
+        && signs.iter().all(|s| off(s) <= most)
+        && alike(&signs)
+        && uneven <= EVEN * row.high()
 }
 
 /// Do the pieces of this row read as writing, from one of its ends? Dashes, crosses and specks of a drawing stand in line
@@ -86,25 +99,23 @@ fn put(drafts: &mut Vec<Draft>, home: &[usize], row: Draft, span: SpanOf) {
             let all = d.members.iter().copied();
             let rest: Vec<usize> = all.filter(|i| !row.members.contains(i)).collect();
             let frame = if rest.len() > 1 { d.frame } else { LEVEL };
-            let torn = d.torn;
-            *d = Draft {
-                torn,
-                ..Draft::new(rest, frame, span)
-            };
+            *d = Draft::new(rest, frame, span);
         }
     }
     drafts.push(row);
 }
 
 /// Finds the rows that stand aslant among the pieces that stand in no level or upright row, or in one whose signs climb or
-/// fall like stairs, and puts them in the place of what those pieces were.
+/// fall like stairs, and puts them in the place of what those pieces were. `held`: for each piece, is it in a text that is sure
+/// without these rows? Only three signs or more that agree take such a one.
 pub fn aslant(
-    count: usize,
+    held: &[bool],
     drafts: &mut Vec<Draft>,
     span: SpanOf,
     reads: Reads,
     pairs: &mut usize,
 ) -> Result<(), Refusal> {
+    let count = held.len();
     // How many have to stand in a row that takes a piece from where it stands today; none: it stays.
     let mut least: Vec<Option<usize>> = vec![None; count];
     let mut home = vec![0; count];
@@ -146,7 +157,8 @@ pub fn aslant(
             }
         }
     }
-    // What stands in a row of two signs that is level or on its side is not taken.
+    // What stands in a row of two signs that is level or on its side is left there, also where it is not sure. This only
+    // spares texts with a mark; that nothing sure is lost does not hang on it (`both`).
     let mut firm = vec![false; count];
     for a in &order {
         for b in near[*a].iter().filter(|b| *b > a) {
@@ -162,29 +174,8 @@ pub fn aslant(
             d.members.iter().for_each(|i| firm[*i] = true);
         }
     }
-    // But where it can be a part of a longer row aslant, nothing of the two is sure.
-    let (of_firm, seeds): (Vec<Seed>, Vec<Seed>) =
-        (seeds.into_iter()).partition(|(two, _)| two.iter().any(|i| firm[*i]));
-    for row in chains(of_firm, &near, span, pairs)?.0 {
-        let draft = Draft::along(row.members, row.frame, span);
-        // In one row with each other they stand today too, and that row found its direction by all of its signs. Two
-        // count when each of them would be a text by itself.
-        let other = draft
-            .members
-            .iter()
-            .any(|i| home[*i] != home[draft.members[0]]);
-        let lone = |i: &usize| drafts[home[*i]].members.len() == 1;
-        let [x, y] = draft.frame.dir.map(f64::abs);
-        let leans = x.min(y) > STEEP * x.max(y);
-        let enough = draft.members.len() > 2 || leans && draft.members.iter().all(lone);
-        let good = other && enough && exact(&draft);
-        let good = good && says_something(&draft, reads);
-        if good && !leaves_a_gap(&draft, drafts, &home, span) {
-            for i in &draft.members {
-                drafts[home[*i]].torn = true;
-            }
-        }
-    }
+    let seeds = (seeds.into_iter()).filter(|(two, _)| !two.iter().any(|i| firm[*i]));
+    let seeds: Vec<Seed> = seeds.collect();
     near.iter_mut().for_each(|n| n.retain(|i| !firm[*i]));
     let (found, of) = chains(seeds, &near, span, pairs)?;
     let mut order_of: Vec<usize> = (0..found.len()).collect();
@@ -219,7 +210,7 @@ pub fn aslant(
             let one = |i: &usize| reads(*i, &draft.frame, &draft.lines) == c;
             row.members.iter().any(one)
         };
-        if row.members.len() == 2 && (!alike(&draft) && !says('Ø') || says('/')) {
+        if row.members.len() == 2 && (!alike(&draft.spans) && !says('Ø') || says('/')) {
             continue;
         }
         if leaves_a_gap(&draft, drafts, &home, span)
@@ -228,10 +219,16 @@ pub fn aslant(
         {
             continue;
         }
+        let agree = agree(&draft);
+        // What was sure without this row is not taken by less.
+        if !agree && row.members.iter().any(|i| held[*i]) {
+            continue;
+        }
         row.members.iter().for_each(|i| taken[*i] = true);
         stands[at] = true;
         let draft = Draft {
             aslant: true,
+            agree,
             ..draft
         };
         put(drafts, &home, draft, span);
@@ -266,6 +263,10 @@ mod tests {
 
     /// Boxes of a level row, `[left, top, right, bottom]`, turned against the clock, as drafts of one piece each.
     fn rows(boxes: &[[f64; 4]], degrees: f64, says: char) -> Vec<Draft> {
+        among(boxes, degrees, says, &vec![false; boxes.len()])
+    }
+
+    fn among(boxes: &[[f64; 4]], degrees: f64, says: char, held: &[bool]) -> Vec<Draft> {
         let page = LEVEL.turn(-degrees);
         let corners = |[l, t, r, b]: [f64; 4]| [[l, t], [r, t], [r, b], [l, b]].map(|p| page.of(p));
         let all: Vec<_> = boxes.iter().map(|b| corners(*b)).collect();
@@ -275,7 +276,7 @@ mod tests {
         };
         let one = |i: usize| Draft::new(vec![i], LEVEL, &span);
         let mut drafts: Vec<Draft> = (0..boxes.len()).map(one).collect();
-        aslant(boxes.len(), &mut drafts, &span, &|_, _, _| says, &mut 0).unwrap();
+        aslant(held, &mut drafts, &span, &|_, _, _| says, &mut 0).unwrap();
         drafts
     }
 
@@ -318,6 +319,25 @@ mod tests {
             size.aslant && size.members.contains(&1),
             "aslant they are a row"
         );
+    }
+
+    #[test]
+    fn what_was_sure_is_taken_only_by_three_signs_that_agree() {
+        let three = [NUMBER[0], NUMBER[1], [16.0, 0.0, 22.0, 10.0]];
+        let taken = |boxes: &[[f64; 4]], degrees: f64| {
+            let found = among(boxes, degrees, '4', &vec![true; boxes.len()]);
+            found.iter().any(|d| d.aslant)
+        };
+        assert!(taken(&three, 30.0));
+        assert!(!taken(&three[..2], 30.0), "two");
+        assert!(!taken(&three, 5.0), "as good as level");
+        let bar = [-9.0, -1.2, -2.0, 11.2];
+        assert!(taken(&[&[bar], &three[..]].concat(), 30.0), "behind a Ø");
+        assert!(!taken(&[bar, three[0], three[1]], 30.0), "a Ø and two");
+        let low = [three[0], three[1], [16.0, 3.0, 22.0, 10.0]];
+        assert!(!taken(&low, 30.0), "the third is a sign of a limit");
+        let far = [three[0], three[1], [22.0, 0.0, 28.0, 10.0]];
+        assert!(!taken(&far, 30.0), "the third stands too far off");
     }
 
     #[test]

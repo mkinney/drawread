@@ -19,7 +19,6 @@ use crate::sheet::Sheet;
 use crate::signs::{plain, small};
 use crate::stands::marked;
 use crate::stubs::{all_stubs, at_ends};
-use crate::torn::off_its_lines;
 use crate::turn::{as_two, on_its_head, on_its_side};
 
 static LETTERS: &[u8] = include_bytes!("letters.bin");
@@ -65,6 +64,8 @@ pub struct Found {
     /// The pieces of ink that it was read from, and of a limit one piece of its size (`limits`).
     pub pieces: Vec<usize>,
     pub limit: Option<usize>,
+    pub aslant: bool,
+    pub agree: bool,
 }
 
 pub struct Read {
@@ -247,7 +248,7 @@ impl Reader {
             faint: line.pixels.is_some_and(|p| p < FAINT),
             framed,
             crossed: row.crossed || sheet.crossed(&row.signs.concat(), &frame, cap),
-            torn: row.torn || off_its_lines(row, &line.signs),
+            torn: row.torn,
         });
         let lost = line.signs.iter().zip(&row.signs);
         let lost = lost.filter(|(s, _)| s.letter == NONE).map(|(_, which)| {
@@ -269,6 +270,8 @@ impl Reader {
             row: stands,
             pieces: row.pieces(),
             limit: row.limit,
+            aslant: row.aslant,
+            agree: row.agree,
         };
         match lone {
             None => Ok(found),
@@ -280,9 +283,14 @@ impl Reader {
         }
     }
 
-    /// All rows of a page as they were found: `door.rs` hands them on.
-    pub fn found(&self, page: &Page) -> Result<Read, Refusal> {
-        let (sheet, large) = Sheet::of(page)?;
+    /// All rows of a page as they were found. `held`, where rows aslant are looked for: the pieces of what is sure without them.
+    pub(crate) fn pass(
+        &self,
+        sheet: &Sheet,
+        page: &Page,
+        large: usize,
+        held: Option<&[bool]>,
+    ) -> Result<Read, Refusal> {
         let mut left = large;
         let leads: Vec<Lead> = page.named.iter().map(lead).collect();
         let found = rows(
@@ -290,8 +298,15 @@ impl Reader {
             &|which, frame| sheet.span(which, frame),
             page.cap,
             &leads,
-            &|piece, frame, lines| self.says(&sheet, piece, frame, lines),
+            &|piece, frame, lines| self.says(sheet, piece, frame, lines),
+            held,
         )?;
+        if held.is_some() && !found.iter().any(|r| r.aslant) {
+            return Ok(Read {
+                texts: Vec::new(),
+                left,
+            });
+        }
         let mut texts: Vec<Found> = Vec::new();
         for named in &page.named {
             let text = Written {
@@ -308,6 +323,8 @@ impl Reader {
                 row: None,
                 pieces: Vec::new(),
                 limit: None,
+                aslant: false,
+                agree: false,
             });
         }
         let mut shapes: Vec<Area> = Vec::new();
@@ -324,7 +341,7 @@ impl Reader {
             while let Some(mut row) = waiting.pop() {
                 row.ringed_are_hosts();
                 rows_read += 1;
-                match self.text(&sheet, &row, asked) {
+                match self.text(sheet, &row, asked) {
                     Ok(text) => {
                         texts.push(text);
                         caps.push(row.lines.cap());
@@ -351,10 +368,12 @@ impl Reader {
             };
             let span = |which: &[usize], frame: &_| sheet.span(&own(which), frame);
             let says = |i: usize, frame: &_, lines: &_| match again.get(i) {
-                Some(piece) => self.says(&sheet, *piece, frame, lines),
+                Some(piece) => self.says(sheet, *piece, frame, lines),
                 None => NONE,
             };
-            waiting = rows(again.len(), &span, page.cap, &leads, &says)?;
+            let held: Option<Vec<bool>> = held.map(|h| again.iter().map(|i| h[*i]).collect());
+            let held = held.as_deref();
+            waiting = rows(again.len(), &span, page.cap, &leads, &says, held)?;
             for row in waiting.iter_mut() {
                 row.limit = row.limit.and_then(|i| again.get(i).copied());
                 let all = row.signs.iter_mut().chain(row.rings.iter_mut());
@@ -368,10 +387,10 @@ impl Reader {
         caps.extend(more.iter().map(|_| 0.0));
         texts.extend(more);
         shapes.extend(not_read);
-        self.settled(&sheet, &mut texts)?;
+        self.settled(sheet, &mut texts)?;
         shapes.extend(texts.iter().flat_map(|t| t.unread.iter().copied()));
         left += rows_read + page.named.len() - texts.len();
-        marked(&mut texts, &leads, &|row| self.back(&sheet, row));
+        marked(&mut texts, &leads, &|row| self.back(sheet, row));
         beside(&mut texts, &caps, &shapes);
         joined(&mut texts);
         cut(&mut texts, &caps);

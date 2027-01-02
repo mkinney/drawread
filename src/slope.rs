@@ -94,6 +94,12 @@ pub fn pair(a: usize, b: usize, boxes: &[Span], span: SpanOf) -> Option<Frame> {
     (off <= OFF * a.high().max(b.high()) && linked(&a, &b).is_some()).then_some(frame)
 }
 
+/// Does this frame stand farther from level and from its side than two signs of a level row climb?
+pub fn leans(frame: &Frame) -> bool {
+    let [x, y] = frame.dir.map(f64::abs);
+    x.min(y) > STEEP * x.max(y)
+}
+
 /// Level, or on its side: what is nearer to this frame.
 pub fn quarter(frame: &Frame) -> Frame {
     let [x, y] = frame.dir;

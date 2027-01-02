@@ -254,16 +254,20 @@ fn marks(
 
 /// `count` pieces; `span` gives the box of some of them in a frame. `cap`: how high a capital is, where the one who asks
 /// knows it. `named`: the texts that the PDF names, which lead a sign that stands alone beside them. `reads`: what one piece says.
+/// `held`: rows that stand aslant are looked for too, and these pieces stand in a text that is sure without them (`aslant`).
 pub fn rows(
     count: usize,
     span: SpanOf,
     cap: Option<f64>,
     named: &[Lead],
     reads: Reads,
+    held: Option<&[bool]>,
 ) -> Result<Vec<Row>, Refusal> {
     let mut pairs = 0;
     let mut drafts = drafts(count, span, named, &mut pairs)?;
-    aslant(count, &mut drafts, span, reads, &mut pairs)?;
+    if let Some(held) = held {
+        aslant(held, &mut drafts, span, reads, &mut pairs)?;
+    }
     apart(&mut drafts, span, reads, &mut pairs)?;
     marks(&mut drafts, span, named, &mut pairs)?;
     torn(&mut drafts, span, &mut pairs)?;
@@ -360,6 +364,7 @@ pub fn rows(
             beside,
             guests: d.guests.clone(),
             aslant: d.aslant,
+            agree: d.agree,
             torn: d.torn,
             limit: d.limit,
             paired: d.paired,

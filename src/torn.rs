@@ -4,17 +4,13 @@
 
 use crate::aslant::ALIKE;
 use crate::draft::Draft;
-use crate::frame::{Lines, Span};
 use crate::ink::Refusal;
-use crate::judge::Sign;
-use crate::rows::{GAP, Row, SpanOf, count_pairs};
+use crate::rows::{GAP, SpanOf, count_pairs};
 
 /// What is left beside a row can be of it when its middle stands at most so far out of its lines, in heights of a capital.
 const OUT: f64 = 0.4;
 /// And beside its ends at most so far away: a limit stands farther from its size than one sign from the next.
 const AWAY: f64 = 1.5;
-/// The digits of one number miss the lines of their row by at most this part of a capital.
-const OFF: f64 = 0.1;
 
 /// Are these two a size and its limit, or two limits of one size (`limits`)? Then it is known which digits
 /// belong to which, and only a small mark that was put to one of them can be of the other.
@@ -75,18 +71,10 @@ pub fn torn(drafts: &mut [Draft], span: SpanOf, pairs: &mut usize) -> Result<(),
     Ok(())
 }
 
-/// Is a digit of this row, which was found aslant, not on both of its lines? It can be one of a limit beside it.
-pub fn off_its_lines(row: &Row, signs: &[Sign]) -> bool {
-    let (Lines { top, base, .. }, most) = (row.lines, OFF * row.lines.cap());
-    let off = |s: &Span| (s.v0 - top).abs().max((s.v1 - base).abs()) > most;
-    let mut signs = signs.iter().zip(&row.spans);
-    row.aslant && signs.any(|(s, span)| s.letter.is_ascii_digit() && off(span))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::frame::{Frame, LEVEL};
+    use crate::frame::{Frame, LEVEL, Span};
 
     /// Level boxes do for it: what counts is only which rows were found aslant. Each row: its boxes, whether it was found
     /// aslant, the limit of which piece it is, and its guests.

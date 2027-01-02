@@ -56,8 +56,15 @@ fn main() -> Result<(), String> {
             let seen = sheet.seen(&[piece], frame, lines);
             seen.map_or(NONE, |(input, _)| judge.says(&input))
         };
-        let found = rows(sheet.count(), &span, case.page.cap, &leads, &says)
-            .map_err(|e| format!("{e:?}"))?;
+        let found = rows(
+            sheet.count(),
+            &span,
+            case.page.cap,
+            &leads,
+            &says,
+            Some(&vec![false; sheet.count()]),
+        )
+        .map_err(|e| format!("{e:?}"))?;
         for row in &found {
             println!(
                 "  row turned {:.0} cap {:.1} placed {} led {} guests {:?}: {:?}",
