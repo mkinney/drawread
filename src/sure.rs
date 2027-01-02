@@ -2,7 +2,7 @@
 //! other reading of it that is nearly as good:
 //! - **another turn:** the same ink from its other end (`ends.rs`);
 //! - **another split:** a gap in a number that is wider than its others can be a blank, and no number has two points;
-//! - **another sign:** a letter before a degree sign is a digit that leans;
+//! - **another sign:** a letter before a degree sign, or alone behind it, is a digit that leans;
 //! - **a neighbour:** a small mark beside a number that is in no sure text can be its point, its comma or its minus, and ink that was
 //!   not read but stands on the same two lines is a part of what is written there;
 //! - **the rest of it:** a text beside it that a sign binds to it, such as `±0.3` behind `6.11` (`torn.rs`).
@@ -107,10 +107,11 @@ fn two_points(letters: &str) -> bool {
     numbers.any(|n| n.trim_end_matches('.').matches('.').count() > 1)
 }
 
-/// With a digit for the letter that stands before a degree sign: a 5 that leans looks like an S.
+/// With a digit for the letter that stands before a degree sign: a 5 that leans looks like an S. A letter alone behind the ring is the
+/// same from its other end, where a 6 is a 9.
 fn leaning(letters: &str) -> Option<String> {
     let like = |c: char| match c {
-        'S' => Some('5'),
+        'S' | 's' => Some('5'),
         'B' => Some('8'),
         'Z' => Some('2'),
         'G' => Some('6'),
@@ -119,6 +120,10 @@ fn leaning(letters: &str) -> Option<String> {
         _ => None,
     };
     let mut all: Vec<char> = letters.chars().collect();
+    if let ['°', letter] = all[..] {
+        let digit = like(letter)?;
+        return Some(format!("{}°", if digit == '6' { '9' } else { digit }));
+    }
     let before = |two: &[char]| two[1] == '°' && like(two[0]).is_some();
     let at = all.windows(2).position(before)?;
     all[at] = like(all[at])?;
@@ -324,7 +329,12 @@ mod tests {
     #[test]
     fn a_letter_before_a_degree_sign_is_a_digit() {
         assert_eq!(leaning("S°").as_deref(), Some("5°"));
+        assert_eq!(leaning("s°").as_deref(), Some("5°"));
         assert_eq!(leaning("4B°").as_deref(), Some("48°"));
+        for (from_its_other_end, digit) in [("°S", "5°"), ("°s", "5°"), ("°G", "9°")] {
+            assert_eq!(leaning(from_its_other_end).as_deref(), Some(digit));
+        }
+        assert_eq!(leaning("°C"), None);
         assert_eq!(leaning("45°"), None);
         assert_eq!(leaning("SR5"), None);
     }
