@@ -69,7 +69,8 @@ def check(what, write=False, folder=ROOT / "target" / "letters"):
     for name in other[:SHOWN]:
         print(f"  {name}: {differ(was.get(name), is_.get(name))}")
     if other:
-        print("  Look at each of them. When all are better or as good: ./check.sh --write")
+        how = "./check.sh --daily --write damaged" if what == "damaged" else "./check.sh --write"
+        print(f"  Look at each of them. When all are better or as good: {how}")
     return not other
 
 

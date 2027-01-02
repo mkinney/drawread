@@ -63,7 +63,7 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 | 108,441 signs, the same at each size, angle and trouble | 36,678 | 64,979, right or wrong | | 6,563 | **221** |
 | 2,511 signs by hand, from books printed before 1931 and one of the US Navy | 463 | 958 | 640 | 386 | **64** |
 
-The last column is the one that must become 0. Of the 26, 24 are signs of a surface finish and 2 are frames of tolerances; most of the 227 are single letters on their side, such as a C that looks like the sign of a counterbore. Of the 15, one stands aslant (`95` as `SS`), 14 stand on their head, as the 53 do ([#13](https://github.com/mkinney/drawread/issues/13)): a 9 on its head, alone on its sheet, is the same ink as a level 6. Of the 70 beside level texts, 66 are another size on their head (6, 66, 196). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
+The last column is the one that must become 0. Of the 26, 24 are signs of a surface finish and 2 are frames of tolerances; nearly half of the 227 are single letters on their side, such as a C that looks like the sign of a counterbore. Of the 15, one stands aslant (`95` as `SS`), 14 stand on their head, as the 53 do ([#13](https://github.com/mkinney/drawread/issues/13)): a 9 on its head, alone on its sheet, is the same ink as a level 6. Of the 70 beside level texts, 66 are another size on their head (6, 66, 196). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
 
 ## Add a case
 
@@ -77,6 +77,6 @@ For drawings that must stay private there is `cargo run --release --example scor
 
 ## Work on it
 
-`./check.sh` runs format, clippy, tests and judges; `./check.sh --daily` runs what is slow, or parts of it by name. [AGENTS.md](AGENTS.md) has the rules, [CHANGELOG.md](CHANGELOG.md) what has changed.
+`./check.sh` runs format, clippy, tests and judges; `./check.sh --daily` runs what is slow, or parts of it by name (`--write` makes the lists of either new). [AGENTS.md](AGENTS.md) has the rules, [CHANGELOG.md](CHANGELOG.md) what has changed.
 
 Apache-2.0. What is in the tests and not ours has its source and licence in [tests/README.md](tests/README.md) and [NOTICE](NOTICE), and each font in [tests/fonts/FONTS.md](tests/fonts/FONTS.md).
