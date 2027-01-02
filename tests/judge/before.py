@@ -204,7 +204,7 @@ def main_rows(given):
             if sure and not good:
                 faults.append(f"{name}: {one['letters']}")
     said = f"{counts[True, True]} right, {counts[True, False]} right with a mark, {counts[False, False]} other ones with a mark, {counts[False, True]} WRONG without a mark"
-    print(f"rows: {len(pages)} pages with more than one text, text by text: {said}")
+    print(f"rows: {sum(map(len, here))} texts on {len(pages)} pages with more than one text: {said}")
     if (seed, tuple(given.many)) != (1, MANY):
         print("\n".join(faults[:given.worst]))
         sys.exit(1 if faults else 0)

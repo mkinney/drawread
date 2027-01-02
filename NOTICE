@@ -4,6 +4,9 @@ The crate (src/) is original code under the Apache License 2.0: the file LICENSE
 its kept examples (src/letters.bin, src/examples.bin) were made from our own strokes and from ten open fonts, all under the
 SIL Open Font License 1.1; no font file is part of the crate.
 
+The pictures of the front page (examples/board, .github/workflows/board.yml) are drawn in the way of drawing-to-part
+(https://github.com/mkinney/drawing-to-part, tools/score, commit c1dcbffe), which is ours too, under the Apache License 2.0.
+
 These files are only for the tests, and are not ours. They are in the repository and not in the packed crate:
 
 - tests/fonts: 35 font files, each with its licence text beside it; tests/fonts/FONTS.md links the source of each, at a fixed

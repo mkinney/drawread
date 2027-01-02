@@ -87,7 +87,7 @@ def ended(event="pull_request", without=(), left_out=False, result="success"):
         return len(parts.faults({"parts": {"result": result}} if result else {}, folder, event))
 
 
-def ran(jobs, without=(), red=(), result="success", aslant=True):
+def ran(jobs, without=(), red=(), result="success", aslant=True, board=True):
     """How many faults the last job of the short check finds, when each of `jobs` ran its steps but for those `without`."""
     with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
         for i, names in enumerate(jobs):
@@ -97,6 +97,8 @@ def ran(jobs, without=(), red=(), result="success", aslant=True):
                 (home / f"{name}.log").touch()
             for name in set(names) & set(red):
                 (home / f"{name}.failed").touch()
+            if board:
+                (home / "board.log").write_text(f"board of: {' '.join(parts.counted('check', names))}\nboard: 5 WRONG\n", encoding="utf-8")
             if aslant:
                 (home / "aslant.log").write_text(f"aslant of: {' '.join(n for n in names if parts.STEPS[n])}\naslant: 5 pages in 1 packs, 0\n", encoding="utf-8")
         return len(parts.not_run({"parts": {"result": result}} if result else {}, folder))
@@ -323,6 +325,21 @@ def main():
         "a job of the short check is red, cancelled, skipped or missing": all(ran(two, result=how) == 1 for how in ("failure", "cancelled", "skipped", None)),
         "a whole job of the short check is missing": all(ran(two[:i] + two[i + 1:]) > 1 for i in range(len(two))),
         "the rule of a text aslant was not asked": ran(two, aslant=False) == sum(map(bool, parts.STEPS.values())),
+        "the counts of a step were not looked at for the front page": ran(two, board=False) == len(parts.counted("check")) > 5,
+        "the board knows the steps and parts that count something": (
+            parts.counted("check") == [name for name in parts.STEPS if name not in ("lint", "page")] and parts.counted("check", ["lint", "cad"]) == ["cad"]
+            and set(parts.counted("daily")) == {"signs-large", *parts.NAMES} - {"taught", *parts.LARGE}
+            and parts.counted("daily", ["taught", *parts.LARGE[:2]]) == [] and parts.counted("daily", ["chance", *parts.LARGE]) == ["chance", "signs-large"]
+        ),
+        "check.sh looks at the counts of what ran, of the short check and of the long one": (
+            "\nstep board board check $chosen\nall_well\n" in script and "\n  step board board daily $daily\n  all_well\n" in script
+        ),
+        "only a run of main comes on the front page, red or green, with the logs of all its jobs": all(
+            f"  board:\n    needs: {last}\n" in text and f"red: ${{{{ needs.{last}.result != 'success' }}}}" in text and f"      logs: {logs}-*\n" in text
+            and f'name: "{logs}-${{{{ strategy.job-index }}}}"' in text
+            and "github.ref == 'refs/heads/main'" in text[text.index("  board:\n"):] and which in text[text.index("  board:\n"):]
+            for text, last, logs, which in ((short, "test", "steps", "github.event_name == 'push'"), (daily, "daily", "parts", "github.event_name != 'pull_request'"))
+        ),
         "what the long check or an older run left behind is not read": all(packs_read(names, old=LEFT) is True for names in (tuple(parts.STEPS), *([n] for n in parts.STEPS))),
         "a new pack of no step is red, wherever it lies": all(f"{pack} is new and of no step" in str(packs_read(new=[pack])) for pack in LEFT if not pack.startswith(OWN)),
         "a new pack of a step that did not run is red": "gaps/made.pack is new" in str(packs_read(["cad"], new=["gaps/made.pack"])),
@@ -336,11 +353,11 @@ def main():
         "check.sh says when it began, before it makes a pack": (
             0 < script.index(': >"$logs/began"') < script.index("step packs-of-signs packs_of_signs") and 'judge aslant --since "$logs/began"' in script
         ),
-        "the check that the protection of main asks for is called test, and comes last": (
+        "the check that the protection of main asks for is called test, and waits for all steps": (
             re.search(r"^  test:\n    needs: parts\n    if: always\(\)\n", short, re.M) is not None and "parts.py ran target/parts" in short
         ),
         "--only takes steps and nothing else": (
-            parts.only(["lint"]) == ["build", "lint"] and parts.only(["signs"]) == ["build", "packs-of-signs", "signs", "aslant"]
+            parts.only(["lint"]) == ["build", "lint"] and parts.only(["signs"]) == ["build", "packs-of-signs", "signs", "aslant", "board"]
             and check_sh_rejects("the steps are:", "--only") and check_sh_rejects("the steps are:", "--only", "no-such-step")
             and check_sh_rejects("nothing but the names", "--only", "--write", "cad") and check_sh_rejects("nothing but the names", "--only", "--daily", "cad")
         ),

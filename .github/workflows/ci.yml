@@ -1,5 +1,6 @@
 # What has to hold before a pull request goes in: ./check.sh, the same as by hand, with its steps on two computers side by side. What is
-# slow is in daily.yml. The last job, `test`, is the check that the protection of main asks for: it is green only when each step ran and is well.
+# slow is in daily.yml. The job `test` is the check that the protection of main asks for: it is green only when each step ran and is well.
+# After a push to main, board.yml puts the numbers of this run on the front page. A pull request never does, and gets no right to write.
 name: CI
 on:
   push:
@@ -60,3 +61,15 @@ jobs:
       - name: Did each step run, and is it well?
         run: python3 -I tests/judge/parts.py ran target/parts
         env: {NEEDS: "${{ toJSON(needs) }}"}
+  board:
+    needs: test
+    # Also when the check is red: then the front page says so, and a set whose job left no logs keeps its older numbers, with their commit.
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    # One queue with the daily run.
+    concurrency: {group: board, cancel-in-progress: false}
+    permissions: {contents: write}
+    uses: ./.github/workflows/board.yml
+    with:
+      run: check
+      red: ${{ needs.test.result != 'success' }}
+      logs: steps-*
