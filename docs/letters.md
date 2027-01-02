@@ -435,9 +435,10 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
     python3 -I tests/judge/test_cadfonts.py                                 the judge of the fonts judges itself
     python3 -I tests/judge/test_parts.py                                    a worse or missing part of the long check is red
     cargo test --release --test hand -- --nocapture                         real lettering by hand, cut out of old plates
+    target/release/examples/check times target/check                        where the time of the last ./check.sh went
     cargo run --release --all-features --example trace -- PACK [OUT.pgm]    the pieces and rows of a page, to see why a sign was lost
 
-`examples/ask` reads a pack and prints one line of JSON for each page: that is what the judges get. They are Python and share no code with the reader. `tests/pairs.rs` holds the pairs that are easily taken for each other (the point and the comma, 1 and 7, 6 and 8, 0 and O and Ø, ± and +).
+`examples/ask` reads a pack and prints one line of JSON for each page: that is what the judges get. They are Python and share no code with the reader. Within one run of `./check.sh` it says again what it has said of the same pages with the same options, without reading them twice (`examples/again`), and leaves what it spent (`examples/spent`). `tests/pairs.rs` holds the pairs that are easily taken for each other (the point and the comma, 1 and 7, 6 and 8, 0 and O and Ø, ± and +).
 
 **The form of a pack:** `case <name> [words]`, `size <w> <h>`, `cap <points>`, `s <pen> x,y ...` a stroke, `f x,y ... ; x,y ...` a filled shape with its outlines, `p <w> <h> <offset> a b c d e f` a picture whose pixels are in `<pack>.bin`, `n <left> <top> <right> <bottom> <text>` a named text, `end`.
 

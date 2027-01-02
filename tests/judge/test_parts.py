@@ -1,6 +1,7 @@
 """Checks parts.py with parts that are put in by hand: a worse count in one part of the large set has to be red, and so has a part that is
-red, cancelled or missing; the list of what the network is made of has to have all that the teaching reads; and daily.yml and check.sh
-must stay in step with parts.py. `python3 -I tests/judge/test_parts.py`. Original code, no packages.
+red, cancelled or missing, also a step of the short check; the list of what the network is made of has to have all that the teaching
+reads; what a run before left behind is not read, and a pack that nobody reads is red; and daily.yml, ci.yml and check.sh must stay in step
+with parts.py. `python3 -I tests/judge/test_parts.py`. Original code, no packages.
 """
 
 import contextlib
@@ -16,12 +17,18 @@ import tempfile
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import answers  # noqa: E402
+import aslant  # noqa: E402
 import doors  # noqa: E402
 import parts  # noqa: E402
+import run  # noqa: E402
 import shapes  # noqa: E402
 
 ROOT = doors.ROOT
 LIST = doors.HERE / "known-large.txt"
+# Packs that lie in target/letters after the long check, after a try by hand, and after a run of an older ./check.sh.
+LEFT = ("shapes.pack", "turned/chance.pack", "turned/sizes-1.pack", "turned/aslant-1.pack", "sheets/damaged-1/scan.pack", "sheets/worn-fax/scan.pack",
+        "doors-large/part-1/words.pack", "sure/chance-2.pack", "cad/older.pack", "older/older.pack")
+OWN = ("sure/", "cad/")  # folders where all that is new is of a step
 
 
 def fake_parts(change=lambda told: None):
@@ -78,6 +85,66 @@ def ended(event="pull_request", without=(), left_out=False, result="success"):
             home.mkdir()
             (home / file).touch()
         return len(parts.faults({"parts": {"result": result}} if result else {}, folder, event))
+
+
+def ran(jobs, without=(), red=(), result="success", aslant=True):
+    """How many faults the last job of the short check finds, when each of `jobs` ran its steps but for those `without`."""
+    with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+        for i, names in enumerate(jobs):
+            home = pathlib.Path(folder) / f"steps-{i}"
+            home.mkdir()
+            for name in set(names) - set(without):
+                (home / f"{name}.log").touch()
+            for name in set(names) & set(red):
+                (home / f"{name}.failed").touch()
+            if aslant:
+                (home / "aslant.log").write_text(f"aslant of: {' '.join(n for n in names if parts.STEPS[n])}\naslant: 5 pages in 1 packs, 0\n", encoding="utf-8")
+        return len(parts.not_run({"parts": {"result": result}} if result else {}, folder))
+
+
+def packs_read(names=tuple(parts.STEPS), old=(), new=(), without=()):
+    """Does aslant.py read just the packs of the steps `names`, one of each kind but for those `without`, when the packs `old` were there
+    before the run and `new` came in it? Or what it says when it is red."""
+    with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+        letters, began = pathlib.Path(folder).resolve() / "target/letters", pathlib.Path(folder) / "began"
+        letters.mkdir(parents=True)
+        made = [kind.replace("*", "made") for name in names for kind in parts.STEPS[name]]
+        began.touch()
+        now = began.stat().st_mtime_ns
+        for some, when in ((old, now - 10**9), ([pack for pack in made if pack not in without] + list(new), now)):
+            for pack in some:
+                (letters / pack).parent.mkdir(parents=True, exist_ok=True)
+                (letters / pack).touch()
+                os.utime(letters / pack, ns=(when, when))
+        try:
+            read = aslant.of_steps([name for name in names if parts.STEPS[name]], letters, began)
+        except SystemExit as red:
+            return str(red)
+        return sorted(os.path.relpath(pack, letters) for pack in read) == sorted(made)
+
+
+def set_read(what, more=(), without=()):
+    """Does run.py read just the packs of the set `what`, with the packs `more` in the folder too? Or what it says when it is red."""
+    with tempfile.TemporaryDirectory() as folder:
+        home = pathlib.Path(folder)
+        names = doors.DOORS if what == "doors" else ("lines", "scan")
+        (home / "truth.json").write_text(json.dumps({f"a-{style}-0": {"style": style} for style in ("lines", "scan")}), encoding="utf-8")
+        for name in {*names, *more} - set(without):
+            (home / f"{name}.pack").touch()
+        try:
+            return [pack.stem for pack in run.packs_of(what, home)] == sorted(names)
+        except SystemExit as red:
+            return str(red)
+
+
+def answers_of(packs):
+    """The pages that answers.py holds against the list, when an older run left the answers to the pack `old` beside those to `own`."""
+    with tempfile.TemporaryDirectory() as folder:
+        home = pathlib.Path(folder) / answers.SETS["doors"]
+        home.mkdir(parents=True)
+        for name in ("own", "old"):
+            (home / f"{name}.both.jsonl").write_text('{"name":"1","refused":null,"texts":[]}\n', encoding="utf-8")
+        return list(answers.now("doors", pathlib.Path(folder), packs))
 
 
 def read_rust(start):
@@ -183,6 +250,10 @@ def main():
     taught_files = rust | python | fonts | fixed
     daily = (ROOT / ".github/workflows/daily.yml").read_text(encoding="utf-8")
     script = (ROOT / "check.sh").read_text(encoding="utf-8")
+    short = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    two = re.search(r"^ +steps: \[(.*)\]$", short, re.M)
+    two = [names.split() for names in two[1].split(",")] if two else []
+    at_once = re.findall(r"^step ([\w-]+) .*&$", script[script.index("VALUES_WRITE=1"):], re.M) + re.findall(r"^  step (lint) lint &$", script, re.M)
     jobs = re.search(r"^ +parts: \[(.*)\]$", daily, re.M)
     started = re.search(r"^ +paths: \[(.*)\]$", daily, re.M)
     started = re.findall(r'"([^"]+)"', started[1]) if started else []
@@ -243,6 +314,35 @@ def main():
         ),
         "non-ASCII file names are matched, and daily.yml turns off git quoting": (
             "git -c core.quotePath=false diff --name-only" in daily and non_ascii_diff()
+        ),
+        "the jobs of the short check have each step once": sorted(name for names in two for name in names) == sorted(parts.STEPS),
+        "check.sh starts each step that parts.py knows, and no other": sorted(at_once) == sorted(parts.STEPS),
+        "the short check is well": ran(two) == 0,
+        "a step did not run": all(ran(two, without=[name]) == 1 for name in parts.STEPS),
+        "a step is red": all(ran(two, red=[name]) == 1 for name in parts.STEPS),
+        "a job of the short check is red, cancelled, skipped or missing": all(ran(two, result=how) == 1 for how in ("failure", "cancelled", "skipped", None)),
+        "a whole job of the short check is missing": all(ran(two[:i] + two[i + 1:]) > 1 for i in range(len(two))),
+        "the rule of a text aslant was not asked": ran(two, aslant=False) == sum(map(bool, parts.STEPS.values())),
+        "what the long check or an older run left behind is not read": all(packs_read(names, old=LEFT) is True for names in (tuple(parts.STEPS), *([n] for n in parts.STEPS))),
+        "a new pack of no step is red, wherever it lies": all(f"{pack} is new and of no step" in str(packs_read(new=[pack])) for pack in LEFT if not pack.startswith(OWN)),
+        "a new pack of a step that did not run is red": "gaps/made.pack is new" in str(packs_read(["cad"], new=["gaps/made.pack"])),
+        "a pack that a step should have made is red, also when an old one lies there": all(
+            f"{name} has made no pack {kind}" in str(packs_read(without=[pack], old=old))
+            for name, kinds in parts.STEPS.items() for kind in kinds for pack in [kind.replace("*", "made")] for old in ([], [] if kind.startswith("..") else [pack])
+        ),
+        "run.py reads the packs of its set, and no other": all(set_read(what, more) is True for what in ("doors", "sheets") for more in ([], ["old"])),
+        "a pack of the set that is not there is red": "scan.pack" in str(set_read("sheets", without=["scan"])) and "words.pack" in str(set_read("doors", without=["words"])),
+        "the answers to an older pack do not count": answers_of(["own"]) == ["own/1"] and len(answers_of(None)) == 2,
+        "check.sh says when it began, before it makes a pack": (
+            0 < script.index(': >"$logs/began"') < script.index("step packs-of-signs packs_of_signs") and 'judge aslant --since "$logs/began"' in script
+        ),
+        "the check that the protection of main asks for is called test, and comes last": (
+            re.search(r"^  test:\n    needs: parts\n    if: always\(\)\n", short, re.M) is not None and "parts.py ran target/parts" in short
+        ),
+        "--only takes steps and nothing else": (
+            parts.only(["lint"]) == ["build", "lint"] and parts.only(["signs"]) == ["build", "packs-of-signs", "signs", "aslant"]
+            and check_sh_rejects("the steps are:", "--only") and check_sh_rejects("the steps are:", "--only", "no-such-step")
+            and check_sh_rejects("nothing but the names", "--only", "--write", "cad") and check_sh_rejects("nothing but the names", "--only", "--daily", "cad")
         ),
         "the jobs have each part once": jobs is not None and sorted(re.findall(r"[\w-]+", jobs[1])) == sorted(parts.NAMES),
         "the workflow starts for all that is in the list": all(covered(of, started) for of in parts.TAUGHT_OF),

@@ -16,6 +16,7 @@ Original code, no packages.
 """
 
 import argparse
+import json
 import pathlib
 import shutil
 import subprocess
@@ -25,11 +26,27 @@ sys.dont_write_bytecode = True
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import answers  # noqa: E402
+import doors  # noqa: E402
 
 ROOT = HERE.parents[1]
 ASK = ROOT / "target/release/examples/ask"
 WEAR = ROOT / "target/release/examples/wear"
+WORN = ("scan", "screenshot")  # the styles that are pictures
 
+
+
+def packs_of(what, folder, only=None):
+    """The packs of the set in this folder: a door each, or a style each as truth.json has them. Another one that lies there is of an
+    older run, and is not read; one that is not there is red."""
+    if what == "doors":
+        names = doors.DOORS
+    else:
+        names = {sheet["style"] for sheet in json.loads((folder / "truth.json").read_text(encoding="utf-8")).values()}
+    packs = [folder / f"{name}.pack" for name in sorted(only or names)]
+    gone = [pack.name for pack in packs if not pack.exists()]
+    if gone:
+        sys.exit(f"not in {folder}: {', '.join(gone)}. Make the packs first")
+    return packs
 
 
 def asked(pack, way, numbers):
@@ -67,16 +84,13 @@ def main():
     if given.worn:
         worn = folder / f"worn-{given.worn}"
         worn.mkdir(exist_ok=True)
-        for style in ("scan", "screenshot"):
+        for style in WORN:
             done = subprocess.run([WEAR, folder / f"{style}.pack", worn / f"{style}.pack", given.worn], stderr=subprocess.PIPE, text=True)
             if done.returncode:
                 sys.exit(f"{style}: {done.stderr.strip()}")
         shutil.copy(folder / "truth.json", worn / "truth.json")
         folder = worn
-    only = given.only.split(",") if given.only else None
-    packs = sorted(p for p in folder.glob("*.pack") if only is None or p.stem in only)
-    if not packs:
-        sys.exit(f"no packs in {folder.relative_to(ROOT)}: make them first")
+    packs = packs_of(given.what, folder, given.only.split(",") if given.only else WORN if given.worn else None)
     said = [asked(p, given.way, given.numbers) for p in packs]
     python = [sys.executable, "-I"]
     if given.what == "doors":
@@ -88,7 +102,7 @@ def main():
         call = [*python, HERE / "score.py", folder / "truth.json", *said, *(["--damaged"] if given.damaged else []), *more]
     wrong = subprocess.run(call).returncode
     usual = given.way == "both" and given.damaged in (None, "1") and not (given.numbers or given.worn or given.only or given.large)
-    same = not usual or answers.check("damaged" if given.damaged else given.what, given.write)
+    same = not usual or answers.check("damaged" if given.damaged else given.what, given.write, packs=[p.stem for p in packs])
     sys.exit(1 if wrong or not same else 0)
 
 

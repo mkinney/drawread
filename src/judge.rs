@@ -59,6 +59,14 @@ impl Sign {
         }
         self.open = false;
     }
+
+    /// What a shape says by itself, for the limits of a size. A ring as wide as high is a degree sign and no zero.
+    pub fn says(&self) -> char {
+        match self.bare && ring(self.letter) {
+            true => NONE,
+            false => self.letter,
+        }
+    }
 }
 
 pub struct Judge {
@@ -156,15 +164,6 @@ impl Judge {
             _ => false,
         };
         sign
-    }
-
-    /// What a shape says by itself, for the limits of a size. A ring as wide as high is a degree sign and no zero.
-    pub fn says(&self, input: &[f32; INPUT]) -> char {
-        let sign = self.sign(input);
-        match sign.bare && ring(sign.letter) {
-            true => NONE,
-            false => sign.letter,
-        }
     }
 
     fn by_both(&self, input: &[f32; INPUT]) -> Sign {
