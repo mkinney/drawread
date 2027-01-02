@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # All that has to hold before a pull request goes in. The job `test` of the CI runs the same.
 #
-#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the limits, the sheets, the room at a point, letters with a weak stroke and the rule of a text aslant, and the count of the values
+#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the limits, the sheets, the room at a point, letters with a weak stroke, the list of threads and drills and the rule of a text aslant, and the count of the values
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
 #     ./check.sh --daily [--write] [NAME...]
 #                           what is slow: damaged, chance, sizes, large-1 to large-4, taught; --write makes their lists new (all four large parts together for known-large.txt)
@@ -50,6 +50,7 @@ page() { cargo build --locked --release --lib --target wasm32-unknown-unknown; }
 fonts() { python3 -I tests/signs/fonts.py --check; }
 gaps() { judge gaps $write && judge before $write && judge before --rows $write; }
 weak() { judge weak $write; }
+usual() { judge usual $write; }
 packs_of_signs() { fonts && judge doors pack; }
 tests() { cargo test --locked --release --all-features -- --nocapture; }
 signs() { judge run doors $write && judge alike $write && judge turned traps $write && judge beside $write; }
@@ -151,7 +152,7 @@ if [ -n "$daily" ]; then
 fi
 
 if [ -n "$write" ]; then
-  VALUES_WRITE=1 HAND_WRITE=1 step written cargo test --locked --release --test values --test hand --all-features
+  VALUES_WRITE=1 HAND_WRITE=1 step written cargo test --locked --release --test values --test hand --test usual --all-features
 fi
 step tests tests &
 step signs signs &
@@ -159,11 +160,12 @@ step sheets sheets &
 step limits judge limits $write &
 step gaps gaps &
 step weak weak &
+step usual usual &
 step page page &
 all_well
 step aslant aslant
 all_well
 echo
-grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^WRONG WITHOUT\|^aslant:\|^weak: [0-9]* pages' "$logs/signs.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log" "$logs/weak.log" "$logs/aslant.log"
-grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned' "$logs/tests.log"
+grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^WRONG WITHOUT\|^aslant:\|^weak: [0-9]* pages\|^usual:' "$logs/signs.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log" "$logs/weak.log" "$logs/usual.log" "$logs/aslant.log"
+grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned\|^misread: ' "$logs/tests.log"
 echo "All is well, $SECONDS s"

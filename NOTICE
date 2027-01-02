@@ -4,6 +4,11 @@ The crate (src/) is original code under the Apache License 2.0: the file LICENSE
 its kept examples (src/letters.bin, src/examples.bin) were made from our own strokes and from ten open fonts, all under the
 SIL Open Font License 1.1; no font file is part of the crate.
 
+src/tables (threads, drills, clearance holes) are facts in our own form, taken from public standards and charts. Each file names
+them, with the page and the day they were read: Commercial Standard CS24-43 and Handbook H28 of the National Bureau of Standards
+(works of the US government), IS 4218, IS 10952 and IS 1821 of the Bureau of Indian Standards, Wikipedia, and charts of Fastenal and
+LittleMachineShop.com. No text and no layout of them was copied.
+
 These files are only for the tests, and are not ours:
 
 - tests/fonts: 27 font files under the SIL Open Font License 1.1, unchanged. Each has its licence text with its copyright
