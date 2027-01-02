@@ -5,6 +5,7 @@
 //!
 //! The pictures of the pack are in `<file.pack>.bin`. `--way` and `--numbers` need the feature `inside`: one witness alone, or
 //! `letters.bin` and `examples.bin` of another teaching. So does `--level`: no row that stands aslant is looked for.
+//! `check.sh` sets a folder in which it leaves what it spent (`spent/mod.rs`).
 //! Provenance: original code.
 
 #[path = "each/mod.rs"]
@@ -13,6 +14,8 @@ mod each;
 mod json;
 #[path = "pack/mod.rs"]
 mod pack;
+#[path = "spent/mod.rs"]
+mod spent;
 
 use drawread::{Answer, Margin, Page, Reader, Refusal, Text};
 use json::quoted;
@@ -96,6 +99,7 @@ fn reader(_: impl Fn(&str) -> Option<String>) -> Result<Reader, String> {
 }
 
 fn main() -> Result<(), String> {
+    let since = std::time::Instant::now();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let pack = args
         .first()
@@ -120,5 +124,5 @@ fn main() -> Result<(), String> {
     for line in each::each(&cases, |case| line(&reader, case, level))? {
         println!("{line}");
     }
-    Ok(())
+    spent::note(pack, &args[1..], cases.len(), since)
 }

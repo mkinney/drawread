@@ -6,7 +6,7 @@
 #     ./check.sh --daily [--write] [NAME...]
 #                           what is slow: damaged, chance, sizes, large-1 to large-4, taught; --write makes their lists new (all four large parts together for known-large.txt)
 #
-# The logs are in target/check. It needs Rust and Python 3 without packages.
+# At the end it says where the time went (examples/check/times.rs). The logs are in target/check. It needs Rust and Python 3 without packages.
 set -u
 cd "$(dirname "$0")" || exit 1
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" PYTHONDONTWRITEBYTECODE=1
@@ -14,11 +14,13 @@ logs=target/check
 
 judge() { python3 -I "tests/judge/$1.py" "${@:2}"; }
 
-# step NAME COMMAND...: runs it with its log, and says how long it took.
+# step NAME COMMAND...: runs it with its log, and says how long it took. NAME.time has when it began, its seconds on the clock and those
+# of the processors for it and all that it started (own, system).
 step() {
-  local name=$1 start=$SECONDS
+  local name=$1 start=$SECONDS TIMEFORMAT="$SECONDS %R %U %S"
   shift
-  if "$@" >"$logs/$name.log" 2>&1; then
+  local -x CHECK_STEP=$name
+  if { time "$@" >"$logs/$name.log" 2>&1; } 2>"$logs/$name.time"; then
     echo "ok      $name, $((SECONDS - start)) s"
   else
     touch "$logs/$name.failed"
@@ -37,7 +39,13 @@ all_well() {
     echo "== $(basename "$file" .failed)"
     grep -v '^ *\(Compiling\|Checking\|Running\|Finished\)\|^test .* ok$\|^$' "${file%.failed}.log" | tail -n 60
   done
-  [ "$failed" = 0 ] || exit 1
+  [ "$failed" = 0 ] || { times_of_all; exit 1; }
+}
+
+# Where the time went. Without the program for it (the build is red) there is nothing to say.
+times_of_all() {
+  echo
+  [ ! -x target/release/examples/check ] || target/release/examples/check times "$logs"
 }
 
 lint() {
@@ -52,7 +60,7 @@ gaps() { judge gaps $write && judge before $write && judge before --rows $write;
 weak() { judge weak $write; }
 cadfonts() { judge test_cadfonts && judge cadfonts $write; }
 packs_of_signs() { fonts && judge doors pack; }
-tests() { cargo test --locked --release --all-features -- --nocapture; }
+tests() { target/release/examples/check tests "$logs"; }
 signs() { judge run doors $write && judge alike $write && judge turned traps $write && judge beside $write && judge sure $write; }
 sheets() { judge test_score && judge test_parts && judge run sheets --known tests/judge/known.txt $write; }
 
@@ -127,7 +135,8 @@ elif [ -n "$chosen" ]; then
 fi
 
 mkdir -p "$logs"
-rm -f "$logs"/*.failed "$logs"/large-*.json
+rm -f "$logs"/*.failed "$logs"/*.time "$logs"/asked.tsv "$logs"/tests.tsv "$logs"/large-*.json
+export CHECK_TIMES="$PWD/$logs"
 
 step packs-of-signs packs_of_signs &
 case " $daily " in "  " | *" damaged "*) step packs-of-sheets judge sheets pack & ;; esac
@@ -148,6 +157,7 @@ if [ -n "$daily" ]; then
   for name in $daily; do tail -n 2 "$logs/$name.log"; done
   [ "$large_mode" != all ] || grep -h '^WRONG without' "$logs/signs-large.log"
   [ "$large_mode" != some ] || echo "only some parts of the large set ran; known-large.txt was not compared"
+  times_of_all
   echo "All is well, $SECONDS s"
   exit
 fi
@@ -169,5 +179,6 @@ step aslant aslant
 all_well
 echo
 grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^sure:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^cad:\|^cadfonts: .* in \|^WRONG WITHOUT\|^aslant:\|^weak: [0-9]* pages' "$logs/signs.log" "$logs/cad.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log" "$logs/weak.log" "$logs/cadfonts.log" "$logs/aslant.log"
-grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned' "$logs/tests.log"
+grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned\|^tests: ' "$logs/tests.log"
+times_of_all
 echo "All is well, $SECONDS s"
