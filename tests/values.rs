@@ -180,10 +180,12 @@ fn each_value_gives_what_the_lists_say() {
 #[cfg(feature = "inside")]
 #[test]
 fn no_value_is_sure_only_with_the_rows_aslant() {
-    let (packs, mut seen) = (packs(), 0);
+    let packs = packs();
     let reader = Reader::new().expect("the numbers of the crate are whole");
     let list = labels::table(&folder().join("values.tsv")).expect("the list");
-    for row in list.columns(HEAD).expect("the columns of the list") {
+    let rows = list.columns(HEAD).expect("the columns of the list");
+    let one = |row: &[&str; 9]| -> usize {
+        let mut seen = 0;
         let (page, _) = drawn(row[4], &packs).expect("the case is drawn");
         let turn = Turn::of(&page, turned::angle(row[4]));
         for page in [page.clone(), turn.page(page)] {
@@ -198,7 +200,10 @@ fn no_value_is_sure_only_with_the_rows_aslant() {
                 seen += usize::from(text.doubts.contains(&drawread::Doubt::Aslant));
             }
         }
-    }
+        seen
+    };
+    let seen = each::each(&rows, one).expect("the rule holds for each value");
+    let seen: usize = seen.iter().sum();
     assert!(seen > 100, "{seen} with the doubt");
 }
 
