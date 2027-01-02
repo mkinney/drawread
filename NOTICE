@@ -14,4 +14,7 @@ These files are only for the tests, and are not ours. They are in the repository
   and the wish of the author that it is not used to teach a model. Its letters are outlines of DejaVu Sans: Copyright (c)
   2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc. DejaVu changes are in
   public domain.
+- tests/cad: pictures of dimensions on drawings of our own parts, which FreeCAD and Mitcad drew. The drawings are ours; the
+  pictures show letters of osifont (Copyright 2015-2023 Zefram Cochrane, GPL or LGPL with the font exception), DejaVu Sans
+  (as above) and Arimo (SIL Open Font License 1.1). No font file and no outline of osifont is here. tests/cad/README.md says more.
 - tests/hand/sheets: letters cut out of plates in the public domain in the United States. tests/README.md names each book.
