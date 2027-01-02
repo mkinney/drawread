@@ -195,6 +195,19 @@ fn what_stands_behind_the_sum_is_not_counted() {
         ),
         ("level", "signs", "beside: ", new),
         ("gaps", "gaps", "one or two: 2 not one", sure),
+        (
+            "gaps",
+            "gaps",
+            "one or two: 40 other",
+            "one or two: 9 sure\none or two: 31 other",
+        ),
+        // Two columns that changed places have the same sum.
+        (
+            "signs",
+            "signs",
+            "all                      705    1122",
+            "all                      1122    705",
+        ),
     ] {
         let set = SETS.iter().find(|s| s.name == name).expect("a set");
         let text = today(file).expect("a log");
