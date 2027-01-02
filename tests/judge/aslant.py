@@ -1,6 +1,7 @@
 """The rule of a text aslant, over all pages that the judges made: none is sure that is not sure without the rows aslant (#12).
 
     python3 -I tests/judge/aslant.py [PACK...]                                          these packs, or else those of ./check.sh
+    python3 -I tests/judge/aslant.py --of STEP...                                       the packs of these steps of ./check.sh
     python3 -I tests/judge/aslant.py --chance [--seed 1] [--ask A] [--other B]          four kinds of pages by chance
 
 Each page is read as the crate reads it, and once more by `ask --level`, which looks for no row aslant. A text that is sure has to be sure
@@ -30,6 +31,7 @@ sys.dont_write_bytecode = True
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import doors  # noqa: E402
+import parts  # noqa: E402
 import score  # noqa: E402
 import sizes  # noqa: E402
 import turned  # noqa: E402
@@ -81,6 +83,18 @@ def made():
     return sorted(every) + sorted((doors.ROOT / "tests").glob("*.pack"))
 
 
+def of_steps(names, every):
+    """Those of `every` that these steps made. A pack of no step, or a step without a pack, is red: else nobody would miss it."""
+    letters = doors.ROOT / "target/letters"
+    own = {name: [p.resolve() for of in parts.STEPS[name] for p in sorted(letters.glob(of))] for name in parts.STEPS}
+    strays = {p.resolve() for p in every} - {p for some in own.values() for p in some}
+    empty = [name for name in names if not own[name]]
+    if strays or empty:
+        sys.exit("\n".join([f"{p.name} is of no step in parts.py" for p in sorted(strays)] + [f"{name} has made no pack" for name in empty]))
+    print("aslant of:", *names)
+    return [p for name in names for p in own[name]]
+
+
 def read(call):
     done = subprocess.run(call, capture_output=True, text=True, encoding="utf-8")
     if done.returncode:
@@ -120,6 +134,7 @@ def wrong(said, texts):
 def main():
     ask = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ask.add_argument("packs", nargs="*", type=pathlib.Path)
+    ask.add_argument("--of", nargs="+", default=[], help="steps of ./check.sh; what has no packs of its own is passed over")
     ask.add_argument("--chance", action="store_true")
     ask.add_argument("--seed", type=int, default=1)
     ask.add_argument("--many", type=float, default=1, help="so many times as many pages")
@@ -134,7 +149,7 @@ def main():
         packs[0].parent.mkdir(parents=True, exist_ok=True)
         lines = (line for i, (_, face, texts) in enumerate(pages) for line in drawn(s, i, face, texts))
         packs[0].write_text("\n".join(lines) + "\n", encoding="utf-8")
-    packs = packs or made()
+    packs = packs or of_steps([name for name, some in parts.STEPS.items() if some and name in (given.of or parts.STEPS)], made())
     off, counts, many = [], collections.defaultdict(collections.Counter), 0
     for pack, here, there in both(packs, (given.ask,), (given.other,) if given.other else (given.ask, "--level")):
         for i, (a, b) in enumerate(zip(here, there, strict=True)):

@@ -1,6 +1,6 @@
 """Checks parts.py with parts that are put in by hand: a worse count in one part of the large set has to be red, and so has a part that is
-red, cancelled or missing; the list of what the network is made of has to have all that the teaching reads; and daily.yml and check.sh
-must stay in step with parts.py. `python3 -I tests/judge/test_parts.py`. Original code, no packages.
+red, cancelled or missing, also a step of the short check; the list of what the network is made of has to have all that the teaching
+reads; and daily.yml, ci.yml and check.sh must stay in step with parts.py. `python3 -I tests/judge/test_parts.py`. Original code, no packages.
 """
 
 import contextlib
@@ -78,6 +78,21 @@ def ended(event="pull_request", without=(), left_out=False, result="success"):
             home.mkdir()
             (home / file).touch()
         return len(parts.faults({"parts": {"result": result}} if result else {}, folder, event))
+
+
+def ran(jobs, without=(), red=(), result="success", aslant=True):
+    """How many faults the last job of the short check finds, when each of `jobs` ran its steps but for those `without`."""
+    with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+        for i, names in enumerate(jobs):
+            home = pathlib.Path(folder) / f"steps-{i}"
+            home.mkdir()
+            for name in set(names) - set(without):
+                (home / f"{name}.log").touch()
+            for name in set(names) & set(red):
+                (home / f"{name}.failed").touch()
+            if aslant:
+                (home / "aslant.log").write_text(f"aslant of: {' '.join(n for n in names if parts.STEPS[n])}\naslant: 5 pages in 1 packs, 0\n", encoding="utf-8")
+        return len(parts.not_run({"parts": {"result": result}} if result else {}, folder))
 
 
 def read_rust(start):
@@ -183,6 +198,10 @@ def main():
     taught_files = rust | python | fonts | fixed
     daily = (ROOT / ".github/workflows/daily.yml").read_text(encoding="utf-8")
     script = (ROOT / "check.sh").read_text(encoding="utf-8")
+    short = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    two = re.search(r"^ +steps: \[(.*)\]$", short, re.M)
+    two = [names.split() for names in two[1].split(",")] if two else []
+    at_once = re.findall(r"^step ([\w-]+) .*&$", script[script.index("VALUES_WRITE=1"):], re.M) + re.findall(r"^  step (lint) lint &$", script, re.M)
     jobs = re.search(r"^ +parts: \[(.*)\]$", daily, re.M)
     started = re.search(r"^ +paths: \[(.*)\]$", daily, re.M)
     started = re.findall(r'"([^"]+)"', started[1]) if started else []
@@ -243,6 +262,22 @@ def main():
         ),
         "non-ASCII file names are matched, and daily.yml turns off git quoting": (
             "git -c core.quotePath=false diff --name-only" in daily and non_ascii_diff()
+        ),
+        "the jobs of the short check have each step once": sorted(name for names in two for name in names) == sorted(parts.STEPS),
+        "check.sh starts each step that parts.py knows, and no other": sorted(at_once) == sorted(parts.STEPS),
+        "the short check is well": ran(two) == 0,
+        "a step did not run": all(ran(two, without=[name]) == 1 for name in parts.STEPS),
+        "a step is red": all(ran(two, red=[name]) == 1 for name in parts.STEPS),
+        "a job of the short check is red, cancelled, skipped or missing": all(ran(two, result=how) == 1 for how in ("failure", "cancelled", "skipped", None)),
+        "a whole job of the short check is missing": all(ran(two[:i] + two[i + 1:]) > 1 for i in range(len(two))),
+        "the rule of a text aslant was not asked": ran(two, aslant=False) == sum(map(bool, parts.STEPS.values())),
+        "the check that the protection of main asks for is called test, and comes last": (
+            re.search(r"^  test:\n    needs: parts\n    if: always\(\)\n", short, re.M) is not None and "parts.py ran target/parts" in short
+        ),
+        "--only takes steps and nothing else": (
+            parts.only(["lint"]) == ["build", "lint"] and parts.only(["signs"]) == ["build", "packs-of-signs", "signs", "aslant"]
+            and check_sh_rejects("the steps are:", "--only") and check_sh_rejects("the steps are:", "--only", "no-such-step")
+            and check_sh_rejects("nothing but the names", "--only", "--write", "cad") and check_sh_rejects("nothing but the names", "--only", "--daily", "cad")
         ),
         "the jobs have each part once": jobs is not None and sorted(re.findall(r"[\w-]+", jobs[1])) == sorted(parts.NAMES),
         "the workflow starts for all that is in the list": all(covered(of, started) for of in parts.TAUGHT_OF),
