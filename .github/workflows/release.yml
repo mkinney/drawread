@@ -1,0 +1,63 @@
+# A release on GitHub, made when a tag `v*` is pushed: ./release.sh says whether all holds and packs the crate, and the last job publishes
+# what it packed. By hand, and for a pull request that changes what this is made of, it is a dry run: all but the last job.
+# AGENTS.md says how to release.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/release.yml", "Cargo.toml", "release.sh"]
+permissions: {contents: read}
+# One release at a time, and none is cut off in the middle.
+concurrency:
+  group: release-${{ github.event_name == 'push' && 'publish' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+    steps:
+      # All of the history: is the commit on main? No cache: what is released is made of the commit alone.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, fetch-depth: 0}
+      - id: commit
+        run: echo "commit=$(git rev-parse HEAD)" >>"$GITHUB_OUTPUT"
+      - name: Install Rust
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
+          rustup default 1.99.1
+      - run: ./release.sh ${TAG:+"$TAG"}
+        env: {TAG: "${{ github.event_name == 'push' && github.ref_name || '' }}"}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: to-release, path: target/to-release, if-no-files-found: error, overwrite: true, retention-days: 7}
+  # The only job that may write. It has no checkout and runs nothing of the crate: it takes the files and publishes them.
+  publish:
+    needs: check
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: to-release, path: to-release}
+      - name: Publish, and never over a release that is there
+        shell: bash
+        working-directory: to-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          COMMIT: ${{ needs.check.outputs.commit }}
+        run: |
+          crate="drawread-${TAG#v}.crate"
+          sha256sum --check --strict "$crate.sha256"
+          at=$(gh api "repos/$GH_REPO/commits/tags/$TAG" --jq .sha)
+          [ "$at" = "$COMMIT" ] || { echo "the tag $TAG has moved from $COMMIT to $at"; exit 1; }
+          # Drafts as well. When the list cannot be had, this stops too.
+          there=$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[].tag_name')
+          if grep -Fxq -- "$TAG" <<<"$there"; then echo "there is a release $TAG already"; exit 1; fi
+          gh release create "$TAG" "$crate" "$crate.sha256" --verify-tag --title "drawread ${TAG#v}" --notes-file notes.md
+      # Trusted publishing to crates.io would go here (`id-token: write` for this job, no secret); Cargo.toml says `publish = false`.
