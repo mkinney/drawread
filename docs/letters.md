@@ -6,7 +6,7 @@ One reader for letters, digits and signs that come as strokes of a pen, as fille
 
 In: `Page`: the strokes with their pen, the filled outlines, the pictures as grey pixels, the texts that the file names (each with the box of its capitals), and the height of a capital where the one who asks knows it. Points are counted from the top left, y goes down. A page with too much on it or with broken numbers is refused with `Refusal`, never read halfway.
 
-Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters, its `area`, the `angle` by which it is turned, and how far it is ahead of the second best (`margin`). `alts` says what else single signs can be, `others` what else the whole text can say, and `doubts` what is open about it: `Unknown`, `Bare`, `Turned`, `Coarse`, `Point`, `Framed`, `Crossed`, `Beside`, `Joined`, `Limit`, `Unusual` (`src/doubt.rs` says what each means). A sign that could not be read stands as `�`. A size and its limits are texts of their own, and `limit_of` says which text a limit belongs to. A text that the file names goes through as it came. A text is sure only when its margin is not narrow and it has no doubt.
+Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters, its `area`, the `angle` by which it is turned, and how far it is ahead of the second best (`margin`). `alts` says what else single signs can be, `others` what else the whole text can say, and `doubts` what is open about it: `Unknown`, `Bare`, `Turned`, `Coarse`, `Point`, `Framed`, `Crossed`, `Beside`, `Joined`, `Limit`, `Unusual`, `Word`, `Fraction` (`src/doubt.rs` says what each means). A sign that could not be read stands as `�`. A size and its limits are texts of their own, and `limit_of` says which text a limit belongs to. A text that the file names goes through as it came. A text is sure only when its margin is not narrow and it has no doubt.
 
 ## How it reads
 
@@ -19,7 +19,7 @@ Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters
 5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. `gap.rs`, `whole.rs`: whether the gap at a decimal point is a blank, and `twice.rs`: what may be sure on a page where that joined a number ([below](#the-room-at-a-decimal-point)). A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)).
 6. `read.rs`, `turn.rs`, `alone.rs`, `claim.rs`: a row that does not read is tried from its other end; `stands.rs`: where a row reads both ways round, the page says how it stands; what stands alone is judged by the whole page; `joined.rs`: a sign that is wider than its like can be two, and two texts can be one number; each doubt is put into the claim. `weak.rs`: last of all in a row, a sure letter of a picture that shows a weak stroke of another letter loses its "sure" ([below](#letters-with-one-weak-stroke)).
 7. `sure.rs`, `ends.rs`, `torn.rs`: the one test of [what "sure" means](#what-sure-means), at the place where the answer goes out.
-8. `table.rs`, `callout.rs`, `usual.rs`: after that test, a thread or a number drill that is not in the list of the usual ones gets a mark ([below](#threads-and-drills-that-are-usual)).
+8. `table.rs`, `callout.rs`, `usual.rs`: after that test, a thread or a number drill that is not in the list of the usual ones gets a mark ([below](#threads-and-drills-that-are-usual)). `words.rs` and `fraction.rs` do the same for a word and for an inch fraction ([below](#words-and-inch-fractions)).
 
 ## What "sure" means
 
@@ -178,6 +178,29 @@ O and 0, I or l and 1 are the same ink in many hands; S and 5, B and 8, Z and 2,
 
 **What it costs:** a made-up size that no list has, such as `M67`, `M81` or `M165`, has a mark now where it was right and sure. Among the values beside a level 25 these are 57 of 495 (`tests/judge/known-beside.txt`), and 475 of 3,123 of the values by chance at each 5 degrees. On the made-up sheets, whose threads exist, no text lost its "sure". In the large set two `1/4-20` that were a sure `114-20` have a mark now, with `1/4-20` beside them.
 
+### Words and inch fractions
+
+`src/tables/words.tsv` has 63 words and short forms that stand on drawings (THRU, DEEP, TYP, UNLESS, TOLERANCES and the like), each with a public source ([#5](https://github.com/mkinney/drawread/issues/5)). The fractions need no list but a rule ([#63](https://github.com/mkinney/drawread/issues/63)): the number below is 2, 4, 8, 16, 32 or 64, the one above is odd and smaller.
+
+| what was read | what comes out |
+|---|---|
+| a word of the list, or a word that is near to none: `THRU`, `BRACKET`, `HOLT` | as read. Nothing gets surer by the list |
+| one look-alike away from a word of the list: `THRV`, `DEEF`, `DRI�L` | as read, with the doubt `Word`, and the text with the word of the list last among the `others` |
+| a fraction of an inch rule: `3/8`, `1 7/16` | as read |
+| another fraction: `1/18`, `3/9`, `2/3` | as read, with the doubt `Fraction`, and what one look-alike makes of it (`1/16`, `3/8`, nothing) last among the `others` |
+
+- **No number is changed,** not in a proposal for a word either: a digit beside a digit, behind a point or behind a Ø is no letter, and `HOLE8` can be the hole number 8.
+- **Look-alikes of letters** are those of the threads and O D Q C, C G, E F P, V U Y A, I l | /. Of the digits of a fraction: 8 with 3, 6, 9 and 0, 6 with 5 and 9, 1 with 7, 9 with 3.
+- **A word of three letters** counts only right behind a size: `.50 D1A` has a mark, and `D1A` alone can be the number of a part. So has a word within a number with dashes (`PN-80RE`) no mark. A word that lost its blanks (`BREAKSHARPEDGES`) is not looked at.
+- **No fraction:** a thread (`1/4-20`, `G1/8`), a date with two bars, `A/F`, `H7/g6`, `3.2/1.6`, anything over 1, and a text with a word such as SCALE, DATE, SHEET or VIEW. A scale `1/10` whose word SCALE stands in another text gets a mark: alone it can be a 1/16.
+- **A level bar:** the two numbers come out as texts of their own, each with a mark for the ink between them. Where they stand as a fraction does, the same rule holds for the two, level or at a quarter turn: of `1` above `18` both have the doubt `Fraction`, and the `18` has `16` beside it. One digit above one digit is mostly read as one text with `�`, and the rule cannot see it.
+
+**One sign of each word read as its look-alike** (`tests/words.rs`): of 221 misreadings 218 have a mark with the right word, and only that one, beside them. The other 3 are `HOLE5`, `NOTE5` and `TOLERANCE5`.
+
+**Each word and each fraction, written in two fonts** (`tests/judge/usual.py`): of 126 words 102 come out right and 24 right with a mark; of 126 fractions 76 right with a mark and 50 wrong with a mark, since the slash of a fraction is never sure. None has the doubt `Word` or `Fraction` when it was read right.
+
+**What it costs:** of the pages of `./check.sh` no word that the drawing writes right lost its "sure". The weak strokes below have pages that say `DEEF` or `HOLF` on purpose: 20 of these have a mark now, and 2 WRONG ones too.
+
 ### Letters with one weak stroke
 
 An E whose middle bar is pale is a C to both witnesses, because ink as pale as that is taken for paper before they see the sign. `weak.rs` looks at the picture itself. Where a sure sign of a picture is a letter that one more stroke makes another one, it asks whether the line where that stroke would be is darker than the lines on its two sides, by more than the grain of the paper. Ink of the signs beside it does not count. If it is, the sign is not sure, and the other letter is its first candidate. It does so for `C` (E, G), `F` (E, P), `P` (R), `0` (Ø, 8), `3` (8, B), `9` (8), `L` (I), `+` (±) and `1` (7). A point or a dash that stands inside such a letter can be what is left of its stroke, and is not sure either. This comes last, when the texts and their places are settled: it only takes "sure" away, and changes no letter. Strokes and filled shapes have no pale ink, and are left as they are.
@@ -191,6 +214,8 @@ An E whose middle bar is pale is a C to both witnesses, because ink as pale as t
 | seed 3, 6,864 | 2,977 / 1,444 / 1,763 / **585** / 95 | 2,976 / 1,445 / 2,295 / **53** / 95 |
 
 The table is the count of this rule alone. [The test at the end](#what-sure-means) came into the same build later: 1,415 / 800 / 1,134 / **24** / 59 for seed 1, 2,831 / 1,552 / 2,295 / **64** / 122 for seed 2 and 2,869 / 1,552 / 2,298 / **50** / 95 for seed 3. Of the 56 right pages of seed 1 that have a mark by it, 55 say `E-E`, which is a 3-3 on its head.
+
+With [the list of words](#words-and-inch-fractions) seed 1 is 1,395 / 820 / 1,136 / **22** / 59.
 
 No page is newly wrong; 5, 3 and 1 right ones that were sure have a mark now. On the signs, the words, the sheets and the damaged sheets, none of the 14,933 texts that were sure lost that. On the large set 81 of 37,335 did: 36,738 right ones became 36,675, and 227 WRONG became 221. **Not solved,** by name in [known-weak.txt](../tests/judge/known-weak.txt): a thin or pale slash in a narrow `Ø`, mostly at 100 pixels to the inch, which still comes out as a sure `0`; and a `Z` whose slanted stroke is pale or broken, which can be lost from its word (`SIZE` as `SIE`). In slanted lettering an `E` with a weak foot is still a sure `F` nearly as often as without the rule: of 144 such pages 14 became 12. `weak.py` draws only the `R` slanted, so these do not stand in the list. A sure `%` for a `Z` did not come up on any of these pages, so there is no rule for it.
 
@@ -311,7 +336,7 @@ What is wrong without a mark stands by name in [known-cadfonts.txt](../tests/jud
   The same 1,032 values standing level get no mark by these rules: 548 right, 280 right with a mark (605 and 223 before [the list of threads](#threads-and-drills-that-are-usual)), 200 wrong with a mark, 4 nothing, 0 WRONG. **What stays wrong:** the 64 are sizes both ways round (6 and 9, 66 and 99, 196 and 961, 166 and 991, 86 and 98), and their neighbours speak for the wrong one. **A wider rule was tried and not taken:** a mark at each such number, whatever stands beside it. It leaves 0 of the 64, and takes "sure" from more than 2 of 100 right texts over the sets of `./check.sh`: 81 of 609 here, and 33 more of 6,834 sure texts on the made-up sheets ([#13](https://github.com/mkinney/drawread/issues/13)).
 - The judges do not look at the angle that the reader gives.
 
-The 531 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 134 that are right level, with or without a mark, are not right there; 4 are wrong without a mark, as before rows aslant were read.
+The 644 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 157 that are right level, with or without a mark, are not right there; 4 are wrong without a mark, as before rows aslant were read.
 
 **Beside a size with limits** nothing that is sure level may get lost. `tests/judge/sizes.py` makes sizes with two limits by chance, 0.6 to 1 times as high, in six fonts, some with a low or a hanging sign (`4x`, `g6`): 4,032 level, the same on their side, 240 at 12 other angles each, and 2,000 numbers aslant with a level digit beside them. Seed 1, counted on 2027-01-01: the size or number right and sure, and **a sure text with a digit that is none of those that stand there**:
 
@@ -415,7 +440,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
     python3 -I tests/judge/doors.py pack                                    the signs, into target/letters/doors
     python3 -I tests/judge/run.py doors [--way net]
     python3 -I tests/judge/alike.py                                         words with signs that look alike
-    python3 -I tests/judge/usual.py                                         each row of the lists of threads and drills, in two fonts
+    python3 -I tests/judge/usual.py                                         each row of the lists of threads, drills and words, and each fraction, in two fonts
     python3 -I tests/judge/weak.py [--seed 1] [--than ASK]                  letters with one weak stroke, by chance
     python3 -I tests/judge/gaps.py [--seed 1] [--rounds 1]                  the room at a point, by chance
     python3 -I tests/judge/before.py [--seed 2]                             a blank before the point, on 3,600 pages

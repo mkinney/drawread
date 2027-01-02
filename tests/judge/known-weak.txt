@@ -6,8 +6,6 @@
 28, 8 or 3, pale, 3.0 mm at 100: 23
 85, 8 or 3, pale, 3.3 mm at 100: 35
 85, 8 or 3, short, 3.1 mm at 150: 95
-DEEP, P or F, broken, 2.6 mm at 150: DEEF
-DEEP, P or F, short, 3.3 mm at 150: DEEF
 DEPTH, E or F, short, 2.6 mm at 150: DFPTH
 GAGE, G or C, thin, 3.5 mm at 100: GACE
 P-P, P or F, short, 2.6 mm at 150: P-F

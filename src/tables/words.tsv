@@ -1,0 +1,74 @@
+# Words and short forms that stand on drawings, in capitals: facts in our own form, all read 2027-01-02.
+# word: what a drawing writes. source: which of the sources below has it, and the printed page where it has pages. near: other true words that one
+# look-alike makes of it (src/words.rs), which are no misreadings. `-`: none that we know. A row with a blank is written with one.
+#
+# nasa: "Engineering Drawing Standards Manual", X-673-64-1F, NASA Goddard Space Flight Center, August 1994, a work of the US government: its sample
+# title blocks, notes and views, https://everyspec.com/NASA/NASA-GSFC/GSFC-General/GSFC_X-673-64-1F_AUG1994_24768/
+# machine: "Machine Drawing", third edition, New Age International, 2006, ISBN 978-81-224-2518-5: its hole notes (fig. 2.55, tables 2.8 and 2.9) and drawings.
+# french: "A Manual of Engineering Drawing", second edition, McGraw-Hill, 1918, https://archive.org/details/cu31924004248369
+# wikipedia: https://en.wikipedia.org/wiki/Engineering_drawing_abbreviations_and_symbols
+# designer: "Engineering Drawing Abbreviations", https://www.engineeringdesigner.co.uk/engineering-drawing-abbreviations-complete-a-z-reference/
+word	source	near
+DRILL	machine 386	-
+REAM	machine 36	-
+BORE	french 170	-
+TAP	nasa 21	-
+TAPER	machine 35	-
+GRIND	french 171	-
+KNURL	machine 35	-
+KEYWAY	machine 35	-
+CBORE	wikipedia	-
+CSK	machine 37	-
+SPOTFACE	wikipedia	-
+CHAMFER	nasa 5	-
+FILLETS	nasa 22	-
+THREAD	nasa 21	-
+THD	machine 37	-
+THRU	machine 37	-
+DEEP	nasa 21	-
+THICK	machine 48	-
+THK	machine 37	-
+HOLE	nasa 39	-
+HOLES	nasa 21	-
+PLACES	nasa 55	-
+EQ SP	designer	-
+EQUI-SP	machine 37	-
+TYP	nasa 44	-
+REF	nasa 14	REP
+MAX	nasa 5	-
+MIN	wikipedia	-
+DIA	machine 37	DIV
+TOL	machine 37	-
+MATERIAL	nasa 5	-
+MATL	machine 37	-
+STEEL	nasa 21	-
+FINISH	nasa 6	-
+SURFACE	nasa 16	-
+TOLERANCE	machine 12	-
+TOLERANCES	nasa 5	-
+UNLESS	nasa 5	-
+OTHERWISE	nasa 5	-
+SPECIFIED	nasa 5	-
+DIMENSIONS	nasa 5	-
+INCHES	nasa 5	-
+MILLIMETERS	nasa 16	-
+FRACTIONS	nasa 5	-
+REMOVE	nasa 5	-
+BURRS	nasa 5	-
+SHARP	nasa 5	-
+EDGES	nasa 5	-
+SECTION	nasa 35	-
+DETAIL	nasa 33	-
+VIEW	nasa 36	-
+SCALE	nasa 5	-
+SHEET	nasa 66	-
+SIZE	nasa 21	-
+TITLE	nasa 5	-
+DATE	nasa 5	-
+DRAWN	nasa 5	-
+CHECKED	nasa 5	-
+APPROVED	nasa 5	-
+DRAWING	nasa 10	-
+REVISION	nasa 5	-
+NOTE	nasa 10	-
+NOTES	nasa 39	-

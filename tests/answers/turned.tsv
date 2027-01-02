@@ -530,3 +530,116 @@ g6 ¦ +0.02 ¦ 0 in PTSerif	180	wrong, marked	9� ¦ 0 ¦ +0.02
 484 ¦ 3, the first at 330 degrees in Arimo	195	wrong, marked	4843
 4472 ¦ 9, the first at 316 degrees in NotoSansSymbols	200	wrong, marked	44729
 6 ¦ 3 ¦ 7 like stairs, level in Arimo	205	wrong, marked	��9
+DRILL in strokes of our own	210	right, marked	DRILL
+REAM in HersheySimplex	215	right, marked	REAM
+BORE in HersheyDuplex	220	right, marked	BORE
+TAP in Arimo	225	right, marked	TAP
+TAPER in Tinos	230	right, marked	TAPER
+GRIND in Lekton	235	right, marked	GRIND
+KNURL in strokes of our own	240	right, marked	KNURL
+KEYWAY in HersheySimplex	245	wrong, marked	K ¦ �
+CBORE in HersheyDuplex	250	right, marked	CBORE
+CSK in Arimo	255	right, marked	CSK
+SPOTFACE in Tinos	260	right, marked	SPOTFACE
+CHAMFER in Lekton	265	wrong, marked	�3�W�HD
+FILLETS in strokes of our own	270	right, marked	FILLETS
+THREAD in HersheySimplex	275	wrong, marked	a��H�
+THD in HersheyDuplex	280	right, marked	THD
+THRU in Arimo	285	right, marked	THRU
+DEEP in Tinos	290	right, marked	DEEP
+THICK in Lekton	295	right, marked	THICK
+THK in strokes of our own	300	right, marked	THK
+HOLE in HersheySimplex	305	wrong, marked	�7OH
+HOLES in HersheyDuplex	310	right, marked	HOLES
+PLACES in Arimo	315	right, marked	PLACES
+EQ SP in Tinos	320	right, marked	EQ SP
+EQUI-SP in Lekton	325	right, marked	EQUI ¦ -SP
+TYP in strokes of our own	330	right	TYP
+REF in HersheySimplex	335	right	REF
+MAX in HersheyDuplex	340	right	MAX
+MIN in Arimo	345	right	MIN
+DIA in Tinos	350	right	DIA
+TOL in Lekton	355	right, marked	TOL
+MATERIAL in strokes of our own	5	right	MATERIAL
+MATL in HersheySimplex	10	right	MATL
+STEEL in HersheyDuplex	15	right	STEEL
+FINISH in Arimo	20	right	FINISH
+SURFACE in Tinos	25	right, marked	SURFACE
+TOLERANCE in Lekton	30	right, marked	TOLERANCE
+TOLERANCES in strokes of our own	35	right, marked	TOLERANCES
+UNLESS in HersheySimplex	40	right, marked	UNLESS
+OTHERWISE in HersheyDuplex	45	right, marked	OTHERWISE
+SPECIFIED in Arimo	50	right, marked	SPECIFIED
+DIMENSIONS in Tinos	55	right, marked	DIMENSIONS
+INCHES in Lekton	60	right	INCHES
+MILLIMETERS in strokes of our own	65	right	MILLIMETERS
+FRACTIONS in HersheySimplex	70	right, marked	FRACTIONS
+REMOVE in HersheyDuplex	75	wrong, marked	REMO⌵E
+BURRS in Arimo	80	right	BURRS
+SHARP in Tinos	85	right	SHARP
+EDGES in Lekton	90	right	EDGES
+SECTION in strokes of our own	95	right, marked	SECTION
+DETAIL in HersheySimplex	100	wrong, marked	D�AIL
+VIEW in HersheyDuplex	105	wrong, marked	⌵IEW
+SCALE in Arimo	110	right	SCALE
+SHEET in Tinos	115	right	SHEET
+SIZE in Lekton	120	right	SIZE
+TITLE in strokes of our own	125	right, marked	TITLE
+DATE in HersheySimplex	130	right, marked	DATE
+DRAWN in HersheyDuplex	135	right, marked	DRAWN
+CHECKED in Arimo	140	right, marked	CHECKED
+APPROVED in Tinos	145	right, marked	APPROVED
+DRAWING in Lekton	150	right, marked	DRAWING
+REVISION in strokes of our own	155	wrong, marked	NOISI���
+NOTE in HersheySimplex	160	wrong, marked	��ON
+NOTES in HersheyDuplex	165	right, marked	NOTES
+THRV in HersheySimplex	170	wrong, marked	A�H�
+DEEF in Arimo	175	right, marked	DEEF
+FINI5H in HersheyDuplex	180	wrong, marked	HSINI�
+SCALF in Tinos	185	right, marked	SCALF
+HOLT in Arimo	190	wrong, marked	�7OH
+KEEP in HersheySimplex	195	right	KEEP
+STEED in Tinos	200	right, marked	STEED
+PN-80RE in HersheyDuplex	205	wrong, marked	PN ¦ - ¦ ��0�
+3/8 in HersheySimplex	210	wrong, marked	I� ¦ 9
+1 7/16 in HersheySimplex	215	wrong, marked	9�/L
+63/64 in HersheySimplex	220	wrong, marked	�9/E9
+1/18 in HersheySimplex	225	wrong, marked	s�/�
+3/9 in HersheySimplex	230	wrong, marked	l
+6/16 in HersheySimplex	235	wrong, marked	9�/9
+2/3 in HersheySimplex	240	wrong, marked	E/�
+3/8 in HersheyDuplex	245	wrong, marked	�/�
+1 7/16 in HersheyDuplex	250	wrong, marked	1 ¦ 9�/L
+63/64 in HersheyDuplex	255	wrong, marked	�9/�9
+1/18 in HersheyDuplex	260	wrong, marked	s�/�
+3/9 in HersheyDuplex	265	wrong, marked	6/�
+6/16 in HersheyDuplex	270	wrong, marked	9�/9
+2/3 in HersheyDuplex	275	wrong, marked	�/z
+3/8 in Arimo	280	wrong, marked	8/E
+1 7/16 in Arimo	285	wrong, marked	9↧/L ↧
+63/64 in Arimo	290	wrong, marked	�9/E9
+1/18 in Arimo	295	wrong, marked	8↧/↧
+3/9 in Arimo	300	wrong, marked	6/E
+6/16 in Arimo	305	wrong, marked	9↧/9
+2/3 in Arimo	310	wrong, marked	213
+3/8 in Tinos	315	wrong, marked	318
+1 7/16 in Tinos	320	wrong, marked	1 ¦ IIL ¦ 9
+63/64 in Tinos	325	wrong, marked	63164
+1/18 in Tinos	330	wrong, marked	1118
+3/9 in Tinos	335	wrong, marked	319
+6/16 in Tinos	340	wrong, marked	6116
+2/3 in Tinos	345	wrong, marked	213
+1/4-20 in HersheySimplex	350	wrong, marked	1/4 ¦ �20
+SCALE 1/3 in Arimo	355	right, marked	SCALE 1/3
+1:2 in HersheyDuplex	5	right	1:2
+12/31/27 in HersheySimplex	10	right, marked	12/31/27
+A/F in Tinos	15	wrong, marked	AIF
+3/8 in HersheySimplex, level bar	20	wrong, marked	�l�
+1 7/16 in HersheySimplex, level bar	25	wrong, marked	1�16 ¦ 7
+2 1/18 in HersheySimplex, level bar	30	wrong, marked	2�18 ¦ 1
+3/8 in Arimo, level bar	35	wrong, marked	�1�
+1 7/16 in Arimo, level bar	40	wrong, marked	� ¦ /�
+2 1/18 in Arimo, level bar	45	wrong, marked	� ¦ �I�
+3/8 in Tinos, level bar	50	wrong, marked	'
+1 7/16 in Tinos, level bar	55	wrong, marked	�1°
+2 1/18 in Tinos, level bar	60	wrong, marked	P� ¦ S ¦ 18

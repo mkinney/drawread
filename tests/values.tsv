@@ -530,3 +530,116 @@ g6 ¦ +0.02 ¦ 0 in PTSerif	a short size beside limits nearly as high	g6 ¦ +0.0
 484 ¦ 3, the first at 330 degrees in Arimo	a level digit beside a number aslant	484 ¦ 3	main 0,0,1829,1354 484|main 1934,894,2431,1635 3	own 479	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	4843
 4472 ¦ 9, the first at 316 degrees in NotoSansSymbols	a level digit beside a number aslant	4472 ¦ 9	main 0,0,2128,2056 4472|main 2083,1745,2533,2448 9	own 480	drawn by us in NotoSansSymbols	Apache-2.0, font OFL-1.1	wrong, marked	44729
 6 ¦ 3 ¦ 7 like stairs, level in Arimo	level digits like stairs	6 ¦ 3 ¦ 7	main 0,0,483,741 6|main 835,396,1331,1137 3|main 1670,803,2146,1523 7	own 481	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	6 ¦ 3 ¦ 7
+DRILL in strokes of our own	word of a drawing	DRILL	main 0,0,3192,792 DRILL	own 482	drawn by us with strokes of our own, blocky	Apache-2.0	right	DRILL
+REAM in HersheySimplex	word of a drawing	REAM	main 0,0,2609,792 REAM	own 483	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	wrong, marked	R�M
+BORE in HersheyDuplex	word of a drawing	BORE	main 0,0,2609,792 BORE	own 484	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right	BORE
+TAP in Arimo	word of a drawing	TAP	main 0,0,1957,720 TAP	own 485	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	TAP
+TAPER in Tinos	word of a drawing	TAPER	main 0,0,3461,726 TAPER	own 486	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right	TAPER
+GRIND in Lekton	word of a drawing	GRIND	main 0,0,2660,742 GRIND	own 487	drawn by us in Lekton	Apache-2.0, font OFL-1.1	right	GRIND
+KNURL in strokes of our own	word of a drawing	KNURL	main 0,0,3432,792 KNURL	own 488	drawn by us with strokes of our own, blocky	Apache-2.0	right	KNURL
+KEYWAY in HersheySimplex	word of a drawing	KEYWAY	main 0,0,3946,792 KEYWAY	own 489	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	wrong, marked	K�WAY
+CBORE in HersheyDuplex	word of a drawing	CBORE	main 0,0,3363,792 CBORE	own 490	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right	CBORE
+CSK in Arimo	word of a drawing	CSK	main 0,0,2087,741 CSK	own 491	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	CSK
+SPOTFACE in Tinos	word of a drawing	SPOTFACE	main 0,0,5371,739 SPOTFACE	own 492	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right	SPOTFACE
+CHAMFER in Lekton	word of a drawing	CHAMFER	main 0,0,3730,742 CHAMFER	own 493	drawn by us in Lekton	Apache-2.0, font OFL-1.1	right	CHAMFER
+FILLETS in strokes of our own	word of a drawing	FILLETS	main 0,0,4632,792 FILLETS	own 494	drawn by us with strokes of our own, blocky	Apache-2.0	right	FILLETS
+THREAD in HersheySimplex	word of a drawing	THREAD	main 0,0,3946,792 THREAD	own 495	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	wrong, marked	THR�D
+THD in HersheyDuplex	word of a drawing	THD	main 0,0,1958,792 THD	own 496	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right	THD
+THRU in Arimo	word of a drawing	THRU	main 0,0,2802,730 THRU	own 497	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	THRU
+DEEP in Tinos	word of a drawing	DEEP	main 0,0,2673,722 DEEP	own 498	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right	DEEP
+THICK in Lekton	word of a drawing	THICK	main 0,0,2651,742 THICK	own 499	drawn by us in Lekton	Apache-2.0, font OFL-1.1	right	THICK
+THK in strokes of our own	word of a drawing	THK	main 0,0,1992,792 THK	own 500	drawn by us with strokes of our own, blocky	Apache-2.0	right	THK
+HOLE in HersheySimplex	word of a drawing	HOLE	main 0,0,2609,792 HOLE	own 501	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	HOLE
+HOLES in HersheyDuplex	word of a drawing	HOLES	main 0,0,3261,792 HOLES	own 502	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right	HOLES
+PLACES in Arimo	word of a drawing	PLACES	main 0,0,3996,741 PLACES	own 503	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	PLACES
+EQ SP in Tinos	word of a drawing	EQ SP	main 0,0,2888,906 EQ SP	own 504	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right	EQ SP
+EQUI-SP in Lekton	word of a drawing	EQUI-SP	main 0,0,3703,812 EQUI-SP	own 505	drawn by us in Lekton	Apache-2.0, font OFL-1.1	right	EQUI ¦ -SP
+TYP in strokes of our own	word of a drawing	TYP	main 0,0,1992,792 TYP	own 506	drawn by us with strokes of our own, blocky	Apache-2.0	right	TYP
+REF in HersheySimplex	word of a drawing	REF	main 0,0,1889,792 REF	own 507	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right	REF
+MAX in HersheyDuplex	word of a drawing	MAX	main 0,0,2026,792 MAX	own 508	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right	MAX
+MIN in Arimo	word of a drawing	MIN	main 0,0,1747,720 MIN	own 509	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	MIN
+DIA in Tinos	word of a drawing	DIA	main 0,0,1915,728 DIA	own 510	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right	DIA
+TOL in Lekton	word of a drawing	TOL	main 0,0,1507,742 TOL	own 511	drawn by us in Lekton	Apache-2.0, font OFL-1.1	right, marked	TOL
+MATERIAL in strokes of our own	word of a drawing	MATERIAL	main 0,0,5352,792 MATERIAL	own 512	drawn by us with strokes of our own, blocky	Apache-2.0	right, marked	MATERIAL
+MATL in HersheySimplex	word of a drawing	MATL	main 0,0,2472,792 MATL	own 513	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right	MATL
+STEEL in HersheyDuplex	word of a drawing	STEEL	main 0,0,3089,792 STEEL	own 514	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right	STEEL
+FINISH in Arimo	word of a drawing	FINISH	main 0,0,3259,741 FINISH	own 515	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	FINISH
+SURFACE in Tinos	word of a drawing	SURFACE	main 0,0,4821,739 SURFACE	own 516	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right	SURFACE
+TOLERANCE in Lekton	word of a drawing	TOLERANCE	main 0,0,4812,742 TOLERANCE	own 517	drawn by us in Lekton	Apache-2.0, font OFL-1.1	right	TOLERANCE
+TOLERANCES in strokes of our own	word of a drawing	TOLERANCES	main 0,0,7032,792 TOLERANCES	own 518	drawn by us with strokes of our own, blocky	Apache-2.0	right, marked	TOLERANCES
+UNLESS in HersheySimplex	word of a drawing	UNLESS	main 0,0,3946,792 UNLESS	own 519	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right	UNLESS
+OTHERWISE in HersheyDuplex	word of a drawing	OTHERWISE	main 0,0,5832,792 OTHERWISE	own 520	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right	OTHERWISE
+SPECIFIED in Arimo	word of a drawing	SPECIFIED	main 0,0,5427,741 SPECIFIED	own 521	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	SPECIFIED
+DIMENSIONS in Tinos	word of a drawing	DIMENSIONS	main 0,0,6681,739 DIMENSIONS	own 522	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right	DIMENSIONS
+INCHES in Lekton	word of a drawing	INCHES	main 0,0,3102,742 INCHES	own 523	drawn by us in Lekton	Apache-2.0, font OFL-1.1	right	INCHES
+MILLIMETERS in strokes of our own	word of a drawing	MILLIMETERS	main 0,0,7272,792 MILLIMETERS	own 524	drawn by us with strokes of our own, blocky	Apache-2.0	right	MILLIMETERS
+FRACTIONS in HersheySimplex	word of a drawing	FRACTIONS	main 0,0,5523,792 FRACTIONS	own 525	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	FRACTIONS
+REMOVE in HersheyDuplex	word of a drawing	REMOVE	main 0,0,4083,792 REMOVE	own 526	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	wrong, marked	REMO⌵E
+BURRS in Arimo	word of a drawing	BURRS	main 0,0,3529,741 BURRS	own 527	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	BURRS
+SHARP in Tinos	word of a drawing	SHARP	main 0,0,3427,739 SHARP	own 528	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right	SHARP
+EDGES in Lekton	word of a drawing	EDGES	main 0,0,2584,742 EDGES	own 529	drawn by us in Lekton	Apache-2.0, font OFL-1.1	right	EDGES
+SECTION in strokes of our own	word of a drawing	SECTION	main 0,0,4632,792 SECTION	own 530	drawn by us with strokes of our own, blocky	Apache-2.0	right, marked	SECTION
+DETAIL in HersheySimplex	word of a drawing	DETAIL	main 0,0,3295,792 DETAIL	own 531	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	wrong, marked	D�AIL
+VIEW in HersheyDuplex	word of a drawing	VIEW	main 0,0,2472,792 VIEW	own 532	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	wrong, marked	⌵IEW
+SCALE in Arimo	word of a drawing	SCALE	main 0,0,3339,741 SCALE	own 533	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	SCALE
+SHEET in Tinos	word of a drawing	SHEET	main 0,0,3329,739 SHEET	own 534	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right	SHEET
+SIZE in Lekton	word of a drawing	SIZE	main 0,0,2058,742 SIZE	own 535	drawn by us in Lekton	Apache-2.0, font OFL-1.1	right	SIZE
+TITLE in strokes of our own	word of a drawing	TITLE	main 0,0,3192,792 TITLE	own 536	drawn by us with strokes of our own, blocky	Apache-2.0	right	TITLE
+DATE in HersheySimplex	word of a drawing	DATE	main 0,0,2403,792 DATE	own 537	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right	DATE
+DRAWN in HersheyDuplex	word of a drawing	DRAWN	main 0,0,3535,792 DRAWN	own 538	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right	DRAWN
+CHECKED in Arimo	word of a drawing	CHECKED	main 0,0,5014,741 CHECKED	own 539	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	CHECKED
+APPROVED in Tinos	word of a drawing	APPROVED	main 0,0,5750,745 APPROVED	own 540	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right	APPROVED
+DRAWING in Lekton	word of a drawing	DRAWING	main 0,0,3720,742 DRAWING	own 541	drawn by us in Lekton	Apache-2.0, font OFL-1.1	right	DRAWING
+REVISION in strokes of our own	word of a drawing	REVISION	main 0,0,5112,792 REVISION	own 542	drawn by us with strokes of our own, blocky	Apache-2.0	wrong, marked	REUISION
+NOTE in HersheySimplex	word of a drawing	NOTE	main 0,0,2575,792 NOTE	own 543	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	NOTE
+NOTES in HersheyDuplex	word of a drawing	NOTES	main 0,0,3261,792 NOTES	own 544	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right	NOTES
+THRV in HersheySimplex	word with one letter wrong on the drawing	THRV	main 0,0,2643,792 THRV	own 545	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	THRV
+DEEF in Arimo	word with one letter wrong on the drawing	DEEF	main 0,0,2663,720 DEEF	own 546	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	DEEF
+FINI5H in HersheyDuplex	word with one letter wrong on the drawing	FINI5H	main 0,0,3226,792 FINI5H	own 547	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right, marked	FINI5H
+SCALF in Tinos	word with one letter wrong on the drawing	SCALF	main 0,0,3309,739 SCALF	own 548	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right, marked	SCALF
+HOLT in Arimo	name or remark, no word of the list	HOLT	main 0,0,2681,741 HOLT	own 549	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	HOLT
+KEEP in HersheySimplex	name or remark, no word of the list	KEEP	main 0,0,2575,792 KEEP	own 550	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right	KEEP
+STEED in Tinos	name or remark, no word of the list	STEED	main 0,0,3303,739 STEED	own 551	drawn by us in Tinos	Apache-2.0, font OFL-1.1	right	STEED
+PN-80RE in HersheyDuplex	name or remark, no word of the list	PN-80RE	main 0,0,4838,792 PN-80RE	own 552	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right, marked	PN ¦ -80RE
+3/8 in HersheySimplex	inch fraction	3/8	main 0,0,1992,1169 3/8	own 553	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	3/8
+1 7/16 in HersheySimplex	inch fraction	1 7/16	main 0,0,3809,1169 1 7/16	own 554	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	1 ¦ 7/16
+63/64 in HersheySimplex	inch fraction	63/64	main 0,0,3363,1169 63/64	own 555	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	63/64
+1/18 in HersheySimplex	fraction that no inch rule has	1/18	main 0,0,2575,1169 1/18	own 556	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	1/18
+3/9 in HersheySimplex	fraction that no inch rule has	3/9	main 0,0,1958,1169 3/9	own 557	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	3/9
+6/16 in HersheySimplex	fraction that no inch rule has	6/16	main 0,0,2643,1169 6/16	own 558	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	6/16
+2/3 in HersheySimplex	fraction that no inch rule has	2/3	main 0,0,1992,1169 2/3	own 559	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	2/3
+3/8 in HersheyDuplex	inch fraction	3/8	main 0,0,2026,1169 3/8	own 560	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right, marked	3/8
+1 7/16 in HersheyDuplex	inch fraction	1 7/16	main 0,0,3843,1169 1 7/16	own 561	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right, marked	1 ¦ 7/16
+63/64 in HersheyDuplex	inch fraction	63/64	main 0,0,3398,1169 63/64	own 562	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right, marked	63/64
+1/18 in HersheyDuplex	fraction that no inch rule has	1/18	main 0,0,2609,1169 1/18	own 563	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right, marked	1/18
+3/9 in HersheyDuplex	fraction that no inch rule has	3/9	main 0,0,1992,1169 3/9	own 564	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right, marked	3/9
+6/16 in HersheyDuplex	fraction that no inch rule has	6/16	main 0,0,2678,1169 6/16	own 565	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right, marked	6/16
+2/3 in HersheyDuplex	fraction that no inch rule has	2/3	main 0,0,2026,1169 2/3	own 566	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right, marked	2/3
+3/8 in Arimo	inch fraction	3/8	main 0,0,1369,769 3/8	own 567	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	318
+1 7/16 in Arimo	inch fraction	1 7/16	main 0,0,2784,769 1 7/16	own 568	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	1 7/16
+63/64 in Arimo	inch fraction	63/64	main 0,0,2535,769 63/64	own 569	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	63164
+1/18 in Arimo	fraction that no inch rule has	1/18	main 0,0,1912,769 1/18	own 570	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	1118
+3/9 in Arimo	fraction that no inch rule has	3/9	main 0,0,1365,769 3/9	own 571	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	319
+6/16 in Arimo	fraction that no inch rule has	6/16	main 0,0,1938,769 6/16	own 572	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	6116
+2/3 in Arimo	fraction that no inch rule has	2/3	main 0,0,1356,769 2/3	own 573	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	213
+3/8 in Tinos	inch fraction	3/8	main 0,0,1311,742 3/8	own 574	drawn by us in Tinos	Apache-2.0, font OFL-1.1	wrong, marked	318
+1 7/16 in Tinos	inch fraction	1 7/16	main 0,0,2650,739 1 7/16	own 575	drawn by us in Tinos	Apache-2.0, font OFL-1.1	wrong, marked	1 7116
+63/64 in Tinos	inch fraction	63/64	main 0,0,2440,739 63/64	own 576	drawn by us in Tinos	Apache-2.0, font OFL-1.1	wrong, marked	63164
+1/18 in Tinos	fraction that no inch rule has	1/18	main 0,0,1816,742 1/18	own 577	drawn by us in Tinos	Apache-2.0, font OFL-1.1	wrong, marked	1118
+3/9 in Tinos	fraction that no inch rule has	3/9	main 0,0,1307,739 3/9	own 578	drawn by us in Tinos	Apache-2.0, font OFL-1.1	wrong, marked	319
+6/16 in Tinos	fraction that no inch rule has	6/16	main 0,0,1875,739 6/16	own 579	drawn by us in Tinos	Apache-2.0, font OFL-1.1	wrong, marked	6116
+2/3 in Tinos	fraction that no inch rule has	2/3	main 0,0,1314,739 2/3	own 580	drawn by us in Tinos	Apache-2.0, font OFL-1.1	wrong, marked	213
+1/4-20 in HersheySimplex	a slash, and no fraction	1/4-20	main 0,0,4152,1169 1/4-20	own 581	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	1/4 ¦ - ¦ 20
+SCALE 1/3 in Arimo	a slash, and no fraction	SCALE 1/3	main 0,0,5084,769 SCALE 1/3	own 582	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	SCALE 113
+1:2 in HersheyDuplex	a slash, and no fraction	1:2	main 0,0,1512,792 1:2	own 583	drawn by us in HersheyDuplex	Apache-2.0, font free with its notice	right, marked	1 ¦ :2
+12/31/27 in HersheySimplex	a slash, and no fraction	12/31/27	main 0,0,5386,1169 12/31/27	own 584	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	right, marked	12/31/27
+A/F in Tinos	a slash, and no fraction	A/F	main 0,0,1661,737 A/F	own 585	drawn by us in Tinos	Apache-2.0, font OFL-1.1	wrong, marked	AIF
+3/8 in HersheySimplex, level bar	fraction with a level bar	3/8	main 0,0,624,1325 3/8	own 586	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	wrong, marked	�l�
+1 7/16 in HersheySimplex, level bar	fraction with a level bar	1 7/16	main 0,0,1656,1325 1 7/16	own 587	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	wrong, marked	1 ¦ 16 ¦ 7
+2 1/18 in HersheySimplex, level bar	fraction with a level bar	2 1/18	main 0,0,1759,1325 2 1/18	own 588	drawn by us in HersheySimplex	Apache-2.0, font free with its notice	wrong, marked	2 ¦ 18 ¦ 1
+3/8 in Arimo, level bar	fraction with a level bar	3/8	main 0,0,551,1267 3/8	own 589	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	�1�
+1 7/16 in Arimo, level bar	fraction with a level bar	1 7/16	main 0,0,1497,1260 1 7/16	own 590	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	1 ¦ 16 ¦ 7
+2 1/18 in Arimo, level bar	fraction with a level bar	2 1/18	main 0,0,1524,1260 2 1/18	own 591	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	2 ¦ 18 ¦ 1
+3/8 in Tinos, level bar	fraction with a level bar	3/8	main 0,0,529,1266 3/8	own 592	drawn by us in Tinos	Apache-2.0, font OFL-1.1	wrong, marked	�1w
+1 7/16 in Tinos, level bar	fraction with a level bar	1 7/16	main 0,0,1403,1260 1 7/16	own 593	drawn by us in Tinos	Apache-2.0, font OFL-1.1	wrong, marked	1 ¦ 16 ¦ 7
+2 1/18 in Tinos, level bar	fraction with a level bar	2 1/18	main 0,0,1451,1264 2 1/18	own 594	drawn by us in Tinos	Apache-2.0, font OFL-1.1	wrong, marked	2 ¦ 18 ¦ 1

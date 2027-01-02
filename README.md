@@ -2,7 +2,7 @@
 
 Reads the letters, digits and signs of technical drawings where the file does not name them: from strokes of a pen, filled shapes, or pixels. Rust, no dependencies, runs in the browser as WebAssembly.
 
-**What it is not sure of, it says.** Each text comes with its place, its angle, what else it can be, and what is doubtful about it. A thread that is not in its list of the usual ones, metric and inch, has a mark too, and the usual one beside it when one look-alike makes it: `1/4-2O`, or 1/4-20?
+**What it is not sure of, it says.** Each text comes with its place, its angle, what else it can be, and what is doubtful about it. A thread that is not in its list of the usual ones, metric and inch, has a mark too, and the usual one beside it when one look-alike makes it: `1/4-2O`, or 1/4-20? So has a word that is one look-alike away from one that drawings use (`THRV`, or THRU?), and an inch fraction that is on no rule (`1/18`, or 1/16?).
 
 ## An example
 
@@ -50,8 +50,8 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 
 | what is read | right | right, with a mark | wrong, with a mark | nothing, or "I do not know" | **WRONG without a mark** |
 |---|---|---|---|---|---|
-| 531 values alone, one by one | 147 | 195 | 166 | 0 | **23** |
-| the same 531 values, each at one other angle | 42 | 168 | 298 | 19 | **4** |
+| 644 values alone, one by one | 198 | 226 | 197 | 0 | **23** |
+| the same 644 values, each at one other angle | 61 | 210 | 350 | 19 | **4** |
 | 300 values by chance, each at every 5 degrees: 21,600 | 2,648 | 11,149 | 7,748 | 53 | **2** |
 | 8 values that are another one on their head, in 18 fonts at each quarter: 576 | 64 | 259 | 199 | 54 | **0** |
 | 1,032 values on their head beside texts that stand level | 2 | 489 | 466 | 11 | **64** |
