@@ -70,6 +70,7 @@ mod through;
 mod torn;
 mod turn;
 mod twice;
+mod weak;
 mod whole;
 
 pub use door::{Answer, Text};

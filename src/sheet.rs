@@ -90,6 +90,15 @@ impl<'a> Sheet<'a> {
         inner.is_something() && self.lines.crosses(self.page, frame, &inner, &level)
     }
 
+    /// For a sign of a picture: how dark the picture is at a place of the row, from 0 (paper) to 1 (ink), whatever was taken for
+    /// ink, and how far two pixels are apart (`weak`).
+    pub fn raw(&self, which: &[usize], frame: &Frame) -> Option<(impl Fn(Point) -> f64, f64)> {
+        let [p, _] = self.own(which).iter().find_map(|piece| piece.blob)?;
+        let picture = self.page.pictures.get(p)?;
+        let dark = self.blobs.get(p)?.dark(picture, frame)?;
+        Some((dark, picture.step()))
+    }
+
     /// (what the readers get for the sign that these pieces are, how many pixels high a capital is where it is a picture)
     pub fn seen(
         &self,

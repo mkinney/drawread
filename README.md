@@ -13,16 +13,16 @@ A made-up drawing of our own, and what comes out of `cargo run --release --examp
       left     top  angle  text
      411.8     8.2      0  4X Ø.281 THRU
       62.9     8.2      0  Ø.875 THRU
-     416.1   131.5      0  1.750
+     416.1   131.5      0  1.750   ? Narrow   or 1 .750 or 1.7SO
        7.7   131.5      0  2.750
       36.0   185.3      0  1.250
      417.6   212.6      0  .500
      225.6   258.2      0  3.500
       35.5   258.2      0  .500
-     127.2   280.3      0  1.750
+     127.2   280.3      0  1.750   ? Narrow   or 1 .750 or 1.7bO
      225.1   301.9      0  4.500
 
-It also prints twelve scraps, left out here: pieces of circles and center lines, each with a `?` and its doubt, such as `� ? Unknown, Crossed`. All ten texts are right, and none has a doubt.
+It also prints twelve scraps, left out here: pieces of circles and center lines, each with a `?` and its doubt, such as `� ? Unknown, Crossed`. All ten texts are right; the two `1.750` have a doubt, with what else they could be.
 
 In a program:
 
@@ -44,7 +44,7 @@ fn read(w: usize, h: usize, grey: Vec<u8>, dpi: f64) {
 }
 ```
 
-A page can also have `strokes` and `fills`, and the texts that the file names itself (`named`): they help to read what stands beside them. To use it: `drawread = { git = "https://github.com/mkinney/drawread", rev = "..." }`.
+A page can also have `strokes` and `fills`, and the texts that the file names itself (`named`): they help to read what stands beside them. To use it: `drawread = { git = "https://github.com/mkinney/drawread", tag = "v0.1.0" }`, or the packed crate of a [release](https://github.com/mkinney/drawread/releases).
 
 ## How good it is today
 
@@ -60,10 +60,10 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 | 6,488 texts on 273 made-up sheets | 3,629 | 1,181 | 179 | 1,498 | **1** |
 | 1,728 words with signs that look alike (0 and O, 1 and I) | 627 | 708 | 393 | – | **0** |
 | 1,916 single signs | 705 | 1,122, right or wrong | | 89 | **0** |
-| 108,441 signs, the same at each size, angle and trouble | 35,809 | 65,848, right or wrong | | 6,563 | **221** |
+| 108,441 signs, the same at each size, angle and trouble | 35,746 | 65,915, right or wrong | | 6,563 | **217** |
 | 2,511 signs by hand, from books printed before 1931 and one of the US Navy | 406 | 1,015 | 642 | 386 | **62** |
 
-The last column is the one that must become 0. The 23 are signs of a surface finish; nearly half of the 221 are single letters on their side, such as a C that looks like the sign of a counterbore. A 9 on its head, alone on its sheet, is the same ink as a level 6, so neither is sure. The 64 beside level texts are another size on their head (6, 66, 196) whose neighbours speak for the wrong one ([#13](https://github.com/mkinney/drawread/issues/13)). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
+The last column is the one that must become 0. The 23 are signs of a surface finish; nearly half of the 217 are single letters on their side, such as a C that looks like the sign of a counterbore. A 9 on its head, alone on its sheet, is the same ink as a level 6, so neither is sure. The 64 beside level texts are another size on their head (6, 66, 196) whose neighbours speak for the wrong one ([#13](https://github.com/mkinney/drawread/issues/13)). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
 
 ## Add a case
 

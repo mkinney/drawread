@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # All that has to hold before a pull request goes in. The job `test` of the CI runs the same.
 #
-#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the examples of the issues, the limits, the sheets, the room at a point and the rule of a text aslant, and the count of the values
+#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the examples of the issues, the limits, the sheets, the room at a point, letters with a weak stroke and the rule of a text aslant, and the count of the values
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
 #     ./check.sh --daily [--write] [NAME...]
 #                           what is slow: damaged, chance, sizes, large-1 to large-4, taught; --write makes their lists new (all four large parts together for known-large.txt)
@@ -49,6 +49,7 @@ build() { cargo build --locked --release --all-features --examples --tests; }
 page() { cargo build --locked --release --lib --target wasm32-unknown-unknown; }
 fonts() { python3 -I tests/signs/fonts.py --check; }
 gaps() { judge gaps $write && judge before $write && judge before --rows $write; }
+weak() { judge weak $write; }
 packs_of_signs() { fonts && judge doors pack; }
 tests() { cargo test --locked --release --all-features -- --nocapture; }
 signs() { judge run doors $write && judge alike $write && judge turned traps $write && judge beside $write && judge sure $write; }
@@ -157,11 +158,12 @@ step signs signs &
 step sheets sheets &
 step limits judge limits $write &
 step gaps gaps &
+step weak weak &
 step page page &
 all_well
 step aslant aslant
 all_well
 echo
-grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^sure:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^WRONG WITHOUT\|^aslant:' "$logs/signs.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log" "$logs/aslant.log"
+grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^sure:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^WRONG WITHOUT\|^aslant:\|^weak: [0-9]* pages' "$logs/signs.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log" "$logs/weak.log" "$logs/aslant.log"
 grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned' "$logs/tests.log"
 echo "All is well, $SECONDS s"

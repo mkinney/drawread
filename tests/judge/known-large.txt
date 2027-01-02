@@ -122,15 +122,12 @@ letters: letters: C in the font signs-3 at 1.5 mm, clean, on its side: wanted C,
 letters: letters: C in the font signs-3 at 2.7 mm, clean, on its side: wanted C, got ⌴
 letters: letters: C in the font signs-3 at 3.5 mm, clean, on its side: wanted C, got ⌴
 letters: letters: C in the font signs-3 at 3.5 mm, rough, on its side: wanted C, got ⌴
-letters: letters: C in the font stencil-cut at 3.5 mm, rough: wanted C, got C.
 letters: letters: D by hand, way 1, dirt: wanted D, got .D
 letters: letters: D by hand, way 2, dirt: wanted D, got .D..
 letters: letters: D in the font mono at 2.0 mm, rough: wanted D, got .D
 letters: letters: D in the font stencil-cut at 1.5 mm, rough: wanted D, got .D
-letters: letters: E by hand, way 3, dirt: wanted E, got E.
 letters: letters: E in the font cad-narrow at 3.5 mm, rough, on its side: wanted E, got ⌴
 letters: letters: E in the font geometric at 1.0 mm, clean, on its side: wanted E, got ⌴
-letters: letters: E in the font mono at 1.5 mm, rough: wanted E, got E.
 letters: letters: L by hand, way 1, dirt: wanted L, got L.
 letters: letters: L in the font cad at 1.5 mm, clean, on its side: wanted L, got ⌴
 letters: letters: L in the font cad at 2.0 mm, clean, on its side: wanted L, got ⌴
@@ -199,7 +196,6 @@ words: words: SR.25 in the font cad at 2.0 mm, rough: wanted SR.25, got SR25
 words: words: SR.25 in the font cad-slanted at 2.0 mm, rough: wanted SR.25, got SR25
 words: words: ±.005 in the font cad-slanted at 2.0 mm, rough, on its side: wanted ±.005, got ±005
 words: words: ±.005 in the font signs at 1.5 mm, rough: wanted ±.005, got .±.005.
-words: words: ±.005 in the font typewriter at 2.0 mm, rough, on its side: wanted ±.005, got +.-.005
 words: words: Ø.250 by hand, way 1, ball pen: wanted Ø.250, got Ø250
 words: words: Ø.250 by hand, way 1, too thick: wanted Ø.250, got Ø
 words: words: Ø.250 by hand, way 2, too thick: wanted Ø.250, got Ø
