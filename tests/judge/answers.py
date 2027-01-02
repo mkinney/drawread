@@ -28,11 +28,13 @@ def short(line):
     return " ¦ ".join(" ".join(t.split()) for t in texts)
 
 
-def now(what, folder):
-    """{pack/page: (sum, texts)}, from the answers that `ask` has just given."""
+def now(what, folder, packs=None):
+    """{pack/page: (sum, texts)}, from the answers that `ask` has just given: to these packs, or to all in the folder."""
     out = {}
     for file in sorted((folder / SETS[what]).glob("*.both.jsonl")):
         pack = file.name.removesuffix(".both.jsonl")
+        if packs is not None and pack not in packs:
+            continue
         for line in file.read_text(encoding="utf-8").splitlines():
             name = json.loads(line)["name"]
             out[f"{pack}/{name}"] = (hashlib.sha256(line.encode()).hexdigest()[:16], short(line))
@@ -50,9 +52,9 @@ def differ(old, new):
     return (" ¦ ".join(gone) or "nothing") + " => " + (" ¦ ".join(come) or "nothing")
 
 
-def check(what, write=False, folder=ROOT / "target" / "letters"):
-    """True when the answers are those of the list. `write` makes the list new."""
-    file, is_ = LISTS / f"{what}.tsv", now(what, folder)
+def check(what, write=False, folder=ROOT / "target" / "letters", packs=None):
+    """True when the answers are those of the list. `write` makes the list new. `packs`: the names of those that were asked about."""
+    file, is_ = LISTS / f"{what}.tsv", now(what, folder, packs)
     if not is_:
         sys.exit(f"{what}: no answers, ask first")
     if write:

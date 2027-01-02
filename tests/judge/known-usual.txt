@@ -1,0 +1,1 @@
+# Rows of src/tables that are read wrong without a mark today (tests/judge/usual.py). This list may only get shorter.

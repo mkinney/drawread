@@ -112,7 +112,10 @@ def made_by(given):
 def pack(given):
     out, sum_ = pathlib.Path(given.out), made_by(given)
     mark = out / "made-by"
-    if mark.exists() and mark.read_text(encoding="utf-8") == sum_:
+    packs = [out / f"{style}.pack" for style in given.styles.split(",")]
+    if mark.exists() and mark.read_text(encoding="utf-8") == sum_ and all(file.exists() for file in packs):
+        for file in packs:
+            file.touch()  # they are as good as new, and aslant.py goes by their time
         print("sheets: the packs are there")
         return
     (out / "made").mkdir(parents=True, exist_ok=True)

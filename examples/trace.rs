@@ -54,7 +54,7 @@ fn main() -> Result<(), String> {
         let span = |which: &[usize], frame: &_| sheet.span(which, frame);
         let says = |piece: usize, frame: &_, lines: &_| {
             let seen = sheet.seen(&[piece], frame, lines);
-            seen.map_or(NONE, |(input, _)| judge.says(&input))
+            seen.map_or(NONE, |(input, _)| judge.sign(&input).says())
         };
         let found = rows(
             sheet.count(),

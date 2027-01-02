@@ -28,6 +28,7 @@ mod arcs;
 mod aslant;
 mod blobs;
 mod both;
+mod callout;
 mod chain;
 mod claim;
 mod decimal;
@@ -49,6 +50,7 @@ mod lines;
 mod look;
 mod mend;
 mod net;
+mod once;
 mod oneway;
 mod paint;
 mod paper;
@@ -66,10 +68,12 @@ mod slope;
 mod stands;
 mod stubs;
 mod sure;
+mod table;
 mod through;
 mod torn;
 mod turn;
 mod twice;
+mod usual;
 mod weak;
 mod whole;
 
@@ -78,6 +82,8 @@ pub use doubt::Doubt;
 pub use ink::{Fill, Named, Page, Picture, Refusal, Stroke};
 pub use read::Reader;
 pub use seam::{Alt, Area, Margin, Point};
+pub use table::{Clearance, Drill, Thread, clearances, drills, threads};
+pub use usual::unusual;
 
 /// What the teaching of the network and `examples/trace` use. Not for others: it changes without a word.
 #[cfg(feature = "inside")]
@@ -109,5 +115,8 @@ pub mod inside {
     }
     pub mod signs {
         pub use crate::signs::*;
+    }
+    pub mod usual {
+        pub use crate::usual::*;
     }
 }
