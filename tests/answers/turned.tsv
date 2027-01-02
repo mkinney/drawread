@@ -545,3 +545,15 @@ g6 ¦ +0.02 ¦ 0 in PTSerif	180	wrong, marked	9� ¦ 0 ¦ +0.02
 125 with an edge through its 1	105	wrong, marked	25
 125 with an edge through its 1, on its side	345	wrong, marked	25
 787 with an edge half a capital before it	135	right, marked	787
+Ø.315 with an edge that ends at its point	335	wrong, marked	Ø ¦ /��5
+Ø.315 with an edge that ends at its point, on its side	220	wrong, marked	Ø 315
+R.5 with an edge that ends at its point	65	wrong, marked	�x ¦ Ø
+R.5 with an edge that ends at its point, on its side	305	nothing	�
+R.5 with an edge through its point, in a typewriter font	290	wrong, marked	� ¦ 5
+(.25) with an edge that ends at its point	340	wrong, marked	(25)
+(.25) with an edge that ends at its point, on its side	225	wrong, marked	(25) ¦ /��)
+251 with an edge through its last 1	25	wrong, marked	25
+251 with an edge through its last 1, on its side	265	wrong, marked	25
+4.51 with an edge that ends in its 1	40	wrong, marked	� ¦ �X
+21 with an edge that ends in its 1	245	wrong, marked	� ¦ S
+787 with an edge behind it that ends in its row	90	right	787

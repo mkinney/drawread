@@ -428,9 +428,9 @@ freecad 71	beside-300	Ø2.756	right, marked	Ø2.756	0
 freecad 72	alone-100	85	right	85	0
 freecad 72	alone-150	85	right	85	0
 freecad 72	alone-300	85	right	85	0
-freecad 72	beside-100	85	right	85	0
-freecad 72	beside-150	85	right	85	0
-freecad 72	beside-300	85	right	85	0
+freecad 72	beside-100	85	right, marked	85	0
+freecad 72	beside-150	85	right, marked	85	0
+freecad 72	beside-300	85	right, marked	85	0
 freecad 73	alone-100	110	right, marked	110	0
 freecad 73	alone-150	110	right	110	0
 freecad 73	alone-300	110	right	110	0
