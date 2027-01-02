@@ -241,7 +241,7 @@ pub fn table(board: &Board) -> String {
     t.head("The check of main");
     t.sets(board, Run::Check);
     let (wrong, missing) = board.silent();
-    t.text(EDGE, "b", "All of them, without a mark");
+    t.text(EDGE, "b", "All WRONG of the check");
     let look = match (wrong, missing) {
         (0, 0) => "m ok",
         (0, _) => "m q",
