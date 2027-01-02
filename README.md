@@ -2,7 +2,7 @@
 
 Reads the letters, digits and signs of technical drawings where the file does not name them: from strokes of a pen, filled shapes, or pixels. Rust, no dependencies, runs in the browser as WebAssembly.
 
-**What it is not sure of, it says.** Each text comes with its place, its angle, what else it can be, and what is doubtful about it.
+**What it is not sure of, it says.** Each text comes with its place, its angle, what else it can be, and what is doubtful about it. A thread that is not in its list of the usual ones, metric and inch, has a mark too, and the usual one beside it when one look-alike makes it: `1/4-2O`, or 1/4-20?
 
 ## An example
 
@@ -52,19 +52,20 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 |---|---|---|---|---|---|
 | 531 values alone, one by one | 147 | 195 | 166 | 0 | **23** |
 | the same 531 values, each at one other angle | 42 | 168 | 298 | 19 | **4** |
-| 300 values by chance, each at every 5 degrees: 21,600 | 3,123 | 10,674 | 7,748 | 53 | **2** |
+| 300 values by chance, each at every 5 degrees: 21,600 | 2,648 | 11,149 | 7,748 | 53 | **2** |
 | 8 values that are another one on their head, in 18 fonts at each quarter: 576 | 64 | 259 | 199 | 54 | **0** |
 | 1,032 values on their head beside texts that stand level | 2 | 489 | 466 | 11 | **64** |
 | 6,144 values with a small ring at the head of a number: a degree sign, or a limit of 0 | 696 | 2,226 | 3,217 | 3 | **2** |
 | 700 made-up pages with more than one text, text by text | 692 | 896 | 1,469 | not counted | **14** |
 | 6,488 texts on 273 made-up sheets | 3,629 | 1,181 | 179 | 1,498 | **1** |
 | 1,728 words with signs that look alike (0 and O, 1 and I) | 627 | 708 | 393 | – | **0** |
+| 1,138 rows of the lists of threads and drills, metric and inch | 591 | 494 | 53 | – | **0** |
 | 2,458 signs and texts in 10 fonts that CAD drawings use | 1,205 | 786 | 372 | 84 | **11** |
 | 1,916 single signs | 705 | 1,122, right or wrong | | 89 | **0** |
-| 108,441 signs, the same at each size, angle and trouble | 35,746 | 65,915, right or wrong | | 6,563 | **217** |
+| 108,441 signs, the same at each size, angle and trouble | 35,744 | 65,919, right or wrong | | 6,563 | **215** |
 | 2,511 signs by hand, from books printed before 1931 and one of the US Navy | 406 | 1,015 | 642 | 386 | **62** |
 
-The last column is the one that must become 0. The 23 are signs of a surface finish; nearly half of the 217 are single letters on their side, such as a C that looks like the sign of a counterbore. A 9 on its head, alone on its sheet, is the same ink as a level 6, so neither is sure. The 64 beside level texts are another size on their head (6, 66, 196) whose neighbours speak for the wrong one ([#13](https://github.com/mkinney/drawread/issues/13)). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
+The last column is the one that must become 0. The 23 are signs of a surface finish; nearly half of the 215 are single letters on their side, such as a C that looks like the sign of a counterbore. A 9 on its head, alone on its sheet, is the same ink as a level 6, so neither is sure. The 64 beside level texts are another size on their head (6, 66, 196) whose neighbours speak for the wrong one ([#13](https://github.com/mkinney/drawread/issues/13)). Of the 21,600, 475 right ones have a mark because no thread has their size (`M67`, `M165`). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
 
 ## Add a case
 

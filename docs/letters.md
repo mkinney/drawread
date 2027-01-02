@@ -6,7 +6,7 @@ One reader for letters, digits and signs that come as strokes of a pen, as fille
 
 In: `Page`: the strokes with their pen, the filled outlines, the pictures as grey pixels, the texts that the file names (each with the box of its capitals), and the height of a capital where the one who asks knows it. Points are counted from the top left, y goes down. A page with too much on it or with broken numbers is refused with `Refusal`, never read halfway.
 
-Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters, its `area`, the `angle` by which it is turned, and how far it is ahead of the second best (`margin`). `alts` says what else single signs can be, `others` what else the whole text can say, and `doubts` what is open about it: `Unknown`, `Bare`, `Turned`, `Coarse`, `Point`, `Framed`, `Crossed`, `Beside`, `Joined`, `Limit` (`src/doubt.rs` says what each means). A sign that could not be read stands as `�`. A size and its limits are texts of their own, and `limit_of` says which text a limit belongs to. A text that the file names goes through as it came. A text is sure only when its margin is not narrow and it has no doubt.
+Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters, its `area`, the `angle` by which it is turned, and how far it is ahead of the second best (`margin`). `alts` says what else single signs can be, `others` what else the whole text can say, and `doubts` what is open about it: `Unknown`, `Bare`, `Turned`, `Coarse`, `Point`, `Framed`, `Crossed`, `Beside`, `Joined`, `Limit`, `Unusual` (`src/doubt.rs` says what each means). A sign that could not be read stands as `�`. A size and its limits are texts of their own, and `limit_of` says which text a limit belongs to. A text that the file names goes through as it came. A text is sure only when its margin is not narrow and it has no doubt.
 
 ## How it reads
 
@@ -19,6 +19,7 @@ Out: `Reader::read` gives an `Answer` with one `Text` for each text: its letters
 5. `settle.rs`, `line.rs`: the row decides what a shape cannot: 0/O/o, 1/I/l, a large or a small letter, where a word ends. `gap.rs`, `whole.rs`: whether the gap at a decimal point is a blank, and `twice.rs`: what may be sure on a page where that joined a number ([below](#the-room-at-a-decimal-point)). A zero that stands only among letters which look the same large and small (`0Z`) stays unsure. `decimal.rs`, `rings.rs`, `form.rs`, `alike.rs`: a digit that comes out of a letter, or a letter out of a digit, needs a second witness ([below](#letters-and-digits-that-look-alike)).
 6. `read.rs`, `turn.rs`, `alone.rs`, `claim.rs`: a row that does not read is tried from its other end; `stands.rs`: where a row reads both ways round, the page says how it stands; what stands alone is judged by the whole page; `joined.rs`: a sign that is wider than its like can be two, and two texts can be one number; each doubt is put into the claim. `weak.rs`: last of all in a row, a sure letter of a picture that shows a weak stroke of another letter loses its "sure" ([below](#letters-with-one-weak-stroke)).
 7. `sure.rs`, `ends.rs`, `torn.rs`: the one test of [what "sure" means](#what-sure-means), at the place where the answer goes out.
+8. `table.rs`, `callout.rs`, `usual.rs`: after that test, a thread or a number drill that is not in the list of the usual ones gets a mark ([below](#threads-and-drills-that-are-usual)).
 
 ## What "sure" means
 
@@ -93,7 +94,7 @@ The examples alone are nearly never sure. The network alone is right most often 
 
 One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at two doors. A zero among such letters is not sure now, and an O is a candidate. No other answer changed by it.
 
-**The large set,** each sign at each size, angle and trouble, is counted in the daily run, in four parts whose sum is compared. Of 108,441 cases 35,746 are right, 65,915 unsure, 6,563 none and **217 WRONG** (36,675 and 221 before [the test at the end](#what-sure-means)). They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
+**The large set,** each sign at each size, angle and trouble, is counted in the daily run, in four parts whose sum is compared. Of 108,441 cases 35,744 are right, 65,919 unsure, 6,563 none and **215 WRONG** (36,675 and 221 before [the test at the end](#what-sure-means), 35,746 and 217 before [the list of threads](#threads-and-drills-that-are-usual)). They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 14 lost their decimal point (`.250` read as `250`).
 
 ## The made-up sheets, with the true input
 
@@ -149,6 +150,33 @@ O and 0, I or l and 1 are the same ink in many hands; S and 5, B and 8, Z and 2,
 | with them | 654 | 681 | 393 | **0** |
 | and with [the room at a point](#the-room-at-a-decimal-point) | 630 | 705 | 393 | **0** |
 | and with [the test at the end](#what-sure-means) | 627 | 708 | 393 | **0** |
+
+### Threads and drills that are usual
+
+`src/tables` has the threads from M1.6 to M36 and from 0 to 1 1/2 inches (UNC, UNF, UNEF, 1-14 UNS, ACME), NPT to 24 inches, the drills by number, letter, fraction and mm, and the clearance holes. Each block of rows names its public sources, and says where two of them differ ([drawread#46](https://github.com/mkinney/drawread/issues/46)).
+
+| what was read | what comes out |
+|---|---|
+| in the list: `M8x1.25-6H`, `#10-32` | as read. Nothing gets surer by it: `M6` and `M8` are both true |
+| not in the list, and one look-alike away from it: `1/4-2O`, `M8X1.2S`, `#1O-32` | as read, with the doubt `Unusual`, and each such entry last among the `others` |
+| not in the list: `1/4-23`, `M8X125`, `M42x4.5` | as read, with the doubt. It can be a special thread |
+
+- **How they are written:** `M8`, `M8x1.25`, `M8X1.25`, `M8×1.25-6H`, `M8 X 1.25`, `M8-1.25`, `M8x1,25`, `4-M5`, `4X M5`; `1/4-20 UNC-2B`, `#10-32`, `NO. 10-32`, `.250-20 UNC`, `1-1/8-7`, `4-1/4-20`, `1/4 NPT`; `#7 DRILL`. A class that no standard of the list has (`UNC-28`) gets the mark too.
+- **A length is no pitch:** in `DIN 912 M6x20`, `ISO 4762 M6x20`, `M6x20 LG` and `M6 x 12 DEEP`. `M6x20` alone gets the mark, because it can be a pitch that lost its point, as in `M8X125`.
+- **Look-alikes** are those that the reader takes for each other itself: 1 I l / (, 0 O o, 5 S, 6 0 O G, 8 B, 2 Z, C [, and the other candidates of the sign (`alts`).
+- **A text of more than 200 signs** gets its mark and no proposals, so that a long row costs no time.
+- **No mark:** sizes, lengths and hole sizes, whatever they are; `10-30`, which can be anything without a `#` or a series; BSP, NPS and stub Acme threads, which the list does not have; a text that the file names.
+
+**One sign of each row read as its look-alike** (`tests/usual.rs`; the silent ones stand by name in `tests/answers/misread.tsv`):
+
+| | misreadings | marked | the right one proposed | only the right one | in silence, because it is another true entry |
+|---|---|---|---|---|---|
+| metric | 980 | 964 | 964 | 948 | 16 |
+| inch | 1,292 | 1,276 | 1,276 | 1,260 | 16 |
+
+**Each row, written in two fonts** (`tests/judge/usual.py`): of 586 metric texts 391 come out right, 195 right with a mark, and none wrong; of 552 inch texts 200 right, 299 right with a mark, 53 wrong with a mark, and none wrong without one. None of the rows that were read right as one text has the doubt `Unusual`.
+
+**What it costs:** a made-up size that no list has, such as `M67`, `M81` or `M165`, has a mark now where it was right and sure. Among the values beside a level 25 these are 57 of 495 (`tests/judge/known-beside.txt`), and 475 of 3,123 of the values by chance at each 5 degrees. On the made-up sheets, whose threads exist, no text lost its "sure". In the large set two `1/4-20` that were a sure `114-20` have a mark now, with `1/4-20` beside them.
 
 ### Letters with one weak stroke
 
@@ -235,28 +263,28 @@ What is wrong without a mark stands by name in [known-cadfonts.txt](../tests/jud
 
 ## At any angle
 
-`tests/judge/turned.py chance --seed 1` makes 300 values by chance (sizes, diameters, radii, angles, threads, counts), each in one of 18 fonts and faces, and turns each by every 5 degrees against the clock: 21,600 readings. **2 are wrong without a mark** (15 before [the test at the end](#what-sure-means); right and sure 3,123, and 3,145 before), by name, font and angle in [known-turned.txt](../tests/judge/known-turned.txt). Counted on 2027-01-01, for each angle right + right with a mark, **WRONG without a mark**, of 300:
+`tests/judge/turned.py chance --seed 1` makes 300 values by chance (sizes, diameters, radii, angles, threads, counts), each in one of 18 fonts and faces, and turns each by every 5 degrees against the clock: 21,600 readings. **2 are wrong without a mark** (15 before [the test at the end](#what-sure-means); right and sure 3,123, and 3,145 before; 2,648 since [the list of threads](#threads-and-drills-that-are-usual)), by name, font and angle in [known-turned.txt](../tests/judge/known-turned.txt). Counted on 2027-01-02, for each angle right + right with a mark, **WRONG without a mark**, of 300:
 
 | turned on by | from level (0) | from 90 | from 180 | from 270 |
 |---|---|---|---|---|
-| 0° | 157 + 70, **0** | 153 + 72, **0** | 0 + 172, **0** | 0 + 169, **0** |
-| 5° | 153 + 80, **0** | 143 + 89, **0** | 2 + 145, **0** | 2 + 143, **0** |
-| 10° | 157 + 65, **0** | 153 + 69, **0** | 0 + 171, **0** | 0 + 170, **0** |
-| 15° | 148 + 73, **0** | 145 + 75, **0** | 0 + 168, **0** | 0 + 169, **0** |
-| 20° | 124 + 96, **0** | 122 + 97, **0** | 0 + 167, **0** | 0 + 167, **0** |
-| 25° | 87 + 127, **0** | 86 + 131, **0** | 0 + 167, **0** | 0 + 168, **0** |
-| 30° | 48 + 162, **0** | 47 + 166, **0** | 0 + 169, **0** | 0 + 169, **0** |
-| 35° | 19 + 196, **0** | 18 + 199, **0** | 0 + 166, **0** | 0 + 170, **0** |
-| 40° | 10 + 206, **0** | 8 + 206, **0** | 0 + 168, **0** | 1 + 174, **0** |
+| 0° | 136 + 91, **0** | 132 + 93, **0** | 0 + 172, **0** | 0 + 169, **0** |
+| 5° | 130 + 103, **0** | 123 + 109, **0** | 2 + 145, **0** | 2 + 143, **0** |
+| 10° | 136 + 86, **0** | 132 + 90, **0** | 0 + 171, **0** | 0 + 170, **0** |
+| 15° | 126 + 95, **0** | 123 + 97, **0** | 0 + 168, **0** | 0 + 169, **0** |
+| 20° | 102 + 118, **0** | 100 + 119, **0** | 0 + 167, **0** | 0 + 167, **0** |
+| 25° | 70 + 144, **0** | 69 + 148, **0** | 0 + 167, **0** | 0 + 168, **0** |
+| 30° | 40 + 170, **0** | 39 + 174, **0** | 0 + 169, **0** | 0 + 169, **0** |
+| 35° | 16 + 199, **0** | 15 + 202, **0** | 0 + 166, **0** | 0 + 170, **0** |
+| 40° | 9 + 207, **0** | 7 + 207, **0** | 0 + 168, **0** | 1 + 174, **0** |
 | 45° | 4 + 216, **0** | 1 + 197, **0** | 0 + 168, **0** | 3 + 195, **0** |
-| 50° | 10 + 209, **0** | 0 + 172, **0** | 0 + 167, **0** | 10 + 205, **0** |
-| 55° | 20 + 199, **0** | 0 + 168, **0** | 0 + 167, **0** | 20 + 197, **1** |
-| 60° | 35 + 184, **0** | 0 + 166, **0** | 0 + 165, **0** | 35 + 179, **0** |
-| 65° | 75 + 141, **0** | 0 + 168, **0** | 0 + 167, **1** | 76 + 140, **0** |
-| 70° | 121 + 96, **0** | 0 + 164, **0** | 0 + 164, **0** | 122 + 96, **0** |
-| 75° | 134 + 82, **0** | 0 + 167, **0** | 0 + 167, **0** | 136 + 80, **0** |
-| 80° | 152 + 68, **0** | 1 + 167, **0** | 1 + 167, **0** | 155 + 65, **0** |
-| 85° | 112 + 108, **0** | 0 + 120, **0** | 0 + 117, **0** | 117 + 105, **0** |
+| 50° | 9 + 210, **0** | 0 + 172, **0** | 0 + 167, **0** | 9 + 206, **0** |
+| 55° | 18 + 201, **0** | 0 + 168, **0** | 0 + 167, **0** | 18 + 199, **1** |
+| 60° | 32 + 187, **0** | 0 + 166, **0** | 0 + 165, **0** | 32 + 182, **0** |
+| 65° | 61 + 155, **0** | 0 + 168, **0** | 0 + 167, **1** | 62 + 154, **0** |
+| 70° | 100 + 117, **0** | 0 + 164, **0** | 0 + 164, **0** | 101 + 117, **0** |
+| 75° | 113 + 103, **0** | 0 + 167, **0** | 0 + 167, **0** | 115 + 101, **0** |
+| 80° | 131 + 89, **0** | 1 + 167, **0** | 1 + 167, **0** | 134 + 86, **0** |
+| 85° | 94 + 126, **0** | 0 + 120, **0** | 0 + 117, **0** | 99 + 123, **0** |
 
 - **Aslant** most values are read as they are level, from below and from the right of the sheet: 210 to 220 of 300 between 30 and 60 degrees are right, for 227 level, and nearly all of them have a mark there. The direction of a row comes from its own signs, before they are joined ([#12](https://github.com/mkinney/drawread/issues/12)): the line along the heads of two signs and the line along their feet run the same way (`slope.rs`), and the row is followed from there to both of its ends (`aslant.rs`, `chain.rs`). What is found aslant counts only when it reads as writing, as dashes and crosses of a drawing stand in line too.
 - **A text that is read aslant is never sure** (`both.rs`). The page is read twice, and the reading without rows aslant comes first. At the one place where the answer goes out, a text is as that first reading has it, when it has the same letters from the same signs; each other one has the doubt `Aslant`, and what the first reading says of its signs is the first of its `others`. So nothing is sure here that is not sure without rows aslant, whatever stands beside what: that holds by how it is made. `tests/judge/aslant.py` asks it of all pages of the judges, and there is no list of exceptions.
@@ -280,7 +308,7 @@ What is wrong without a mark stands by name in [known-cadfonts.txt](../tests/jud
   | the 300 values by chance, seed 1, beside 25 | 2 | **0** |
   | the same, seed 2 | 5 | **2** |
 
-  The same 1,032 values standing level get no mark by these rules: 605 right, 223 right with a mark, 200 wrong with a mark, 4 nothing, 0 WRONG. **What stays wrong:** the 64 are sizes both ways round (6 and 9, 66 and 99, 196 and 961, 166 and 991, 86 and 98), and their neighbours speak for the wrong one. **A wider rule was tried and not taken:** a mark at each such number, whatever stands beside it. It leaves 0 of the 64, and takes "sure" from more than 2 of 100 right texts over the sets of `./check.sh`: 81 of 609 here, and 33 more of 6,834 sure texts on the made-up sheets ([#13](https://github.com/mkinney/drawread/issues/13)).
+  The same 1,032 values standing level get no mark by these rules: 548 right, 280 right with a mark (605 and 223 before [the list of threads](#threads-and-drills-that-are-usual)), 200 wrong with a mark, 4 nothing, 0 WRONG. **What stays wrong:** the 64 are sizes both ways round (6 and 9, 66 and 99, 196 and 961, 166 and 991, 86 and 98), and their neighbours speak for the wrong one. **A wider rule was tried and not taken:** a mark at each such number, whatever stands beside it. It leaves 0 of the 64, and takes "sure" from more than 2 of 100 right texts over the sets of `./check.sh`: 81 of 609 here, and 33 more of 6,834 sure texts on the made-up sheets ([#13](https://github.com/mkinney/drawread/issues/13)).
 - The judges do not look at the angle that the reader gives.
 
 The 531 values of [values.tsv](../tests/values.tsv) are read level and once more at an angle that the number of each decides. 134 that are right level, with or without a mark, are not right there; 4 are wrong without a mark, as before rows aslant were read.
@@ -378,6 +406,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
 - Worn paper: faint ink, broken and thick strokes, fax and JPEG still give wrong answers without a mark (the table above).
 - A dash before a number in a picture is never sure, so a true minus always gets a mark.
 - How many marked texts stand where the labels have none is not counted by the judge: a mark too many costs a person a look and is not in the tables above.
+- **The list of threads has no BSP, G and Rc threads,** no counterbores and no angles of countersinks yet, and a thread that was read as another true one (`M10` as `M16`) has no mark by it.
 
 ## The tools
 
@@ -386,6 +415,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
     python3 -I tests/judge/doors.py pack                                    the signs, into target/letters/doors
     python3 -I tests/judge/run.py doors [--way net]
     python3 -I tests/judge/alike.py                                         words with signs that look alike
+    python3 -I tests/judge/usual.py                                         each row of the lists of threads and drills, in two fonts
     python3 -I tests/judge/weak.py [--seed 1] [--than ASK]                  letters with one weak stroke, by chance
     python3 -I tests/judge/gaps.py [--seed 1] [--rounds 1]                  the room at a point, by chance
     python3 -I tests/judge/before.py [--seed 2]                             a blank before the point, on 3,600 pages
