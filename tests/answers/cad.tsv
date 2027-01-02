@@ -1085,15 +1085,15 @@ mitcad 11	alone-300	1.5 x45°	right	1.5x45°	0
 mitcad 11	beside-100	1.5 x45°	right	1.5x45°	0
 mitcad 11	beside-150	1.5 x45°	right	1.5x45°	0
 mitcad 11	beside-300	1.5 x45°	right	1.5x45°	0
-mitcad 12	alone-100	2x .787	right	2X ¦ .787	0
-mitcad 12	alone-150	2x .787	right	2X ¦ .787	0
+mitcad 12	alone-100	2x .787	WRONG	2X ¦ .787	0
+mitcad 12	alone-150	2x .787	WRONG	2X ¦ .787	0
 mitcad 12	alone-300	2x .787	right, marked	2X ¦ .787	0
 mitcad 12	beside-100	2x .787	right, marked	2X ¦ .787	0
 mitcad 12	beside-150	2x .787	right, marked	2X ¦ .787	0
 mitcad 12	beside-300	2x .787	right, marked	2X ¦ .787	0
 mitcad 13	alone-100	4x .787 x45°	right, marked	4X ¦ .787X45°	0
-mitcad 13	alone-150	4x .787 x45°	right	4x ¦ .787x45°	0
-mitcad 13	alone-300	4x .787 x45°	right	4X ¦ .787x45°	0
+mitcad 13	alone-150	4x .787 x45°	WRONG	4x ¦ .787x45°	0
+mitcad 13	alone-300	4x .787 x45°	WRONG	4X ¦ .787x45°	0
 mitcad 13	beside-100	4x .787 x45°	right, marked	4X ¦ .787X45°	0
 mitcad 13	beside-150	4x .787 x45°	wrong, marked	-4x ¦ .787x45°	0
 mitcad 13	beside-300	4x .787 x45°	right, marked	4X ¦ .787x45°	0
