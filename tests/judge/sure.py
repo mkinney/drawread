@@ -240,7 +240,7 @@ def main():
         (now, got), (was, had) = grade(page, new), grade(page, old)
         counts[page.issue][now] += 1
         if now in GRADES[:2]:
-            faults.append(f"#{page.issue} {page.name}: {now}: {got}")
+            faults.append(f"issue {page.issue}: {page.name}: {now}: {got}")
         if given.all or now in GRADES[:2] or was != now:
             print(f"#{page.issue}  {now}  {page.name}: {got}" + (f"   [other: {was}: {had}]" if given.than and (was, had) != (now, got) else ""))
     print("issue  " + "  ".join(GRADES))

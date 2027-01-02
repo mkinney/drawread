@@ -63,7 +63,7 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 | 108,441 signs, the same at each size, angle and trouble | 35,809 | 65,848, right or wrong | | 6,563 | **221** |
 | 2,511 signs by hand, from books printed before 1931 and one of the US Navy | 406 | 1,015 | 642 | 386 | **62** |
 
-The last column is the one that must become 0. The 23 are signs of a surface finish; most of the 221 are single letters on their side, such as a C that looks like the sign of a counterbore. A 9 on its head, alone on its sheet, is the same ink as a level 6, so neither is sure. The 64 beside level texts are another size on their head (6, 66, 196) whose neighbours speak for the wrong one ([#13](https://github.com/mkinney/drawread/issues/13)). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
+The last column is the one that must become 0. The 23 are signs of a surface finish; nearly half of the 221 are single letters on their side, such as a C that looks like the sign of a counterbore. A 9 on its head, alone on its sheet, is the same ink as a level 6, so neither is sure. The 64 beside level texts are another size on their head (6, 66, 196) whose neighbours speak for the wrong one ([#13](https://github.com/mkinney/drawread/issues/13)). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
 
 ## Add a case
 
@@ -77,6 +77,6 @@ For drawings that must stay private there is `cargo run --release --example scor
 
 ## Work on it
 
-`./check.sh` runs format, clippy, tests and judges; `./check.sh --daily` runs what is slow, or parts of it by name. [AGENTS.md](AGENTS.md) has the rules, [CHANGELOG.md](CHANGELOG.md) what has changed.
+`./check.sh` runs format, clippy, tests and judges; `./check.sh --daily` runs what is slow, or parts of it by name (`--write` makes the lists of either new). [AGENTS.md](AGENTS.md) has the rules, [CHANGELOG.md](CHANGELOG.md) what has changed.
 
 Apache-2.0. What is in the tests and not ours has its source and licence in [tests/README.md](tests/README.md) and [NOTICE](NOTICE), and each font in [tests/fonts/FONTS.md](tests/fonts/FONTS.md).

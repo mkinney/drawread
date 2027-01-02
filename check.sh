@@ -3,16 +3,14 @@
 #
 #     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the examples of the issues, the limits, the sheets, the room at a point and the rule of a text aslant, and the count of the values
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
-#     ./check.sh --daily    what is slow: the damaged sheets, the large set of signs, values by chance at each angle, sizes with their limits by chance, the network taught again
-#     ./check.sh --daily NAME...    only these parts of it, as the jobs of the CI do: damaged, chance, sizes, large-1 to large-4, taught
+#     ./check.sh --daily [--write] [NAME...]
+#                           what is slow: damaged, chance, sizes, large-1 to large-4, taught; --write makes their lists new (all four large parts together for known-large.txt)
 #
 # The logs are in target/check. It needs Rust and Python 3 without packages.
 set -u
 cd "$(dirname "$0")" || exit 1
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" PYTHONDONTWRITEBYTECODE=1
 logs=target/check
-mkdir -p "$logs"
-rm -f "$logs"/*.failed "$logs"/large-*.json
 
 judge() { python3 -I "tests/judge/$1.py" "${@:2}"; }
 
@@ -64,8 +62,8 @@ large() {
   judge doors pack --large --part "$1" --out "target/letters/doors-large/part-$1" && judge run doors --large --part "$1" &&
     judge aslant "target/letters/doors-large/part-$1"/*.pack
 }
-chance() { judge turned chance --seed 1 && judge aslant target/letters/turned/chance.pack; }
-sizes() { judge sizes --seed 1 && judge aslant target/letters/turned/sizes-1.pack && judge aslant --chance; }
+chance() { judge turned chance --seed 1 $write && judge aslant target/letters/turned/chance.pack; }
+sizes() { judge sizes --seed 1 $write && judge aslant target/letters/turned/sizes-1.pack && judge aslant --chance; }
 # After the others, as it reads the pages that they made.
 aslant() { judge aslant; }
 # The same numbers come out again, byte for byte, on Linux x86-64 (docs/letters.md).
@@ -84,23 +82,49 @@ part() {
 }
 
 write=
+want_daily=
+chosen=
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --write) write=--write ;;
+    --daily) want_daily=1 ;;
+    ""|-*)
+      sed -n '4,7p' "$0"
+      exit 2
+      ;;
+    *) chosen="${chosen:+$chosen }$1" ;;
+  esac
+  shift
+done
+
 daily=
-case "${1:-}" in
-  "") ;;
-  --write) write=--write ;;
-  --daily)
-    shift
-    parts=$(judge parts names) || exit 1
-    daily=${*:-$parts}
-    for name in $daily; do
+large_mode=none
+if [ -n "$want_daily" ]; then
+  parts=$(judge parts names) || exit 1
+  if [ -z "$chosen" ]; then
+    daily=$parts
+  else
+    seen=" "
+    for name in $chosen; do
       case " $parts " in *" $name "*) ;; *) echo "the parts are: $parts" && exit 2 ;; esac
+      case "$seen" in *" $name "*) continue ;; esac
+      seen="$seen$name "
+      daily="${daily:+$daily }$name"
     done
-    ;;
-  *)
-    sed -n '4,7p' "$0"
+    [ -n "$daily" ] || { echo "the parts are: $parts"; exit 2; }
+  fi
+  large_mode=$(judge parts large $daily) || exit 1
+  if [ "$large_mode" = some ] && [ -n "$write" ]; then
+    echo "--write needs all parts of the large set together to write known-large.txt"
     exit 2
-    ;;
-esac
+  fi
+elif [ -n "$chosen" ]; then
+  sed -n '4,7p' "$0"
+  exit 2
+fi
+
+mkdir -p "$logs"
+rm -f "$logs"/*.failed "$logs"/large-*.json
 
 step packs-of-signs packs_of_signs &
 case " $daily " in "  " | *" damaged "*) step packs-of-sheets judge sheets pack & ;; esac
@@ -115,11 +139,12 @@ if [ -n "$daily" ]; then
     [ "$name" = taught ] || step "$name" part "$name" &
   done
   wait
-  [ "$daily" != "$parts" ] || step signs-large judge parts sum "$logs"
+  [ "$large_mode" != all ] || step signs-large judge parts sum "$logs" $write
   case " $daily " in *" taught "*) step taught taught ;; esac
   all_well
-  [ "$daily" != "$parts" ] || grep -h '^WRONG without' "$logs/signs-large.log"
   for name in $daily; do tail -n 2 "$logs/$name.log"; done
+  [ "$large_mode" != all ] || grep -h '^WRONG without' "$logs/signs-large.log"
+  [ "$large_mode" != some ] || echo "only some parts of the large set ran; known-large.txt was not compared"
   echo "All is well, $SECONDS s"
   exit
 fi
