@@ -58,7 +58,7 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 | 6,144 values with a small ring at the head of a number: a degree sign, or a limit of 0 | 698 | 2,224 | 3,195 | 3 | **24** |
 | 700 made-up pages with more than one text, text by text | 705 | 883 | 1,445 | not counted | **38** |
 | 6,488 texts on 273 made-up sheets | 3,633 | 1,177 | 179 | 1,498 | **1** |
-| 79,550 screenshots of 430 dimensions, a capital 8 to 29 dots high: [from 16 dots on](tests/shots/README.md) a sure one that no line crosses may be trusted, from 22 if it was made larger | 44,329 | 15,748 | 18,056 | 1,330 | **97** |
+| 79,550 screenshots of 430 dimensions, a capital 8 to 29 dots high: [from 16 dots on](tests/shots/README.md) no sure text was false, from 22 if the picture was made larger; 27 of the last column came out as two or more sure texts, such as `2x` and `.787` | 44,302 | 15,748 | 18,056 | 1,330 | **124** |
 | 16,770 screenshots that cut a dimension off, which is no value then | – | 11,934, right or wrong | | 2,485 | **2,351** |
 | 1,728 words with signs that look alike (0 and O, 1 and I) | 630 | 705 | 393 | – | **0** |
 | 1,916 single signs | 721 | 1,106, right or wrong | | 89 | **0** |
