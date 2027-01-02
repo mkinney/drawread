@@ -122,6 +122,8 @@ mod tests {
             row: None,
             pieces: Vec::new(),
             limit: None,
+            aslant: false,
+            agree: false,
         }
     }
 

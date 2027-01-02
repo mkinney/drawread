@@ -6,7 +6,7 @@
 use crate::alone::{Alone, beside, kept, unlike, usual};
 use crate::claim::{Said, claim};
 use crate::form::bar;
-use crate::frame::{LEVEL, Span, UPRIGHT};
+use crate::frame::{LEVEL, Span};
 use crate::gap::Points;
 use crate::ink::{Named, Page, Refusal};
 use crate::joined::{cut, joined};
@@ -28,6 +28,9 @@ static EXAMPLES: &[u8] = include_bytes!("examples.bin");
 const COARSE: f64 = 7.0;
 /// Pixels: where a capital is lower than this, a point is three pixels or fewer and can be lost as dust.
 const FAINT: f64 = 24.0;
+
+/// Degrees: so near to the turn where the other end of a row is its beginning, both ends are read.
+const ABOUT: f64 = 5.0;
 
 /// Why a row is not handed on: a bare line of the drawing, or a shape that says nothing, with where it is.
 enum Left {
@@ -61,35 +64,14 @@ pub struct Found {
     /// The pieces of ink that it was read from, and of a limit one piece of its size (`limits`).
     pub pieces: Vec<usize>,
     pub limit: Option<usize>,
+    pub aslant: bool,
+    pub agree: bool,
 }
 
 pub struct Read {
     pub texts: Vec<Found>,
     /// How much ink of the page was not looked at as letters: lines of the drawing, and rows that say nothing.
     pub left: usize,
-}
-
-/// What a named text says about a sign that stands alone beside it: which way it is read, and how high a capital is.
-/// Its box is the box of its capitals.
-pub fn lead(named: &Named) -> Lead {
-    let a = named.area;
-    let area = Span {
-        u0: a.left,
-        u1: a.right,
-        v0: a.top,
-        v1: a.bottom,
-    };
-    let upright = area.high() > 1.3 * area.wide() && named.letters.chars().count() > 1;
-    let (frame, thick) = if upright {
-        (UPRIGHT, area.wide())
-    } else {
-        (LEVEL, area.high())
-    };
-    Lead {
-        area,
-        frame,
-        cap: thick,
-    }
 }
 
 impl Reader {
@@ -151,7 +133,9 @@ impl Reader {
         }
         let mut other: Option<String> = None;
         let alone = row.signs.len() == 1 && !row.lines.placed;
-        let upright = (45.0..135.0).contains(&row.frame.turned().abs());
+        // At 45 degrees to the left a row found aslant can begin at either end, and a hair decides at which.
+        let more = if row.aslant { ABOUT } else { 0.0 };
+        let upright = (45.0 - more..135.0 + more).contains(&row.frame.turned().abs());
         if !line.is_sure() || (upright && !alone) {
             // From its other end; a sign alone that nothing leads also on each of its sides, and two pieces above each
             // other also as two signs of a row on its side.
@@ -288,6 +272,8 @@ impl Reader {
             row: stands,
             pieces: row.pieces(),
             limit: row.limit,
+            aslant: row.aslant,
+            agree: row.agree,
         };
         match lone {
             None => Ok(found),
@@ -300,6 +286,7 @@ impl Reader {
     }
 
     /// The texts of a page from its rows, with its numbers cut at their points in one of the two ways: `twice.rs` asks.
+    /// `held`, where rows aslant are looked for: the pieces of what is sure without them (`both.rs`).
     pub(crate) fn texts(
         &self,
         page: &Page,
@@ -307,6 +294,7 @@ impl Reader {
         leads: &[Lead],
         found: Vec<Row>,
         points: &Points,
+        held: Option<&[bool]>,
     ) -> Result<Read, Refusal> {
         let mut texts: Vec<Found> = Vec::new();
         for named in &page.named {
@@ -324,6 +312,8 @@ impl Reader {
                 row: None,
                 pieces: Vec::new(),
                 limit: None,
+                aslant: false,
+                agree: false,
             });
         }
         let mut shapes: Vec<Area> = Vec::new();
@@ -373,7 +363,9 @@ impl Reader {
                 Some(piece) => self.says(sheet, *piece, frame, lines),
                 None => NONE,
             };
-            waiting = rows(again.len(), &span, page.cap, leads, &says)?;
+            let held: Option<Vec<bool>> = held.map(|h| again.iter().map(|i| h[*i]).collect());
+            let held = held.as_deref();
+            waiting = rows(again.len(), &span, page.cap, leads, &says, held)?;
             for row in waiting.iter_mut() {
                 row.limit = row.limit.and_then(|i| again.get(i).copied());
                 let all = row.signs.iter_mut().chain(row.rings.iter_mut());

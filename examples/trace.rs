@@ -14,8 +14,7 @@ use drawread::inside::frame::LEVEL;
 use drawread::inside::judge::{Judge, Way};
 use drawread::inside::kept::Kept;
 use drawread::inside::net::{NONE, Net};
-use drawread::inside::read::lead;
-use drawread::inside::rows::{Lead, rows};
+use drawread::inside::rows::{Lead, lead, rows};
 use drawread::inside::sheet::Sheet;
 
 fn main() -> Result<(), String> {
@@ -57,8 +56,15 @@ fn main() -> Result<(), String> {
             let seen = sheet.seen(&[piece], frame, lines);
             seen.map_or(NONE, |(input, _)| judge.says(&input))
         };
-        let found = rows(sheet.count(), &span, case.page.cap, &leads, &says)
-            .map_err(|e| format!("{e:?}"))?;
+        let found = rows(
+            sheet.count(),
+            &span,
+            case.page.cap,
+            &leads,
+            &says,
+            Some(&vec![false; sheet.count()]),
+        )
+        .map_err(|e| format!("{e:?}"))?;
         for row in &found {
             println!(
                 "  row turned {:.0} cap {:.1} placed {} led {} guests {:?}: {:?}",

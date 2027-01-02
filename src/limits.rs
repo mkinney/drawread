@@ -76,7 +76,10 @@ fn in_two(d: &Draft, span: SpanOf, reads: Reads) -> Option<[Draft; 2]> {
     let tilt = (d.frame.turned() - d.base.turned()).abs();
     let frame = if tilt < TILT { d.base } else { d.frame };
     let (size, limit) = d.members.split_at(cut);
-    let [size, limit] = [size, limit].map(|some| Draft::new(some.to_vec(), frame, span));
+    let [size, limit] = [size, limit].map(|some| Draft {
+        aslant: d.aslant,
+        ..Draft::new(some.to_vec(), frame, span)
+    });
     (is_size(&size, reads) && is_limit(&limit, reads)).then_some([size, limit])
 }
 
@@ -182,7 +185,8 @@ pub fn apart(
             continue;
         }
         rows.retain(|i| is_limit(&drafts[*i], reads));
-        let new = gathered(size, &loose, span, reads);
+        let mut new = gathered(size, &loose, span, reads);
+        new.iter_mut().for_each(|d| d.aslant = size.aslant);
         for piece in new.iter().flat_map(|d| &d.members) {
             drafts.iter_mut().for_each(|d| d.take_out(*piece));
         }

@@ -1,7 +1,8 @@
 //! A row of signs as the reader gets it, and what leads a sign that stands alone.
 //! Provenance: original code.
 
-use crate::frame::{Frame, Lines, Span};
+use crate::frame::{Frame, LEVEL, Lines, Span, UPRIGHT};
+use crate::ink::Named;
 
 /// A row of signs, in the order in which they are read.
 #[derive(Clone, Debug, PartialEq)]
@@ -21,6 +22,10 @@ pub struct Row {
     pub crossed: bool,
     /// The small marks that were put to this row from elsewhere: when the row says nothing, they are read by themselves.
     pub guests: Vec<usize>,
+    /// It was found by its own direction (`aslant`).
+    pub aslant: bool,
+    /// Three signs or more of it agree on one direction, one height and one spacing (`aslant`).
+    pub agree: bool,
     /// The limit of a size: a piece of that size.
     pub limit: Option<usize>,
     /// A size or its limit: the limit stands behind, so it is known which end is the first.
@@ -79,4 +84,27 @@ pub struct Lead {
     pub area: Span,
     pub frame: Frame,
     pub cap: f64,
+}
+
+/// What a named text says about a sign that stands alone beside it: which way it is read, and how high a capital is.
+/// Its box is the box of its capitals.
+pub fn lead(named: &Named) -> Lead {
+    let a = named.area;
+    let area = Span {
+        u0: a.left,
+        u1: a.right,
+        v0: a.top,
+        v1: a.bottom,
+    };
+    let upright = area.high() > 1.3 * area.wide() && named.letters.chars().count() > 1;
+    let (frame, thick) = if upright {
+        (UPRIGHT, area.wide())
+    } else {
+        (LEVEL, area.high())
+    };
+    Lead {
+        area,
+        frame,
+        cap: thick,
+    }
 }

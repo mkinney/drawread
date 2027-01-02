@@ -3,19 +3,20 @@
 //! stand. A sign alone is read as the text near it is read.
 //! Provenance: original code. The gaps follow `reader/src/scan/text.rs` of pull request #275 of pdf2sc.
 
+use crate::aslant::aslant;
 use crate::draft::{Draft, Made};
 use crate::frame::{Frame, LEVEL, Lines, Span, UPRIGHT};
 use crate::ink::Refusal;
 use crate::limits::{Reads, apart};
 use crate::pieces::LARGEST;
-pub use crate::row::{Lead, Row};
+pub use crate::row::{Lead, Row, lead};
 
 /// Two pieces are of like height when the lower one has this part of the higher one.
 pub const LIKE: f64 = 0.55;
 /// So much of the higher one they share down the row.
 const SHARED: f64 = 0.5;
 /// So far apart they may stand, in heights of the higher one.
-const GAP: f64 = 0.9;
+pub const GAP: f64 = 0.9;
 /// A small mark stands at most this far before or behind its row, and above or below it, in heights of a capital.
 const BESIDE: f64 = 0.6;
 const ABOVE: f64 = 0.4;
@@ -23,7 +24,7 @@ const ABOVE: f64 = 0.4;
 const WIDEST: f64 = 1.7;
 const HIGHEST: f64 = 2.2;
 /// A piece lies flat when it is lower than this part of its width.
-const FLAT: f64 = 0.35;
+pub const FLAT: f64 = 0.35;
 /// A sign alone that is smaller than this part of the capitals of a row near it is not led by that row: were it a mark of
 /// the row, it would stand in it.
 const LEAST: f64 = 0.45;
@@ -54,6 +55,14 @@ struct Link {
     tight: f64,
 }
 
+/// Two pieces of like height stand beside each other in a row: how near, from 0 to 1.
+pub fn linked(a: &Span, b: &Span) -> Option<f64> {
+    let (high, low) = (a.high().max(b.high()), a.high().min(b.high()));
+    let [along, down] = a.shared(b);
+    let beside = low >= LIKE * high && down >= SHARED * high && -along <= GAP * high;
+    beside.then(|| 1.0 - (-along).max(0.0) / (GAP * high))
+}
+
 fn links(spans: &[Span], pairs: &mut usize) -> Result<Vec<Link>, Refusal> {
     let mut order: Vec<usize> = (0..spans.len()).collect();
     order.sort_by(|a, b| spans[*a].u0.total_cmp(&spans[*b].u0));
@@ -66,15 +75,11 @@ fn links(spans: &[Span], pairs: &mut usize) -> Result<Vec<Link>, Refusal> {
                 break;
             }
             count_pair(pairs)?;
-            let (high, low) = (a.high().max(b.high()), a.high().min(b.high()));
-            let [along, down] = a.shared(b);
-            if low >= LIKE * high && down >= SHARED * high && -along <= GAP * high {
-                out.push(Link {
-                    a: *i,
-                    b: *j,
-                    tight: 1.0 - (-along).max(0.0) / (GAP * high),
-                });
-            }
+            out.extend(linked(a, b).map(|tight| Link {
+                a: *i,
+                b: *j,
+                tight,
+            }));
         }
     }
     Ok(out)
@@ -248,15 +253,20 @@ fn marks(
 
 /// `count` pieces; `span` gives the box of some of them in a frame. `cap`: how high a capital is, where the one who asks
 /// knows it. `named`: the texts that the PDF names, which lead a sign that stands alone beside them. `reads`: what one piece says.
+/// `held`: rows that stand aslant are looked for too, and these pieces stand in a text that is sure without them (`aslant`).
 pub fn rows(
     count: usize,
     span: SpanOf,
     cap: Option<f64>,
     named: &[Lead],
     reads: Reads,
+    held: Option<&[bool]>,
 ) -> Result<Vec<Row>, Refusal> {
     let mut pairs = 0;
     let mut drafts = drafts(count, span, named, &mut pairs)?;
+    if let Some(held) = held {
+        aslant(held, &mut drafts, span, reads, &mut pairs)?;
+    }
     apart(&mut drafts, span, reads, &mut pairs)?;
     marks(&mut drafts, span, named, &mut pairs)?;
     // A sign alone does not say how high a capital is, nor which way it is read: the one who asks does, or what is near.
@@ -351,6 +361,8 @@ pub fn rows(
             led,
             beside,
             guests: d.guests.clone(),
+            aslant: d.aslant,
+            agree: d.agree,
             limit: d.limit,
             paired: d.paired,
         });

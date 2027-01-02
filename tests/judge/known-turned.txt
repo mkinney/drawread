@@ -12,17 +12,7 @@
 98° in the font stencil-slanted at 185 degrees: got 086, level it is right
 98° in the font stencil-slanted at 275 degrees: got 086, level it is right
 M165 in the font cad at 185 degrees: got S91W, level it is wrong, marked
-M165 in the font cad at 215 degrees: got 91WS, level it is wrong, marked
-M165 in the font cad at 220 degrees: got 91WS, level it is wrong, marked
 M165 in the font cad at 275 degrees: got S91W, level it is wrong, marked
-M165 in the font cad at 305 degrees: got 91WS, level it is wrong, marked
-M165 in the font cad at 310 degrees: got 91WS, level it is wrong, marked
 M5 in the font typewriter at 175 degrees: got SW, level it is right
 M88 in the font hand-2 at 175 degrees: got 88H, level it is right, marked
 M88 in the font hand-2 at 265 degrees: got 88H, level it is right, marked
-R104.76 in the font serif at 335 degrees: got R104.7 6, level it is right
-R104.76 in the font serif at 65 degrees: got R104.7 6, level it is right
-R114.8 in the font narrow at 150 degrees: got R114. 8, level it is right
-R114.8 in the font narrow at 210 degrees: got R114. 8, level it is right
-R114.8 in the font narrow at 240 degrees: got R114. 8, level it is right
-R114.8 in the font narrow at 300 degrees: got R114. 8, level it is right

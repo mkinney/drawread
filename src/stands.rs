@@ -145,6 +145,8 @@ mod tests {
             beside: false,
             crossed: false,
             guests: Vec::new(),
+            aslant: false,
+            agree: false,
             limit: None,
             paired: false,
         };
@@ -157,6 +159,8 @@ mod tests {
             row: Some(row),
             pieces: Vec::new(),
             limit: None,
+            aslant: false,
+            agree: false,
         }
     }
 

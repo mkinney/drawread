@@ -38,7 +38,7 @@ All fonts that the tests and the teaching use are in this folder, each once, **u
 - **Taught:** the reader was taught with these ten. They stand by name in [shapes.py](../judge/shapes.py), so a font that is added here for a test never teaches.
 - **For whole dimension texts only:** `narrow-2`, `typewriter-2`, `stencil-cut-2`, `slanted`, `hand-3` and `mono-dot`. They stand in `MORE` of fonts.py; the sign tests have no cases for them.
 - **Arimo is here as two different files:** the one with a changeable weight, of which the teaching uses the normal one, and the one with one weight, which the sign tests use.
-- **The values:** the outlines of our own values in [own.tsv](../values/own.tsv) are drawn with nine of these fonts. Other pictures made with them are not kept here.
+- **The values:** the outlines of our own values in [own.tsv](../values/own.tsv) are drawn with fourteen of these fonts. Other pictures made with them are not kept here.
 
 ## Signs that a font does not have
 

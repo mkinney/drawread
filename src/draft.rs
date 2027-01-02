@@ -22,6 +22,10 @@ pub struct Draft {
     pub spans: Vec<Span>,
     /// The small marks that were put to this row from elsewhere.
     pub guests: Vec<usize>,
+    /// It was found by its own direction (`aslant`).
+    pub aslant: bool,
+    /// Three signs or more of it agree on one direction, one height and one spacing (`aslant`).
+    pub agree: bool,
     /// The limit of a size: a piece of that size.
     pub limit: Option<usize>,
     /// Its lines are known though it can be one piece alone: a size or its limit, by which the other is judged.
@@ -108,8 +112,28 @@ impl Draft {
             members: order.iter().map(|i| members[*i]).collect(),
             spans: order.iter().map(|i| spans[*i]).collect(),
             guests: Vec::new(),
+            aslant: false,
+            agree: false,
             limit: None,
             paired: false,
+        }
+    }
+
+    /// A row whose direction is known already.
+    pub fn along(
+        members: Vec<usize>,
+        frame: Frame,
+        span: &dyn Fn(&[usize], &Frame) -> Span,
+    ) -> Self {
+        let mut of: Vec<(usize, Span)> =
+            members.iter().map(|m| (*m, span(&[*m], &frame))).collect();
+        of.sort_by(|a, b| a.1.u0.total_cmp(&b.1.u0));
+        let (members, spans): (Vec<usize>, Vec<Span>) = of.into_iter().unzip();
+        Self {
+            lines: lines(&spans, members.len() > 1),
+            members,
+            spans,
+            ..Self::new(Vec::new(), frame, span)
         }
     }
 

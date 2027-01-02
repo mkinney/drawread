@@ -7,31 +7,42 @@
 use crate::doubt::Doubt;
 use crate::gap::Points;
 use crate::ink::{Page, Refusal};
-use crate::read::{Found, Read, Reader, lead};
-use crate::rows::{Lead, rows};
+use crate::read::{Found, Read, Reader};
+use crate::rows::{Lead, lead, rows};
 use crate::seam::{Margin, Written};
 use crate::sheet::Sheet;
 use std::collections::BTreeMap;
 
 impl Reader {
-    /// All rows of a page as they were found: `door.rs` hands them on.
-    pub fn found(&self, page: &Page) -> Result<Read, Refusal> {
-        let (sheet, large) = Sheet::of(page)?;
+    /// All rows of a page as they were found, for `both.rs`. `held`, where rows aslant are looked for: the pieces of what is
+    /// sure without them. Where there is no row aslant, it says nothing then.
+    pub(crate) fn pass(
+        &self,
+        page: &Page,
+        sheet: &Sheet,
+        held: Option<&[bool]>,
+    ) -> Result<Read, Refusal> {
         let leads: Vec<Lead> = page.named.iter().map(lead).collect();
         let found = rows(
             sheet.count(),
             &|which, frame| sheet.span(which, frame),
             page.cap,
             &leads,
-            &|piece, frame, lines| self.says(&sheet, piece, frame, lines),
+            &|piece, frame, lines| self.says(sheet, piece, frame, lines),
+            held,
         )?;
+        if held.is_some() && !found.iter().any(|r| r.aslant) {
+            return Ok(Read {
+                texts: Vec::new(),
+                left: 0,
+            });
+        }
         let points = Points::new(true);
-        let mut read = self.texts(page, &sheet, &leads, found.clone(), &points)?;
+        let mut read = self.texts(page, sheet, &leads, found.clone(), &points, held)?;
         if points.any_joined() {
-            let old = self.texts(page, &sheet, &leads, found, &Points::new(false))?;
+            let old = self.texts(page, sheet, &leads, found, &Points::new(false), held)?;
             hold_against(&mut read.texts, &old.texts);
         }
-        read.left += large;
         Ok(read)
     }
 }
@@ -52,7 +63,7 @@ fn same(a: &Found, b: &Found) -> bool {
 
 /// What the old texts say that share a sign with this one: those that lie within it as one reading, in the order in which
 /// they are read, and each other one by itself.
-fn readings(text: &Found, old: &[&Found]) -> Vec<String> {
+pub(crate) fn readings(text: &Found, old: &[&Found]) -> Vec<String> {
     let within = |o: &&&Found| o.pieces.iter().all(|p| text.pieces.contains(p));
     let along = |o: &Found| {
         let (area, (sin, cos)) = (o.claim.value().area, text.turned.to_radians().sin_cos());
@@ -151,6 +162,8 @@ mod tests {
             row: None,
             pieces: pieces.to_vec(),
             limit: None,
+            aslant: false,
+            agree: false,
         }
     }
 

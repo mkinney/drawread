@@ -25,7 +25,10 @@
 mod alike;
 mod alone;
 mod arcs;
+mod aslant;
 mod blobs;
+mod both;
+mod chain;
 mod claim;
 mod decimal;
 mod door;
@@ -58,6 +61,7 @@ mod settle;
 mod settled;
 mod sheet;
 mod signs;
+mod slope;
 mod stands;
 mod stubs;
 mod through;

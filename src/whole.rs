@@ -25,6 +25,9 @@ struct Whole {
     row: Row,
 }
 
+/// A way in which rows of the page run, and whether one was found so by its own direction (`aslant`).
+type Along = (Frame, bool);
+
 impl Reader {
     /// Puts two rows together that are one number with much room at its point. The point can stand in any row: a sign
     /// alone does not say which way it is read, and the point was put to the sign that is nearest to it.
@@ -35,16 +38,16 @@ impl Reader {
         points: &Points,
     ) -> Vec<Row> {
         // Level, on its side, and each way in which a row of this page lies aslant.
-        let mut frames = vec![LEVEL, UPRIGHT];
+        let mut frames: Vec<Along> = vec![(LEVEL, false), (UPRIGHT, false)];
         for row in &rows {
-            if frames.iter().all(|f| !one_way(f, &row.frame)) {
-                frames.push(row.frame);
+            if frames.iter().all(|(f, _)| !one_way(f, &row.frame)) {
+                frames.push((row.frame, row.aslant));
             }
         }
-        for frame in frames {
+        for along in frames {
             // A row can go on at both of its ends: each round puts it together with one other.
             for _ in 0..3 {
-                let found = self.in_two(sheet, &rows, &frame);
+                let found = self.in_two(sheet, &rows, &along);
                 if found.is_empty() {
                     break;
                 }
@@ -63,8 +66,8 @@ impl Reader {
         rows
     }
 
-    fn in_two(&self, sheet: &Sheet, rows: &[Row], frame: &Frame) -> Vec<Whole> {
-        let (ends, small) = seen(sheet, rows, frame);
+    fn in_two(&self, sheet: &Sheet, rows: &[Row], along: &Along) -> Vec<Whole> {
+        let (ends, small) = seen(sheet, rows, &along.0);
         let mut found: Vec<Whole> = Vec::new();
         for a in &ends {
             let end = a.last.u1;
@@ -83,7 +86,7 @@ impl Reader {
                 let (Some((point, _)), None) = (here.next(), here.next()) else {
                     continue;
                 };
-                let row = joined(sheet, [&rows[a.row], &rows[b.row]], point, frame);
+                let row = joined(sheet, [&rows[a.row], &rows[b.row]], point, along);
                 if self.is_one(sheet, &row, point) {
                     found.push(Whole {
                         two: [a.row, b.row],
@@ -166,7 +169,7 @@ fn without(mut row: Row, point: &[usize]) -> Option<Row> {
 }
 
 /// Two rows and the point between them as one row.
-fn joined(sheet: &Sheet, two: [&Row; 2], point: &[usize], frame: &Frame) -> Row {
+fn joined(sheet: &Sheet, two: [&Row; 2], point: &[usize], along: &Along) -> Row {
     let [a, b] = two.map(|row| without(row.clone(), point).unwrap_or_else(|| row.clone()));
     let host = if b.signs.len() > a.signs.len() {
         &b
@@ -176,7 +179,7 @@ fn joined(sheet: &Sheet, two: [&Row; 2], point: &[usize], frame: &Frame) -> Row 
     // One sign alone did not say which way it is read.
     let frame = match host.signs.len() > 1 {
         true => host.frame,
-        false => *frame,
+        false => along.0,
     };
     let signs = [&a.signs[..], &[point.to_vec()], &b.signs].concat();
     let rings = [&a.rings[..], &[Vec::new()], &b.rings].concat();
@@ -197,9 +200,12 @@ fn joined(sheet: &Sheet, two: [&Row; 2], point: &[usize], frame: &Frame) -> Row 
         base: middle(|s| s.v1),
         placed: true,
     };
+    let aslant = a.aslant || b.aslant || along.1;
     Row {
         frame,
         lines,
+        aslant,
+        agree: a.agree || b.agree,
         signs,
         rings,
         spans,

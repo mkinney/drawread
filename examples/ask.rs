@@ -1,10 +1,10 @@
 //! Reads the pages of a pack and prints what the crate says, one line of JSON for each page: for the tests and judges in Python,
 //! which share no code with the reader.
 //!
-//!     cargo run --release --example ask -- <file.pack> [--way both|net|map|zones] [--numbers <folder>]
+//!     cargo run --release --example ask -- <file.pack> [--way both|net|map|zones] [--numbers <folder>] [--level]
 //!
 //! The pictures of the pack are in `<file.pack>.bin`. `--way` and `--numbers` need the feature `inside`: one witness alone, or
-//! `letters.bin` and `examples.bin` of another teaching.
+//! `letters.bin` and `examples.bin` of another teaching. So does `--level`: no row that stands aslant is looked for.
 //! Provenance: original code.
 
 #[path = "each/mod.rs"]
@@ -14,7 +14,7 @@ mod json;
 #[path = "pack/mod.rs"]
 mod pack;
 
-use drawread::{Margin, Reader, Text};
+use drawread::{Answer, Margin, Page, Reader, Refusal, Text};
 use json::quoted;
 
 fn text(text: &Text) -> String {
@@ -40,9 +40,22 @@ fn text(text: &Text) -> String {
     )
 }
 
-fn line(reader: &Reader, case: &pack::Case) -> String {
+#[cfg(feature = "inside")]
+fn answer(reader: &Reader, page: &Page, level: bool) -> Result<Answer, Refusal> {
+    match level {
+        true => reader.read_level(page),
+        false => reader.read(page),
+    }
+}
+
+#[cfg(not(feature = "inside"))]
+fn answer(reader: &Reader, page: &Page, _: bool) -> Result<Answer, Refusal> {
+    reader.read(page)
+}
+
+fn line(reader: &Reader, case: &pack::Case, level: bool) -> String {
     let name = quoted(&case.name);
-    match reader.read(&case.page) {
+    match answer(reader, &case.page, level) {
         Ok(answer) => {
             let texts: Vec<String> = answer.texts.iter().map(text).collect();
             format!(
@@ -86,7 +99,7 @@ fn main() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let pack = args
         .first()
-        .ok_or("ask <file.pack> [--way both|net|map|zones] [--numbers <folder>]")?;
+        .ok_or("ask <file.pack> [--way both|net|map|zones] [--numbers <folder>] [--level]")?;
     let option = |name: &str| {
         let at = args.iter().position(|a| a == name)?;
         args.get(at + 1).cloned()
@@ -100,7 +113,11 @@ fn main() -> Result<(), String> {
     let pixels = std::fs::read(format!("{pack}.bin")).unwrap_or_default();
     let cases =
         pack::read(&words, &pixels).map_err(|e| format!("{pack}: line {} is broken", e.0))?;
-    for line in each::each(&cases, |case| line(&reader, case))? {
+    let level = args.iter().any(|a| a == "--level");
+    if level && !cfg!(feature = "inside") {
+        return Err("--level needs --features inside".to_string());
+    }
+    for line in each::each(&cases, |case| line(&reader, case, level))? {
         println!("{line}");
     }
     Ok(())
