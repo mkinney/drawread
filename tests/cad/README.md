@@ -43,22 +43,22 @@ After that more than 150 cuttings of FreeCAD and Mitcad were looked at beside th
 
 | 170 of FreeCAD and of Mitcad, 68 of Onshape | dots per inch | right | right, marked | wrong, marked | WRONG | nothing |
 |---|---|---|---|---|---|---|
-| FreeCAD alone | 100 | 73 | 63 | 33 | 0 | 1 |
-| | 150 | 76 | 77 | 17 | 0 | 0 |
-| | 300 | 79 | 76 | 15 | 0 | 0 |
-| FreeCAD beside its lines | 100 | 52 | 67 | 51 | 0 | 0 |
-| | 150 | 58 | 78 | 33 | 0 | 1 |
-| | 300 | 63 | 68 | 38 | 0 | 1 |
-| Mitcad alone | 100 | 139 | 25 | 5 | 1 | 0 |
-| | 150 | 154 | 14 | 0 | 2 | 0 |
-| | 300 | 164 | 5 | 0 | 1 | 0 |
-| Mitcad beside its lines | 100 | 103 | 32 | 35 | 0 | 0 |
-| | 150 | 116 | 24 | 30 | 0 | 0 |
-| | 300 | 125 | 19 | 26 | 0 | 0 |
-| Onshape alone | 100 | 38 | 30 | 0 | 0 | 0 |
-| | 150 | 40 | 28 | 0 | 0 | 0 |
-| | 300 | 47 | 21 | 0 | 0 | 0 |
-| Onshape beside its lines | 100 | 29 | 14 | 20 | 1 | 4 |
+| FreeCAD alone | 100 | 72 | 64 | 33 | 0 | 1 |
+| | 150 | 75 | 78 | 17 | 0 | 0 |
+| | 300 | 78 | 77 | 15 | 0 | 0 |
+| FreeCAD beside its lines | 100 | 50 | 69 | 51 | 0 | 0 |
+| | 150 | 55 | 81 | 33 | 0 | 1 |
+| | 300 | 61 | 70 | 38 | 0 | 1 |
+| Mitcad alone | 100 | 138 | 26 | 5 | 1 | 0 |
+| | 150 | 153 | 15 | 0 | 2 | 0 |
+| | 300 | 163 | 6 | 0 | 1 | 0 |
+| Mitcad beside its lines | 100 | 102 | 33 | 35 | 0 | 0 |
+| | 150 | 115 | 25 | 30 | 0 | 0 |
+| | 300 | 124 | 20 | 26 | 0 | 0 |
+| Onshape alone | 100 | 37 | 31 | 0 | 0 | 0 |
+| | 150 | 39 | 29 | 0 | 0 | 0 |
+| | 300 | 46 | 22 | 0 | 0 | 0 |
+| Onshape beside its lines | 100 | 27 | 16 | 20 | 1 | 4 |
 | | 150 | 33 | 18 | 15 | 0 | 2 |
 | | 300 | 36 | 20 | 11 | 0 | 1 |
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # All that has to hold before a pull request goes in. The job `test` of the CI runs the same.
 #
-#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the limits, the sheets, the room at a point, the dimensions of CAD programs, letters with a weak stroke, the fonts of CAD drawings, the list of threads and drills and the rule of a text aslant, and the count of the values
+#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the examples of the issues, the limits, the sheets, the room at a point, the dimensions of CAD programs, letters with a weak stroke, the fonts of CAD drawings, the list of threads and drills and the rule of a text aslant, and the count of the values
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
 #     ./check.sh --daily [--write] [NAME...]
 #                           what is slow: damaged, chance, sizes, large-1 to large-4, taught; --write makes their lists new (all four large parts together for known-large.txt)
@@ -54,7 +54,7 @@ usual() { judge usual $write; }
 cadfonts() { judge test_cadfonts && judge cadfonts $write; }
 packs_of_signs() { fonts && judge doors pack; }
 tests() { cargo test --locked --release --all-features -- --nocapture; }
-signs() { judge run doors $write && judge alike $write && judge turned traps $write && judge beside $write; }
+signs() { judge run doors $write && judge alike $write && judge turned traps $write && judge beside $write && judge sure $write; }
 sheets() { judge test_score && judge test_parts && judge run sheets --known tests/judge/known.txt $write; }
 
 damaged() {
@@ -170,6 +170,6 @@ all_well
 step aslant aslant
 all_well
 echo
-grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^cad:\|^cadfonts: .* in \|^WRONG WITHOUT\|^aslant:\|^weak: [0-9]* pages\|^usual:' "$logs/signs.log" "$logs/cad.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log" "$logs/weak.log" "$logs/cadfonts.log" "$logs/usual.log" "$logs/aslant.log"
+grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^sure:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^cad:\|^cadfonts: .* in \|^WRONG WITHOUT\|^aslant:\|^weak: [0-9]* pages\|^usual:' "$logs/signs.log" "$logs/cad.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log" "$logs/weak.log" "$logs/cadfonts.log" "$logs/usual.log" "$logs/aslant.log"
 grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned\|^misread: ' "$logs/tests.log"
 echo "All is well, $SECONDS s"

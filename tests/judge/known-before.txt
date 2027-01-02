@@ -1,35 +1,10 @@
 # Pages of tests/judge/before.py with a blank before the point that are read wrong without a mark today (#24).
 # The aim is an empty list. ./check.sh is red when one is new, and when one went; ./check.sh --write makes it new. It may only get shorter.
 # A line: the two numbers, their font, the blank in digits, the angle, what was read.
-10 .125 in Questrial, blank 0.50, at 90 degrees: .125
-10 .125 in Questrial, blank 0.60, at 90 degrees: .125
-10 .125 in Questrial, blank 0.70, at 90 degrees: .125
-10 .125 in Questrial, blank 0.80, at 90 degrees: .125
-10 .125 in Questrial, blank 0.90, at 90 degrees: .125
-10 .125 in Questrial, blank 1.00, at 90 degrees: .125
 10 .125 in slanted, blank 0.35, its own, at 0 degrees: 10.125
 10 .125 in slanted, blank 0.35, its own, at 90 degrees: 10.125
 10 .125 in slanted, blank 0.40, at 0 degrees: 10.125
 10 .125 in slanted, blank 0.40, at 90 degrees: 10.125
-10 .125 in slanted, blank 0.50, at 90 degrees: .125
-10 .125 in slanted, blank 0.60, at 90 degrees: .125
-10 .125 in slanted, blank 0.70, at 90 degrees: .125
-10 .125 in slanted, blank 0.80, at 90 degrees: .125
-10 .125 in slanted, blank 0.90, at 90 degrees: .125
-10 .125 in slanted, blank 1.00, at 90 degrees: .125
-11 .250 in Questrial, blank 0.39, its own, at 90 degrees: .250
-11 .250 in Questrial, blank 0.40, at 90 degrees: .250
-11 .250 in Questrial, blank 0.50, at 90 degrees: .250
-11 .250 in Questrial, blank 0.60, at 90 degrees: .250
-11 .250 in Questrial, blank 0.70, at 90 degrees: .250
-11 .250 in Questrial, blank 0.80, at 90 degrees: .250
-11 .250 in Questrial, blank 0.90, at 90 degrees: .250
-11 .250 in Questrial, blank 1.00, at 90 degrees: .250
-11 .250 in slanted, blank 0.60, at 90 degrees: .250
-11 .250 in slanted, blank 0.70, at 90 degrees: .250
-11 .250 in slanted, blank 0.80, at 90 degrees: .250
-11 .250 in slanted, blank 0.90, at 90 degrees: .250
-11 .250 in slanted, blank 1.00, at 90 degrees: .250
 2 .5 in stencil-slanted, blank 0.40, at 0 degrees: 2.5
 2 .5 in stencil-slanted, blank 0.40, at 90 degrees: 2.5
 2 .5 in stencil-slanted, blank 0.43, its own, at 0 degrees: 2.5
@@ -42,15 +17,6 @@
 3 .75 in slanted, blank 0.40, at 90 degrees: 3.75
 3 .75 in stencil-slanted, blank 0.40, at 0 degrees: 3.75
 3 .75 in stencil-slanted, blank 0.40, at 90 degrees: 3.75
-41 .375 in slanted, blank 0.60, at 90 degrees: .375
-41 .375 in slanted, blank 0.70, at 90 degrees: .375
-41 .375 in slanted, blank 0.80, at 90 degrees: .375
-41 .375 in slanted, blank 0.90, at 90 degrees: .375
-41 .375 in slanted, blank 1.00, at 90 degrees: .375
-7 .5 in hand-2, blank 0.70, at 0 degrees: .5
-7 .5 in hand-2, blank 0.80, at 0 degrees: .5
-7 .5 in hand-2, blank 0.90, at 0 degrees: .5
-7 .5 in hand-2, blank 1.00, at 0 degrees: .5
 7 .5 in slanted, blank 0.39, its own, at 0 degrees: 7.5
 7 .5 in slanted, blank 0.39, its own, at 90 degrees: 7.5
 7 .5 in slanted, blank 0.40, at 0 degrees: 7.5

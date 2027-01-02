@@ -134,7 +134,7 @@ M8-6H ↧ 16 in Arimo	depth	M8-6H ↧ 16	main 0,0,5494,708 M8-6H ↧ 16	own 118	
 ∀3.2 in Arimo	finish, not machined	∀3.2	main 0,213,911,709 3.2|sign 52,0,1497,1665 finish-raw	own 133	drawn by us in Arimo	Apache-2.0, font OFL-1.1	WRONG	3.2
 ✓6.3 in Arimo	finish, any way	✓6.3	main 0,213,907,709 6.3|sign 43,0,1488,1665 finish-any	own 134	drawn by us in Arimo	Apache-2.0, font OFL-1.1	WRONG	6.3
 ✓0.8 in Arimo	finish, any way	✓0.8	main 0,213,915,709 0.8|sign 51,0,1496,1665 finish-any	own 135	drawn by us in Arimo	Apache-2.0, font OFL-1.1	WRONG	0.8
-[⟂][0.02][A] in Arimo	frame of a tolerance	[⟂][0.02][A]	main[] 310,344,998,1032 ⟂|main[] 1806,334,3663,1042 0.02|main[] 4334,344,4997,1032 A	own 136	drawn by us in Arimo	Apache-2.0, font OFL-1.1	WRONG	0.02 ¦ A
+[⟂][0.02][A] in Arimo	frame of a tolerance	[⟂][0.02][A]	main[] 310,344,998,1032 ⟂|main[] 1806,334,3663,1042 0.02|main[] 4334,344,4997,1032 A	own 136	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	0.02 ¦ A
 [◎][Ø0.03][A] in Arimo	frame of a tolerance	[◎][Ø0.03][A]	main[] 310,344,998,1032 ◎|main[] 1802,316,4447,1058 Ø0.03|main[] 5112,344,5775,1032 A	own 137	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	O ¦ Ø0.03 ¦ A
 [C] in Arimo	datum letter in its box	[C]	main[] 360,334,994,1042 C	own 138	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	C
 [F] in Arimo	datum letter in its box	[F]	main[] 392,344,880,1032 F	own 139	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	F
@@ -185,7 +185,7 @@ M5 ↧ 10 in Questrial	depth	M5 ↧ 10	main 0,0,3810,678 M5 ↧ 10	own 168	drawn
 ✓1.6 in Questrial	finish, any way	✓1.6	main 43,206,837,681 1.6|sign 0,0,1390,1602 finish-any	own 184	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	1.6
 ✓25 in Questrial	finish, any way	✓25	main 121,206,827,681 25|sign 0,0,1390,1602 finish-any	own 185	drawn by us in Questrial	Apache-2.0, font OFL-1.1	WRONG	25
 [⏥][0.05] in Questrial	frame of a tolerance	[⏥][0.05]	main[] 298,397,1059,927 ⏥|main[] 1848,323,3610,1001 0.05	own 186	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	□ ¦ 0.05
-[⌖][Ø0.2][A][B] in Questrial	frame of a tolerance	[⌖][Ø0.2][A][B]	main[] 285,318,973,1006 ⌖|main[] 1758,293,3721,1033 Ø0.2|main[] 4371,331,5027,993 A|main[] 5707,331,6246,993 B	own 187	drawn by us in Questrial	Apache-2.0, font OFL-1.1	WRONG	Ø0.2 ¦ A ¦ B
+[⌖][Ø0.2][A][B] in Questrial	frame of a tolerance	[⌖][Ø0.2][A][B]	main[] 285,318,973,1006 ⌖|main[] 1758,293,3721,1033 Ø0.2|main[] 4371,331,5027,993 A|main[] 5707,331,6246,993 B	own 187	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	Ø0.2 ¦ A ¦ B
 [A] in Questrial	datum letter in its box	[A]	main[] 301,331,957,993 A	own 188	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	A
 [D] in Questrial	datum letter in its box	[D]	main[] 379,331,962,993 D	own 189	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	D
 [Ø60] in Questrial	basic size in its box	[Ø60]	main[] 337,293,2105,1033 Ø60	own 190	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	□ ¦ Ø60
@@ -202,7 +202,7 @@ E-E in Questrial	two letters of a section	E-E	main 0,0,1455,662 E-E	own 199	draw
 ±1․2 in Questrial	a wide gap behind the point	±1.2	main~ 0,0,2116,670 ±1.2	own 201	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right, marked	± ¦ 1.2
 18 in OldStandard	whole number	18	main 0,0,986,716 18	own 202	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	right	18
 230 in OldStandard	whole number	230	main 0,0,1618,716 230	own 203	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	right	230
-0.8 in OldStandard	with a point	0.8	main 0,0,1338,716 0.8	own 204	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	right	0.8
+0.8 in OldStandard	with a point	0.8	main 0,0,1338,716 0.8	own 204	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	right, marked	0.8
 41.6 in OldStandard	with a point	41.6	main 0,0,1886,716 41.6	own 205	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	right	41.6
 Ø16 in OldStandard	diameter	Ø16	main 0,0,1712,748 Ø16	own 206	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	right	Ø16
 Ø0.6 in OldStandard	diameter	Ø0.6	main 0,0,1992,748 Ø0.6	own 207	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	right	Ø0.6
@@ -228,7 +228,7 @@ M3 in OldStandard	thread	M3	main 0,0,1276,728 M3	own 215	drawn by us in OldStand
 Ø7.5 ¦ 0 in OldStandard	a lower limit of 0 beside the size	Ø7.5 ¦ 0	main 0,0,2004,748 Ø7.5|small 2353,311,2692,812 0	own 227	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	right, marked	Ø7.5 ¦ 0
 Ø20H7 in OldStandard	fit	Ø20H7	main 0,0,3066,748 Ø20H7	own 228	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	right, marked	Ø20H7
 10P9 in OldStandard	fit	10P9	main 0,0,2220,728 10P9	own 229	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	right	10P9
-√0.8 in OldStandard	finish, machined	√0.8	main 0,236,937,737 0.8|sign 49,0,1544,1723 finish	own 230	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	WRONG	0.8
+√0.8 in OldStandard	finish, machined	√0.8	main 0,236,937,737 0.8|sign 49,0,1544,1723 finish	own 230	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	wrong, marked	0.8
 √0.4 in OldStandard	finish, machined	√0.4	main 0,236,937,737 0.4|sign 49,0,1544,1723 finish	own 231	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	WRONG	0.4
 ∀25 in OldStandard	finish, not machined	∀25	main 165,236,879,737 25|sign 0,0,1495,1723 finish-raw	own 232	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	WRONG	25
 ∀6.3 in OldStandard	finish, not machined	∀6.3	main 0,236,896,737 6.3|sign 26,0,1522,1723 finish-raw	own 233	drawn by us in OldStandard	Apache-2.0, font OFL-1.1	WRONG	6.3
@@ -457,7 +457,7 @@ R0.4 on pin-1600092-d0 at 183.2,339.6	sizes of DraftForge	R0.4	main 0,0,1613,750
 Ø20H7 ¦ +0.02 ¦ 0 turned in Arimo, small digits	a fit with limits behind it, turned	Ø20H7 ¦ +0.02 ¦ 0	main 293,2012,1035,5095 Ø20H7|small 0,0,496,1702 +0.02|small 647,1367,1143,1702 0	own 328	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	+0.02 ¦ Ø20H7 ¦ 0
 4 ¦ 0 in Arimo, foot line	a lower limit of 0 on the foot line	4 ¦ 0	main 0,0,504,688 4|small 814,199,1149,695 0	own 329	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	4 ¦ 0
 4 ¦ 0 turned in Arimo, foot line	a lower limit of 0 on the foot line, turned	4 ¦ 0	main 0,645,688,1149 4|small 199,0,695,335 0	own 330	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	4 ¦ 0
-25 ¦ ±0.2 in Questrial, small digits	plus and minus in small digits	25 ¦ ±0.2	main 0,0,1009,678 25|small 1319,91,2545,566 ±0.2	own 331	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right	25 ¦ ± ¦ 0.2
+25 ¦ ±0.2 in Questrial, small digits	plus and minus in small digits	25 ¦ ±0.2	main 0,0,1009,678 25|small 1319,91,2545,566 ±0.2	own 331	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right, marked	25 ¦ ± ¦ 0.2
 25 ¦ ±0.2 turned in Questrial, small digits	plus and minus in small digits, turned	25 ¦ ±0.2	main 0,1536,678,2545 25|small 91,0,566,1226 ±0.2	own 332	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	25 ¦ 0.2 ¦ '+
 30 ¦ +0.2 ¦ +0.1 in Questrial, small digits	two limits above zero	30 ¦ +0.2 ¦ +0.1	main 0,319,1016,997 30|small 1326,0,2552,475 +0.2|small 1326,647,2448,1122 +0.1	own 333	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right	30 ¦ +0.1 ¦ +0.2
 30 ¦ +0.2 ¦ +0.1 turned in Questrial, small digits	two limits above zero, turned	30 ¦ +0.2 ¦ +0.1	main 319,1536,997,2552 30|small 0,0,475,1226 +0.2|small 647,104,1122,1226 +0.1	own 334	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right	+0.2 ¦ 30 ¦ +0.1
@@ -529,4 +529,4 @@ g6 ¦ +0.02 ¦ 0 in PTSerif	a short size beside limits nearly as high	g6 ¦ +0.0
 9 ¦ 8 ¦ 8 like stairs, on their side in PTSerif	level digits like stairs	9 ¦ 8 ¦ 8	main 806,1600,1551,2061 9|main 403,806,1148,1255 8|main 0,0,745,448 8	own 478	drawn by us in PTSerif	Apache-2.0, font OFL-1.1	wrong, marked	988
 484 ¦ 3, the first at 330 degrees in Arimo	a level digit beside a number aslant	484 ¦ 3	main 0,0,1829,1354 484|main 1934,894,2431,1635 3	own 479	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	4843
 4472 ¦ 9, the first at 316 degrees in NotoSansSymbols	a level digit beside a number aslant	4472 ¦ 9	main 0,0,2128,2056 4472|main 2083,1745,2533,2448 9	own 480	drawn by us in NotoSansSymbols	Apache-2.0, font OFL-1.1	wrong, marked	44729
-6 ¦ 3 ¦ 7 like stairs, level in Arimo	level digits like stairs	6 ¦ 3 ¦ 7	main 0,0,483,741 6|main 835,396,1331,1137 3|main 1670,803,2146,1523 7	own 481	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	6 ¦ 3 ¦ 7
+6 ¦ 3 ¦ 7 like stairs, level in Arimo	level digits like stairs	6 ¦ 3 ¦ 7	main 0,0,483,741 6|main 835,396,1331,1137 3|main 1670,803,2146,1523 7	own 481	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	6 ¦ 3 ¦ 7
