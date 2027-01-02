@@ -20,6 +20,7 @@ use crate::sheet::Sheet;
 use crate::signs::{plain, small};
 use crate::stubs::{all_stubs, at_ends};
 use crate::turn::{as_two, on_its_head, on_its_side};
+use crate::weak::weak;
 
 static LETTERS: &[u8] = include_bytes!("letters.bin");
 static EXAMPLES: &[u8] = include_bytes!("examples.bin");
@@ -239,6 +240,7 @@ impl Reader {
             .chain(row.spans.windows(2).map(|w| (w[1].u0 - w[0].u1) / cap))
             .collect();
         let tall: Vec<f64> = row.spans.iter().map(Span::high).collect();
+        weak(sheet, row, &mut line.signs);
         let claim = claim(&Said {
             signs: &line.signs,
             breaks: &line.breaks,

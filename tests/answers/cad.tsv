@@ -599,10 +599,10 @@ freecad 100	alone-300	136	right	136	0
 freecad 100	beside-100	136	right	136	0
 freecad 100	beside-150	136	right	136	0
 freecad 100	beside-300	136	right	136	0
-freecad 101	alone-100	0.551	right	0.551	0
+freecad 101	alone-100	0.551	right, marked	0.551	0
 freecad 101	alone-150	0.551	right	0.551	0
 freecad 101	alone-300	0.551	right	0.551	0
-freecad 101	beside-100	0.551	right	0.551	0
+freecad 101	beside-100	0.551	right, marked	0.551	0
 freecad 101	beside-150	0.551	right	0.551	0
 freecad 101	beside-300	0.551	right	0.551	0
 freecad 102	alone-100	Ø72	right, marked	Ø72	0
@@ -1070,7 +1070,7 @@ mitcad 8	beside-300	3.543 in	right	3.543in	0
 mitcad 9	alone-100	3.543 in	right	3.543in	0
 mitcad 9	alone-150	3.543 in	right	3.543in	0
 mitcad 9	alone-300	3.543 in	right	3.543in	0
-mitcad 9	beside-100	3.543 in	right	3.543in	0
+mitcad 9	beside-100	3.543 in	right, marked	3.543in	0
 mitcad 9	beside-150	3.543 in	right	3.543in	0
 mitcad 9	beside-300	3.543 in	right	3.543in	0
 mitcad 10	alone-100	0.118 in x45°	right	0.118inx45°	0

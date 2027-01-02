@@ -42,16 +42,16 @@ After that more than 150 cuttings of the two programs were looked at beside thei
 
 | 170 of each | dots per inch | right | right, marked | wrong, marked | WRONG | nothing |
 |---|---|---|---|---|---|---|
-| FreeCAD alone | 100 | 74 | 62 | 33 | 0 | 1 |
+| FreeCAD alone | 100 | 73 | 63 | 33 | 0 | 1 |
 | | 150 | 76 | 77 | 17 | 0 | 0 |
 | | 300 | 79 | 76 | 15 | 0 | 0 |
-| FreeCAD beside its lines | 100 | 53 | 66 | 51 | 0 | 0 |
+| FreeCAD beside its lines | 100 | 52 | 67 | 51 | 0 | 0 |
 | | 150 | 58 | 78 | 33 | 0 | 1 |
 | | 300 | 63 | 68 | 38 | 0 | 1 |
 | Mitcad alone | 100 | 140 | 25 | 5 | 0 | 0 |
 | | 150 | 156 | 14 | 0 | 0 | 0 |
 | | 300 | 165 | 5 | 0 | 0 | 0 |
-| Mitcad beside its lines | 100 | 104 | 31 | 35 | 0 | 0 |
+| Mitcad beside its lines | 100 | 103 | 32 | 35 | 0 | 0 |
 | | 150 | 116 | 24 | 30 | 0 | 0 |
 | | 300 | 125 | 19 | 26 | 0 | 0 |
 
