@@ -44,7 +44,7 @@ fn read(w: usize, h: usize, grey: Vec<u8>, dpi: f64) {
 }
 ```
 
-A page can also have `strokes` and `fills`, and the texts that the file names itself (`named`): they help to read what stands beside them. To use it: `drawread = { git = "https://github.com/mkinney/drawread", rev = "..." }`.
+A page can also have `strokes` and `fills`, and the texts that the file names itself (`named`): they help to read what stands beside them. To use it: `drawread = { git = "https://github.com/mkinney/drawread", tag = "v0.1.0" }`, or the packed crate of a [release](https://github.com/mkinney/drawread/releases).
 
 ## How good it is today
 
