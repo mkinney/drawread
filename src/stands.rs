@@ -4,8 +4,8 @@
 //! A row that reads surely both ways round, and is neither a size nor a word this way but a plain size from its other end, gets the
 //! mark however the others stand. A plain size is a number (`12`, `.5`, `0.25`, not `086`) with at most one of Ø, R, M, SR, SØ and
 //! CR before it and at most one of °, " and ' behind it, or several of these with X or ± between them, as with a count
-//! (`4X Ø.281`). A size written in another way, such as in brackets, with a decimal comma or as a fraction, gets no mark by its
-//! form: `(93)` on its head can come out as a sure `(E6)` (#35).
+//! (`4X Ø.281`). What gets no mark here is asked again at the end (`ends.rs`): this one is a part of the reading, and a text that is
+//! sure or not changes what is read beside it.
 //! Provenance: original code.
 
 use std::cell::OnceCell;
@@ -27,7 +27,7 @@ fn number(text: &str) -> bool {
 }
 
 /// The whole text is written as a size: a count, what stands before a number, the number, and what stands behind it.
-fn size(text: &str) -> bool {
+pub fn size(text: &str) -> bool {
     let text: String = text.chars().filter(|c| !c.is_whitespace()).collect();
     let text = text.to_uppercase();
     let one = |t: &str| {
