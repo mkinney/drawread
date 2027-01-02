@@ -1,0 +1,192 @@
+sheet	width	height	part	says	way	box
+01-four-hole-plate	841.89	595.276	frame	A4	0	34.04,584.89,46.31,591.98
+01-four-hole-plate	841.89	595.276	frame	1	0	80.00,16.05,86.22,25.97
+01-four-hole-plate	841.89	595.276	size	12	0	188.67,395.29,202.89,405.35
+01-four-hole-plate	841.89	595.276	frame	2	0	205.06,15.90,211.63,25.97
+01-four-hole-plate	841.89	595.276	size	56	0	318.54,395.29,333.37,405.50
+01-four-hole-plate	841.89	595.276	size	80	0	318.59,423.63,333.44,433.84
+01-four-hole-plate	841.89	595.276	frame	3	0	346.62,15.90,353.46,26.11
+01-four-hole-plate	841.89	595.276	frame	PART	0	449.47,485.72,468.48,490.82
+01-four-hole-plate	841.89	595.276	frame	Four-hole plate	0	450.05,494.79,545.22,508.23
+01-four-hole-plate	841.89	595.276	frame	MATERIAL	0	449.47,513.57,485.71,518.67
+01-four-hole-plate	841.89	595.276	frame	Aluminium EN AW-6082	0	448.89,524.46,559.40,532.02
+01-four-hole-plate	841.89	595.276	frame	UNIT	0	449.44,541.91,466.00,547.09
+01-four-hole-plate	841.89	595.276	frame	mm	0	449.55,554.48,465.35,560.02
+01-four-hole-plate	841.89	595.276	frame	4	0	488.13,16.05,495.40,25.97
+01-four-hole-plate	841.89	595.276	size	4X Ø9 THRU	0	497.73,207.46,578.66,217.70
+01-four-hole-plate	841.89	595.276	frame	SCALE	0	519.57,541.84,543.24,547.09
+01-four-hole-plate	841.89	595.276	frame	1:1	0	520.02,552.93,533.05,560.02
+01-four-hole-plate	841.89	595.276	frame	NOTE	0	590.71,541.84,610.39,547.09
+01-four-hole-plate	841.89	595.276	frame	made for drawing-to-part	0	590.79,552.56,702.81,562.16
+01-four-hole-plate	841.89	595.276	frame	5	0	630.11,16.05,636.95,26.11
+01-four-hole-plate	841.89	595.276	frame	PROJECTION	0	721.10,485.64,767.69,490.89
+01-four-hole-plate	841.89	595.276	frame	6	0	755.70,15.90,762.35,26.11
+01-four-hole-plate	841.89	595.276	frame	C	0	816.40,363.40,825.54,373.61
+01-four-hole-plate	841.89	595.276	frame	D	0	816.85,498.19,825.39,508.11
+01-four-hole-plate	841.89	595.276	frame	A	0	816.10,87.17,825.66,97.09
+01-four-hole-plate	841.89	595.276	frame	B	0	817.25,221.81,824.93,231.73
+01-four-hole-plate	841.89	595.276	size	12	90	165.68,378.22,175.75,392.43
+01-four-hole-plate	841.89	595.276	size	50	90	137.33,290.18,147.54,305.08
+01-four-hole-plate	841.89	595.276	size	26	90	165.68,290.25,175.89,304.93
+01-four-hole-plate	841.89	595.276	size	10	90	165.68,59.92,175.89,74.30
+02-round-corner-plate	792	612	frame	C	0	16.54,371.76,25.67,381.97
+02-round-corner-plate	792	612	frame	D	0	16.99,510.73,25.53,520.65
+02-round-corner-plate	792	612	frame	A	0	16.23,91.35,25.79,101.27
+02-round-corner-plate	792	612	frame	B	0	17.39,230.17,25.06,240.09
+02-round-corner-plate	792	612	frame	215.9 x 279.4 mm	0	34.53,601.51,115.79,608.81
+02-round-corner-plate	792	612	frame	1	0	67.53,16.05,73.75,25.97
+02-round-corner-plate	792	612	frame	1	0	67.53,586.03,73.75,595.95
+02-round-corner-plate	792	612	size	Ø0.281 THRU	0	68.71,54.32,155.60,64.56
+02-round-corner-plate	792	612	size	C'BORE Ø0.500 ↧ 0.250	0	68.65,70.49,226.32,81.14
+02-round-corner-plate	792	612	size	2.500	0	101.74,204.37,136.54,214.58
+02-round-corner-plate	792	612	size	0.500	0	129.92,442.48,164.88,452.69
+02-round-corner-plate	792	612	size	1.250	0	130.46,249.37,164.88,259.58
+02-round-corner-plate	792	612	frame	2	0	180.12,15.90,186.69,25.97
+02-round-corner-plate	792	612	frame	2	0	180.12,585.88,186.69,595.95
+02-round-corner-plate	792	612	size	0.875	0	196.00,317.76,230.92,327.97
+02-round-corner-plate	792	612	size	2.000	0	236.67,340.43,271.46,350.64
+02-round-corner-plate	792	612	size	3.125	0	276.99,363.11,311.92,373.32
+02-round-corner-plate	792	612	size	4.000	0	308.27,385.79,343.46,396.00
+02-round-corner-plate	792	612	size	2X Ø0.201 THRU	0	312.08,54.32,420.69,64.56
+02-round-corner-plate	792	612	size	1/4-20 UNC-2B THRU	0	312.46,70.55,452.88,81.14
+02-round-corner-plate	792	612	frame	3	0	321.67,15.90,328.51,26.11
+02-round-corner-plate	792	612	frame	3	0	321.67,585.88,328.51,596.09
+02-round-corner-plate	792	612	frame	PART	0	399.58,502.44,418.59,507.54
+02-round-corner-plate	792	612	frame	Round-corner plate	0	400.16,511.52,521.78,524.96
+02-round-corner-plate	792	612	frame	MATERIAL	0	399.58,530.29,435.82,535.39
+02-round-corner-plate	792	612	frame	Aluminum 6061-T6	0	399.00,541.18,485.54,548.75
+02-round-corner-plate	792	612	frame	UNIT	0	399.55,558.64,416.11,563.81
+02-round-corner-plate	792	612	frame	inch	0	399.67,569.28,417.20,576.84
+02-round-corner-plate	792	612	frame	4	0	463.19,16.05,470.45,25.97
+02-round-corner-plate	792	612	frame	4	0	463.19,586.03,470.45,595.95
+02-round-corner-plate	792	612	frame	SCALE	0	469.68,558.56,493.35,563.81
+02-round-corner-plate	792	612	frame	1:1	0	470.13,569.66,483.16,576.74
+02-round-corner-plate	792	612	size	0.625	0	487.09,271.87,522.00,282.08
+02-round-corner-plate	792	612	size	1.250	0	487.62,204.37,522.05,214.58
+02-round-corner-plate	792	612	size	4X R0.375	0	519.01,51.30,586.22,61.51
+02-round-corner-plate	792	612	frame	NOTE	0	540.82,558.56,560.50,563.81
+02-round-corner-plate	792	612	frame	made for drawing-to-part	0	540.90,569.28,652.92,578.88
+02-round-corner-plate	792	612	size	Ø0.281 THRU	0	543.34,88.34,630.23,98.57
+02-round-corner-plate	792	612	size	C'SINK Ø0.560 x 82°	0	543.27,104.92,675.49,115.16
+02-round-corner-plate	792	612	frame	5	0	605.17,16.05,612.00,26.11
+02-round-corner-plate	792	612	frame	5	0	605.17,586.03,612.00,596.09
+02-round-corner-plate	792	612	frame	PROJECTION	0	671.21,502.36,717.80,507.62
+02-round-corner-plate	792	612	frame	6	0	718.28,15.90,724.94,26.11
+02-round-corner-plate	792	612	frame	6	0	718.28,585.88,724.94,596.09
+02-round-corner-plate	792	612	frame	C	0	766.51,371.76,775.65,381.97
+02-round-corner-plate	792	612	frame	D	0	766.96,510.73,775.51,520.65
+02-round-corner-plate	792	612	frame	A	0	766.21,91.35,775.77,101.27
+02-round-corner-plate	792	612	frame	B	0	767.36,230.17,775.04,240.09
+03-slot-and-pocket	841.89	595.276	frame	A4	0	34.04,584.89,46.31,591.98
+03-slot-and-pocket	841.89	595.276	frame	1	0	80.00,16.05,86.22,25.97
+03-slot-and-pocket	841.89	595.276	size	12	0	131.98,315.92,146.19,325.98
+03-slot-and-pocket	841.89	595.276	frame	2	0	205.06,15.90,211.63,25.97
+03-slot-and-pocket	841.89	595.276	size	50	0	253.34,315.92,268.24,326.13
+03-slot-and-pocket	841.89	595.276	size	80	0	261.90,341.43,276.75,351.64
+03-slot-and-pocket	841.89	595.276	size	120	0	315.05,366.94,337.45,377.15
+03-slot-and-pocket	841.89	595.276	frame	3	0	346.62,15.90,353.46,26.11
+03-slot-and-pocket	841.89	595.276	size	4X R6	0	405.49,68.59,444.60,78.80
+03-slot-and-pocket	841.89	595.276	size	26	0	412.23,341.43,426.91,351.64
+03-slot-and-pocket	841.89	595.276	frame	PART	0	449.47,485.72,468.48,490.82
+03-slot-and-pocket	841.89	595.276	frame	Slot and pocket plate	0	449.52,494.79,582.91,508.23
+03-slot-and-pocket	841.89	595.276	frame	MATERIAL	0	449.47,513.57,485.71,518.67
+03-slot-and-pocket	841.89	595.276	frame	Aluminium EN AW-6082	0	448.89,524.46,559.40,532.02
+03-slot-and-pocket	841.89	595.276	frame	UNIT	0	449.44,541.91,466.00,547.09
+03-slot-and-pocket	841.89	595.276	frame	mm	0	449.55,554.48,465.35,560.02
+03-slot-and-pocket	841.89	595.276	frame	4	0	488.13,16.05,495.40,25.97
+03-slot-and-pocket	841.89	595.276	size	SLOT THRU	0	513.73,68.59,593.68,78.80
+03-slot-and-pocket	841.89	595.276	frame	SCALE	0	519.57,541.84,543.24,547.09
+03-slot-and-pocket	841.89	595.276	frame	1:1	0	520.02,552.93,533.05,560.02
+03-slot-and-pocket	841.89	595.276	frame	NOTE	0	590.71,541.84,610.39,547.09
+03-slot-and-pocket	841.89	595.276	frame	made for drawing-to-part	0	590.79,552.56,702.81,562.16
+03-slot-and-pocket	841.89	595.276	frame	5	0	630.11,16.05,636.95,26.11
+03-slot-and-pocket	841.89	595.276	frame	PROJECTION	0	721.10,485.64,767.69,490.89
+03-slot-and-pocket	841.89	595.276	frame	6	0	755.70,15.90,762.35,26.11
+03-slot-and-pocket	841.89	595.276	frame	C	0	816.40,363.40,825.54,373.61
+03-slot-and-pocket	841.89	595.276	frame	D	0	816.85,498.19,825.39,508.11
+03-slot-and-pocket	841.89	595.276	frame	A	0	816.10,87.17,825.66,97.09
+03-slot-and-pocket	841.89	595.276	frame	B	0	817.25,221.81,824.93,231.73
+03-slot-and-pocket	841.89	595.276	size	15	90	92.13,434.79,102.19,449.13
+03-slot-and-pocket	841.89	595.276	size	6	90	117.49,395.42,127.70,402.07
+03-slot-and-pocket	841.89	595.276	size	15	90	117.64,271.80,127.70,286.13
+03-slot-and-pocket	841.89	595.276	size	22	90	537.02,262.00,547.09,276.59
+03-slot-and-pocket	841.89	595.276	size	70	90	89.14,193.80,99.35,208.54
+03-slot-and-pocket	841.89	595.276	size	40	90	117.49,193.80,127.70,208.95
+03-slot-and-pocket	841.89	595.276	size	12	90	508.67,187.65,518.74,201.86
+04-step-block	841.89	595.276	frame	A4	0	34.04,584.89,46.31,591.98
+04-step-block	841.89	595.276	frame	1	0	80.00,16.05,86.22,25.97
+04-step-block	841.89	595.276	size	25	0	184.04,264.89,198.75,275.10
+04-step-block	841.89	595.276	size	5 x 45°	0	188.80,60.80,233.62,71.01
+04-step-block	841.89	595.276	size	30	0	190.95,457.65,205.88,467.86
+04-step-block	841.89	595.276	frame	2	0	205.06,15.90,211.63,25.97
+04-step-block	841.89	595.276	size	50	0	219.33,35.29,234.23,45.50
+04-step-block	841.89	595.276	size	80	0	261.90,230.88,276.75,241.09
+04-step-block	841.89	595.276	frame	3	0	346.62,15.90,353.46,26.11
+04-step-block	841.89	595.276	size	Ø10	0	436.32,295.34,459.66,305.57
+04-step-block	841.89	595.276	size	BOTH BLIND HOLES: DRILL POINT 118°	0	446.22,420.09,714.40,430.30
+04-step-block	841.89	595.276	frame	PART	0	449.47,485.72,468.48,490.82
+04-step-block	841.89	595.276	frame	Step block	0	449.52,494.79,516.22,508.23
+04-step-block	841.89	595.276	frame	MATERIAL	0	449.47,513.57,485.71,518.67
+04-step-block	841.89	595.276	frame	Aluminium EN AW-6082	0	448.89,524.46,559.40,532.02
+04-step-block	841.89	595.276	frame	UNIT	0	449.44,541.91,466.00,547.09
+04-step-block	841.89	595.276	frame	mm	0	449.55,554.48,465.35,560.02
+04-step-block	841.89	595.276	frame	4	0	488.13,16.05,495.40,25.97
+04-step-block	841.89	595.276	frame	SCALE	0	519.57,541.84,543.24,547.09
+04-step-block	841.89	595.276	frame	1:1	0	520.02,552.93,533.05,560.02
+04-step-block	841.89	595.276	frame	NOTE	0	590.71,541.84,610.39,547.09
+04-step-block	841.89	595.276	frame	made for drawing-to-part	0	590.79,552.56,702.81,562.16
+04-step-block	841.89	595.276	frame	5	0	630.11,16.05,636.95,26.11
+04-step-block	841.89	595.276	size	12	0	699.56,242.21,713.77,252.28
+04-step-block	841.89	595.276	frame	PROJECTION	0	721.10,485.64,767.69,490.89
+04-step-block	841.89	595.276	size	Ø8	0	735.13,91.24,750.39,101.48
+04-step-block	841.89	595.276	frame	6	0	755.70,15.90,762.35,26.11
+04-step-block	841.89	595.276	frame	C	0	816.40,363.40,825.54,373.61
+04-step-block	841.89	595.276	frame	D	0	816.85,498.19,825.39,508.11
+04-step-block	841.89	595.276	frame	A	0	816.10,87.17,825.66,97.09
+04-step-block	841.89	595.276	frame	B	0	817.25,221.81,824.93,231.73
+04-step-block	841.89	595.276	size	28	90	117.49,397.96,127.70,412.65
+04-step-block	841.89	595.276	size	50	90	89.14,366.72,99.35,381.62
+04-step-block	841.89	595.276	size	24	90	400.95,168.15,411.02,183.04
+04-step-block	841.89	595.276	size	10	90	698.59,147.80,708.80,162.18
+04-step-block	841.89	595.276	size	40	90	114.66,145.61,124.87,160.76
+04-step-block	841.89	595.276	size	20	90	256.39,117.27,266.60,132.02
+05-arc-link-with-boss	792	612	frame	C	0	16.54,371.76,25.67,381.97
+05-arc-link-with-boss	792	612	frame	D	0	16.99,510.73,25.53,520.65
+05-arc-link-with-boss	792	612	frame	A	0	16.23,91.35,25.79,101.27
+05-arc-link-with-boss	792	612	frame	B	0	17.39,230.17,25.06,240.09
+05-arc-link-with-boss	792	612	frame	215.9 x 279.4 mm	0	34.53,601.51,115.79,608.81
+05-arc-link-with-boss	792	612	frame	1	0	67.53,16.05,73.75,25.97
+05-arc-link-with-boss	792	612	frame	1	0	67.53,586.03,73.75,595.95
+05-arc-link-with-boss	792	612	size	Ø0.625 THRU	0	75.45,300.72,162.34,310.96
+05-arc-link-with-boss	792	612	size	R1.000	0	85.65,85.32,130.40,95.53
+05-arc-link-with-boss	792	612	size	0.875	0	112.91,431.14,147.83,441.35
+05-arc-link-with-boss	792	612	frame	2	0	180.12,15.90,186.69,25.97
+05-arc-link-with-boss	792	612	frame	2	0	180.12,585.88,186.69,595.95
+05-arc-link-with-boss	792	612	size	Ø1.250	0	295.90,68.28,339.29,78.52
+05-arc-link-with-boss	792	612	frame	3	0	321.67,15.90,328.51,26.11
+05-arc-link-with-boss	792	612	frame	3	0	321.67,585.88,328.51,596.09
+05-arc-link-with-boss	792	612	size	3.000	0	326.49,306.42,361.46,316.63
+05-arc-link-with-boss	792	612	frame	PART	0	399.58,502.44,418.59,507.54
+05-arc-link-with-boss	792	612	frame	Arc link with boss	0	399.00,511.52,509.85,522.11
+05-arc-link-with-boss	792	612	frame	MATERIAL	0	399.58,530.29,435.82,535.39
+05-arc-link-with-boss	792	612	frame	Aluminum 6061-T6	0	399.00,541.18,485.54,548.75
+05-arc-link-with-boss	792	612	frame	UNIT	0	399.55,558.64,416.11,563.81
+05-arc-link-with-boss	792	612	frame	inch	0	399.67,569.28,417.20,576.84
+05-arc-link-with-boss	792	612	size	ALL ARCS OF THE OUTLINE ARE TANGENT	0	425.23,394.29,724.55,404.50
+05-arc-link-with-boss	792	612	size	2X R4.000	0	434.43,90.99,501.28,101.20
+05-arc-link-with-boss	792	612	frame	4	0	463.19,16.05,470.45,25.97
+05-arc-link-with-boss	792	612	frame	4	0	463.19,586.03,470.45,595.95
+05-arc-link-with-boss	792	612	frame	SCALE	0	469.68,558.56,493.35,563.81
+05-arc-link-with-boss	792	612	frame	1:1	0	470.13,569.66,483.16,576.74
+05-arc-link-with-boss	792	612	size	Ø0.375 THRU	0	537.50,153.32,624.39,163.56
+05-arc-link-with-boss	792	612	frame	NOTE	0	540.82,558.56,560.50,563.81
+05-arc-link-with-boss	792	612	frame	made for drawing-to-part	0	540.90,569.28,652.92,578.88
+05-arc-link-with-boss	792	612	size	R0.500	0	559.03,272.40,603.79,282.61
+05-arc-link-with-boss	792	612	frame	5	0	605.17,16.05,612.00,26.11
+05-arc-link-with-boss	792	612	frame	5	0	605.17,586.03,612.00,596.09
+05-arc-link-with-boss	792	612	frame	6	0	718.28,15.90,724.94,26.11
+05-arc-link-with-boss	792	612	frame	6	0	718.28,585.88,724.94,596.09
+05-arc-link-with-boss	792	612	frame	C	0	766.51,371.76,775.65,381.97
+05-arc-link-with-boss	792	612	frame	D	0	766.96,510.73,775.51,520.65
+05-arc-link-with-boss	792	612	frame	A	0	766.21,91.35,775.77,101.27
+05-arc-link-with-boss	792	612	frame	B	0	767.36,230.17,775.04,240.09

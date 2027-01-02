@@ -34,7 +34,7 @@ LEFT_OUT = "taught.left-out"  # daily.yml writes it
 STEPS = {
     "lint": (), "page": (), "tests": ("../../tests/*.pack",), "sheets": ("sheets/*.pack",), "limits": ("limits/*.pack",), "gaps": ("gaps/*.pack",),
     "signs": ("doors/*.pack", "alike/*.pack", "turned/traps.pack", "beside/*.pack", "sure/*.pack"),
-    "cad": ("cad/*.pack",), "weak": ("weak/*.pack",), "cadfonts": ("cadfonts/*.pack",), "usual": ("usual/*.pack",),
+    "cad": ("cad/*.pack",), "whole": ("whole/*.pack",), "lost": ("lost/*.pack",), "weak": ("weak/*.pack",), "cadfonts": ("cadfonts/*.pack",), "usual": ("usual/*.pack",),
 }
 BEFORE = {"signs": "packs-of-signs", "sheets": "packs-of-sheets"}
 # What the network is made of: the program that teaches it with the modules that it reads, the shapes with all that draws them, and what

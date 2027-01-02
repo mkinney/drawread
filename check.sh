@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # All that has to hold before a pull request goes in. The CI runs the same on two computers, and its job `test` says how it ended.
 #
-#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the examples of the issues, the limits, the sheets, the room at a point, the dimensions of CAD programs, letters with a weak stroke, the fonts of CAD drawings, the list of threads and drills and the rule of a text aslant, and the count of the values
+#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the examples of the issues, the limits, the sheets, the room at a point, the dimensions of CAD programs, whole sheets, signs that look like lines, letters with a weak stroke, the fonts of CAD drawings, the list of threads and drills and the rule of a text aslant, and the count of the values
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
 #     ./check.sh --only NAME...
-#                           some of its steps, with the rule of a text aslant for their pages: lint, page, tests, signs, sheets, limits, gaps, cad, weak, cadfonts, usual
+#                           some of its steps, with the rule of a text aslant for their pages: lint, page, tests, signs, sheets, limits, gaps, cad, whole, lost, weak, cadfonts, usual
 #     ./check.sh --daily [--write] [NAME...]
 #                           what is slow: damaged, chance, sizes, large-1 to large-4, taught; --write makes their lists new (all four large parts together for known-large.txt)
 #
@@ -77,6 +77,8 @@ large() {
     judge aslant "target/letters/doors-large/part-$1"/*.pack
 }
 cad() { python3 -I tests/cad/test_cut.py && judge test_cad && judge cad $write; }
+whole() { judge test_whole && judge whole $write; }
+lost() { judge lost $write; }
 chance() { judge turned chance --seed 1 $write && judge aslant target/letters/turned/chance.pack; }
 sizes() { judge sizes --seed 1 $write && judge aslant target/letters/turned/sizes-1.pack && judge aslant --chance; }
 # After the others, as it reads the pages that they made.
@@ -185,6 +187,8 @@ step sheets sheets &
 step limits judge limits $write &
 step gaps gaps &
 step cad cad &
+step whole whole &
+step lost lost &
 step weak weak &
 step usual usual &
 step cadfonts cadfonts &
@@ -193,7 +197,7 @@ all_well
 step aslant aslant
 all_well
 echo
-grep -hs '^doors:\|^alike:\|^traps:\|^beside:\|^sure:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^cad:\|^cadfonts: .* in \|^WRONG WITHOUT\|^aslant:\|^weak: [0-9]* pages\|^usual:' "$logs/signs.log" "$logs/cad.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log" "$logs/weak.log" "$logs/cadfonts.log" "$logs/usual.log" "$logs/aslant.log"
+grep -hs '^doors:\|^alike:\|^traps:\|^beside:\|^sure:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^cad:\|^cadfonts: .* in \|^whole:\|^lost:\|^WRONG WITHOUT\|^aslant:\|^weak: [0-9]* pages\|^usual:' "$logs/signs.log" "$logs/cad.log" "$logs/whole.log" "$logs/lost.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log" "$logs/weak.log" "$logs/cadfonts.log" "$logs/usual.log" "$logs/aslant.log"
 grep -hs '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned\|^misread: \|^tests: ' "$logs/tests.log"
 times_of_all
 echo "All is well, $SECONDS s"

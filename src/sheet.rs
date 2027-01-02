@@ -3,6 +3,7 @@
 //! Provenance: original code.
 
 use crate::blobs::Blobs;
+use crate::company::{darks, faded, other_ink};
 use crate::frame::{Frame, LEVEL, Lines, Span};
 use crate::ink::{Page, Refusal};
 use crate::look::Ink;
@@ -83,6 +84,23 @@ impl<'a> Sheet<'a> {
         let own = self.own(which);
         let torn = |[p, b]: [usize; 2]| self.blobs.get(p).is_some_and(|found| found.crossed(b));
         own.iter().filter_map(|piece| piece.blob).any(torn) || self.lined(which, frame, cap)
+    }
+
+    /// Other ink stands at this row of pieces in any picture of the page (`company`), and can hide a sign of it. A scan is often
+    /// stored as bands, and a word can end at the edge of one. Or a piece of the row itself is pale.
+    pub fn other_ink(&self, which: &[usize], frame: &Frame, cap: f64) -> bool {
+        let (own, row) = (self.own(which), self.span(which, frame));
+        let pictures = self.blobs.iter().zip(&self.page.pictures).enumerate();
+        let mut dark: Vec<f64> = Vec::new();
+        for (p, (blobs, picture)) in pictures {
+            let blob = |piece: &&Piece| piece.blob.filter(|b| b[0] == p).map(|b| b[1]);
+            let own: Vec<usize> = own.iter().filter_map(blob).collect();
+            if other_ink(blobs, picture, &own, frame, &row, cap) {
+                return true;
+            }
+            dark.extend(darks(blobs, picture, &own));
+        }
+        faded(&dark)
     }
 
     fn lined(&self, which: &[usize], frame: &Frame, cap: f64) -> bool {

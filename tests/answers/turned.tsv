@@ -169,7 +169,7 @@ M12x1.25 in Questrial	45	right, marked	M12X1.25
 M5 ↧ 10 in Questrial	60	right, marked	M5 ↧ 10
 Ø12 ↧ 2 in Questrial	65	right, marked	Ø12 ↧ ¦ 2
 4xØ6.6 ⏎ ⌴ Ø11 ↧ 6.5 in Questrial	70	wrong, marked	E ¦ 4xØ6.6 ¦ Ø1 1 ↧ 6.5
-Ø4.2 ↧ 13 ⏎ M5-6H ↧ 10 in Questrial	75	right, marked	Ø4.2 ↧ 13 ¦ M5-6H ↧ 10
+Ø4.2 ↧ 13 ⏎ M5-6H ↧ 10 in Questrial	75	right	Ø4.2 ↧ 13 ¦ M5-6H ↧ 10
 6.5±0.2 in Questrial	80	right	6.5±0.2
 140±0.5 in Questrial	85	right	140±0.5
 36 ¦ +0.1 ¦ -0.2 in Questrial	90	right	36 ¦ -0.2 ¦ +0.1
@@ -321,18 +321,18 @@ NOTE 4. 6 HOLES in Cousine, turned	130	wrong, marked	0 ¦ NOTE ¦ HOLES ¦ .
 1.6 in CourierPrime, wide point	145	wrong, marked	.
 3.4 in CourierPrime, wide point	150	wrong, marked	.
 0.5 in CourierPrime, wide point	155	wrong, marked	0. ¦ S
-10.25 in CourierPrime, wide point	160	wrong, marked	0↧ ¦ .25
+10.25 in CourierPrime, wide point	160	wrong, marked	10 ¦ .25
 Ø5.50 in CourierPrime, wide point	165	wrong, marked	"SØ ¦ 0S
-1. 6 HOLES in CourierPrime	170	wrong, marked	1. ¦ 9 ¦ S��OH
-NOTE 4. 6 HOLES in CourierPrime	175	wrong, marked	��ON ¦ 4. ¦ 9 ¦ S��OH
-10 .5 in CourierPrime	180	wrong, marked	0↧ ¦ .5
+1. 6 HOLES in CourierPrime	170	wrong, marked	1. ¦ 9 ¦ HOLES
+NOTE 4. 6 HOLES in CourierPrime	175	wrong, marked	NOTE ¦ 4. ¦ 9 ¦ S��OH
+10 .5 in CourierPrime	180	right, marked	10 ¦ .5
 1.6 in CourierPrime, wide point, turned	185	wrong, marked	9 ¦ ↧ ¦ .
 3.4 in CourierPrime, wide point, turned	190	wrong, marked	4 ¦ 3 ¦ .
 0.5 in CourierPrime, wide point, turned	195	wrong, marked	5 ¦ o ¦ .
 10.25 in CourierPrime, wide point, turned	200	wrong, marked	25 ¦ 10.
 Ø5.50 in CourierPrime, wide point, turned	205	wrong, marked	SØ ¦ .50
-1. 6 HOLES in CourierPrime, turned	210	wrong, marked	S��OH ¦ 9 ¦ .
-NOTE 4. 6 HOLES in CourierPrime, turned	215	wrong, marked	S��OH ¦ 9 ¦ ��ON ¦ .
+1. 6 HOLES in CourierPrime, turned	210	wrong, marked	HOLES ¦ 9 ¦ .
+NOTE 4. 6 HOLES in CourierPrime, turned	215	wrong, marked	HOLES ¦ 9 ¦ NOTE ¦ .
 10 .5 in CourierPrime, turned	220	wrong, marked	10 ¦ .
 125.375 in CourierPrime, wide point, aslant	225	wrong, marked	125 ¦ .375
 1.6 in Arimo, wide point	230	wrong, marked	.
@@ -340,9 +340,9 @@ NOTE 4. 6 HOLES in CourierPrime, turned	215	wrong, marked	S��OH ¦ 9 ¦ ��
 0.5 in Arimo, wide point	240	wrong, marked	o ¦ . ¦ Ø
 10.25 in Arimo, wide point	245	wrong, marked	10. ¦ 25
 Ø5.50 in Arimo, wide point	250	wrong, marked	Ø5. ¦ 50
-1. 6 HOLES in Arimo	255	wrong, marked	1 ¦ . ¦ S�7OH 9
-NOTE 4. 6 HOLES in Arimo	260	wrong, marked	. ¦ S�7OH 9 � ��ON
-10 .5 in Arimo	265	wrong, marked	OT ¦ . ¦ 5
+1. 6 HOLES in Arimo	255	wrong, marked	1 ¦ . ¦ 6 HOLES
+NOTE 4. 6 HOLES in Arimo	260	wrong, marked	NOTE 4.6 HOLES
+10 .5 in Arimo	265	wrong, marked	10 ¦ . ¦ 5
 1.6 in Arimo, wide point, turned	270	right, marked	1.6
 3.4 in Arimo, wide point, turned	275	right	3.4
 0.5 in Arimo, wide point, turned	280	right	0.5

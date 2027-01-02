@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         # Each step once, about as much work on each side (the tables in the summary of a run). tests/judge/test_parts.py reads this line.
-        steps: [lint page tests signs gaps cadfonts, sheets limits weak cad usual]
+        steps: [lint page tests signs gaps cadfonts, sheets limits weak cad whole lost usual]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}

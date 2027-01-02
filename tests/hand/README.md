@@ -62,7 +62,7 @@ Of the 426 sizes of `truth.json` with a place here, 84 are not cut because their
 | word | 7 | 31 | 125 | 0 | 8 | 171 |
 | row | 0 | 2 | 24 | 0 | 1 | 27 |
 | number | 4 | 27 | 55 | 0 | 3 | 89 |
-| size | 5 | 10 | 222 | 0 | 9 | 246 |
+| size | 5 | 11 | 221 | 0 | 9 | 246 |
 
 | books for the test only | right | right, marked | wrong, marked | WRONG without a mark | nothing | all |
 |---|---|---|---|---|---|---|
@@ -76,7 +76,7 @@ Of the 426 sizes of `truth.json` with a place here, 84 are not cut because their
 | size | 0 | 3 | 36 | 0 | 0 | 39 |
 
 - **Words, letter by letter:** 506 of 888 letters are right in the open books, 263 of 379 in the others. **The right word:** with the 195 words of the sheets (large and small letters told apart) as the list, the nearest word is the right one for 69 of 171 and 43 of 72, and another one for 1 and 0; for the rest no word is near enough. A list that has only words that occur is kinder than a real one. The reader has no such list; the test never offers a word for a number.
-- **Whole sizes, open books:** 75 have no fraction, and 11 of them are right; the 64 others are the most that better letters alone could repair. 171 have a fraction. The letters of 4 are right and 2 come out as one text; the other 169 stay wrong however well the letters are read, until the fraction is put together. That is a job for whoever uses the texts.
+- **Whole sizes, open books:** 75 have no fraction, and 11 of them are right; the 64 others are the most that better letters alone could repair. 171 have a fraction. The letters of 5 are right and 3 come out as one text; the other 168 stay wrong however well the letters are read, until the fraction is put together. That is a job for whoever uses the texts.
 
 ## How the judge counts
 

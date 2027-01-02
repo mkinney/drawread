@@ -1,0 +1,203 @@
+# Texts on the pages of lost.py that are wrong without a mark, or not read, today. The list may only get shorter.
+# Each of them was so on main before pull request #68 too. Most are a 1, 11 or 10 in a close column, at whose place nothing is read.
+bands: cut: Ø0.281 THRU 28 high, - at 3.8 behind it, a line 1.5 thick, -2 from that, from -24 degrees; two pictures that meet 0 from the middle before that sign: Ø0.281 THRU-: Ø0.281 THRU
+bands: cut: Ø0.281 THRU 28 high, - at 8.6 behind it, a line 1.5 thick, -1 from that, from 90 degrees; two pictures that meet -1 from the middle before that sign: Ø0.281 THRU-: Ø0.281 THRU
+bands: cut: Ø0.281 THRU 29 high, 1 at 18.8 behind it, a line 1 thick, -1 from that, from 90 degrees; two pictures that meet -1 from the middle before that sign: Ø0.281 THRU1: Ø0.281 THRU
+bands: ends: -12 in cad-slanted, 29 high, at 270 degrees; the foot of a head of 8 by 9, its line 3 thick, -2 from its first sign, from 0 degrees; two pictures that meet -1 from the middle before that sign: -12: nothing
+bands: ends: -8 in geometric, 14 high, at 0 degrees; the tip of a head of 25 by 7, its line 3 thick, 7 from its first sign, from 0 degrees; two pictures that meet 0 from the middle before that sign: -8: nothing
+bands: ends: 0. in geometric, 18 high, at 0 degrees; the foot of a head of 23 by 7, its line 2 thick, -2 from its last sign, from 90 degrees; two pictures that meet -1 from the middle before that sign: 0.: nothing
+bands: ends: 08 in signs, 23 high, at 230 degrees; the tip of a head of 22 by 9, its line 2 thick, 7 from its first sign, from 230 degrees; two pictures that meet 0 from the middle before that sign: 08: nothing
+bands: ends: ISLOT in serif, 30 high, at 90 degrees; a line, its line 3 thick, -2 from its first sign, from 0 degrees; two pictures that meet 0 from the middle before that sign: ISLOT: SLOT
+bands: ends: ITO in hand-1, 26 high, at 0 degrees; the tip of a head of 30 by 11, its line 1.5 thick, 0 from its first sign, from 0 degrees; two pictures that meet -1 from the middle before that sign: ITO: nothing
+bands: ends: Ø00 in mono, 25 high, at 0 degrees; the foot of a head of 11 by 6, its line 3 thick, 0 from its first sign, from 343 degrees; two pictures that meet -1 from the middle before that sign: Ø00: Ø
+codes: AB0CD in cad, 13 high: AB0CD: ABOCD
+codes: AB0CD in cad, 17 high: AB0CD: ABOCD
+codes: AB0CD in cad, 24 high: AB0CD: ABOCD
+codes: AB0CD in plain, 13 high: AB0CD: ABOCD
+codes: AB0CD in plain, 17 high: AB0CD: ABOCD
+codes: AB0CD in plain, 24 high: AB0CD: ABOCD
+codes: AB0CD in stencil-round, 13 high: AB0CD: ABOCD
+codes: AB0CD in stencil-round, 17 high: AB0CD: ABOCD
+codes: AB0CD in stencil-round, 24 high: AB0CD: ABOCD
+codes: KF0T in cad, 13 high: KF0T: KFOT
+codes: KF0T in cad, 17 high: KF0T: KFOT
+codes: KF0T in cad, 24 high: KF0T: KFOT
+codes: KF0T in plain, 13 high: KF0T: KFOT
+codes: KF0T in plain, 17 high: KF0T: KFOT
+codes: KF0T in plain, 24 high: KF0T: KFOT
+codes: KF0T in slanted, 13 high: KF0T: KFOT
+codes: KF0T in stencil-round, 24 high: KF0T: KFOT
+codes: PN0A in cad, 13 high: PN0A: PNOA
+codes: PN0A in cad, 17 high: PN0A: PNOA
+codes: PN0A in cad, 24 high: PN0A: PNOA
+codes: PN0A in plain, 13 high: PN0A: PNOA
+codes: PN0A in plain, 17 high: PN0A: PNOA
+codes: PN0A in plain, 24 high: PN0A: PNOA
+codes: PN0A in slanted, 17 high: PN0A: PNOA
+codes: PN0A in stencil-round, 17 high: PN0A: PNOA
+codes: PN0A in stencil-round, 24 high: PN0A: PNOA
+codes: TR0H in cad, 13 high: TR0H: TROH
+codes: TR0H in cad, 17 high: TR0H: TROH
+codes: TR0H in cad, 24 high: TR0H: TROH
+codes: TR0H in plain, 13 high: TR0H: TROH
+codes: TR0H in plain, 17 high: TR0H: TROH
+codes: TR0H in plain, 24 high: TR0H: TROH
+codes: TR0H in stencil-round, 17 high: TR0H: TROH
+codes: TR0H in stencil-round, 24 high: TR0H: TROH
+cut: Ø0.281 THRU 14 high, . at 9.9 behind it, a line 2 thick, 2 from that, from 0 degrees: Ø0.281 THRU.: Ø0.281THRU
+cut: Ø0.281 THRU 29 high, . at 8.2 behind it, a line 1 thick, -2 from that, from 0 degrees: Ø0.281 THRU.: Ø0.281 THRU
+cut: Ø0.281 THRU 29 high, 1 at 4.6 behind it, a line 2 thick, 1 from that, from 270 degrees: Ø0.281 THRU1: Ø0.281 THRU
+cut: Ø0.281 THRU 43 high, 1 at 35.1 behind it, a line 2 thick, -1 from that, from 90 degrees: Ø0.281 THRU1: Ø0.281 THRU
+dashes: 5 --- 7 in cad, 20 high: 5 --- 7: 5 ¦ 7
+dashes: 5 --- 7 in letter-gothic, 20 high: 5 --- 7: 5 ¦ 7
+dashes: 5 --- 7 in stencil-round, 20 high: 5 --- 7: 5 ¦ 7
+dashes: 5 ---- 7 in cad, 20 high: 5 ---- 7: 5 ¦ 7
+dashes: 5 ---- 7 in letter-gothic, 20 high: 5 ---- 7: 5 ¦ 7
+dashes: 5 ---- 7 in stencil-round, 20 high: 5 ---- 7: 5 ¦ 7
+ends: -25 in serif, 40 high, at 0 degrees; the foot of a head of 15 by 10, its line 2 thick, 4 from its first sign, from 0 degrees: -25: nothing
+ends: .1 in hand-1, 18 high, at 90 degrees; a line, its line 2 thick, -2 from its first sign, from 163 degrees: .1: nothing
+ends: .12 in plain, 26 high, at 0 degrees; the foot of a head of 18 by 5, its line 2 thick, -2 from its first sign, from 180 degrees: .12: 12
+ends: .25 in hand-1, 37 high, at 0 degrees; a line, its line 2 thick, 0 from its first sign, from 0 degrees: .25: nothing
+ends: 0.05I in stencil-slanted, 20 high, at 90 degrees; a line, its line 2 thick, 2 from its last sign, from 270 degrees: 0.05I: nothing
+ends: 00Ø in cad-narrow, 30 high, at 0 degrees; a line, its line 1.5 thick, 0 from its last sign, from 180 degrees: 00Ø: nothing
+ends: 1. in geometric, 19 high, at 0 degrees; the tip of a head of 16 by 4, its line 2 thick, 4 from its last sign, from 270 degrees: 1.: nothing
+ends: 1.25- in mono, 37 high, at 90 degrees; a line, its line 2 thick, -1 from its last sign, from 342 degrees: 1.25-: nothing
+ends: 10. in geometric, 31 high, at 270 degrees; a line, its line 2 thick, 7 from its last sign, from 90 degrees: 10.: nothing
+ends: 100- in cad, 14 high, at 15 degrees; a line, its line 1.5 thick, -1 from its last sign, from 195 degrees: 100-: nothing
+ends: 175 in stencil-round, 26 high, at 0 degrees; the tip of a head of 25 by 7, its line 1 thick, 1 from its first sign, from 0 degrees: 175: nothing
+ends: 2.50 in signs-3, 34 high, at 90 degrees; the foot of a head of 15 by 9, its line 1.5 thick, -1 from its last sign, from 270 degrees: 2.50: nothing
+ends: 2.5I in hand-1, 27 high, at 0 degrees; a line, its line 2 thick, 4 from its last sign, from 187 degrees: 2.5I: nothing
+ends: 5. in cad, 26 high, at 270 degrees; the tip of a head of 18 by 10, its line 3 thick, 4 from its last sign, from 90 degrees: 5.: nothing
+ends: 750. in signs, 21 high, at 0 degrees; a line, its line 2 thick, 0 from its last sign, from 90 degrees: 750.: 750
+ends: FORI in cad, 14 high, at 90 degrees; a line, its line 1 thick, 7 from its last sign, from 270 degrees: FORI: nothing
+ends: FORI in hand-1, 39 high, at 296 degrees; the tip of a head of 8 by 7, its line 3 thick, 0 from its last sign, from 296 degrees: FORI: nothing
+ends: I250 in cad-narrow, 29 high, at 90 degrees; a line, its line 3 thick, -1 from its first sign, from 180 degrees: I250: 250
+ends: l100 in serif, 18 high, at 0 degrees; the foot of a head of 19 by 10, its line 1 thick, 1 from its first sign, from 0 degrees: l100: nothing
+ends: Ø.750 in stencil-round, 37 high, at 90 degrees; a line, its line 3 thick, -1 from its last sign, from 270 degrees: Ø.750: nothing
+lists: 1 / 1 / 1 / 2 in cad, 20 high, 3 before the words, at 0 degrees: 1: nothing (3 times)
+lists: 1 / 1 / 1 / 2 in cad, 20 high, 3 before the words, at 90 degrees: 1: nothing (3 times)
+lists: 1 / 1 / 1 / 2 in cad-narrow, 20 high, 3 before the words, at 0 degrees: 1: nothing (3 times)
+lists: 1 / 1 / 1 / 2 in cad-narrow, 20 high, 3 before the words, at 90 degrees: 1: nothing (3 times)
+lists: 1 / 1 / 1 / 2 in geometric, 20 high, 3 before the words, at 0 degrees: 1: nothing (3 times)
+lists: 1 / 1 / 1 / 2 in geometric, 20 high, 3 before the words, at 90 degrees: 1: nothing (3 times)
+lists: 1 / 1 / 1 / 2 in mono, 20 high, 3 before the words, at 0 degrees: 1: nothing (3 times)
+lists: 1 / 1 / 1 / 2 in mono, 20 high, 3 before the words, at 0 degrees: 2: nothing
+lists: 1 / 1 / 1 / 2 in mono, 20 high, 3 before the words, at 0 degrees: NUT: nothing
+lists: 1 / 1 / 1 / 2 in mono, 20 high, 3 before the words, at 0 degrees: PIN: nothing
+lists: 1 / 1 / 1 / 2 in mono, 20 high, 3 before the words, at 90 degrees: 1: nothing (3 times)
+lists: 1 / 1 / 1 / 2 in mono, 20 high, 3 before the words, at 90 degrees: 2: nothing
+lists: 1 / 1 / 1 / 2 in mono, 20 high, 3 before the words, at 90 degrees: NUT: nothing
+lists: 1 / 1 / 1 / 2 in mono, 20 high, 3 before the words, at 90 degrees: PIN: nothing
+lists: 1 / 1 / 1 / 2 in plain, 20 high, 3 before the words, at 0 degrees: 1: nothing (2 times)
+lists: 1 / 1 / 1 / 2 in plain, 20 high, 3 before the words, at 0 degrees: 2: nothing
+lists: 1 / 1 / 1 / 2 in plain, 20 high, 3 before the words, at 90 degrees: 1: nothing (3 times)
+lists: 1 / 1 / 1 / 2 in plain, 20 high, 3 before the words, at 90 degrees: 2: nothing
+lists: 1 / 1 / 1 / 2 in stencil-round, 20 high, 3 before the words, at 0 degrees: 1: nothing (3 times)
+lists: 1 / 1 / 1 / 2 in stencil-round, 20 high, 3 before the words, at 0 degrees: PIN: IN
+lists: 1 / 1 / 1 / 2 in stencil-round, 20 high, 3 before the words, at 90 degrees: 1: nothing (3 times)
+lists: 1 / 2 / 1 in cad, 20 high, 3 before the words, at 0 degrees: 1: nothing (2 times)
+lists: 1 / 2 / 1 in cad, 20 high, 3 before the words, at 90 degrees: 1: nothing (2 times)
+lists: 1 / 2 / 1 in cad-narrow, 20 high, 3 before the words, at 0 degrees: 1: nothing (2 times)
+lists: 1 / 2 / 1 in cad-narrow, 20 high, 3 before the words, at 90 degrees: 1: nothing (2 times)
+lists: 1 / 2 / 1 in geometric, 20 high, 3 before the words, at 0 degrees: 1: nothing (2 times)
+lists: 1 / 2 / 1 in geometric, 20 high, 3 before the words, at 90 degrees: 1: nothing (2 times)
+lists: 1 / 2 / 1 in mono, 20 high, 3 before the words, at 0 degrees: 1: nothing (2 times)
+lists: 1 / 2 / 1 in mono, 20 high, 3 before the words, at 0 degrees: 2: nothing
+lists: 1 / 2 / 1 in mono, 20 high, 3 before the words, at 90 degrees: 1: nothing (2 times)
+lists: 1 / 2 / 1 in mono, 20 high, 3 before the words, at 90 degrees: 2: nothing
+lists: 1 / 2 / 1 in plain, 20 high, 3 before the words, at 0 degrees: 1: nothing (2 times)
+lists: 1 / 2 / 1 in plain, 20 high, 3 before the words, at 90 degrees: 1: nothing (2 times)
+lists: 1 / 2 / 1 in plain, 20 high, 3 before the words, at 90 degrees: 2: nothing
+lists: 1 / 2 / 1 in stencil-round, 20 high, 3 before the words, at 0 degrees: 1: nothing (2 times)
+lists: 1 / 2 / 1 in stencil-round, 20 high, 3 before the words, at 90 degrees: 1: nothing (2 times)
+pale: -1 in cad-slanted, 24 high, at 0 degrees, its first sign 32% as dark as the rest, in a picture of its own: -1: nothing
+pale: .375 in stencil-narrow, 37 high, at 0 degrees, its first sign 21% as dark as the rest: .375: 375
+pale: 11 in stencil-slanted, 30 high, at 68 degrees, its first sign 34% as dark as the rest: 11: nothing
+pale: 75Ø in signs-3, 35 high, at 0 degrees, its last sign 37% as dark as the rest: 75Ø: 7 ¦ 5 Ø
+pale: lSLOT in stencil-round, 25 high, at 0 degrees, its first sign 30% as dark as the rest: lSLOT: SLOT
+pale: Ø0.281 THRU 14 high, 1 at 3.4 behind it, 25% as dark as the rest: Ø0.281 THRU1: Ø0.281THRU
+pale: Ø0.281 THRU 28 high, . at 3.5 behind it, 29% as dark as the rest: Ø0.281 THRU.: Ø0.281 THRU
+pale: Ø0.281 THRU 43 high, 1 at 6.8 behind it, 20% as dark as the rest: Ø0.281 THRU1: Ø0.281 THRU
+pale: Ø0.625 THRU 43 high, - at 26.1 behind it, 23% as dark as the rest: Ø0.625 THRU-: Ø0.625 THRU
+rings: 0.05 in geometric, 25 high, at 270 degrees beside notes of 14: 0.05: nothing
+rings: 10 in hand-1, 25 high, at 90 degrees beside notes of 14: 10: Q
+rings: NO in geometric, 25 high, at 30 degrees beside notes of 14: NO: nothing
+rings: NO in hand-1, 25 high, at 30 degrees beside notes of 14: NO: nothing
+rings: NO in signs, 25 high, at 30 degrees beside notes of 14: NO: nothing
+rings: ON in geometric, 25 high, at 30 degrees beside notes of 14: ON: nothing
+rings: ON in hand-1, 25 high, at 30 degrees beside notes of 14: ON: nothing
+rings: ON in plain, 25 high, at 270 degrees beside notes of 14: ON: NO
+rings: ON in plain, 25 high, at 30 degrees beside notes of 14: ON: nothing
+rings: ○12 in cad, 25 high, at 270 degrees beside notes of 14: ○12: nothing
+rings: ○12 in plain, 25 high, at 30 degrees beside notes of 14: ○12: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.3 from row to row, at 0 degrees: -3: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.3 from row to row, at 0 degrees: -5: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.3 from row to row, at 0 degrees: -7: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.3 from row to row, at 90 degrees: -3: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.3 from row to row, at 90 degrees: -5: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.3 from row to row, at 90 degrees: -7: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.4 from row to row, at 0 degrees: -3: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.4 from row to row, at 0 degrees: -5: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.4 from row to row, at 0 degrees: -7: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.4 from row to row, at 90 degrees: -3: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.4 from row to row, at 90 degrees: -5: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.4 from row to row, at 90 degrees: -7: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.5 from row to row, at 0 degrees: -3: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.5 from row to row, at 0 degrees: -5: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.5 from row to row, at 0 degrees: -7: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.5 from row to row, at 90 degrees: -3: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.5 from row to row, at 90 degrees: -5: nothing
+rows: -5 / -7 / -3 in cad, 20 high, 1.5 from row to row, at 90 degrees: -7: nothing
+rows: 10 / 10 / 10 in geometric, 20 high, 1.3 from row to row, at 0 degrees: 10: nothing (3 times)
+rows: 10 / 10 / 10 in geometric, 20 high, 1.3 from row to row, at 90 degrees: 10: nothing (2 times)
+rows: 10 / 10 / 10 in geometric, 20 high, 1.4 from row to row, at 0 degrees: 10: nothing (3 times)
+rows: 10 / 10 / 10 in geometric, 20 high, 1.4 from row to row, at 90 degrees: 10: nothing (2 times)
+rows: 10 / 10 / 10 in geometric, 20 high, 1.5 from row to row, at 0 degrees: 10: nothing (3 times)
+rows: 10 / 10 / 10 in geometric, 20 high, 1.5 from row to row, at 90 degrees: 10: nothing (2 times)
+rows: 10 / 10 / 10 in mono, 20 high, 1.3 from row to row, at 0 degrees: 10: nothing (3 times)
+rows: 10 / 10 / 10 in mono, 20 high, 1.3 from row to row, at 90 degrees: 10: nothing (3 times)
+rows: 10 / 10 / 10 in mono, 20 high, 1.4 from row to row, at 0 degrees: 10: nothing (3 times)
+rows: 10 / 10 / 10 in mono, 20 high, 1.4 from row to row, at 90 degrees: 10: nothing (3 times)
+rows: 10 / 10 / 10 in plain, 20 high, 1.3 from row to row, at 0 degrees: 10: nothing (2 times)
+rows: 10 / 10 / 10 in plain, 20 high, 1.3 from row to row, at 90 degrees: 10: nothing (3 times)
+rows: 10 / 10 / 10 in plain, 20 high, 1.4 from row to row, at 0 degrees: 10: nothing (2 times)
+rows: 10 / 10 / 10 in plain, 20 high, 1.4 from row to row, at 90 degrees: 10: nothing (3 times)
+rows: 10 / 10 / 10 in plain, 20 high, 1.5 from row to row, at 0 degrees: 10: nothing (2 times)
+rows: 10 / 10 / 10 in plain, 20 high, 1.5 from row to row, at 90 degrees: 10: nothing (3 times)
+rows: 11 / 11 / 11 in cad, 20 high, 1.3 from row to row, at 0 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in cad, 20 high, 1.3 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in cad, 20 high, 1.4 from row to row, at 0 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in cad, 20 high, 1.4 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in cad, 20 high, 1.5 from row to row, at 0 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in cad, 20 high, 1.5 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in cad-narrow, 20 high, 1.3 from row to row, at 0 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in cad-narrow, 20 high, 1.3 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in cad-narrow, 20 high, 1.4 from row to row, at 0 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in cad-narrow, 20 high, 1.4 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in cad-narrow, 20 high, 1.5 from row to row, at 0 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in cad-narrow, 20 high, 1.5 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in geometric, 20 high, 1.3 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in geometric, 20 high, 1.4 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in geometric, 20 high, 1.5 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in mono, 20 high, 1.3 from row to row, at 0 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in mono, 20 high, 1.3 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in mono, 20 high, 1.4 from row to row, at 0 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in mono, 20 high, 1.4 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in plain, 20 high, 1.3 from row to row, at 0 degrees: 11: nothing (2 times)
+rows: 11 / 11 / 11 in plain, 20 high, 1.3 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in plain, 20 high, 1.4 from row to row, at 0 degrees: 11: nothing (2 times)
+rows: 11 / 11 / 11 in plain, 20 high, 1.4 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in plain, 20 high, 1.5 from row to row, at 0 degrees: 11: nothing (2 times)
+rows: 11 / 11 / 11 in plain, 20 high, 1.5 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in stencil-round, 20 high, 1.3 from row to row, at 0 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in stencil-round, 20 high, 1.3 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in stencil-round, 20 high, 1.4 from row to row, at 0 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in stencil-round, 20 high, 1.4 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in stencil-round, 20 high, 1.5 from row to row, at 0 degrees: 11: nothing (3 times)
+rows: 11 / 11 / 11 in stencil-round, 20 high, 1.5 from row to row, at 90 degrees: 11: nothing (3 times)
+rows: IN / IF / IS in mono, 20 high, 1.3 from row to row, at 0 degrees: IF: nothing
+rows: IN / IF / IS in mono, 20 high, 1.3 from row to row, at 0 degrees: IN: nothing
+rows: IN / IF / IS in mono, 20 high, 1.3 from row to row, at 0 degrees: IS: nothing
+rows: IN / IF / IS in mono, 20 high, 1.3 from row to row, at 90 degrees: IF: nothing
+rows: IN / IF / IS in mono, 20 high, 1.3 from row to row, at 90 degrees: IN: nothing
+rows: IN / IF / IS in mono, 20 high, 1.3 from row to row, at 90 degrees: IS: nothing

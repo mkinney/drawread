@@ -143,7 +143,7 @@ M8-6H ↧ 16 in Arimo	depth	M8-6H ↧ 16	main 0,0,5494,708 M8-6H ↧ 16	own 118	
 (3) in Arimo	number in a ring	(3)	main() 517,403,991,1111 3	own 142	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	3
 (8) in Arimo	number in a ring	(8)	main() 522,403,991,1111 8	own 143	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	8
 ◺3 in Arimo	weld	◺3	main 0,0,474,708 3|sign 237,251,2439,870 fillet	own 144	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	3 �
-◺10 in Arimo	weld	◺10	main 0,0,997,708 10|sign 199,251,2401,870 fillet	own 145	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	10�
+◺10 in Arimo	weld	◺10	main 0,0,997,708 10|sign 199,251,2401,870 fillet	own 145	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	10
 M4-6H 完全贯穿 in Arimo	note in Chinese	M4-6H 完全贯穿	main 0,0,7103,969 M4-6H 完全贯穿	own 146	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	M4 6H �E�n ¦ - ¦ - ¦ '
 2-M3 贯穿 in Arimo	note in Chinese	2-M3 贯穿	main 0,0,4412,955 2-M3 贯穿	own 147	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	2-M3 ¦ �a� ¦ '
 A-A in Arimo	two letters of a section	A-A	main 0,0,1663,688 A-A	own 148	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	A-A
@@ -166,10 +166,10 @@ M6 in Questrial	thread	M6	main 0,0,1241,678 M6	own 164	drawn by us in Questrial	
 M12x1.25 in Questrial	thread	M12x1.25	main 0,0,4112,678 M12x1.25	own 165	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right, marked	M12X1.25
 6-M4 in Questrial	count	6-M4	main 0,0,2184,678 6-M4	own 166	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right	6-M4
 2-C1 in Questrial	count	2-C1	main 0,0,1907,678 2-C1	own 167	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right	2-C1
-M5 ↧ 10 in Questrial	depth	M5 ↧ 10	main 0,0,3810,678 M5 ↧ 10	own 168	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right, marked	M5 ↧ 10
+M5 ↧ 10 in Questrial	depth	M5 ↧ 10	main 0,0,3810,678 M5 ↧ 10	own 168	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right	M5 ↧ 10
 Ø12 ↧ 2 in Questrial	depth	Ø12 ↧ 2	main 0,0,3788,740 Ø12 ↧ 2	own 169	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right	Ø12 ↧ 2
 4xØ6.6 ⏎ ⌴ Ø11 ↧ 6.5 in Questrial	hole note of two rows	4xØ6.6 ⏎ ⌴ Ø11 ↧ 6.5	main 31,0,3051,740 4xØ6.6|main 0,1026,6265,1766 ⌴ Ø11 ↧ 6.5	own 170	drawn by us in Questrial	Apache-2.0, font OFL-1.1	wrong, marked	4xØ6.6 ¦ Ø1 1 ↧ 6.5
-Ø4.2 ↧ 13 ⏎ M5-6H ↧ 10 in Questrial	hole note of two rows	Ø4.2 ↧ 13 ⏎ M5-6H ↧ 10	main 0,0,4544,740 Ø4.2 ↧ 13|main 42,1056,5459,1734 M5-6H ↧ 10	own 171	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right, marked	Ø4.2 ↧ 13 ¦ M5-6H ↧ 10
+Ø4.2 ↧ 13 ⏎ M5-6H ↧ 10 in Questrial	hole note of two rows	Ø4.2 ↧ 13 ⏎ M5-6H ↧ 10	main 0,0,4544,740 Ø4.2 ↧ 13|main 42,1056,5459,1734 M5-6H ↧ 10	own 171	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right	Ø4.2 ↧ 13 ¦ M5-6H ↧ 10
 6.5±0.2 in Questrial	plus and minus	6.5±0.2	main 0,0,3062,678 6.5±0.2	own 172	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right	6.5±0.2
 140±0.5 in Questrial	plus and minus	140±0.5	main 0,0,3320,678 140±0.5	own 173	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right	140±0.5
 36 ¦ +0.1 ¦ -0.2 in Questrial	two limits	36 ¦ +0.1 ¦ -0.2	main 0,276,1025,954 36|small 1326,0,2448,475 +0.1|small 1329,596,2419,1070 -0.2	own 174	drawn by us in Questrial	Apache-2.0, font OFL-1.1	right	36 ¦ +0.1 ¦ -0.2
@@ -278,7 +278,7 @@ M8-6H ↧ 16 in CourierPrime	depth	M8-6H ↧ 16	main 0,0,5476,603 M8-6H ↧ 16	o
 Ø16 ¦ 0 in CourierPrime	a lower limit of 0 beside the size	Ø16 ¦ 0	main 0,0,1662,661 Ø16|small 2023,265,2314,686 0	own 277	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	Ø16 ¦ 0
 60 ¦ 0 in CourierPrime	a lower limit of 0 beside the size	60 ¦ 0	main 0,0,1009,601 60|small 1368,235,1659,656 0	own 278	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	60 ¦ 0
 Ø12g6 in CourierPrime	fit	Ø12g6	main 0,0,2861,821 Ø12g6	own 279	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	Ø12g6
-Ø8H8 in CourierPrime	fit	Ø8H8	main 0,0,2255,661 Ø8H8	own 280	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	wrong, marked	8H8Ø
+Ø8H8 in CourierPrime	fit	Ø8H8	main 0,0,2255,661 Ø8H8	own 280	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	Ø8H8
 √1.6 in CourierPrime	finish, machined	√1.6	main 0,177,1118,599 1.6|sign 431,0,1648,1403 finish	own 281	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	wrong, marked	1 ¦ . ¦ 6
 √6.3 in CourierPrime	finish, machined	√6.3	main 0,178,1116,599 6.3|sign 437,0,1654,1403 finish	own 282	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	wrong, marked	6 ¦ . ¦ 3
 ∀12.5 in CourierPrime	finish, not machined	∀12.5	main 0,177,1529,599 12.5|sign 850,0,2067,1403 finish-raw	own 283	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	wrong, marked	12. ¦ 5
@@ -323,9 +323,9 @@ NOTE 4. 6 HOLES in Cousine, turned	a point at the end of a sentence, turned	NOTE
 0.5 in CourierPrime, wide point	a point as wide as a digit	0.5	main 0,0,1988,747 0.5	own 400	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	0.5
 10.25 in CourierPrime, wide point	a point as wide as a digit	10.25	main 0,0,3459,749 10.25	own 401	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	10.25
 Ø5.50 in CourierPrime, wide point	a point as wide as a digit	Ø5.50	main 0,0,3557,821 Ø5.50	own 402	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	Ø5.50
-1. 6 HOLES in CourierPrime	a number of a list before its note	1. 6 HOLES	main 0,0,1066,741 1.|main 2223,2,7216,749 6 HOLES	own 403	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	1. ¦ 6 ¦ HOLES
-NOTE 4. 6 HOLES in CourierPrime	a point at the end of a sentence	NOTE 4. 6 HOLES	main 0,0,4881,747 NOTE 4.|main 6038,0,11032,747 6 HOLES	own 404	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	NOTE ¦ 4. ¦ 6 ¦ HOLES
-10 .5 in CourierPrime	two sizes beside each other	10 .5	main 0,0,1242,749 10|main 3137,15,4204,749 .5	own 405	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	10 ¦ .5
+1. 6 HOLES in CourierPrime	a number of a list before its note	1. 6 HOLES	main 0,0,1066,741 1.|main 2223,2,7216,749 6 HOLES	own 403	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right	1. ¦ 6 ¦ HOLES
+NOTE 4. 6 HOLES in CourierPrime	a point at the end of a sentence	NOTE 4. 6 HOLES	main 0,0,4881,747 NOTE 4.|main 6038,0,11032,747 6 HOLES	own 404	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right	NOTE ¦ 4. ¦ 6 ¦ HOLES
+10 .5 in CourierPrime	two sizes beside each other	10 .5	main 0,0,1242,749 10|main 3137,15,4204,749 .5	own 405	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right	10 ¦ .5
 1.6 in CourierPrime, wide point, turned	a point as wide as a digit, turned	1.6	main 0,0,749,1985 1.6	own 406	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	1.6
 3.4 in CourierPrime, wide point, turned	a point as wide as a digit, turned	3.4	main 0,0,747,2019 3.4	own 407	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	3.4
 0.5 in CourierPrime, wide point, turned	a point as wide as a digit, turned	0.5	main 0,0,747,1988 0.5	own 408	drawn by us in CourierPrime	Apache-2.0, font OFL-1.1	right, marked	0.5
@@ -342,7 +342,7 @@ NOTE 4. 6 HOLES in CourierPrime, turned	a point at the end of a sentence, turned
 Ø5.50 in Arimo, wide point	a point as wide as a digit	Ø5.50	main 0,0,3065,776 Ø5.50	own 419	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	Ø5.50
 1. 6 HOLES in Arimo	a number of a list before its note	1. 6 HOLES	main 0,11,698,731 1.|main 1137,0,5456,741 6 HOLES	own 420	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	1.6 HOLES
 NOTE 4. 6 HOLES in Arimo	a point at the end of a sentence	NOTE 4. 6 HOLES	main 0,0,3889,741 NOTE 4.|main 4329,0,8648,741 6 HOLES	own 421	drawn by us in Arimo	Apache-2.0, font OFL-1.1	wrong, marked	NOTE 4.6 HOLES
-10 .5 in Arimo	two sizes beside each other	10 .5	main 0,0,1043,741 10|main 1761,11,2495,741 .5	own 422	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	10 ¦ .5
+10 .5 in Arimo	two sizes beside each other	10 .5	main 0,0,1043,741 10|main 1761,11,2495,741 .5	own 422	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right	10 ¦ .5
 1.6 in Arimo, wide point, turned	a point as wide as a digit, turned	1.6	main 0,0,741,1620 1.6	own 423	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	1.6
 3.4 in Arimo, wide point, turned	a point as wide as a digit, turned	3.4	main 0,0,741,1676 3.4	own 424	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	3.4
 0.5 in Arimo, wide point, turned	a point as wide as a digit, turned	0.5	main 0,0,741,1661 0.5	own 425	drawn by us in Arimo	Apache-2.0, font OFL-1.1	right, marked	0.5

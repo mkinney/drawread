@@ -701,10 +701,10 @@ freecad 117	alone-300	Ø50	right, marked	Ø50	0
 freecad 117	beside-100	Ø50	right, marked	Ø50	0
 freecad 117	beside-150	Ø50	right, marked	Ø50	0
 freecad 117	beside-300	Ø50	right, marked	Ø50	0
-freecad 118	alone-100	Ø25	wrong, marked	SZØ	0
+freecad 118	alone-100	Ø25	right, marked	Ø25	0
 freecad 118	alone-150	Ø25	right	Ø25	0
 freecad 118	alone-300	Ø25	right, marked	Ø25	0
-freecad 118	beside-100	Ø25	wrong, marked	SZØ	0
+freecad 118	beside-100	Ø25	right, marked	Ø25	0
 freecad 118	beside-150	Ø25	right	Ø25	0
 freecad 118	beside-300	Ø25	right	Ø25	0
 freecad 119	alone-100	Ø0.787	wrong, marked	Ø0787	0
@@ -810,10 +810,10 @@ freecad 135	beside-100	Ø50	right	Ø50	0
 freecad 135	beside-150	Ø50	right, marked	Ø50	0
 freecad 135	beside-300	Ø50	right, marked	Ø50	0
 freecad 136	alone-100	Ø32	right, marked	Ø32	0
-freecad 136	alone-150	Ø32	wrong, marked	ZEØ	0
+freecad 136	alone-150	Ø32	right, marked	Ø32	0
 freecad 136	alone-300	Ø32	right, marked	Ø32	0
 freecad 136	beside-100	Ø32	right, marked	Ø32	0
-freecad 136	beside-150	Ø32	wrong, marked	ZEØ	0
+freecad 136	beside-150	Ø32	right, marked	Ø32	0
 freecad 136	beside-300	Ø32	right, marked	Ø32	0
 freecad 137	alone-100	Ø0.276	right	Ø0.276	0
 freecad 137	alone-150	Ø0.276	right	Ø0.276	0

@@ -31,6 +31,7 @@ mod both;
 mod callout;
 mod chain;
 mod claim;
+mod company;
 mod decimal;
 mod door;
 mod doubt;
@@ -74,6 +75,7 @@ mod torn;
 mod turn;
 mod twice;
 mod usual;
+mod vouch;
 mod weak;
 mod whole;
 

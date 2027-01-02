@@ -6,7 +6,7 @@ open	fraction	3
 open	word	38
 open	row	2
 open	number	31
-open	size	15
+open	size	16
 test only	sign	329
 test only	touch	0
 test only	near	104

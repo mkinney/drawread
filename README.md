@@ -50,17 +50,18 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 
 | what is read | right | right, with a mark | wrong, with a mark | nothing, or "I do not know" | **WRONG without a mark** |
 |---|---|---|---|---|---|
-| 531 values alone, one by one | 147 | 195 | 166 | 0 | **23** |
-| the same 531 values, each at one other angle | 42 | 168 | 298 | 19 | **4** |
+| 62 sizes and notes on five whole sheets of a CAD program, each at four sizes and as JPEG: 310 | 224 | 85, 4 of them as two texts | 1 | 0 | **0** |
+| 531 values alone, one by one | 153 | 190 | 165 | 0 | **23** |
+| the same 531 values, each at one other angle | 43 | 168 | 297 | 19 | **4** |
 | 300 values by chance, each at every 5 degrees: 21,600 | 2,648 | 11,149 | 7,748 | 53 | **2** |
 | 8 values that are another one on their head, in 18 fonts at each quarter: 576 | 64 | 259 | 199 | 54 | **0** |
 | 1,032 values on their head beside texts that stand level | 2 | 489 | 466 | 11 | **64** |
 | 6,144 values with a small ring at the head of a number: a degree sign, or a limit of 0 | 696 | 2,226 | 3,217 | 3 | **2** |
-| 700 made-up pages with more than one text, text by text | 692 | 896 | 1,469 | not counted | **14** |
-| 6,488 texts on 273 made-up sheets | 3,629 | 1,181 | 179 | 1,498 | **1** |
-| 1,728 words with signs that look alike (0 and O, 1 and I) | 627 | 708 | 393 | – | **0** |
-| 1,138 rows of the lists of threads and drills, metric and inch | 591 | 494 | 53 | – | **0** |
-| 2,458 signs and texts in 10 fonts that CAD drawings use | 1,205 | 786 | 372 | 84 | **11** |
+| 700 made-up pages with more than one text, text by text | 695 | 893 | 1,469 | not counted | **14** |
+| 6,488 texts on 273 made-up sheets | 3,641 | 1,172 | 176 | 1,498 | **1** |
+| 1,728 words with signs that look alike (0 and O, 1 and I) | 661 | 680 | 387 | – | **0** |
+| 1,138 rows of the lists of threads and drills, metric and inch | 591 | 538 | 9 | – | **0** |
+| 2,458 signs and texts in 10 fonts that CAD drawings use | 1,205 | 797 | 361 | 84 | **11** |
 | 1,916 single signs | 705 | 1,122, right or wrong | | 89 | **0** |
 | 108,441 signs, the same at each size, angle and trouble | 35,744 | 65,919, right or wrong | | 6,563 | **215** |
 | 2,511 signs by hand, from books printed before 1931 and one of the US Navy | 406 | 1,015 | 642 | 386 | **62** |
