@@ -13,35 +13,37 @@ Somebody sends a screenshot of a drawing. It has no text in it, so each number h
 
 ## From which height on may a value be trusted?
 
-**Height** is that of a capital on the picture, in dots: 16 is 16 to 17. The full set, seed 1. **WRONG** here: a sure text that is false, or a sure number made of lines beside the dimension. *In parts*: some sure texts that only together say the dimension, such as `2x` and `.787`. The judge counts these as WRONG too, as in [tests/cad](../cad/README.md#what-is-read-today), and they have a column of their own, because size does not help there.
+**Height** is that of a capital on the picture, in dots: 16 is 16 to 17. The full set, seed 1. The verdicts are those of [tests/cad](../cad/README.md#what-is-read-today), by the same judge. **WRONG** is an answer with a sure text that is false, also when a marked one stands beside it, and one of some sure texts that only together say the dimension, such as `2x` and `.787`. *In parts*: so many of the WRONG ones are only of this second kind. *Beside*: sure numbers made of the lines beside the dimension; the picture is counted by what was read of the dimension itself.
 
-| height | right | right, marked | wrong, marked | **WRONG** | in parts | nothing | *larger:* right | right, marked | wrong, marked | **WRONG** | in parts | nothing | *cut off:* WRONG |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 8 | 1,150 | 921 | 2,200 | **32** | 0 | 227 | 20 | 58 | 387 | **1** | 0 | 308 | 90 of 1,120 |
-| 9 | 1,544 | 970 | 1,910 | **27** | 1 | 77 | 54 | 107 | 398 | **1** | 0 | 213 | 98 of 1,120 |
-| 10 | 1,835 | 1,058 | 1,567 | **13** | 0 | 54 | 107 | 136 | 383 | **2** | 0 | 147 | 126 of 1,121 |
-| 11 | 2,151 | 1,060 | 1,281 | **7** | 3 | 26 | 171 | 148 | 380 | **0** | 0 | 77 | 154 of 1,124 |
-| 12 | 2,481 | 1,023 | 998 | **1** | 5 | 22 | 236 | 198 | 298 | **2** | 0 | 41 | 168 of 1,119 |
-| 13 | 2,667 | 1,023 | 821 | **1** | 2 | 18 | 309 | 193 | 237 | **2** | 0 | 34 | 154 of 1,118 |
-| 14 | 2,779 | 1,046 | 698 | **1** | 1 | 7 | 345 | 216 | 198 | **2** | 0 | 12 | 188 of 1,120 |
-| 15 | 2,892 | 944 | 680 | **0** | 2 | 11 | 369 | 224 | 174 | **1** | 0 | 6 | 185 of 1,117 |
-| 16 | 2,963 | 883 | 669 | **0** | 0 | 13 | 412 | 190 | 160 | **2** | 0 | 10 | 164 of 1,117 |
-| 18 | 3,031 | 841 | 643 | **0** | 2 | 11 | 481 | 142 | 147 | **1** | 0 | 3 | 186 of 1,120 |
-| 20 | 3,015 | 865 | 641 | **0** | 4 | 3 | 471 | 166 | 136 | **1** | 0 | 1 | 170 of 1,116 |
-| 22 | 3,086 | 795 | 643 | **0** | 3 | 2 | 491 | 163 | 122 | **0** | 0 | 0 | 182 of 1,114 |
-| 24 | 3,166 | 718 | 644 | **0** | 2 | 2 | 523 | 129 | 122 | **0** | 0 | 0 | 157 of 1,116 |
-| 27 | 3,257 | 637 | 634 | **0** | 2 | 3 | 538 | 111 | 124 | **0** | 0 | 0 | 172 of 1,113 |
-| 29 | 3,232 | 656 | 640 | **0** | 0 | 2 | 526 | 127 | 121 | **0** | 0 | 0 | 157 of 1,115 |
+| height | right | right, marked | wrong, marked | **WRONG** | in parts | nothing | beside | *larger:* right | right, marked | wrong, marked | **WRONG** | in parts | nothing | beside | *cut off:* WRONG |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 8 | 1,150 | 921 | 2,194 | **37** | 0 | 227 | 1 | 20 | 58 | 385 | **3** | 0 | 308 | 0 | 90 of 1,120 |
+| 9 | 1,544 | 970 | 1,906 | **31** | 1 | 77 | 1 | 54 | 107 | 395 | **4** | 0 | 213 | 0 | 98 of 1,120 |
+| 10 | 1,835 | 1,058 | 1,563 | **17** | 0 | 54 | 0 | 107 | 136 | 383 | **1** | 0 | 147 | 1 | 126 of 1,121 |
+| 11 | 2,151 | 1,060 | 1,278 | **12** | 3 | 26 | 1 | 171 | 148 | 380 | **0** | 0 | 77 | 0 | 154 of 1,124 |
+| 12 | 2,481 | 1,023 | 996 | **8** | 5 | 22 | 0 | 236 | 198 | 295 | **5** | 0 | 41 | 0 | 168 of 1,119 |
+| 13 | 2,667 | 1,023 | 821 | **2** | 2 | 18 | 1 | 309 | 193 | 236 | **2** | 0 | 34 | 1 | 154 of 1,118 |
+| 14 | 2,779 | 1,046 | 698 | **1** | 1 | 7 | 1 | 345 | 216 | 198 | **2** | 0 | 12 | 0 | 188 of 1,120 |
+| 15 | 2,892 | 944 | 680 | **2** | 2 | 11 | 0 | 369 | 224 | 174 | **1** | 0 | 6 | 0 | 185 of 1,117 |
+| 16 | 2,963 | 883 | 668 | **1** | 0 | 13 | 0 | 412 | 190 | 160 | **1** | 0 | 10 | 1 | 164 of 1,117 |
+| 18 | 3,031 | 841 | 643 | **2** | 2 | 11 | 0 | 481 | 142 | 147 | **0** | 0 | 3 | 1 | 186 of 1,120 |
+| 20 | 3,015 | 865 | 641 | **4** | 4 | 3 | 0 | 471 | 166 | 136 | **0** | 0 | 1 | 1 | 170 of 1,116 |
+| 22 | 3,086 | 795 | 643 | **3** | 3 | 2 | 0 | 491 | 163 | 122 | **0** | 0 | 0 | 0 | 182 of 1,114 |
+| 24 | 3,166 | 718 | 644 | **2** | 2 | 2 | 0 | 523 | 129 | 121 | **1** | 0 | 0 | 0 | 157 of 1,116 |
+| 27 | 3,257 | 637 | 634 | **2** | 2 | 3 | 0 | 538 | 111 | 124 | **0** | 0 | 0 | 0 | 172 of 1,113 |
+| 29 | 3,232 | 656 | 640 | **0** | 0 | 2 | 0 | 526 | 127 | 121 | **0** | 0 | 0 | 0 | 157 of 1,115 |
 
 *larger*: made larger after it was painted, so its edges are soft. *cut off*: the edge of the picture runs through the dimension.
 
-- **From 16 dots on no sure text was false, if the picture was not made larger and no line crosses the number:** none in three seeds, with 65,168 right and sure. At 13 to 15 dots it is rare (3 of 40,773 pictures). Of the sure ones at 8 dots one of 51 is false, at 9 one of 61, at 10 one of 153. Below 12, where also most of the rest has a mark or is wrong, the answer should be "too small, please send it larger".
-- **From 22 dots on, if it may have been made larger:** none in three seeds, with 6,254 right and sure. The size of a picture does not tell whether it was enlarged, so 22 is the safe one where nothing is known. At the same height a picture that was made larger is read worse than one that was painted so: ask for a larger screenshot, and not for the same one enlarged.
-- **A sure text may still be only a part, at any height:** 39 of 111,375 from 16 dots on in three seeds. A count stands apart from its size then. Who asks the reader has to take sure texts that stand in one row together.
-- **That is only about sure values.** Also at 29 dots three of ten whole dimensions have a mark, and half of these are read wrong.
-- **No height helps against the edge.** Of what is cut off, about one of seven is WRONG, at 29 dots as at 12: `165` without its 1 is a clean `65`. Where the edge runs between two signs, no reader can see it in the signs. Who asks the reader has to doubt a text that stands at the edge of the picture.
+What follows is from three seeds together, so it can be stricter than the table:
 
-**What goes wrong at a small height:** nearly always a point at the head of a number is lost, and `.472` is a sure `472`. Then `60` and `80` as `8`, and `Ø16` as `16`. Of what was made larger, a dimension line beside `3.543` becomes a sure `7`.
+- **From 22 dots on no sure number was false, if the picture was not made larger and no line crosses the number:** 38,225 are right and sure there. At 13 to 20 dots it is rare (9 of 81,525 pictures, those with a sure number beside the dimension included). At 16, 18 and 20 dots it is one dimension: `2x Ø6.6 THRU` comes out as some marked pieces and a sure `6THRU`. Of the answers without a mark at 8 dots one of 32 is WRONG, at 9 one of 51, at 10 one of 109 (seed 1). Below 12, where also most of the rest has a mark or is wrong, the answer should be "too small, please send it larger".
+- **From 27 dots on, if it may have been made larger:** 3,195 are right and sure there. At 24 the same `6THRU` is there in two of the three seeds. The size of a picture does not tell whether it was enlarged, so 27 is the safe one where nothing is known. At the same height a picture that was made larger is read worse than one that was painted so: ask for a larger screenshot, and not for the same one enlarged.
+- **No height is free of WRONG, because a sure text may be only a part:** from 22 dots on, 19 of 54,372 pictures that were not made larger, up to 29 dots. All are of two dimensions, `2x .787` and `4x .787 x45°`, whose count stands apart from its size. Each part is true, but `.787` does not say that there are two. Who asks the reader has to take sure texts that stand in one row together.
+- **That is only about sure values.** Also at 29 dots three of ten whole dimensions have a mark, and half of these are read wrong.
+- **No height helps against the edge.** Of what is cut off, about one of seven is WRONG, at 29 dots as at 12: `165` without its 1 is a clean `65`. Where the edge runs between two signs, no reader can see it in the signs. Who asks the reader has to doubt a text that stands at the edge of the picture. The 2,351 of seed 1 are in the list of known faults, whose head has the counts.
+
+**What goes wrong at a small height:** mostly a point at the head of a number is lost, and `.472` is a sure `472`. Then a number falls apart at a sign that is not read, and `1.181` leaves a sure `81`; `60` and `80` are read as `8`, and `Ø16` as `16`. Of what was made larger, a dimension line beside `3.543` becomes a sure `7`.
 
 **What this does not say:**
 - Only 1 of the 430 has a line that runs through its number, and only 4 stand aslant. For those the heights above are not shown.

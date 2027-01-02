@@ -43,12 +43,12 @@ After that more than 150 cuttings of FreeCAD and Mitcad were looked at beside th
 
 | 170 of FreeCAD and of Mitcad, 68 of Onshape | dots per inch | right | right, marked | wrong, marked | WRONG | nothing |
 |---|---|---|---|---|---|---|
-| FreeCAD alone | 100 | 73 | 63 | 33 | 0 | 1 |
-| | 150 | 76 | 77 | 17 | 0 | 0 |
-| | 300 | 79 | 76 | 15 | 0 | 0 |
-| FreeCAD beside its lines | 100 | 52 | 67 | 51 | 0 | 0 |
-| | 150 | 58 | 78 | 33 | 0 | 1 |
-| | 300 | 63 | 68 | 38 | 0 | 1 |
+| FreeCAD alone | 100 | 73 | 62 | 32 | 2 | 1 |
+| | 150 | 76 | 76 | 15 | 3 | 0 |
+| | 300 | 79 | 75 | 13 | 3 | 0 |
+| FreeCAD beside its lines | 100 | 52 | 66 | 51 | 1 | 0 |
+| | 150 | 58 | 77 | 31 | 3 | 1 |
+| | 300 | 63 | 67 | 36 | 3 | 1 |
 | Mitcad alone | 100 | 139 | 25 | 5 | 1 | 0 |
 | | 150 | 154 | 14 | 0 | 2 | 0 |
 | | 300 | 164 | 5 | 0 | 1 | 0 |
@@ -62,7 +62,9 @@ After that more than 150 cuttings of FreeCAD and Mitcad were looked at beside th
 | | 150 | 33 | 18 | 15 | 0 | 2 |
 | | 300 | 36 | 20 | 11 | 0 | 1 |
 
-**A dimension is one text.** Some sure texts that only together say it are WRONG, as a part alone would be used as a size: `2.` and `362` for `2.362`, and also a count beside its size. The four WRONG of Mitcad are of this kind: `2x .787` comes out as `2X` and `.787` at 100 and 150 dots per inch, and `4x .787 x45°` as `4x` and `.787x45°` at 150 and 300. When one of the texts has a doubt, the answer is marked.
+**A dimension is one text.** Some sure texts that only together say it are WRONG, as a part alone would be used as a size: `2.` and `362` for `2.362`, and also a count beside its size. The four WRONG of Mitcad are of this kind: `2x .787` comes out as `2X` and `.787` at 100 and 150 dots per inch, and `4x .787 x45°` as `4x` and `.787x45°` at 150 and 300. When one of the texts has a doubt, the answer is marked, but only if each sure one is true.
+
+**A mark on one text says nothing of the text beside it.** A sure text with a digit that is no run of whole words of the dimension is false, and the answer is WRONG, whatever stands beside it. The 15 WRONG of FreeCAD are of this kind, all aslant: a sure `9` out of `4x R6`, a sure `6THRU` out of `2x Ø6.6 THRU`, and the count of `2x Ø10` and `6x Ø14 EQ SP` cut from its `x`, as a sure `2` and `6`.
 
 **The one WRONG of Onshape** is of another kind: two edges of the part run through `Ø.315`, and at 100 dots per inch only a sure `5` is left of it (number 23).
 

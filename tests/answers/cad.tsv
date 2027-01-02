@@ -72,11 +72,11 @@ freecad 12	beside-100	2x Ø11	wrong, marked	11Ø XZ	0
 freecad 12	beside-150	2x Ø11	wrong, marked	11Ø XZ	0
 freecad 12	beside-300	2x Ø11	wrong, marked	11Ø XZ	0
 freecad 13	alone-100	6x Ø14 EQ SP	right, marked	6x Ø14 EQ SP	0
-freecad 13	alone-150	6x Ø14 EQ SP	wrong, marked	6 ¦ x ¦ Ø14 ¦ EQ	0
-freecad 13	alone-300	6x Ø14 EQ SP	wrong, marked	6 ¦ x ¦ Ø14 ¦ EQ ¦ S�	0
+freecad 13	alone-150	6x Ø14 EQ SP	WRONG	6 ¦ x ¦ Ø14 ¦ EQ	0
+freecad 13	alone-300	6x Ø14 EQ SP	WRONG	6 ¦ x ¦ Ø14 ¦ EQ ¦ S�	0
 freecad 13	beside-100	6x Ø14 EQ SP	right, marked	6x Ø14 EQ SP	0
-freecad 13	beside-150	6x Ø14 EQ SP	wrong, marked	6 ¦ x ¦ Ø14 ¦ EQ	0
-freecad 13	beside-300	6x Ø14 EQ SP	wrong, marked	6 ¦ x ¦ Ø14 ¦ EQ ¦ S�	0
+freecad 13	beside-150	6x Ø14 EQ SP	WRONG	6 ¦ x ¦ Ø14 ¦ EQ	0
+freecad 13	beside-300	6x Ø14 EQ SP	WRONG	6 ¦ x ¦ Ø14 ¦ EQ ¦ S�	0
 freecad 14	alone-100	6x Ø14 EQ SP	wrong, marked	6x Ø1� EQ SP	0
 freecad 14	alone-150	6x Ø14 EQ SP	right, marked	6x Ø14 EQ SP	0
 freecad 14	alone-300	6x Ø14 EQ SP	right, marked	6x Ø14 EQ SP	0
@@ -221,7 +221,7 @@ freecad 37	alone-300	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
 freecad 37	beside-100	4x Ø0.260 EQ SP	wrong, marked	�x Ø0.260 EQ SP	0
 freecad 37	beside-150	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
 freecad 37	beside-300	4x Ø0.260 EQ SP	right, marked	4x Ø0.260 EQ SP	0
-freecad 38	alone-100	2x Ø6.6 THRU	wrong, marked	� ¦ t ¦ e6 ¦ 6THRU	0
+freecad 38	alone-100	2x Ø6.6 THRU	WRONG	� ¦ t ¦ e6 ¦ 6THRU	0
 freecad 38	alone-150	2x Ø6.6 THRU	wrong, marked	P ¦ + ¦ �G ¦ 6 ¦ THRU	0
 freecad 38	alone-300	2x Ø6.6 THRU	wrong, marked	P ¦ t ¦ �6 ¦ 6 ¦ THRU	0
 freecad 38	beside-100	2x Ø6.6 THRU	right, marked	2XØ6.6THRU	0
@@ -384,11 +384,11 @@ freecad 64	beside-100	2x 20	right, marked	2x 20	0
 freecad 64	beside-150	2x 20	right	2x 20	0
 freecad 64	beside-300	2x 20	right	2x 20	0
 freecad 65	alone-100	4x R6	wrong, marked	9� X�	0
-freecad 65	alone-150	4x R6	wrong, marked	t ¦ 9	0
-freecad 65	alone-300	4x R6	wrong, marked	t ¦ 9	0
+freecad 65	alone-150	4x R6	WRONG	t ¦ 9	0
+freecad 65	alone-300	4x R6	WRONG	t ¦ 9	0
 freecad 65	beside-100	4x R6	wrong, marked	9� X�	0
-freecad 65	beside-150	4x R6	wrong, marked	�� ¦ t ¦ 9	0
-freecad 65	beside-300	4x R6	wrong, marked	�� ¦ t ¦ 9	0
+freecad 65	beside-150	4x R6	WRONG	�� ¦ t ¦ 9	0
+freecad 65	beside-300	4x R6	WRONG	�� ¦ t ¦ 9	0
 freecad 66	alone-100	2x Ø36	right, marked	2x Ø36	0
 freecad 66	alone-150	2x Ø36	right, marked	2x Ø36	0
 freecad 66	alone-300	2x Ø36	right, marked	2x Ø36	0
@@ -455,12 +455,12 @@ freecad 76	alone-300	2x 40	right, marked	2x 40	0
 freecad 76	beside-100	2x 40	right, marked	2x 40	0
 freecad 76	beside-150	2x 40	right, marked	2x 40	0
 freecad 76	beside-300	2x 40	right, marked	2x 40	0
-freecad 77	alone-100	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
-freecad 77	alone-150	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
-freecad 77	alone-300	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
-freecad 77	beside-100	2x Ø10	right, marked	2 ¦ X ¦ Ø10	0
-freecad 77	beside-150	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
-freecad 77	beside-300	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
+freecad 77	alone-100	2x Ø10	WRONG	2 ¦ x ¦ Ø10	0
+freecad 77	alone-150	2x Ø10	WRONG	2 ¦ x ¦ Ø10	0
+freecad 77	alone-300	2x Ø10	WRONG	2 ¦ x ¦ Ø10	0
+freecad 77	beside-100	2x Ø10	WRONG	2 ¦ X ¦ Ø10	0
+freecad 77	beside-150	2x Ø10	WRONG	2 ¦ x ¦ Ø10	0
+freecad 77	beside-300	2x Ø10	WRONG	2 ¦ x ¦ Ø10	0
 freecad 78	alone-100	Ø25	right, marked	Ø25	0
 freecad 78	alone-150	Ø25	right, marked	Ø25	0
 freecad 78	alone-300	Ø25	right, marked	Ø25	0

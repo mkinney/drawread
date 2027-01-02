@@ -7,10 +7,11 @@
 
 Each dimension is painted as a screenshot has it, and read. The small set takes each dimension once, and all looks and heights in turn. The
 full one has each look alone at each height, and each two looks together at PAIRED heights that go round; what is cut off is there at a
-third of the heights, and at one. The same `--seed` gives the same pictures. What was not cut off is judged as tests/values/README.md says: a blank within a number and the end of a text there count, and
-`x` and `X` are one sign. As in cad.py, some sure texts that only together say the dimension are WRONG, as a part alone would be used
-as a size; the tables say how many of the WRONG ones are of this kind (`in parts`). A dimension that is cut off at the edge is no value: a sure text with a digit in it is WRONG there, whatever
-it says. A sure text with a digit that stands beside the dimension was made of lines, and is WRONG too (`made up`).
+third of the heights, and at one. The same `--seed` gives the same pictures. What was not cut off is judged by `verdict` of cad.py: a sure
+text that is false is WRONG, also beside one with a mark, and so are some sure texts that only together say the dimension; the tables say
+how many of the WRONG ones are only of this second kind (`in parts`). A dimension that is cut off at the edge is no value: a sure text with
+a digit in it is WRONG there, whatever it says. A sure text with a digit that stands beside the dimension was made of lines; it is counted
+apart (`made up`), and is in the list of what is WRONG too.
 
 It is red when an answer of the small set is another one, better or worse, and when what is WRONG in the full set is not what the list
 says. It shares no code with the reader. Original code, no packages.
@@ -43,6 +44,7 @@ HEAD = "dimension\tlook\theight\tsays\tverdict\tread"
 GRADES = ("right", "right, marked", "wrong, marked", "WRONG", "nothing")
 OF_CUT = ("nothing", "marked", "WRONG")
 MADE_UP, PARTS = "made up", "in parts"
+COUNT = "# So many:"  # the line of known-shots.txt with its counts
 WHOLE, LARGER, CUT = "Whole dimensions, as they were painted or made smaller", "Whole dimensions that were made larger after painting", "Cut off at the edge: no value"
 
 
@@ -65,38 +67,21 @@ def painted(job):
     return shot.w, shot.h, shot.grey, ([v * STEP for v in shot.box], shot.through)
 
 
-def plain(text):
-    """Each word by itself, and a blank only between two signs of a number: there it counts."""
-    out = ""
-    for word in (score.normal(w).replace("x", "X") for w in text.split()):
-        both = out and all(c.isdigit() or c in ".," for c in (out[-1], word[0]))
-        out += " " * bool(both) + word
-    return out
-
-
-def has_digit(text):
-    return any(c.isdigit() for c in text["letters"])
-
-
 def grade(scene, look, said, box):
-    """(the verdict, what was read, the sure numbers that stand elsewhere)"""
+    """(the verdict, is it WRONG only because it came out in parts, what was read, the sure numbers that stand elsewhere)"""
     here = [t for t in said["texts"] if cad.on_it(t["area"], box)]
-    made_up = [" ".join(t["letters"].split()) for t in said["texts"] if t not in here and score.is_sure(t) and has_digit(t)]
+    made_up = [" ".join(t["letters"].split()) for t in said["texts"] if t not in here and score.is_sure(t) and cad.has_digit(t)]
     texts = score.in_order(here, scene["way"])
-    read = " ¦ ".join(" ".join(t["letters"].split()) for t in texts)
+    what, read = cad.verdict(scene["says"], texts)
     if "whole" not in look:
-        if any(score.is_sure(t) and has_digit(t) for t in texts):
-            return "WRONG", read, made_up
-        return ("marked" if any(not score.is_sure(t) for t in texts) else "nothing"), read, made_up
-    if not any(c not in score.UNKNOWN + " ¦" for c in read):
-        return "nothing", read, made_up
-    good, sure = plain(" ".join(t["letters"] for t in texts)) == plain(scene["says"]), all(map(score.is_sure, texts))
-    good = good and not (sure and len(texts) > 1)
-    return ("right" if sure else "right, marked") if good else ("WRONG" if sure else "wrong, marked"), read, made_up
+        sure = any(score.is_sure(t) and cad.has_digit(t) for t in texts)
+        return "WRONG" if sure else "marked" if any(not score.is_sure(t) for t in texts) else "nothing", False, read, made_up
+    parts = what == "WRONG" and cad.plain(" ".join(t["letters"] for t in texts)) == cad.plain(scene["says"]) and not cad.false_ones(scene["says"], texts)
+    return what, parts, read, made_up
 
 
 def asked(jobs, seed, out, program):
-    """Yields (scene, look, band, does the edge run through a sign, verdict, read, made up) for each job."""
+    """Yields (scene, look, band, does the edge run through a sign, *what grade() says) for each job."""
     out.parent.mkdir(parents=True, exist_ok=True)
     with multiprocessing.Pool(min(6, os.cpu_count() or 1)) as pool:
         for first in range(0, len(jobs), AT_ONCE):
@@ -113,11 +98,6 @@ def asked(jobs, seed, out, program):
                 sys.exit(done.stderr.strip())
             for (scene, look, band), (box, through), line in zip(some, boxes, done.stdout.splitlines(), strict=True):
                 yield scene, look, band, through, *grade(scene, look, json.loads(line), box)
-
-
-def in_parts(scene, look, verdict, read):
-    """Is it WRONG only because it came out as more than one text?"""
-    return "whole" in look and verdict == "WRONG" and plain(read.replace(" ¦ ", " ")) == plain(scene["says"])
 
 
 def table(title, counts, grades):
@@ -142,7 +122,7 @@ def trusted(by_height, but=None):
 def show(results):
     """Prints the tables."""
     tables = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
-    for scene, look, band, through, verdict, read, made_up in results:
+    for _, look, band, through, verdict, parts, _, made_up in results:
         group = CUT if "whole" not in look else LARGER if "larger" in look else WHOLE
         keys = [(group, "height", band), (group, "look", looks.name(look))]
         if group == CUT:
@@ -150,7 +130,7 @@ def show(results):
         for *which, key in keys:
             tables[tuple(which)][key][verdict] += 1
             tables[tuple(which)][key][MADE_UP] += len(made_up)
-            tables[tuple(which)][key][PARTS] += in_parts(scene, look, verdict, read)
+            tables[tuple(which)][key][PARTS] += parts
     for group in (WHOLE, LARGER, CUT):
         print(f"{group}\n")
         for (own, what), counts in tables.items():
@@ -185,26 +165,27 @@ def main():
     results = list(asked(jobs, given.seed, out, given.ask))
     show(results)
     wrong = []
-    for scene, look, band, _, verdict, read, made_up in results:
+    for scene, look, band, _, verdict, _, read, made_up in results:
         where = f"{scene['scene']} {looks.name(look)} {band}: {scene['says']}"
         wrong += [f"{where} is read as {read}"] if verdict == "WRONG" else []
         wrong += [f"{where}, and beside it {one}" for one in made_up]
     total = collections.Counter(r[4] for r in results if "whole" in r[1])
     cut = collections.Counter(r[4] for r in results if "whole" not in r[1])
     print(f"shots: {total.total()} screenshots of whole dimensions: " + "; ".join(f"{total[g]} {g}" for g in GRADES)
-          + f". {cut.total()} cut off: " + "; ".join(f"{cut[g]} {g}" for g in OF_CUT) + f". {sum(len(r[6]) for r in results)} {MADE_UP}")
+          + f". {cut.total()} cut off: " + "; ".join(f"{cut[g]} {g}" for g in OF_CUT) + f". {sum(len(r[7]) for r in results)} {MADE_UP}")
     if given.folder or given.program or given.seed != 1:
         print("\n".join(f"WRONG  {w}" for w in wrong))
         return
     if given.daily:
         old = KNOWN.read_text(encoding="utf-8").splitlines() if KNOWN.exists() else []
-        head = [line for line in old if line.startswith("#")]
+        head = [line for line in old if line.startswith("#") and not line.startswith(COUNT)]
+        head.append(f"{COUNT} {total['WRONG']} whole dimensions, {cut['WRONG']} that are cut off, and {sum(len(r[7]) for r in results)} sure numbers beside one.")
         if given.write:
             KNOWN.write_text("\n".join(head + wrong) + "\n", encoding="utf-8")
             return
         sys.exit(differ([line for line in old if not line.startswith("#")], wrong, "known-shots.txt"))
     lines = [HEAD] + ["\t".join((s["scene"], looks.name(look), str(band), s["says"], verdict, " ¦ ".join([read, *(f"made up: {m}" for m in made_up)])))
-                      for s, look, band, _, verdict, read, made_up in results]
+                      for s, look, band, _, verdict, _, read, made_up in results]
     if given.write:
         LIST.write_text("\n".join(lines) + "\n", encoding="utf-8")
         return

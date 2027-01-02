@@ -1,13 +1,18 @@
 # Screenshots of dimensions (tests/judge/shots.py --daily, seed 1) whose answer is wrong without a mark. The aim is an empty list.
 # ./check.sh --daily screenshots is red when one is new, and when one went; with --write it makes the list new.
 # A line: the dimension, its look, the height of a capital in dots, what it says, what was read. What is cut off (cut-) is no value at all.
+# So many: 144 whole dimensions, 2351 that are cut off, and 10 sure numbers beside one.
 mitcad-65 plain 8: .236 is read as 236
 mitcad-278 plain 8: 60 is read as 8
+mitcad-12 plain 9: 2x .787 is read as 2X ¦ 787
 mitcad-98 plain 9: .472 is read as 472
 mitcad-110 plain 9: .787 is read as 787
+mitcad-12 plain 10: 2x .787 is read as -2x ¦ 787
+mitcad-13 plain 10: 4x .787 x45° is read as -4x ¦ 787x45°
 mitcad-131 plain 10: .354 is read as 354
 mitcad-121 plain 11: .472 is read as 472
 mitcad-85 plain 12: .315 is read as 315
+freecad-11 plain 12: 2x Ø6.6 THRU is read as � ¦ + ¦ 9e ¦ 6 ¦ THRU
 mitcad-1 alone 8: .984 is read as 984
 mitcad-6 alone 8: 1,5 x45° is read as 1.5X45°
 mitcad-98 alone 8: .472 is read as 472
@@ -33,21 +38,32 @@ mitcad-13 alone 20: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-13 alone 22: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-12 alone 24: 2x .787 is read as 2X ¦ .787
 mitcad-12 alone 27: 2x .787 is read as 2X ¦ .787
+mitcad-12 colour 8: 2x .787 is read as 2X ¦ 787
 mitcad-98 colour 8: .472 is read as 472
+mitcad-12 colour 9: 2x .787 is read as 2X ¦ 787
 mitcad-40 colour 9: .630 is read as 630
 mitcad-98 colour 9: .472 is read as 472
 mitcad-121 colour 9: .472 is read as 472
 mitcad-180 colour 9: 3.543, and beside it 7
+freecad-67 colour 9: 1.181 is read as 1. ¦ y ¦ 81
 mitcad-110 colour 10: .787 is read as 787
 mitcad-121 colour 10: .472 is read as 472
 mitcad-278 smaller 8: 60 is read as 8
+mitcad-12 smaller 9: 2x .787 is read as 2X ¦ 787
 mitcad-40 smaller 9: .630 is read as 630
 mitcad-85 smaller 10: .315 is read as 315
+mitcad-12 smaller 11: 2x .787 is read as 2X ¦ 787
 mitcad-140 smaller 11: .394 is read as 394
 mitcad-12 smaller 12: 2x .787 is read as 2X ¦ .787
+mitcad-119 larger 8: Ø2.047 is read as Ø ¦ � ¦ 7
+freecad-3 larger 8: 2.165 is read as 2. ¦ 5
+freecad-3 larger 9: 2.165 is read as 2 ¦ 5
 mitcad-180 larger 10: 3.543, and beside it 7
 mitcad-224 larger 10: 5.315 is read as 5 ¦ 15
 mitcad-224 larger 12: 5.315 is read as 5. ¦ 15
+freecad-52 larger 12: Ø1.181 is read as Ø1 ¦ 81 ¦ �
+freecad-67 larger 12: 1.181 is read as l� ¦ 81
+freecad-67 larger 13: 1.181 is read as I ¦ y ¦ 81
 freecad-3 larger 14: 2.165 is read as 2. ¦ 5
 mitcad-6 larger 16: 1,5 x45° is read as 1.5x45°
 mitcad-180 larger 16: 3.543, and beside it 7
@@ -58,14 +74,17 @@ mitcad-98 jpeg 8: .472 is read as 472
 mitcad-110 jpeg 8: .787 is read as 787
 mitcad-121 jpeg 8: .472 is read as 472
 mitcad-122 jpeg 8: 9 is read as g
+freecad-67 jpeg 8: 1.181 is read as 1 ¦ 81
 mitcad-110 jpeg 9: .787 is read as 787
 mitcad-121 jpeg 9: .472 is read as 472
 mitcad-121 jpeg 10: .472 is read as 472
 mitcad-140 jpeg 10: .394 is read as 394
+freecad-52 jpeg 11: Ø1.181 is read as Ø1 ¦ L ¦ 81
 mitcad-110 jpeg-low 8: .787 is read as 787
 mitcad-121 jpeg-low 8: .472 is read as 472
 mitcad-121 jpeg-low 9: .472 is read as 472
 mitcad-286 jpeg-low 9: 80 is read as 8
+freecad-22 jpeg-low 10: Ø2.756 is read as Ø2 ¦ 56
 mitcad-12 jpeg-low 20: 2x .787 is read as 2X ¦ .787
 mitcad-12 jpeg-low 22: 2x .787 is read as 2X ¦ .787
 mitcad-13 jpeg-low 27: 4x .787 x45° is read as 4X ¦ .787x45°
@@ -76,11 +95,16 @@ mitcad-110 light-grey 9: .787 is read as 787
 mitcad-40 light-grey 10: .630 is read as 630
 mitcad-180 light-grey 13: 3.543, and beside it 7
 mitcad-12 light-grey 20: 2x .787 is read as 2X ¦ .787
+mitcad-12 dark 8: 2x .787 is read as 2X ¦ 787
 mitcad-85 dark 8: .315 is read as 315
+mitcad-224 dark 8: 5.315 is read as 5 ¦ 15
 mitcad-286 dark 8: 80 is read as 8
+freecad-22 dark 8: Ø2.756 is read as Ø2 ¦ 56
+freecad-52 dark 8: Ø1.181 is read as Ø1 ¦ 81
 mitcad-98 dark 9: .472 is read as 472
 mitcad-12 dark 11: 2x .787 is read as 2X ¦ .787
 mitcad-180 dark 11: 3.543, and beside it 7
+mitcad-12 dark 12: 2x .787 is read as XZ ¦ 787
 mitcad-180 dark 14: 3.543, and beside it 7
 mitcad-7 cut-start 8: 9.567 is read as 67
 mitcad-49 cut-start 8: 2x 14 is read as 2X
@@ -990,6 +1014,7 @@ mitcad-40 alone+smaller 10: .630 is read as 630
 mitcad-85 alone+smaller 10: .315 is read as 315
 mitcad-121 alone+smaller 9: .472 is read as 472
 mitcad-278 alone+larger 9: 60 is read as 8
+freecad-11 alone+larger 24: 2x Ø6.6 THRU is read as � ¦ + ¦ �6 ¦ 6 THRU
 mitcad-12 alone+jpeg 14: 2x .787 is read as 2X ¦ .787
 mitcad-13 alone+jpeg 15: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-12 alone+jpeg-low 8: 2x .787 is read as 2x ¦ 787
@@ -1001,6 +1026,7 @@ mitcad-110 alone+light-grey 9: .787 is read as 787
 mitcad-131 alone+light-grey 8: .354 is read as 354
 mitcad-13 alone+dark 11: 4x .787 x45° is read as 4X ¦ .787x45°
 mitcad-13 alone+dark 20: 4x .787 x45° is read as 4X ¦ .787x45°
+freecad-11 alone+dark 16: 2x Ø6.6 THRU is read as �+ ¦ �6 ¦ 6THRU
 mitcad-5 alone+cut-start 22: 12,8 is read as ,8
 mitcad-6 alone+cut-start 24: 1,5 x45° is read as x45°
 mitcad-11 alone+cut-start 10: 1.5 x45° is read as 45°
@@ -1272,7 +1298,9 @@ freecad-53 alone+cut-side 9: 8 is read as 3
 freecad-78 alone+cut-side 22: 12 is read as 7T
 mitcad-110 colour+larger 8: .787 is read as 787
 mitcad-214 colour+larger 14: Ø16 is read as 16
+mitcad-224 colour+larger 9: 5.315 is read as 5 ¦ 15
 mitcad-65 colour+jpeg 9: .236 is read as 236
+mitcad-12 colour+light-grey 10: 2x .787 is read as XZ ¦ 787
 mitcad-65 colour+light-grey 11: .236 is read as 236
 mitcad-140 colour+light-grey 11: .394 is read as 394
 mitcad-121 colour+dark 8: .472 is read as 472
@@ -1459,6 +1487,8 @@ mitcad-65 smaller+jpeg 8: .236 is read as 236
 mitcad-98 smaller+jpeg 11: .472 is read as 472
 mitcad-176 smaller+jpeg-low 8: Ø22 is read as 22
 mitcad-180 larger+jpeg 13: 3.543, and beside it 7
+freecad-52 larger+jpeg 12: Ø1.181 is read as Ø1 ¦ 81
+freecad-3 larger+jpeg-low 9: 2.165 is read as 2 ¦ S
 mitcad-121 smaller+dark 9: .472 is read as 472
 mitcad-180 smaller+dark 8: 3.543, and beside it 7
 mitcad-278 smaller+dark 9: 60 is read as 8
@@ -1779,6 +1809,7 @@ freecad-70 larger+cut-end 20: 90 is read as 9
 freecad-82 larger+cut-end 15: 28 is read as 2
 mitcad-140 jpeg+dark 8: .394 is read as 394
 mitcad-110 jpeg-low+light-grey 9: .787 is read as 787
+freecad-52 jpeg-low+light-grey 11: Ø1.181 is read as Ø1 ¦ 81
 mitcad-214 jpeg-low+dark 9: Ø16 is read as 16
 mitcad-13 jpeg+cut-start 12: 4x .787 x45° is read as x45°
 mitcad-15 jpeg+cut-start 14: 2x 7 is read as 2x

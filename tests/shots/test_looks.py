@@ -35,8 +35,8 @@ def text(letters, area=(0, 0, 10, 10), sure=True):
 
 def verdict(said, *texts, look="plain", says="2.362"):
     scene = {"scene": "", "says": says, "way": 0.0}
-    got, _, made_up = shots.grade(scene, looks.look_of(look), {"texts": list(texts)}, [0, 0, 40, 10])
-    return got, made_up
+    got, parts, _, made_up = shots.grade(scene, looks.look_of(look), {"texts": list(texts)}, [0, 0, 40, 10])
+    return (got, shots.PARTS, made_up) if parts else (got, made_up)
 
 
 def main():
@@ -70,9 +70,11 @@ def main():
         "right with a mark": (verdict("", text("2.362", sure=False)), ("right, marked", [])),
         "a number that was parted at its point is wrong": (verdict("", *apart), ("WRONG", [])),
         "a count apart from its size is wrong, and counted as such": (
-            (verdict("", text("4X"), text("Ø6.6", (15, 0, 25, 10)), says="4x Ø6.6"), shots.in_parts({"says": "4x Ø6.6"}, looks.PLAIN, "WRONG", "4X ¦ Ø6.6")), (("WRONG", []), True)),
+            verdict("", text("4X"), text("Ø6.6", (15, 0, 25, 10)), says="4x Ø6.6"), ("WRONG", shots.PARTS, [])),
+        "a sure text that is false is wrong beside one with a mark, and not only in parts": (
+            [verdict("", text("4X Ø6", sure=False), text(one, (15, 0, 25, 10)), says="4x Ø6.6 THRU") for one in ("6THRU", "THRU")], [("WRONG", []), ("wrong, marked", [])]),
+        "a sign apart from its number is not only in parts": (verdict("", text("Ø"), text("6.6", (15, 0, 25, 10)), says="Ø6.6"), ("WRONG", [])),
         "with a doubt in one of them it is marked": (verdict("", text("4X"), text("Ø6.6", (15, 0, 25, 10), False), says="4x Ø6.6"), ("right, marked", [])),
-        "a number that was parted at its point is not only in parts": (shots.in_parts({"says": "2.362"}, looks.PLAIN, "WRONG", "2. ¦ 362"), False),
         "a blank in a number is wrong": (verdict("", text("2. 362")), ("WRONG", [])),
         "a blank at a sign is none": (verdict("", text("4X Ø 6.6"), says="4x Ø6.6"), ("right", [])),
         "a point that was lost is wrong": (verdict("", text("2362")), ("WRONG", [])),
