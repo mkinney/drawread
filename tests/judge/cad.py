@@ -6,7 +6,9 @@
 
 Each cutting is asked for six times: alone and with the lines beside it, at 100, 150 and 300 dots per inch. What it says is the text of
 the PDF. The verdicts are those of tests/values/README.md: a blank within a number and the end of a text there count, and `x` and `X`
-are one sign. Some sure texts that only together say the dimension are WRONG, as a part alone would be used as a size. Beside the lines
+are one sign. Some sure texts that only together say the dimension are WRONG, as a part alone would be used as a size. A sure text with a
+digit that is no run of whole words of the dimension is false, and the answer is WRONG, also when a marked text stands beside it: a sure
+`6THRU` out of `2x Ø6.6 THRU`. shots.py judges screenshots with the same `verdict`. Beside the lines
 only the texts on the place of the cutting are judged; a sure text that stands elsewhere is made of lines, and is counted apart as
 `stray`. It is red when one answer is not that of the list, better or worse. test_cad.py checks the verdicts with answers that are put in
 by hand. It shares no code with the reader. Original code, no packages.
@@ -95,20 +97,41 @@ def on_it(area, box):
     return wide > 0 and high > 0 and wide * high > ON_IT * min(size(area), size(box))
 
 
+def has_digit(text):
+    return any(c.isdigit() for c in text["letters"])
+
+
+def false_ones(says, texts):
+    """The sure texts with a digit that are no run of whole words of `says`. A number with a blank in it (`1 1/2`) is one word."""
+    words = []
+    for word in says.split():
+        both = words and all(c.isdigit() or c in ".," for c in (words[-1][-1], word[0]))
+        words[-1:] = [f"{words[-1]} {word}"] if both else [*words[-1:], word]
+    runs = {plain(" ".join(words[i:j])) for i in range(len(words)) for j in range(i + 1, len(words) + 1)}
+    return [t for t in texts if score.is_sure(t) and has_digit(t) and plain(t["letters"]) not in runs]
+
+
+def verdict(says, texts):
+    """(one of GRADES, what was read) of the texts on the place of a dimension, in their order."""
+    read = " ¦ ".join(" ".join(t["letters"].split()) for t in texts)
+    if not any(c not in score.UNKNOWN + " ¦" for c in read):
+        return "nothing", read
+    good, sure = plain(" ".join(t["letters"] for t in texts)) == plain(says), all(map(score.is_sure, texts))
+    # Some sure texts that only together say the truth: each alone looks like the whole answer, and nothing says that there is more.
+    # A mark on one text says nothing of the text beside it: that one is used as a size, and may not be false.
+    if false_ones(says, texts) or sure and (not good or len(texts) > 1):
+        return "WRONG", read
+    return ("right" if sure else "right, marked") if good else "wrong, marked", read
+
+
 def grade(says, way, view, said, box):
     """(the verdict, what was read, how many sure texts stand elsewhere)"""
     texts, stray = said["texts"], []
     if view.startswith("beside"):
         stray = [t for t in texts if not on_it(t["area"], box) and score.is_sure(t)]
         texts = [t for t in texts if on_it(t["area"], box)]
-    texts = score.in_order(texts, way)
-    read = " ¦ ".join(" ".join(t["letters"].split()) for t in texts)
-    if not any(c not in score.UNKNOWN + " ¦" for c in read):
-        return "nothing", "", len(stray)
-    good, sure = plain(" ".join(t["letters"] for t in texts)) == plain(says), all(map(score.is_sure, texts))
-    # Some sure texts that only together say the truth: each alone looks like the whole answer, and nothing says that there is more.
-    good = good and not (sure and len(texts) > 1)
-    return ("right" if sure else "right, marked") if good else ("WRONG" if sure else "wrong, marked"), read, len(stray)
+    what, read = verdict(says, score.in_order(texts, way))
+    return what, "" if what == "nothing" else read, len(stray)
 
 
 def turn(way):

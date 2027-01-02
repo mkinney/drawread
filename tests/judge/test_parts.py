@@ -27,7 +27,7 @@ ROOT = doors.ROOT
 LIST = doors.HERE / "known-large.txt"
 # Packs that lie in target/letters after the long check, after a try by hand, and after a run of an older ./check.sh.
 LEFT = ("shapes.pack", "turned/chance.pack", "turned/sizes-1.pack", "turned/aslant-1.pack", "sheets/damaged-1/scan.pack", "sheets/worn-fax/scan.pack",
-        "doors-large/part-1/words.pack", "sure/chance-2.pack", "cad/older.pack", "older/older.pack")
+        "doors-large/part-1/words.pack", "sure/chance-2.pack", "shots/full.pack", "cad/older.pack", "older/older.pack")
 OWN = ("sure/", "cad/")  # folders where all that is new is of a step
 
 
