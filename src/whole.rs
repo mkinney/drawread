@@ -1,7 +1,6 @@
 //! Two rows that are one number with much room at its point: they are put together, by the rule of `gap.rs`.
 //! Provenance: original code.
 
-use crate::aslant::in_line;
 use crate::form::digit_like;
 use crate::frame::{Frame, LEVEL, Lines, Span, UPRIGHT};
 use crate::gap::{ALIKE, LEAN, POINT, Points, Room, between, digits, room};
@@ -202,14 +201,11 @@ fn joined(sheet: &Sheet, two: [&Row; 2], point: &[usize], along: &Along) -> Row 
         placed: true,
     };
     let aslant = a.aslant || b.aslant || along.1;
-    let digits = signs.iter().zip(&spans).filter(|(s, _)| *s != point);
-    let digits: Vec<Span> = digits.map(|(_, span)| *span).collect();
     Row {
         frame,
         lines,
         aslant,
-        agree: aslant && in_line(&digits, &lines, &frame),
-        torn: a.torn || b.torn,
+        agree: a.agree || b.agree,
         signs,
         rings,
         spans,

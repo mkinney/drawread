@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   pull_request:
     # All of TAUGHT_OF has to be here, on one line: tests/judge/test_parts.py reads it.
-    paths: [".github/workflows/daily.yml", "check.sh", "Cargo.toml", "Cargo.lock", "src/*.bin", "src/net.rs", "src/kept.rs", "src/signs.rs", "src/look.rs", "src/frame.rs", "src/ink.rs", "src/paint.rs", "src/seam.rs", "src/doubt.rs", "examples/teach/**", "examples/pack/**", "tests/judge/known*.txt", "tests/judge/damage.py", "tests/judge/doors.py", "tests/judge/parts.py", "tests/judge/run.py", "tests/judge/shapes.py", "tests/judge/sizes.py", "tests/judge/turned.py", "tests/charts/**", "tests/fonts/**", "tests/signs/**", "tests/sheets/letters.py", "tests/sheets/styles.py", "tests/sheets/font.py"]
+    paths: [".github/workflows/daily.yml", "check.sh", "Cargo.toml", "Cargo.lock", "src/*.bin", "src/net.rs", "src/kept.rs", "src/signs.rs", "src/look.rs", "src/frame.rs", "src/ink.rs", "src/paint.rs", "src/seam.rs", "src/doubt.rs", "examples/teach/**", "examples/pack/**", "tests/judge/known*.txt", "tests/judge/aslant.py", "tests/judge/damage.py", "tests/judge/doors.py", "tests/judge/parts.py", "tests/judge/run.py", "tests/judge/shapes.py", "tests/judge/sizes.py", "tests/judge/turned.py", "tests/charts/**", "tests/fonts/**", "tests/signs/**", "tests/sheets/letters.py", "tests/sheets/styles.py", "tests/sheets/font.py"]
 permissions: {contents: read}
 concurrency:
   group: daily-${{ github.ref }}

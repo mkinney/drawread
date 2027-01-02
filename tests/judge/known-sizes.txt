@@ -141,7 +141,6 @@
 409 with 40 / 71, 1 as high, in the font signs at 90 degrees: got 40940
 41 with M2 / 7, 0.85 as high, in the font typewriter at 0 degrees: got 41M2
 41 with M2 / 7, 0.85 as high, in the font typewriter at 90 degrees: got 41M2
-42 at 330 degrees beside a level 5, 0.9 as high, in the font cad: got 642
 42 with M6 / 3, 0.95 as high, in the font signs at 0 degrees: got 42M6
 42 with M6 / 3, 0.95 as high, in the font signs at 90 degrees: got 42M6
 43 with 0 / -0.8, 0.98 as high, in the font plain at 90 degrees: got 0.8

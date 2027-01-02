@@ -1,11 +1,13 @@
 //! Two readings of one page: without any row aslant, and with them. The first one is kept whole, and a row aslant comes into its
 //! place only so:
 //! - It takes the signs of a sure text only when it is longer, with all of them and more, and three of its signs or more agree
-//!   (`Draft::agree`). Then it has a doubt, and what was sure is its other reading. Else the sure text stays as it is, and there is
-//!   no row aslant. Nor do fewer than three tear a text apart that could be read, with a mark.
-//! - What is new is sure only when three of its signs or more agree and none of them was in a sure text. The same letters from
-//!   the same signs are not new: a doubt that they had stays.
-//! - No sign that the first reading handed on goes out of the answer: what is in no new text stays a text of its own, with a doubt.
+//!   (`Draft::agree`). Else the sure text stays, and there is no row aslant. Nor do fewer than three tear a text apart that could
+//!   be read, with a mark.
+//! - No sign that the first reading handed on goes out of the answer: what is in no new text stays a text of its own.
+//!
+//! And nothing that is new is sure, whatever stands beside what: `hold` lets a text out as the first reading has it, or with the
+//! doubt `Aslant` and what the first reading says of its signs. So no page can be sure here where the first reading is not: that
+//! holds by how this is made, and not by a measure.
 //!
 //! Provenance: original code.
 
@@ -14,14 +16,29 @@ use std::collections::{BTreeMap, BTreeSet};
 use crate::doubt::Doubt;
 use crate::ink::{Page, Refusal};
 use crate::read::{Found, Read, Reader};
+use crate::seam::Written;
 use crate::sheet::Sheet;
+use crate::twice::readings;
 
 impl Reader {
+    /// The reading without any row aslant. `large`: how much ink was left out of this sheet.
+    fn first(&self, page: &Page, sheet: &Sheet, large: usize) -> Result<Read, Refusal> {
+        let mut first = self.pass(page, sheet, None)?;
+        first.left += large;
+        Ok(first)
+    }
+
+    /// The texts of a page without any row aslant, for the judge of the rule (tests/judge/aslant.py).
+    #[cfg(feature = "inside")]
+    pub(crate) fn found_level(&self, page: &Page) -> Result<Read, Refusal> {
+        let (sheet, large) = Sheet::of(page)?;
+        self.first(page, &sheet, large)
+    }
+
     /// The texts of a page, for `door.rs`.
     pub fn found(&self, page: &Page) -> Result<Read, Refusal> {
         let (sheet, large) = Sheet::of(page)?;
-        let mut first = self.pass(page, &sheet, None)?;
-        first.left += large;
+        let first = self.first(page, &sheet, large)?;
         let mut held = vec![false; sheet.count()];
         for text in first.texts.iter().filter(|t| t.claim.is_sure()) {
             text.pieces.iter().for_each(|i| held[*i] = true);
@@ -37,12 +54,6 @@ impl Reader {
     }
 }
 
-fn mark(text: &mut Found) {
-    if !text.claim.doubts().contains(&Doubt::Aslant) {
-        text.claim.doubt(Doubt::Aslant);
-    }
-}
-
 fn root(of: &mut [usize], mut i: usize) -> usize {
     while of[i] != i {
         of[i] = of[of[i]];
@@ -52,7 +63,7 @@ fn root(of: &mut [usize], mut i: usize) -> usize {
 }
 
 /// The texts in groups: two that have a piece in common are of one group.
-fn groups(texts: &[Found]) -> Vec<Vec<usize>> {
+fn groups(texts: &[&Found]) -> Vec<Vec<usize>> {
     let mut of: Vec<usize> = (0..texts.len()).collect();
     let mut first: BTreeMap<usize, usize> = BTreeMap::new();
     for (at, text) in texts.iter().enumerate() {
@@ -73,95 +84,103 @@ fn same(a: &Found, b: &Found) -> bool {
     a.claim.value().letters == b.claim.value().letters && all(a) == all(b)
 }
 
+/// In which of these texts each piece stands.
+fn homes<'a>(texts: impl Iterator<Item = &'a Found>) -> BTreeMap<usize, usize> {
+    let each = texts.enumerate();
+    each.flat_map(|(at, t)| t.pieces.iter().map(move |i| (*i, at)))
+        .collect()
+}
+
+/// The texts that have a piece of this one.
+fn met(text: &Found, home: &BTreeMap<usize, usize>) -> BTreeSet<usize> {
+    let all = text.pieces.iter().filter_map(|i| home.get(i).copied());
+    all.collect()
+}
+
 /// What stands in the place of these texts of the first reading, by these of the second one; none: they stay.
 fn instead(first: &[&Found], second: &[&Found]) -> Option<Vec<Found>> {
     if !second.iter().any(|t| t.aslant) {
         return None;
     }
-    // In which text of the first reading each piece stands.
-    let each = first.iter().enumerate();
-    let home: BTreeMap<usize, usize> = each
-        .flat_map(|(at, t)| t.pieces.iter().map(move |i| (*i, at)))
-        .collect();
-    let met = |text: &Found| -> BTreeSet<usize> {
-        let all = text.pieces.iter().filter_map(|i| home.get(i).copied());
-        all.collect()
-    };
+    let home = homes(first.iter().copied());
     // What three signs that agree take something from: the rest of it stands for itself.
-    let taken: BTreeSet<usize> = second
-        .iter()
-        .filter(|t| t.agree)
-        .flat_map(|t| met(t))
-        .collect();
+    let agree = second.iter().filter(|t| t.agree);
+    let taken: BTreeSet<usize> = agree.flat_map(|t| met(t, &home)).collect();
+    let stays = |text: &Found, at: usize| {
+        let own = first[at];
+        let torn = own.pieces.iter().any(|i| !text.pieces.contains(i));
+        let longer = !torn && text.pieces.iter().any(|i| !own.pieces.contains(i));
+        let readable = !own.claim.doubts().contains(&Doubt::Unknown);
+        match own.claim.is_sure() {
+            true => !same(own, text) && !(longer && text.agree),
+            false => readable && torn && !text.agree && (text.aslant || !taken.contains(&at)),
+        }
+    };
+    // Level signs that are each sure, such as the numbers of items along a line aslant, are no row.
+    let level = |own: &Found| own.claim.is_sure() && own.turned % 90.0 == 0.0;
     let mut left = home.clone();
-    let mut out = Vec::new();
     for text in second {
-        let mut text = (*text).clone();
+        let all = met(text, &home);
+        let apart = text.aslant && all.len() > 1 && all.iter().all(|at| level(first[*at]));
+        if apart || all.into_iter().any(|at| stays(text, at)) {
+            return None;
+        }
         text.pieces.iter().for_each(|i| {
             left.remove(i);
         });
-        let met = met(&text);
-        let same = met.iter().map(|at| first[*at]).find(|own| same(own, &text));
-        // The same reading once more takes no doubt away.
-        if let Some(own) = same {
-            out.push(own.clone());
+    }
+    let left: BTreeSet<usize> = left.into_values().collect();
+    let left = left.into_iter().map(|at| first[at]);
+    Some(second.iter().copied().chain(left).cloned().collect())
+}
+
+/// The one way out. A text that the first reading has too, the same letters from the same signs, is that one as it is. Each other
+/// one has the doubt `Aslant`, and what the first reading says of its signs as its first other reading.
+fn hold(texts: &mut [Found], first: &[Found]) {
+    let home = homes(first.iter());
+    // What the file names has no pieces, and comes from the first reading only.
+    for text in texts.iter_mut().filter(|t| !t.named) {
+        let near: Vec<&Found> = met(text, &home).into_iter().map(|at| &first[at]).collect();
+        if let Some(own) = near.iter().find(|own| same(own, text)) {
+            *text = (*own).clone();
             continue;
         }
-        for at in met {
-            let own = first[at];
-            let sure = own.claim.is_sure();
-            let readable = !own.claim.doubts().contains(&Doubt::Unknown);
-            let torn = own.pieces.iter().any(|i| !text.pieces.contains(i));
-            let longer = !torn && text.pieces.iter().any(|i| !own.pieces.contains(i));
-            let may = text.agree || !text.aslant && taken.contains(&at);
-            let stays = match sure {
-                true => !(longer && text.agree),
-                false => readable && torn && !may,
-            };
-            if stays {
-                return None;
-            }
-            if sure || readable && !text.agree {
-                text.claim.or(own.claim.value().clone());
-            }
-            if sure {
-                mark(&mut text);
-            }
+        let area = text.claim.value().area;
+        // The first one is put in last.
+        for letters in readings(text, &near).into_iter().rev() {
+            let alts = Vec::new();
+            text.claim.or_first(Written {
+                letters,
+                area,
+                alts,
+            });
         }
-        if !text.agree {
-            mark(&mut text);
-        }
-        out.push(text);
+        text.claim.doubt(Doubt::Aslant);
     }
-    for at in left.into_values().collect::<BTreeSet<usize>>() {
-        let mut own = first[at].clone();
-        mark(&mut own);
-        out.push(own);
-    }
-    Some(out)
 }
 
 /// The answer, from the texts of both readings.
 fn both(first: Vec<Found>, second: Vec<Found>) -> Vec<Found> {
-    let many = first.len();
-    let all: Vec<Found> = first.into_iter().chain(second).collect();
+    let all: Vec<&Found> = first.iter().chain(&second).collect();
     let mut texts = Vec::new();
     for group in groups(&all) {
-        let (before, now): (Vec<usize>, Vec<usize>) = group.into_iter().partition(|i| *i < many);
-        let of = |some: Vec<usize>| -> Vec<&Found> { some.into_iter().map(|i| &all[i]).collect() };
+        let (before, now): (Vec<usize>, Vec<usize>) =
+            group.into_iter().partition(|i| *i < first.len());
+        let of = |some: Vec<usize>| -> Vec<&Found> { some.into_iter().map(|i| all[i]).collect() };
         let (before, now) = (of(before), of(now));
         match instead(&before, &now) {
             Some(new) => texts.extend(new),
             None => texts.extend(before.into_iter().cloned()),
         }
     }
+    hold(&mut texts, &first);
     texts
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::seam::{Area, Claim, Written};
+    use crate::seam::{Area, Claim};
 
     /// A text from these pieces. `row`: nothing for a level one, else whether three signs of the row aslant agree.
     fn text(letters: &str, pieces: &[usize], sure: bool, row: Option<bool>) -> Found {
@@ -217,7 +236,7 @@ mod tests {
             ]
         };
         let second = vec![text("250", &[0, 1, 2], true, Some(true))];
-        assert_eq!(said(first(), second), ["250? or 2"]);
+        assert_eq!(said(first(), second), ["250? or 2 50"]);
         let fewer = vec![text("250", &[0, 1, 2], true, Some(false))];
         assert_eq!(said(first(), fewer), ["2", "50?"], "three that do not");
     }
@@ -232,12 +251,12 @@ mod tests {
     }
 
     #[test]
-    fn what_is_new_is_sure_only_when_three_signs_agree() {
+    fn what_is_new_is_never_sure() {
         let first = || vec![text("2", &[0], false, None), text("5", &[1], false, None)];
         let two = vec![text("25", &[0, 1], true, Some(false))];
-        assert_eq!(said(first(), two), ["25? or 2 or 5"]);
+        assert_eq!(said(first(), two), ["25? or 2 5"]);
         let three = vec![text("250", &[0, 1, 2], true, Some(true))];
-        assert_eq!(said(first(), three), ["250"]);
+        assert_eq!(said(first(), three), ["250? or 2 5"]);
     }
 
     #[test]
@@ -249,7 +268,7 @@ mod tests {
             ]
         };
         let first = |sure| vec![text("25", &[0, 1], sure, None)];
-        assert_eq!(said(first(false), second()), ["200", "5? or 25"]);
+        assert_eq!(said(first(false), second()), ["200? or 25", "5? or 25"]);
         assert_eq!(
             said(first(true), second()),
             ["25"],
@@ -270,6 +289,36 @@ mod tests {
         assert_eq!(said(first(), second), ["80?"]);
     }
 
+    /// By name, as CHANGELOG.md promises it: that the text is not sure is not enough.
+    #[test]
+    fn the_doubt_of_a_text_aslant_has_its_name() {
+        let row = || vec![text("250", &[0, 1, 2], true, Some(true))];
+        let of_sure = vec![text("2", &[0], true, None), text("5", &[1], false, None)];
+        let of_nothing = vec![text("2", &[9], true, None)];
+        for first in [of_sure, of_nothing] {
+            let texts = both(first, row());
+            let new = texts.iter().find(|t| t.claim.value().letters == "250");
+            assert_eq!(new.unwrap().claim.doubts(), [Doubt::Aslant]);
+        }
+        let same = both(vec![text("250", &[2, 1, 0], true, None)], row());
+        assert!(same.len() == 1 && same[0].claim.is_sure() && !same[0].aslant);
+    }
+
+    #[test]
+    fn level_signs_that_are_each_sure_stay_apart() {
+        let first = |turned: f64| {
+            let one = |i: usize| Found {
+                turned,
+                ..text(["3", "5", "9"][i], &[i], true, None)
+            };
+            (0..3).map(one).collect()
+        };
+        let row = || vec![text("359", &[0, 1, 2], true, Some(true))];
+        assert_eq!(said(first(0.0), row()), ["3", "5", "9"]);
+        assert_eq!(said(first(90.0), row()), ["3", "5", "9"]);
+        assert_eq!(said(first(30.0), row()), ["359? or 3 5 9"]);
+    }
+
     #[test]
     fn no_sign_goes_out_of_the_answer() {
         let first = vec![
@@ -277,6 +326,6 @@ mod tests {
             text("7", &[9], true, None),
         ];
         let second = vec![text("62", &[0, 1], true, Some(true))];
-        assert_eq!(said(first, second), ["62", "4X?", "7"]);
+        assert_eq!(said(first, second), ["62? or 4X", "4X?", "7"]);
     }
 }

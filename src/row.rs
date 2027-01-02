@@ -26,8 +26,6 @@ pub struct Row {
     pub aslant: bool,
     /// Three signs or more of it agree on one direction, one height and one spacing (`aslant`).
     pub agree: bool,
-    /// Signs of it can belong to another row, or signs of another row to it, as one of the two stands aslant.
-    pub torn: bool,
     /// The limit of a size: a piece of that size.
     pub limit: Option<usize>,
     /// A size or its limit: the limit stands behind, so it is known which end is the first.
@@ -59,8 +57,6 @@ impl Row {
             signs,
             rings,
             guests: Vec::new(),
-            // A point that is read apart from a row aslant can be its own.
-            torn: self.torn || self.aslant && !self.guests.is_empty(),
             ..self.clone()
         }
     }

@@ -36,7 +36,6 @@ pub struct Said<'a> {
     pub faint: bool,
     pub framed: bool,
     pub crossed: bool,
-    pub torn: bool,
 }
 
 /// The text with a point in each gap before a digit where one can have been lost; none when there is no such gap.
@@ -189,7 +188,6 @@ pub fn claim(said: &Said) -> Claim {
         (pointed.is_some(), Doubt::Point),
         (said.framed, Doubt::Framed),
         (said.crossed, Doubt::Crossed),
-        (said.torn, Doubt::Aslant),
     ];
     for (_, doubt) in doubts.into_iter().filter(|(is, _)| *is) {
         claim.doubt(doubt);
@@ -225,7 +223,6 @@ mod tests {
             faint: false,
             framed: false,
             crossed: false,
-            torn: false,
         }
     }
 

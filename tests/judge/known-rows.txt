@@ -25,16 +25,17 @@
 195 with 1.6 over .02, 1 high, 0.3 apart, 0.15 away in hand-1, at 90 degrees: 16
 195 with 1.6 over .02, 1 high, 0.3 apart, 0.25 away in signs, at 90 degrees: 6
 195 with 1.6 over .02, 1 high, 0.3 apart, 0.6 away in Questrial, at 0 degrees: 6
+limits 10 in Cousine, at 20 degrees, 4.62 / 16.2 / -197: 2
 limits 10 in narrow-2, at 20 degrees, 40 / .71 / -0.63: 11
 limits 2 in slanted, at 0 degrees, 154.95 / .99 / +.24: 99
 limits 6 in narrow, at 90 degrees, .8 / 0.79 / -22: 8
 limits 6 in plain, at 90 degrees, 104.76 / .24 / +53: 24
 limits 6 in typewriter-2, at 90 degrees, .21 / 193.8 / +74: + 74
+line 9 in typewriter-2, at 20 degrees, 0.29 164.60 90.95: 164
 table 4 in serif, at 90 degrees, 169.38 20 .33 / 7 .8 0.58 / 170.88 175.50 5.73: 8
 table 8 in PathwayGothicOne, at 20 degrees, 85.9 25.93 71 / 77 0.34 44.11 / 0.90 0.70 47.92: 11
 table 8 in PathwayGothicOne, at 20 degrees, 85.9 25.93 71 / 77 0.34 44.11 / 0.90 0.70 47.92: 11
 table 8 in mono, at 20 degrees, 42 85.51 .31 / 198.85 134.25 112.11 / .97 0.21 104: 112
 table 8 in stencil-cut, at 20 degrees, 187.89 0.9 152.69 / 0.62 41.59 95.99 / 0.93 145.1 169: r
-table 8 in typewriter, at 20 degrees, 145.91 .51 188 / 0.21 0.48 .17 / 0.92 19 85: 145
 two heights 3 in typewriter-2, at 0 degrees, HOLES R5 .4 .50: 4
 two heights 7 in typewriter-2, at 90 degrees, .92 THRU .1 HOLES: 92

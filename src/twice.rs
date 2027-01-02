@@ -63,7 +63,7 @@ fn same(a: &Found, b: &Found) -> bool {
 
 /// What the old texts say that share a sign with this one: those that lie within it as one reading, in the order in which
 /// they are read, and each other one by itself.
-fn readings(text: &Found, old: &[&Found]) -> Vec<String> {
+pub(crate) fn readings(text: &Found, old: &[&Found]) -> Vec<String> {
     let within = |o: &&&Found| o.pieces.iter().all(|p| text.pieces.contains(p));
     let along = |o: &Found| {
         let (area, (sin, cos)) = (o.claim.value().area, text.turned.to_radians().sin_cos());

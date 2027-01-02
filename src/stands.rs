@@ -147,7 +147,6 @@ mod tests {
             guests: Vec::new(),
             aslant: false,
             agree: false,
-            torn: false,
             limit: None,
             paired: false,
         };

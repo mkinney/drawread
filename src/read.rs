@@ -251,7 +251,6 @@ impl Reader {
             faint: line.pixels.is_some_and(|p| p < FAINT),
             framed,
             crossed: row.crossed || sheet.crossed(&row.signs.concat(), &frame, cap),
-            torn: row.torn,
         });
         let lost = line.signs.iter().zip(&row.signs);
         let lost = lost.filter(|(s, _)| s.letter == NONE).map(|(_, which)| {

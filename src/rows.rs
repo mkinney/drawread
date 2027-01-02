@@ -10,7 +10,6 @@ use crate::ink::Refusal;
 use crate::limits::{Reads, apart};
 use crate::pieces::LARGEST;
 pub use crate::row::{Lead, Row, lead};
-use crate::torn::torn;
 
 /// Two pieces are of like height when the lower one has this part of the higher one.
 pub const LIKE: f64 = 0.55;
@@ -270,7 +269,6 @@ pub fn rows(
     }
     apart(&mut drafts, span, reads, &mut pairs)?;
     marks(&mut drafts, span, named, &mut pairs)?;
-    torn(&mut drafts, span, &mut pairs)?;
     // A sign alone does not say how high a capital is, nor which way it is read: the one who asks does, or what is near.
     let rows_lead = drafts.iter().filter(|d| d.lines.placed).map(|d| Lead {
         area: span(&d.members, &LEVEL),
@@ -365,7 +363,6 @@ pub fn rows(
             guests: d.guests.clone(),
             aslant: d.aslant,
             agree: d.agree,
-            torn: d.torn,
             limit: d.limit,
             paired: d.paired,
         });

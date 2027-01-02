@@ -65,7 +65,6 @@ mod slope;
 mod stands;
 mod stubs;
 mod through;
-mod torn;
 mod turn;
 mod twice;
 mod whole;

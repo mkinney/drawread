@@ -4,7 +4,7 @@
 use crate::doubt::Doubt;
 use crate::ink::{Page, Refusal};
 use crate::limits::sizes;
-use crate::read::{Found, Reader};
+use crate::read::{Found, Read, Reader};
 use crate::seam::{Alt, Area, Margin};
 
 /// One text of the page.
@@ -61,17 +61,29 @@ impl From<Found> for Text {
     }
 }
 
-impl Reader {
-    /// Reads a page, whole or not at all.
-    pub fn read(&self, page: &Page) -> Result<Answer, Refusal> {
-        let read = self.found(page)?;
+impl From<Read> for Answer {
+    fn from(read: Read) -> Self {
         let sizes = sizes(&read.texts);
         let texts = read.texts.into_iter().map(Text::from).zip(sizes);
-        Ok(Answer {
+        Self {
             texts: texts
                 .map(|(text, limit_of)| Text { limit_of, ..text })
                 .collect(),
             left: read.left,
-        })
+        }
+    }
+}
+
+impl Reader {
+    /// Reads a page, whole or not at all.
+    pub fn read(&self, page: &Page) -> Result<Answer, Refusal> {
+        self.found(page).map(Answer::from)
+    }
+
+    /// The same without any row aslant: what `read` is sure of has to be sure here too (tests/judge/aslant.py).
+    #[cfg(feature = "inside")]
+    #[doc(hidden)]
+    pub fn read_level(&self, page: &Page) -> Result<Answer, Refusal> {
+        self.found_level(page).map(Answer::from)
     }
 }

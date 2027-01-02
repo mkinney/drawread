@@ -17,7 +17,7 @@ use crate::slope::{flush, leans, on_lines, pair, quarter};
 /// Two pieces that are lower than this part of the signs of a row beside them are no row of their own.
 const SMALL: f64 = 0.7;
 /// Of two signs that are a row by themselves the lower one has at least this part of the height of the other.
-pub const ALIKE: f64 = 0.9;
+const ALIKE: f64 = 0.9;
 /// The signs of a row that was written aslant miss its lines by at most this part of a capital. Level ones miss them by more.
 const EXACT: f64 = 0.06;
 /// The room between its signs differs by at most this part of a capital: between two of them a point can stand.
@@ -36,20 +36,16 @@ fn alike(signs: &[Span]) -> bool {
 /// Do three signs or more agree on one direction that is neither level nor on its side, one height and one spacing? Two signs that
 /// stand level beside each other are no two of them, when their middles are 0.6 of a capital apart or more: along such a direction one
 /// of them misses its lines.
-pub fn agree(row: &Draft) -> bool {
+fn agree(row: &Draft) -> bool {
     let gaps = || row.spans.windows(2).map(|w| w[1].u0 - w[0].u1);
     let uneven = gaps().fold(f64::MIN, f64::max) - gaps().fold(f64::MAX, f64::min);
-    in_line(&row.spans, &row.lines, &row.frame) && uneven <= EVEN * row.high()
-}
-
-/// The same, but for the spacing: of a number with much room at its point `gap.rs` says whether it is one.
-pub fn in_line(spans: &[Span], lines: &Lines, frame: &Frame) -> bool {
-    let (Lines { top, base, .. }, most) = (*lines, EXACT * lines.cap());
+    let (Lines { top, base, .. }, most) = (row.lines, EXACT * row.lines.cap());
     // The bar of a Ø stands out of its row at the head and at the foot: three others have to agree.
     let out = |s: &Span| s.v0 < top - most && s.v1 > base + most;
-    let signs: Vec<Span> = spans.iter().filter(|s| !out(s)).copied().collect();
+    let signs: Vec<Span> = row.spans.iter().filter(|s| !out(s)).copied().collect();
     let off = |s: &Span| (s.v0 - top).abs().max((s.v1 - base).abs());
-    signs.len() > 2 && leans(frame) && signs.iter().all(|s| off(s) <= most) && alike(&signs)
+    let in_line = signs.len() > 2 && signs.iter().all(|s| off(s) <= most) && alike(&signs);
+    in_line && leans(&row.frame) && uneven <= EVEN * row.high()
 }
 
 /// Do the pieces of this row read as writing, from one of its ends? Dashes, crosses and specks of a drawing stand in line
@@ -235,7 +231,7 @@ pub fn aslant(
         put(drafts, &home, draft, span);
     }
     // And two pieces above each other, of which one lies flat, are one sign of the row beside them (±). Where it does not
-    // come into that row, it is no row aslant but left beside one (`torn`).
+    // come into that row, it is no row aslant but left beside one.
     for a in &order {
         for b in near[*a].iter().filter(|b| *b > a) {
             if taken[*a] || taken[*b] {
@@ -312,7 +308,7 @@ mod tests {
     fn two_level_signs_are_not_taken_by_a_row_with_their_limit() {
         for degrees in [0.0, 90.0] {
             let found = rows(&SIZE, degrees, '4');
-            assert!(found.iter().all(|d| !d.aslant && !d.torn), "at {degrees}");
+            assert!(found.iter().all(|d| !d.aslant), "at {degrees}");
         }
         let found = rows(&SIZE, 45.0, '4');
         let size = found.iter().find(|d| d.members.contains(&0)).unwrap();

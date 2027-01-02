@@ -50,13 +50,13 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 
 | what is read | right | right, with a mark | wrong, with a mark | nothing, or "I do not know" | **WRONG without a mark** |
 |---|---|---|---|---|---|
-| 526 values alone, one by one | 149 | 192 | 159 | 0 | **26** |
-| the same 526 values, each at one other angle | 48 | 162 | 292 | 19 | **5** |
-| 300 values by chance, each at every 5 degrees: 21,600 | 4,408 | 9,389 | 7,735 | 53 | **15** |
+| 531 values alone, one by one | 150 | 192 | 163 | 0 | **26** |
+| the same 531 values, each at one other angle | 42 | 168 | 298 | 19 | **4** |
+| 300 values by chance, each at every 5 degrees: 21,600 | 3,145 | 10,652 | 7,735 | 53 | **15** |
 | 8 values that are another one on their head, in 18 fonts at each quarter: 576 | 129 | 194 | 146 | 54 | **53** |
 | 1,032 values on their head beside texts that stand level | 2 | 489 | 460 | 11 | **70** |
 | 6,144 values with a small ring at the head of a number: a degree sign, or a limit of 0 | 698 | 2,224 | 3,195 | 3 | **24** |
-| 700 made-up pages with more than one text, text by text | 710 | 880 | 1,444 | not counted | **37** |
+| 700 made-up pages with more than one text, text by text | 705 | 883 | 1,445 | not counted | **38** |
 | 6,488 texts on 273 made-up sheets | 3,633 | 1,177 | 179 | 1,498 | **1** |
 | 1,728 words with signs that look alike (0 and O, 1 and I) | 630 | 705 | 393 | – | **0** |
 | 1,916 single signs | 721 | 1,106, right or wrong | | 89 | **0** |

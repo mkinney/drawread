@@ -26,8 +26,6 @@ pub struct Draft {
     pub aslant: bool,
     /// Three signs or more of it agree on one direction, one height and one spacing (`aslant`).
     pub agree: bool,
-    /// Signs of it can belong to another row, or signs of another row to it, as one of the two stands aslant.
-    pub torn: bool,
     /// The limit of a size: a piece of that size.
     pub limit: Option<usize>,
     /// Its lines are known though it can be one piece alone: a size or its limit, by which the other is judged.
@@ -116,7 +114,6 @@ impl Draft {
             guests: Vec::new(),
             aslant: false,
             agree: false,
-            torn: false,
             limit: None,
             paired: false,
         }

@@ -6,7 +6,7 @@ name	angle	verdict	read
 Ø9.5 in RoutedGothic	310	right, marked	Ø9.5
 Ø120 in RoutedGothic	315	right, marked	Ø120
 R2 in RoutedGothic	320	right, marked	R2
-SR9 in RoutedGothic	325	right	SR9
+SR9 in RoutedGothic	325	right, marked	SR9
 C2 in RoutedGothic	330	wrong, marked	CP
 C1.5 in RoutedGothic	335	right, marked	C1.5
 45° in RoutedGothic	340	wrong, marked	�5 ¦ °
@@ -16,7 +16,7 @@ M12x1.25 in RoutedGothic	355	wrong, marked	Ml2X1.25
 6-M4 in RoutedGothic	5	right	6-M4
 2-C1 in RoutedGothic	10	right	2-C1
 M5 ↧ 10 in RoutedGothic	15	wrong, marked	M5 ↧ lO
-Ø12 ↧ 2 in RoutedGothic	20	right	Ø12 ↧ 2
+Ø12 ↧ 2 in RoutedGothic	20	right, marked	Ø12 ↧ 2
 4xØ6.6 ⏎ ⌴ Ø11 ↧ 6.5 in RoutedGothic	25	wrong, marked	�� ¦ E ¦ Ø6.6 ¦ Ø11↧ 6.5
 Ø4.2 ↧ 13 ⏎ M5-6H ↧ 10 in RoutedGothic	30	wrong, marked	Ø4.2 ¦ - ¦ 6� ¦ l� ¦ l0
 6.5±0.2 in RoutedGothic	35	wrong, marked	6 ¦ . ¦ 6 ¦ X ¦ ' ¦ O ¦ .
@@ -127,7 +127,7 @@ M8-6H ↧ 16 in Arimo	165	right, marked	M8-6H ↧ 16
 Ø16 ¦ 0 in Arimo	205	wrong, marked	Ø160
 60 ¦ 0 in Arimo	210	wrong, marked	009
 Ø12g6 in Arimo	215	right, marked	Ø12g6
-Ø8H8 in Arimo	220	WRONG	8H8Ø
+Ø8H8 in Arimo	220	wrong, marked	8H8Ø
 √1.6 in Arimo	225	wrong, marked	1.6 ¦ P
 √6.3 in Arimo	230	wrong, marked	6.3 ¦ p
 ∀12.5 in Arimo	235	wrong, marked	12.5 ¦ p
@@ -165,7 +165,7 @@ C1.5 in Questrial	25	right, marked	C1.5
 M6 in Questrial	40	right, marked	M6
 M12x1.25 in Questrial	45	right, marked	M12X1.25
 6-M4 in Questrial	50	right, marked	6-M4
-2-C1 in Questrial	55	right	2-C1
+2-C1 in Questrial	55	right, marked	2-C1
 M5 ↧ 10 in Questrial	60	right, marked	M5 ↧ 10
 Ø12 ↧ 2 in Questrial	65	right, marked	Ø12 ↧ ¦ 2
 4xØ6.6 ⏎ ⌴ Ø11 ↧ 6.5 in Questrial	70	wrong, marked	E ¦ 4xØ6.6 ¦ Ø1 1 ↧ 6.5
@@ -391,10 +391,10 @@ SØ62 on eyebolt-1500195-d0 at 207.6,322.3	355	right	SØ62
 2 on key-1800472-d0 at 505.4,200.9	30	right, marked	2
 5 on key-1800472-d0 at 505.3,84.4	35	wrong, marked	B
 32 on key-1800472-d0 at 260.9,26.5	40	right, marked	32
-67.0 on link-2600073-d0 at 400.7,207.2	45	right	67.0
+67.0 on link-2600073-d0 at 400.7,207.2	45	right, marked	67.0
 9.0 on link-2600073-d0 at 556.9,271.2	50	right, marked	9.0
-Ø18.0 on link-2600073-d0 at 246.8,271.2	55	right	Ø18.0
-Ø11.0 H7 on link-2600073-d0 at 251.6,295.2	60	right	Ø11.0 H7
+Ø18.0 on link-2600073-d0 at 246.8,271.2	55	right, marked	Ø18.0
+Ø11.0 H7 on link-2600073-d0 at 251.6,295.2	60	right, marked	Ø11.0 H7
 Ø32.0 on link-2600073-d0 at 561.3,300.9	65	right	Ø32.0
 Ø13.0 on link-2600073-d0 at 550.3,230.6	70	right	Ø13.0
 7.0 on link-2600073-d0 at 268.2,377.4	75	right, marked	7.0
@@ -525,3 +525,8 @@ p6 ¦ +0.02 ¦ 0 in Arimo	165	wrong, marked	0 ¦ Z0 o+ 9d ¦ .
 62 ¦ 4, the first at 330 degrees in CourierPrime	170	wrong, marked	� � ¦ 62
 38 ¦ 7, the first at 30 degrees in Arimo	175	right, marked	38 ¦ 7
 g6 ¦ +0.02 ¦ 0 in PTSerif	180	wrong, marked	9� ¦ 0 ¦ +0.02
+9 ¦ 5 ¦ 2 like stairs, level in Arimo	185	wrong, marked	952
+9 ¦ 8 ¦ 8 like stairs, on their side in PTSerif	190	wrong, marked	988
+484 ¦ 3, the first at 330 degrees in Arimo	195	wrong, marked	4843
+4472 ¦ 9, the first at 316 degrees in NotoSansSymbols	200	wrong, marked	44729
+6 ¦ 3 ¦ 7 like stairs, level in Arimo	205	wrong, marked	��9

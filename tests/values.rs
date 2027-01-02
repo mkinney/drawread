@@ -175,6 +175,33 @@ fn each_value_gives_what_the_lists_say() {
     );
 }
 
+/// The rule of a text aslant, for each value level and at its angle: none is sure that is not sure without the rows aslant, with the
+/// same letters at the same place. tests/judge/aslant.py asks the same of the pages of the judges.
+#[cfg(feature = "inside")]
+#[test]
+fn no_value_is_sure_only_with_the_rows_aslant() {
+    let (packs, mut seen) = (packs(), 0);
+    let reader = Reader::new().expect("the numbers of the crate are whole");
+    let list = labels::table(&folder().join("values.tsv")).expect("the list");
+    for row in list.columns(HEAD).expect("the columns of the list") {
+        let (page, _) = drawn(row[4], &packs).expect("the case is drawn");
+        let turn = Turn::of(&page, turned::angle(row[4]));
+        for page in [page.clone(), turn.page(page)] {
+            let first = reader
+                .read_level(&page)
+                .expect("a small page is read")
+                .texts;
+            for text in reader.read(&page).expect("a small page is read").texts {
+                let same = |t: &&drawread::Text| (&t.letters, t.area) == (&text.letters, text.area);
+                let held = first.iter().find(same).is_some_and(|t| t.is_sure());
+                assert!(held || !text.is_sure(), "{}: {}", row[0], text.letters);
+                seen += usize::from(text.doubts.contains(&drawread::Doubt::Aslant));
+            }
+        }
+    }
+    assert!(seen > 100, "{seen} with the doubt");
+}
+
 /// Size, upper and lower limit are three texts, and each limit says which of them is its size.
 #[test]
 fn each_limit_names_its_size() {
