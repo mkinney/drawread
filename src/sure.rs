@@ -5,6 +5,7 @@
 //! - **another sign:** a letter before a degree sign, or alone behind it, is a digit that leans;
 //! - **a neighbour:** a small mark beside a number that is in no sure text can be its point, its comma or its minus, and ink that was
 //!   not read but stands on the same two lines is a part of what is written there;
+//! - **a sign on a line:** ink of a sign in its row that is in no text, as it hangs together with an edge of the part (`hidden.rs`);
 //! - **the rest of it:** a text beside it that a sign binds to it, such as `±0.3` behind `6.11` (`torn.rs`).
 //!
 //! It gives a text a doubt or another reading, and nothing else: no letter changes here, and no text gets sure. So no page can be sure
@@ -14,6 +15,7 @@
 use crate::doubt::Doubt;
 use crate::frame::{LEVEL, Span};
 use crate::gap::Points;
+use crate::hidden::Hidden;
 use crate::ink::Page;
 use crate::read::{Found, Reader};
 use crate::row::{Lead, Row, lead};
@@ -51,6 +53,7 @@ struct Ink {
 enum Against {
     Other(String),
     Beside,
+    Crossed,
 }
 
 /// The text that is asked about.
@@ -162,6 +165,7 @@ impl Reader {
         // From the left, so that only what begins near a text is looked at.
         let mut ink: Vec<Ink> = of.into_iter().enumerate().map(one).collect();
         ink.sort_by(|a, b| a.here.u0.total_cmp(&b.here.u0));
+        let hidden = Hidden::new(sheet, texts);
         let mut found: Vec<(usize, Vec<Against>)> = Vec::new();
         for (i, text) in texts.iter().enumerate() {
             let asked = !text.named && text.claim.is_sure();
@@ -172,6 +176,8 @@ impl Reader {
             let mut against = Vec::new();
             against.extend(leaning(letters).map(Against::Other));
             against.extend(two_points(letters).then_some(Against::Beside));
+            let crossed = hidden.at(sheet, text, row);
+            against.extend(crossed.then_some(Against::Crossed));
             if let Some(signs) = signs(text, row) {
                 let blanks = blanks(&signs, row.lines.cap()).into_iter();
                 against.extend(blanks.map(|at| Against::Other(with(letters, at, ' '))));
@@ -197,6 +203,7 @@ impl Reader {
                         alts: Vec::new(),
                     }),
                     Against::Beside => claim.doubt(Doubt::Beside),
+                    Against::Crossed => claim.doubt(Doubt::Crossed),
                 }
             }
         }

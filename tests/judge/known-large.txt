@@ -153,7 +153,6 @@ letters: letters: W in the font stencil-cut at 2.7 mm, rough, on its side: wante
 letters: letters: Y in the font cad-slanted at 2.7 mm, rough: wanted Y, got Y.
 letters: letters: any-length by hand, way 4, slanted: wanted no size, got 125
 letters: letters: countersink by hand, way 2, dirt: wanted ⌵, got ..⌵
-letters: letters: datum-target by hand, way 4, round corners: wanted no size, got 3
 letters: letters: diameter by hand, way 4, dirt: wanted Ø, got .Ø
 letters: letters: fraction-bar by hand, way 1, line through it: wanted 1/2, got Y
 letters: letters: number-sign by hand, way 2, dirt: wanted #, got .#..
@@ -161,8 +160,6 @@ letters: letters: slanted-fraction-bar in the font signs at 1.5 mm, rough: wante
 letters: letters: square in the font hand-2 at 2.0 mm, rough: wanted □, got .□
 letters: letters: statistical by hand, way 4, ball pen: wanted ST, got (ST)
 letters: letters: times in the font cad at 1.5 mm, rough: wanted X, got X.
-letters: letters: weld-instruction by hand, way 3, ball pen: wanted no size, got 3
-letters: letters: word-CZR by hand, way 4, line through it: wanted no size, got R
 letters: letters: word-ERE by hand, way 3, dirt: wanted no size, got ERE.
 letters: letters: word-SCS by hand, way 1, line through it: wanted no size, got SØ
 letters: letters: word-SEP-REQT in the font typewriter at 1.5 mm, clean, on its side: wanted no size, got REQTSEP
@@ -175,38 +172,22 @@ letters: letters: word-SEP-REQT in the font typewriter at 3.5 mm, rough, on its 
 symbol: symbol: perpendicularity in the font signs-3 at 2.7 mm, rough: wanted ⟂, got .T
 words: words: #10-32 in the font signs at 2.0 mm, rough: wanted #10-32, got #.10-32
 words: words: (25) by hand, way 4, unsteady: wanted (25), got 1251
-words: words: .250 in the font cad at 1.0 mm, clean, on its side: wanted .250, got 250
-words: words: .250 in the font cad at 1.0 mm, clean: wanted .250, got 250
-words: words: .250 in the font cad-slanted at 1.0 mm, clean, on its side: wanted .250, got 250
-words: words: .250 in the font cad-slanted at 1.0 mm, clean: wanted .250, got 250
-words: words: .250 in the font cad-slanted at 2.0 mm, rough, on its side: wanted .250, got 250
-words: words: .250 in the font cad-slanted at 2.0 mm, rough: wanted .250, got 250
 words: words: .250 in the font stencil-cut at 1.5 mm, rough: wanted .250, got .25FJ
 words: words: 12,5 by hand, way 1, dirt: wanted 12,5, got F2,5
 words: words: 12,5 by hand, way 2, dirt: wanted 12,5, got 12.,5
 words: words: 12,5 in the font stencil-cut at 1.5 mm, rough, on its side: wanted 12,5, got 12.5
 words: words: 12,5 in the font stencil-narrow at 2.0 mm, rough: wanted 12,5, got 12.5
 words: words: 25±.1 by hand, way 1, ball pen: wanted 25±.1, got 25±1
-words: words: 25±.1 in the font cad-narrow at 2.0 mm, rough, on its side: wanted 25±.1, got 25±1
 words: words: 45° by hand, way 1, dirt: wanted 45°, got .45°.
-words: words: SR.25 by hand, way 4, too thick: wanted SR.25, got S
-words: words: SR.25 in the font cad at 2.0 mm, rough: wanted SR.25, got SR25
-words: words: SR.25 in the font cad-slanted at 2.0 mm, rough: wanted SR.25, got SR25
-words: words: ±.005 in the font cad-slanted at 2.0 mm, rough, on its side: wanted ±.005, got ±005
 words: words: ±.005 in the font signs at 1.5 mm, rough: wanted ±.005, got .±.005.
 words: words: Ø.250 by hand, way 1, ball pen: wanted Ø.250, got Ø250
-words: words: Ø.250 by hand, way 1, too thick: wanted Ø.250, got Ø
-words: words: Ø.250 by hand, way 2, too thick: wanted Ø.250, got Ø
 words: words: Ø.250 in the font cad-narrow at 2.0 mm, rough, on its side: wanted Ø.250, got Ø250
 words: words: Ø12 by hand, way 3, dirt: wanted Ø12, got Ø12.
 words: words: Ø12 in the font narrow at 2.0 mm, rough: wanted Ø12, got 012
 words: words: ↧.25 by hand, way 1, dirt: wanted ↧.25, got ↧:25
 words: words: ↧.25 by hand, way 3, dirt: wanted ↧.25, got ↧.25.
-words: words: ↧.25 in the font cad-slanted at 1.5 mm, rough, on its side: wanted ↧.25, got 25
-words: words: ⌴Ø.5 by hand, way 1, too thick: wanted ⌴Ø.5, got .5
 words: words: ⌴Ø.5 by hand, way 4, turned: wanted ⌴Ø.5, got Ø.5⌴
 words: words: ⌴Ø.5 in the font cad at 1.5 mm, clean, on its side: wanted ⌴Ø.5, got Ø.5⌴
-words: words: ⌴Ø.5 in the font cad at 2.0 mm, rough: wanted ⌴Ø.5, got ⌴Ø5
 words: words: ⌴Ø.5 in the font cad-narrow at 1.5 mm, clean, on its side: wanted ⌴Ø.5, got Ø.5⌴
 words: words: ⌴Ø.5 in the font cad-narrow at 2.7 mm, clean, on its side: wanted ⌴Ø.5, got Ø.5⌴
 words: words: ⌵82° in the font signs at 1.5 mm, clean, on its side: wanted ⌵82°, got 82°⌵

@@ -428,9 +428,9 @@ freecad 71	beside-300	Ø2.756	right, marked	Ø2.756	0
 freecad 72	alone-100	85	right	85	0
 freecad 72	alone-150	85	right	85	0
 freecad 72	alone-300	85	right	85	0
-freecad 72	beside-100	85	right	85	0
-freecad 72	beside-150	85	right	85	0
-freecad 72	beside-300	85	right	85	0
+freecad 72	beside-100	85	right, marked	85	0
+freecad 72	beside-150	85	right, marked	85	0
+freecad 72	beside-300	85	right, marked	85	0
 freecad 73	alone-100	110	right, marked	110	0
 freecad 73	alone-150	110	right	110	0
 freecad 73	alone-300	110	right	110	0
@@ -860,9 +860,9 @@ freecad 143	beside-300	Ø0.866	wrong, marked	Ø0.866�	0
 freecad 144	alone-100	100	right	100	0
 freecad 144	alone-150	100	right	100	0
 freecad 144	alone-300	100	right	100	0
-freecad 144	beside-100	100	right	100	0
-freecad 144	beside-150	100	right	100	0
-freecad 144	beside-300	100	right	100	0
+freecad 144	beside-100	100	right, marked	100	0
+freecad 144	beside-150	100	right, marked	100	0
+freecad 144	beside-300	100	right, marked	100	0
 freecad 145	alone-100	21	right	21	0
 freecad 145	alone-150	21	right	21	0
 freecad 145	alone-300	21	right	21	0
@@ -1085,15 +1085,15 @@ mitcad 11	alone-300	1.5 x45°	right	1.5x45°	0
 mitcad 11	beside-100	1.5 x45°	right	1.5x45°	0
 mitcad 11	beside-150	1.5 x45°	right	1.5x45°	0
 mitcad 11	beside-300	1.5 x45°	right	1.5x45°	0
-mitcad 12	alone-100	2x .787	WRONG	2X ¦ .787	0
-mitcad 12	alone-150	2x .787	WRONG	2X ¦ .787	0
+mitcad 12	alone-100	2x .787	right, marked	2X ¦ .787	0
+mitcad 12	alone-150	2x .787	right, marked	2X ¦ .787	0
 mitcad 12	alone-300	2x .787	right, marked	2X ¦ .787	0
 mitcad 12	beside-100	2x .787	right, marked	2X ¦ .787	0
 mitcad 12	beside-150	2x .787	right, marked	2X ¦ .787	0
 mitcad 12	beside-300	2x .787	right, marked	2X ¦ .787	0
 mitcad 13	alone-100	4x .787 x45°	right, marked	4X ¦ .787X45°	0
-mitcad 13	alone-150	4x .787 x45°	WRONG	4x ¦ .787x45°	0
-mitcad 13	alone-300	4x .787 x45°	WRONG	4X ¦ .787x45°	0
+mitcad 13	alone-150	4x .787 x45°	right, marked	4x ¦ .787x45°	0
+mitcad 13	alone-300	4x .787 x45°	right, marked	4X ¦ .787x45°	0
 mitcad 13	beside-100	4x .787 x45°	right, marked	4X ¦ .787X45°	0
 mitcad 13	beside-150	4x .787 x45°	wrong, marked	-4x ¦ .787x45°	0
 mitcad 13	beside-300	4x .787 x45°	right, marked	4X ¦ .787x45°	0
@@ -2174,7 +2174,7 @@ onshape 22	beside-300	17.5	right, marked	17.5	0
 onshape 23	alone-100	Ø.315	right, marked	Ø.315	0
 onshape 23	alone-150	Ø.315	right, marked	Ø.315	0
 onshape 23	alone-300	Ø.315	right, marked	Ø.315	0
-onshape 23	beside-100	Ø.315	WRONG	5	0
+onshape 23	beside-100	Ø.315	wrong, marked	5	0
 onshape 23	beside-150	Ø.315	wrong, marked	Ø ¦ S	0
 onshape 23	beside-300	Ø.315	wrong, marked	Ø ¦ S	0
 onshape 24	alone-100	Ø30	right	Ø30	0

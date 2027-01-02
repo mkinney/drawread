@@ -202,6 +202,13 @@ impl Blobs {
         }
     }
 
+    /// Is there ink at this pixel, whatever became of it?
+    pub fn inked(&self, picture: &Picture, pixel: usize) -> bool {
+        let middle = (self.paper + self.ink) / 2.0;
+        let here = self.grey(picture).get(pixel);
+        here.is_some_and(|g| f64::from(*g) < middle)
+    }
+
     /// How dark the picture is at a place of a frame, between its four pixels: 0 is paper, 1 the ink of the page.
     pub fn dark<'a>(
         &'a self,

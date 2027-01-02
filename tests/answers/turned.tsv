@@ -530,3 +530,30 @@ g6 ¦ +0.02 ¦ 0 in PTSerif	180	wrong, marked	9� ¦ 0 ¦ +0.02
 484 ¦ 3, the first at 330 degrees in Arimo	195	wrong, marked	4843
 4472 ¦ 9, the first at 316 degrees in NotoSansSymbols	200	wrong, marked	44729
 6 ¦ 3 ¦ 7 like stairs, level in Arimo	205	wrong, marked	��9
+Ø.315 with a corner through it	125	wrong, marked	G ¦ X� ¦ �
+Ø.315 with a corner through it, on its side	10	wrong, marked	5
+24 with an edge through it	170	wrong, marked	2 ¦ y
+3.937 in with edges through its 3, on its side	355	wrong, marked	.937in
+80 with an edge through it	180	wrong, marked	8
+2x .787 with a wide blank	80	right, marked	2X ¦ .787
+4x .787 x45° with a wide blank, on its side	315	right, marked	4x.787x45°
+.315 with an edge through its point	25	wrong, marked	315
+.315 with an edge through its point, on its side	265	wrong, marked	315
+.25 with a corner at its point, on its side	230	wrong, marked	25
+.787 with an edge aslant at its point	40	wrong, marked	787
+.787 with an edge through its point, half a capital off	90	wrong, marked	787
+125 with an edge through its 1	105	wrong, marked	25
+125 with an edge through its 1, on its side	345	wrong, marked	25
+787 with an edge half a capital before it	135	right, marked	787
+Ø.315 with an edge that ends at its point	335	wrong, marked	Ø ¦ /��5
+Ø.315 with an edge that ends at its point, on its side	220	wrong, marked	Ø 315
+R.5 with an edge that ends at its point	65	wrong, marked	�x ¦ Ø
+R.5 with an edge that ends at its point, on its side	305	nothing	�
+R.5 with an edge through its point, in a typewriter font	290	wrong, marked	� ¦ 5
+(.25) with an edge that ends at its point	340	wrong, marked	(25)
+(.25) with an edge that ends at its point, on its side	225	wrong, marked	(25) ¦ /��)
+251 with an edge through its last 1	25	wrong, marked	25
+251 with an edge through its last 1, on its side	265	wrong, marked	25
+4.51 with an edge that ends in its 1	40	wrong, marked	� ¦ �X
+21 with an edge that ends in its 1	245	wrong, marked	� ¦ S
+787 with an edge behind it that ends in its row	90	right	787

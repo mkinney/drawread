@@ -2,7 +2,6 @@
 # The aim is an empty list. `score.py --known` is red when one is new, and when one went.
 # A line: `whole` or `damaged`, the sheet, a colon, the text that stands there.
 whole pin-hand-1: STEPPED PIN
-damaged bracket-hand-1: 2X Ø7 THRU
 damaged bracket-lines-1: 14
 damaged shaft-lines-1: 1.250
 damaged slotted-lines-0: 44

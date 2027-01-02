@@ -14,4 +14,3 @@
 limits 6 in typewriter-2, at 90 degrees, .21 / 193.8 / +74: + 74
 table 8 in PathwayGothicOne, at 20 degrees, 85.9 25.93 71 / 77 0.34 44.11 / 0.90 0.70 47.92: 11
 table 8 in PathwayGothicOne, at 20 degrees, 85.9 25.93 71 / 77 0.34 44.11 / 0.90 0.70 47.92: 11
-table 8 in stencil-cut, at 20 degrees, 187.89 0.9 152.69 / 0.62 41.59 95.99 / 0.93 145.1 169: r

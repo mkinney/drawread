@@ -1,6 +1,7 @@
-//! A text that came apart into two: `38,2` as `38,` and `2`, `135-135` as `135` and `-135`, `6.11±0.3` as three. What is sure on its own
-//! is a wrong size there, so none of the parts is sure (`sure.rs`). It is seen at the seam: a sign that binds, such as ± or a comma,
-//! at the one side, a digit at the other, both on the same two lines, and no more room than within a text.
+//! A text that came apart into two: `38,2` as `38,` and `2`, `135-135` as `135` and `-135`, `6.11±0.3` as three, `2x .787` as `2x` and
+//! `.787`. What is sure on its own is a wrong size there, so none of the parts is sure (`sure.rs`). It is seen at the seam: a sign
+//! that binds, such as ± or a comma, or all that stands before a number, such as a count, at the one side, a digit at the other, both
+//! on the same two lines, and no more room than within a text.
 //! `joined.rs` does this for two digits and for a point, while the page is read: behind a point a blank is as likely. Provenance: original code.
 
 use crate::frame::LEVEL;
@@ -15,6 +16,16 @@ const LIKE: [f64; 2] = [0.15, 0.35];
 /// Nothing that stands further away on the page is asked.
 const FAR: f64 = 3.0;
 
+/// What a drawing writes before a number, and what is no value without it: a count with its X, or the sign or letter of a size.
+fn leads(text: &str) -> bool {
+    let text: String = text.chars().filter(|c| !c.is_whitespace()).collect();
+    let text = text.to_uppercase();
+    let count = text.trim_start_matches('(').trim_end_matches(')');
+    let count = count.strip_suffix(['X', '×']);
+    let count = count.is_some_and(|n| n.chars().all(|c| c.is_ascii_digit()));
+    count || ["Ø", "R", "M", "SR", "CR", "SØ"].contains(&text.as_str())
+}
+
 /// Between these two texts, from left to right, a sign binds a digit.
 fn bound(left: &str, right: &str) -> bool {
     let digit = |c: Option<char>| c.is_some_and(|c| c.is_ascii_digit());
@@ -22,7 +33,8 @@ fn bound(left: &str, right: &str) -> bool {
     let ends = last.is_some_and(|c| "±-/,".contains(c)) && digit(next);
     let begins = next.is_some_and(|c| "±-/,".contains(c)) && digit(last);
     // A ± has its two numbers, whatever was read there.
-    ends || begins || left == "±" || right == "±"
+    let number = right.contains(|c: char| c.is_ascii_digit());
+    ends || begins || left == "±" || right == "±" || leads(left) && number
 }
 
 impl Reader {
@@ -86,6 +98,9 @@ mod tests {
             ("±", "0.3"),
             ("71.O", "±"),
             ("3", "/8"),
+            ("2x", ".787"),
+            ("(3X)", "Ø5"),
+            ("R", ".25"),
         ] {
             assert!(bound(left, right), "{left} {right}");
         }
@@ -95,6 +110,9 @@ mod tests {
             ("7.", "5"),
             ("NO.", "A"),
             ("A", "-1"),
+            ("2x", "THRU"),
+            (".787", "2x"),
+            ("MAX", "5"),
         ] {
             assert!(!bound(left, right), "{left} {right}");
         }

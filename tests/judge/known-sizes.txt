@@ -20,8 +20,6 @@
 18 at 345 degrees beside a level 2, 0.75 as high, in the font signs: got 218
 18 with 0.09 / 0.01, 1 as high, in the font serif at 0 degrees: got 180.09
 18 with 0.09 / 0.01, 1 as high, in the font serif at 90 degrees: got 180.09
-195 with M5 / 3, 1 as high, in the font plain at 0 degrees: got 5
-195 with M5 / 3, 1 as high, in the font plain at 90 degrees: got 5
 1x with +0.1 / -0.2, 0.85 as high, in the font plain at 0 degrees: got 1X-
 1x with +0.1 / -0.2, 0.85 as high, in the font plain at 90 degrees: got 1X-
 2 with +0.2 / -0.6, 0.85 as high, in the font signs at 110 degrees: got 2-0.6
@@ -83,8 +81,8 @@
 36 with +0.9 / -0.8, 0.9 as high, in the font cad at 100 degrees: got 36-0.8
 36 with +0.9 / -0.8, 0.9 as high, in the font cad at 110 degrees: got 36-0.8
 36 with +0.9 / -0.8, 0.9 as high, in the font cad at 20 degrees: got 36-0.8
-36 with M8 / 3, 1 as high, in the font stencil-round at 0 degrees: got 363 and 8
-36 with M8 / 3, 1 as high, in the font stencil-round at 90 degrees: got 363 and 8
+36 with M8 / 3, 1 as high, in the font stencil-round at 0 degrees: got 363
+36 with M8 / 3, 1 as high, in the font stencil-round at 90 degrees: got 363
 364 with M4 / 5, 0.8 as high, in the font signs at 0 degrees: got 364M4
 364 with M4 / 5, 0.8 as high, in the font signs at 90 degrees: got 364M4
 37 with 0.02 / 0.09, 1 as high, in the font cad at 0 degrees: got 370.02
@@ -99,8 +97,6 @@
 3x with -0.3 / -0.1, 0.85 as high, in the font stencil-round at 90 degrees: got .3
 3x with M3 / 9, 0.8 as high, in the font plain at 0 degrees: got 3X9
 3x with M3 / 9, 0.8 as high, in the font plain at 90 degrees: got 3X9
-40 with M3 / 4, 1 as high, in the font signs at 0 degrees: got 3
-40 with M3 / 4, 1 as high, in the font signs at 90 degrees: got 3
 404 with 0 / -0.4, 1 as high, in the font typewriter at 0 degrees: got 0.4
 404 with 0 / -0.4, 1 as high, in the font typewriter at 90 degrees: got 0.4
 41 with M2 / 7, 0.85 as high, in the font typewriter at 0 degrees: got 41M2
@@ -149,11 +145,6 @@
 59 with 59 / 93, 0.95 as high, in the font signs at 0 degrees: got 5959
 592 with M2 / 9, 0.75 as high, in the font cad at 345 degrees: got 592M2
 592 with M2 / 9, 0.75 as high, in the font cad at 75 degrees: got 592M2
-593 with M3 / 5, 1 as high, in the font typewriter at 10 degrees: got 3
-593 with M3 / 5, 1 as high, in the font typewriter at 100 degrees: got 3
-593 with M3 / 5, 1 as high, in the font typewriter at 110 degrees: got 3
-593 with M3 / 5, 1 as high, in the font typewriter at 120 degrees: got 3
-593 with M3 / 5, 1 as high, in the font typewriter at 30 degrees: got 3
 5x with +0.5 / -0.4, 0.95 as high, in the font signs at 0 degrees: got 5X-0.4
 5x with +0.5 / -0.4, 0.95 as high, in the font signs at 90 degrees: got 5X-0.4
 5x with +0.5 / 0, 0.8 as high, in the font signs at 0 degrees: got 5X0
@@ -177,10 +168,6 @@
 60 with -0.5 / -0.1, 0.9 as high, in the font signs at 90 degrees: got .1 and .5
 62 with 62 / 91, 0.95 as high, in the font signs at 0 degrees: got 6262
 62 with 62 / 91, 0.95 as high, in the font signs at 90 degrees: got 6262
-625 with M5 / 2, 1 as high, in the font plain at 10 degrees: got 5
-625 with M5 / 2, 1 as high, in the font plain at 100 degrees: got 5
-625 with M5 / 2, 1 as high, in the font plain at 120 degrees: got 5
-625 with M5 / 2, 1 as high, in the font plain at 30 degrees: got 5
 63 with 0 / -0.2, 0.95 as high, in the font cad at 0 degrees: got 63-0.2
 63 with 0 / -0.2, 0.95 as high, in the font cad at 90 degrees: got 63-0.2
 63 with 0 / -0.2, 1 as high, in the font cad at 345 degrees: got 630
@@ -192,8 +179,6 @@
 663 with M3 / 4, 0.98 as high, in the font cad at 75 degrees: got 663M3
 667 with +0.7 / 0, 0.85 as high, in the font typewriter at 345 degrees: got 667+0.7
 667 with +0.7 / 0, 0.85 as high, in the font typewriter at 75 degrees: got 667+0.7
-67 with M8 / 6, 0.95 as high, in the font typewriter at 0 degrees: got 8
-67 with M8 / 6, 0.95 as high, in the font typewriter at 90 degrees: got 8
 687 with M7 / 2, 0.9 as high, in the font cad at 0 degrees: got 687M7
 687 with M7 / 2, 0.9 as high, in the font cad at 90 degrees: got 687M7
 6x with +0.6 / -0.9, 0.95 as high, in the font typewriter at 30 degrees: got .6
@@ -212,8 +197,6 @@
 77 with 0 / -0.4, 0.98 as high, in the font plain at 100 degrees: got 0.4
 774 with M4 / 2, 0.9 as high, in the font serif at 0 degrees: got 774M4
 774 with M4 / 2, 0.9 as high, in the font serif at 90 degrees: got 774M4
-78 with M4 / 9, 0.95 as high, in the font serif at 0 degrees: got 4
-78 with M4 / 9, 0.95 as high, in the font serif at 90 degrees: got 4
 781 with +0.1 / 0, 0.85 as high, in the font signs at 345 degrees: got 781+0.1
 781 with +0.1 / 0, 0.85 as high, in the font signs at 75 degrees: got 781+0.1
 7x with +0.7 / -0.3, 0.75 as high, in the font typewriter at 0 degrees: got 7X-
@@ -258,13 +241,11 @@
 90 with -0.8 / -0.7, 0.8 as high, in the font stencil-round at 10 degrees: got -0.
 91 with +0.5 / 0, 0.98 as high, in the font typewriter at 0 degrees: got 910
 91 with +0.5 / 0, 0.98 as high, in the font typewriter at 90 degrees: got 910
-94 with M2 / 6, 0.95 as high, in the font plain at 0 degrees: got 2 and 946
-94 with M2 / 6, 0.95 as high, in the font plain at 90 degrees: got 2 and 946
+94 with M2 / 6, 0.95 as high, in the font plain at 0 degrees: got 946
+94 with M2 / 6, 0.95 as high, in the font plain at 90 degrees: got 946
 957 at 10 degrees beside a level 3, 0.9 as high, in the font typewriter: got 9573
 96 with +0.9 / 0, 0.98 as high, in the font stencil-round at 0 degrees: got 960
 96 with +0.9 / 0, 0.98 as high, in the font stencil-round at 90 degrees: got 960
-979 with M9 / 2, 0.9 as high, in the font plain at 0 degrees: got 9
-979 with M9 / 2, 0.9 as high, in the font plain at 90 degrees: got 9
 99 with -0.7 / -0.1, 0.85 as high, in the font stencil-round at 0 degrees: got .7
 99 with -0.7 / -0.1, 0.85 as high, in the font stencil-round at 90 degrees: got .7
 99 with -0.7 / -0.8, 1 as high, in the font signs at 0 degrees: got 99-0.7
@@ -313,8 +294,6 @@ p1 with +0.1 / -0.8, 0.95 as high, in the font serif at 330 degrees: got 0.
 p1 with -0.1 / -0.9, 0.85 as high, in the font stencil-round at 0 degrees: got .9
 p1 with -0.1 / -0.9, 0.85 as high, in the font stencil-round at 90 degrees: got .9
 p2 with 0 / -0.2, 1 as high, in the font typewriter at 100 degrees: got 0.2
-p2 with M2 / 6, 0.9 as high, in the font serif at 0 degrees: got 2
-p2 with M2 / 6, 0.9 as high, in the font serif at 90 degrees: got 2
 p2 with M2 / 7, 0.8 as high, in the font serif at 0 degrees: got P2M2
 p2 with M2 / 7, 0.8 as high, in the font serif at 90 degrees: got P2M2
 p3 with -0.3 / -0.3, 0.6 as high, in the font signs at 60 degrees: got 0.3
@@ -329,8 +308,6 @@ p6 with 0 / -0.6, 0.85 as high, in the font typewriter at 0 degrees: got 0.6
 p6 with 0 / -0.6, 0.85 as high, in the font typewriter at 90 degrees: got 0.6
 p6 with 0 / -0.6, 0.95 as high, in the font typewriter at 0 degrees: got 0.6
 p6 with 0 / -0.6, 0.95 as high, in the font typewriter at 90 degrees: got 0.6
-p7 with M7 / 8, 0.85 as high, in the font signs at 0 degrees: got 7
-p7 with M7 / 8, 0.85 as high, in the font signs at 90 degrees: got 7
 p8 with +0.8 / -0.7, 0.85 as high, in the font plain at 110 degrees: got 8
 p8 with +0.8 / -0.7, 0.85 as high, in the font plain at 20 degrees: got 8
 Ø1 with 0.01 / 0.03, 1 as high, in the font plain at 10 degrees: got Ø10.03
@@ -381,6 +358,4 @@ p8 with +0.8 / -0.7, 0.85 as high, in the font plain at 20 degrees: got 8
 Ø8 with 75 / 97, 0.9 as high, in the font plain at 20 degrees: got 5
 Ø8 with 82 / 86, 0.85 as high, in the font serif at 330 degrees: got 8
 Ø8 with 82 / 86, 0.85 as high, in the font serif at 60 degrees: got 8
-Ø8 with M8 / 3, 0.98 as high, in the font signs at 0 degrees: got 8
-Ø8 with M8 / 3, 0.98 as high, in the font signs at 90 degrees: got 8
 Ø9 with M9 / 9, 0.95 as high, in the font serif at 0 degrees: got Ø99

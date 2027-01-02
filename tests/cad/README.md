@@ -46,27 +46,27 @@ After that more than 150 cuttings of FreeCAD and Mitcad were looked at beside th
 | FreeCAD alone | 100 | 72 | 63 | 33 | 1 | 1 |
 | | 150 | 75 | 77 | 17 | 1 | 0 |
 | | 300 | 78 | 76 | 15 | 1 | 0 |
-| FreeCAD beside its lines | 100 | 50 | 68 | 51 | 1 | 0 |
-| | 150 | 55 | 80 | 33 | 1 | 1 |
-| | 300 | 61 | 69 | 38 | 1 | 1 |
-| Mitcad alone | 100 | 138 | 26 | 5 | 1 | 0 |
-| | 150 | 153 | 15 | 0 | 2 | 0 |
-| | 300 | 163 | 6 | 0 | 1 | 0 |
+| FreeCAD beside its lines | 100 | 48 | 70 | 51 | 1 | 0 |
+| | 150 | 53 | 82 | 33 | 1 | 1 |
+| | 300 | 59 | 71 | 38 | 1 | 1 |
+| Mitcad alone | 100 | 138 | 27 | 5 | 0 | 0 |
+| | 150 | 153 | 17 | 0 | 0 | 0 |
+| | 300 | 163 | 7 | 0 | 0 | 0 |
 | Mitcad beside its lines | 100 | 102 | 33 | 35 | 0 | 0 |
 | | 150 | 115 | 25 | 30 | 0 | 0 |
 | | 300 | 124 | 20 | 26 | 0 | 0 |
 | Onshape alone | 100 | 37 | 31 | 0 | 0 | 0 |
 | | 150 | 39 | 29 | 0 | 0 | 0 |
 | | 300 | 46 | 22 | 0 | 0 | 0 |
-| Onshape beside its lines | 100 | 27 | 16 | 20 | 1 | 4 |
+| Onshape beside its lines | 100 | 27 | 16 | 21 | 0 | 4 |
 | | 150 | 33 | 18 | 15 | 0 | 2 |
 | | 300 | 36 | 20 | 11 | 0 | 1 |
 
-**A dimension is one text.** Some sure texts that only together say it are WRONG, as a part alone would be used as a size: `2.` and `362` for `2.362`, and also a count beside its size. The four WRONG of Mitcad are of this kind: `2x .787` comes out as `2X` and `.787` at 100 and 150 dots per inch, and `4x .787 x45°` as `4x` and `.787x45°` at 150 and 300. When one of the texts has a doubt, the answer is marked, but only if each sure one is true.
+**A dimension is one text.** Some sure texts that only together say it are WRONG, as a part alone would be used as a size: `2.` and `362` for `2.362`, and also a count beside its size. When one of the texts has a doubt, the answer is marked. `2x .787` comes out as `2X` and `.787` at 100 and 150 dots per inch, and `4x .787 x45°` as `4x` and `.787x45°` at 150 and 300: these four were WRONG, and have a mark since [#60](https://github.com/mkinney/drawread/issues/60).
 
 **A mark on one text says nothing of the text beside it.** A sure text with a digit that is no run of whole words of the dimension is false, and the answer is WRONG, whatever stands beside it. The 6 WRONG of FreeCAD are of this kind, one dimension aslant in its 6 views: the count of `2x Ø10` is cut from its `x`, as a sure `2`, also at 300 dots per inch.
 
-**The one WRONG of Onshape** is of another kind: two edges of the part run through `Ø.315`, and at 100 dots per inch only a sure `5` is left of it (number 23).
+**An edge through a number** can leave a rest that looks whole: two edges of the part run through `Ø.315`, and at 100 dots per inch only a `5` is left of it (number 23 of Onshape). It was sure, and has a mark now ([docs/letters.md](../../docs/letters.md#the-rest-of-a-value)).
 
 `tests/judge/cad.py` prints the same by direction too. Beside the lines only what stands on the place of the cutting is judged; a sure text elsewhere on the picture would be made of lines, and is counted as `stray`.
 

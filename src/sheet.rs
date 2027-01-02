@@ -4,7 +4,7 @@
 
 use crate::blobs::Blobs;
 use crate::frame::{Frame, LEVEL, Lines, Span};
-use crate::ink::{Page, Refusal};
+use crate::ink::{Page, Picture, Refusal};
 use crate::look::Ink;
 use crate::net::INPUT;
 use crate::once::Once;
@@ -59,6 +59,12 @@ impl<'a> Sheet<'a> {
 
     fn own(&self, which: &[usize]) -> Vec<&Piece> {
         which.iter().filter_map(|i| self.pieces.get(*i)).collect()
+    }
+
+    /// For a piece of a picture: the number of the picture, the picture, its blobs, and which of them the piece is.
+    pub fn pictured(&self, piece: usize) -> Option<(usize, &Picture, &Blobs, usize)> {
+        let [p, b] = self.pieces.get(piece)?.blob?;
+        Some((p, self.page.pictures.get(p)?, self.blobs.get(p)?, b))
     }
 
     /// The box of some pieces in a frame.
@@ -141,7 +147,6 @@ impl<'a> Sheet<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::ink::Picture;
 
     /// A 7 of 50 pixels among what is left of a page: marks of 8 pixels. By their height its strokes are lines of the drawing.
     #[test]
