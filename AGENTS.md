@@ -38,7 +38,7 @@ Rules for each contributor, human or agent.
 ## How to release
 
 1. A pull request sets the version in `Cargo.toml` (and `Cargo.lock`) and gives `CHANGELOG.md` a section `## VERSION (date)`, which becomes the text of the release.
-2. Try it: `./release.sh`, or the workflow `Release` by hand. Both are dry runs and publish nothing.
+2. Try it: `bash release.sh`, or the workflow `Release` by hand. Both are dry runs and publish nothing.
 3. After the merge, and when the maintainer wants the release: `git tag vVERSION` on that commit of `main`, and push this one tag.
 4. The workflow checks all again and makes the GitHub release with the packed crate and its SHA-256. It is red when something does not hold.
 5. A release or a tag is never moved or overwritten: a fault gets a new version. Nothing goes to crates.io (`publish = false`).

@@ -1,4 +1,4 @@
-# A release on GitHub, made when a tag `v*` is pushed: ./release.sh says whether all holds and packs the crate, and the last job publishes
+# A release on GitHub, made when a tag `v*` is pushed: release.sh says whether all holds and packs the crate, and the last job publishes
 # what it packed. By hand, and for a pull request that changes what this is made of, it is a dry run: all but the last job.
 # AGENTS.md says how to release.
 name: Release
@@ -29,7 +29,7 @@ jobs:
         run: |
           rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
           rustup default 1.99.1
-      - run: ./release.sh ${TAG:+"$TAG"}
+      - run: bash release.sh ${TAG:+"$TAG"}
         env: {TAG: "${{ github.event_name == 'push' && github.ref_name || '' }}"}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: {name: to-release, path: target/to-release, if-no-files-found: error, overwrite: true, retention-days: 7}

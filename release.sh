@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # All that has to hold before a release, and the files of it. It publishes nothing: .github/workflows/release.yml does, after this.
 #
-#     ./release.sh v1.2.3    for this tag, which may not be there yet: the commit has to be on main (git fetch first)
-#     ./release.sh           a dry run for the version in Cargo.toml: the commit may be anywhere
+#     bash release.sh v1.2.3    for this tag, which may not be there yet: the commit has to be on main (git fetch first)
+#     bash release.sh           a dry run for the version in Cargo.toml: the commit may be anywhere
 #
 # What comes out is in target/to-release: the packed crate, its SHA-256 and the text of the release.
 # It needs what ./check.sh needs, and the target wasm32-unknown-unknown.
