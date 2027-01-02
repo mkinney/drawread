@@ -151,7 +151,7 @@ impl Reader {
         };
         let seen = sheet.seen(&[piece], frame, &lines);
         seen.map_or(Vec::new(), |(input, _)| {
-            let sign = self.judge.sign(&input);
+            let sign = sheet.once.sign(&self.judge, &input);
             [&[sign.letter][..], &sign.alts].concat()
         })
     }

@@ -120,7 +120,7 @@ The examples alone are nearly never sure. The network alone is right most often 
 
 One of the new signs showed a fault: `OZ` by hand was read as a sure `0Z`, at two doors. A zero among such letters is not sure now, and an O is a candidate. No other answer changed by it.
 
-**The large set,** each sign at each size, angle and trouble, is counted in the daily run, in four parts whose sum is compared. Of 108,441 cases 35,670 are right, 66,005 unsure, 6,563 none and **203 WRONG** (36,675 and 221 before [the test at the end](#what-sure-means)). For [the rest of a value](#the-rest-of-a-value) 61 of the right ones have a mark that had none: letters beside or in a ring, an arrow or a triangle that was not read. They stand by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 7 lost their decimal point (`Ø.250` read as `Ø250`).
+**The large set,** each sign at each size, angle and trouble, is counted in the daily run, in four parts whose sum is compared. Of 108,441 cases 35,681 are right, 65,994 unsure, 6,563 none and **203 WRONG** (36,675 and 221 before [the test at the end](#what-sure-means)). For [the rest of a value](#the-rest-of-a-value) 61 of the right ones have a mark that had none: letters beside or in a ring, an arrow or a triangle that was not read. And four for [a line at the first sign](#a-line-at-the-first-sign-of-a-number): a `2`, a `7` and a `2X` beside a speck of two pixels, and a `4` in a balloon by hand. What is WRONG stands by name in [known-large.txt](../tests/judge/known-large.txt). Most are signs on their side that look like another sign that stands upright: 65 times a C as a counterbore, 14 times an L as the same, 17 times a W as a B. 7 lost their decimal point (`Ø.250` read as `Ø250`).
 
 ## The made-up sheets, with the true input
 
@@ -432,9 +432,10 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
     python3 -I tests/judge/test_cadfonts.py                                 the judge of the fonts judges itself
     python3 -I tests/judge/test_parts.py                                    a worse or missing part of the long check is red
     cargo test --release --test hand -- --nocapture                         real lettering by hand, cut out of old plates
+    target/release/examples/check times target/check                        where the time of the last ./check.sh went
     cargo run --release --all-features --example trace -- PACK [OUT.pgm]    the pieces and rows of a page, to see why a sign was lost
 
-`examples/ask` reads a pack and prints one line of JSON for each page: that is what the judges get. They are Python and share no code with the reader. `tests/pairs.rs` holds the pairs that are easily taken for each other (the point and the comma, 1 and 7, 6 and 8, 0 and O and Ø, ± and +).
+`examples/ask` reads a pack and prints one line of JSON for each page: that is what the judges get. They are Python and share no code with the reader. Within one run of `./check.sh` it says again what it has said of the same pages with the same options, without reading them twice (`examples/again`), and leaves what it spent (`examples/spent`). `tests/pairs.rs` holds the pairs that are easily taken for each other (the point and the comma, 1 and 7, 6 and 8, 0 and O and Ø, ± and +).
 
 **The form of a pack:** `case <name> [words]`, `size <w> <h>`, `cap <points>`, `s <pen> x,y ...` a stroke, `f x,y ... ; x,y ...` a filled shape with its outlines, `p <w> <h> <offset> a b c d e f` a picture whose pixels are in `<pack>.bin`, `n <left> <top> <right> <bottom> <text>` a named text, `end`.
 

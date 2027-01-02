@@ -61,7 +61,7 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 | 1,728 words with signs that look alike (0 and O, 1 and I) | 627 | 708 | 393 | – | **0** |
 | 2,458 signs and texts in 10 fonts that CAD drawings use | 1,205 | 786 | 375 | 84 | **8** |
 | 1,916 single signs | 703 | 1,124, right or wrong | | 89 | **0** |
-| 108,441 signs, the same at each size, angle and trouble | 35,670 | 66,005, right or wrong | | 6,563 | **203** |
+| 108,441 signs, the same at each size, angle and trouble | 35,681 | 65,994, right or wrong | | 6,563 | **203** |
 | 2,511 signs by hand, from books printed before 1931 and one of the US Navy | 406 | 1,015 | 642 | 386 | **62** |
 
 The last column is the one that must become 0. The 23 are signs of a surface finish; nearly half of the 203 are single letters on their side, such as a C that looks like the sign of a counterbore. A 9 on its head, alone on its sheet, is the same ink as a level 6, so neither is sure. The 64 beside level texts are another size on their head (6, 66, 196) whose neighbours speak for the wrong one ([#13](https://github.com/mkinney/drawread/issues/13)). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.

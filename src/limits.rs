@@ -267,6 +267,8 @@ pub fn sizes(texts: &[Found]) -> Vec<Option<usize>> {
 impl Reader {
     pub(crate) fn says(&self, sheet: &Sheet, piece: usize, frame: &Frame, lines: &Lines) -> char {
         let seen = sheet.seen(&[piece], frame, lines);
-        seen.map_or(NONE, |(input, _)| self.judge.says(&input))
+        seen.map_or(NONE, |(input, _)| {
+            sheet.once.sign(&self.judge, &input).says()
+        })
     }
 }
