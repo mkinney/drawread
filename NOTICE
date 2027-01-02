@@ -11,12 +11,21 @@ LittleMachineShop.com. No text and no layout of them was copied.
 
 These files are only for the tests, and are not ours. They are in the repository and not in the packed crate:
 
-- tests/fonts: 27 font files under the SIL Open Font License 1.1, unchanged. Each has its licence text with its copyright
-  line beside it; tests/fonts/FONTS.md links the source of each, at a fixed commit. They are in the repository
-  (https://github.com/mkinney/drawread).
+- tests/fonts: 35 font files, each with its licence text beside it; tests/fonts/FONTS.md links the source of each, at a fixed
+  commit. They are in the repository (https://github.com/mkinney/drawread). 32 are under the SIL Open Font License 1.1,
+  unchanged but for Tinos.ttf and Tinos-Italic.ttf, which are cut down to 73 signs. Smokum.ttf is under the Apache License
+  2.0: Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI).
+- tests/fonts/HersheySimplex.jhf and HersheyDuplex.jhf: the Hershey Fonts were originally created by Dr. A. V. Hershey while
+  working at the U. S. National Bureau of Standards. The format of the font data was originally created by James Hurt,
+  Cognition, Inc., 900 Technology Park Drive, Billerica, MA 01821 (mit-eddie!ci-dandelion!hurt). They may be used for any
+  purpose under the terms in tests/fonts/Hershey.NOTICE.txt.
 - tests/values/draftforge.tsv: 50 sizes cut out of DraftForge by Siddhartha Datta, Creative Commons Attribution 4.0
   International (https://creativecommons.org/licenses/by/4.0/), changed. tests/values/README.md has the source, the changes
   and the wish of the author that it is not used to teach a model. Its letters are outlines of DejaVu Sans: Copyright (c)
   2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc. DejaVu changes are in
   public domain.
+- tests/cad: pictures of dimensions on drawings of our own parts, which FreeCAD, Mitcad and Onshape drew. The drawings are ours;
+  the pictures show letters of osifont (Copyright 2015-2023 Zefram Cochrane, GPL or LGPL with the font exception), DejaVu Sans
+  (as above), Arimo (SIL Open Font License 1.1) and Noto Sans (Copyright 2022 The Noto Project Authors, SIL Open Font License
+  1.1). No font file and no outline of osifont is here, and no font file of Noto Sans. tests/cad/README.md says more.
 - tests/hand/sheets: letters cut out of plates in the public domain in the United States. tests/README.md names each book.
