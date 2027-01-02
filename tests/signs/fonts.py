@@ -60,11 +60,30 @@ MORE = {
     "mono-dot": ("monospace, its 0 has a dot inside", "IBMPlexMono.ttf",
      "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"),
 }
+# Only for the fonts of CAD drawings (tests/cad, tests/judge/cadfonts.py): no other test draws with them, and none of them teaches.
+DRAWINGS = {
+    "simplex": ("one line for each stroke", "HersheySimplex.jhf",
+     "8718fb129c0f6bce89c84fe41bc467e39534d215a6f7c3220cc5789a8a7d8618"),
+    "duplex": ("two lines side by side", "HersheyDuplex.jhf",
+     "c56497b162a3831f0da2e189ada4a7335ce81b1c3c1cf380b2ced04287313d2e"),
+    "times": ("serif", "Tinos.ttf",
+     "efd3b0925c942f37d9a1415aebce703f70d96704113db4d0bdf3b964ab4ed1d0"),
+    "times-italic": ("the same, italic", "Tinos-Italic.ttf",
+     "1d1639f954a554e24d9026f171c47192c9ddfc9cb4ac04423080a7f50da226eb"),
+    "baskerville": ("wide serif", "LibreBaskerville.ttf",
+     "05a95421961341c5b2556285e8415df9db27dab4f4abe22b446b3c6a8b916c5d"),
+    "baskerville-italic": ("the same, italic", "LibreBaskerville-Italic.ttf",
+     "223959683dc73ec4437bd61fabaa4b3f22209e22855ffd3aee36ba61a5116e97"),
+    "letter-gothic": ("thin, all letters equally wide", "Lekton.ttf",
+     "ccbb465d255a4bd0242af595d5f5410e635bd0dbf2f4b612b390e508a93d7a3a"),
+    "playbill": ("heavy slab for titles", "Smokum.ttf",
+     "dfb06e95e7b99724e2e508979bdd679c2a1a9c8413c7f6961656097fd38c9a63"),
+}
 
 
 def kept(name):
     """The bytes of a font, only with the right sum."""
-    _, file, expected = (FONTS | MORE)[name]
+    _, file, expected = (FONTS | MORE | DRAWINGS)[name]
     try:
         data = (FOLDER / file).read_bytes()
     except OSError as fault:
@@ -75,8 +94,9 @@ def kept(name):
 
 
 class Font:
-    def __init__(self, name):
-        self.name, self.data = name, kept(name)
+    def __init__(self, name, data=None):
+        """`data`: the bytes of a font that is not one of tests/fonts."""
+        self.name, self.data = name, kept(name) if data is None else data
         n = struct.unpack_from(">H", self.data, 4)[0]
         self.tables = {}
         for i in range(n):
@@ -220,9 +240,9 @@ def font(name):
 
 def check():
     """Looks at each font before the tests begin: no test runs without its font."""
-    for name in FONTS | MORE:
+    for name in FONTS | MORE | DRAWINGS:
         kept(name)
-    print(f"{len(FONTS | MORE)} fonts are there, each with the sum that the tests expect")
+    print(f"{len(FONTS | MORE | DRAWINGS)} fonts are there, each with the sum that the tests expect")
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["--check"]:

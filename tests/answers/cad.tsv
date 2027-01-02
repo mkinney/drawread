@@ -2039,3 +2039,411 @@ mitcad 170	alone-300	Ø200	right	Ø200	0
 mitcad 170	beside-100	Ø200	right	Ø200	0
 mitcad 170	beside-150	Ø200	right	Ø200	0
 mitcad 170	beside-300	Ø200	right	Ø200	0
+onshape 1	alone-100	.787	right	.787	0
+onshape 1	alone-150	.787	right	.787	0
+onshape 1	alone-300	.787	right	.787	0
+onshape 1	beside-100	.787	right	.787	0
+onshape 1	beside-150	.787	right	.787	0
+onshape 1	beside-300	.787	right	.787	0
+onshape 2	alone-100	26	right	26	0
+onshape 2	alone-150	26	right	26	0
+onshape 2	alone-300	26	right	26	0
+onshape 2	beside-100	26	right	26	0
+onshape 2	beside-150	26	right	26	0
+onshape 2	beside-300	26	right	26	0
+onshape 3	alone-100	50	right	50	0
+onshape 3	alone-150	50	right	50	0
+onshape 3	alone-300	50	right	50	0
+onshape 3	beside-100	50	right	50	0
+onshape 3	beside-150	50	right	50	0
+onshape 3	beside-300	50	right	50	0
+onshape 4	alone-100	1.575	right, marked	1.575	0
+onshape 4	alone-150	1.575	right, marked	1.575	0
+onshape 4	alone-300	1.575	right, marked	1.575	0
+onshape 4	beside-100	1.575	right, marked	1.575	0
+onshape 4	beside-150	1.575	right, marked	1.575	0
+onshape 4	beside-300	1.575	right, marked	1.575	0
+onshape 5	alone-100	5.6	right	5.6	0
+onshape 5	alone-150	5.6	right	5.6	0
+onshape 5	alone-300	5.6	right	5.6	0
+onshape 5	beside-100	5.6	wrong, marked	#	0
+onshape 5	beside-150	5.6	nothing		0
+onshape 5	beside-300	5.6	wrong, marked	#	0
+onshape 6	alone-100	Ø.945	right	Ø.945	0
+onshape 6	alone-150	Ø.945	right	Ø.945	0
+onshape 6	alone-300	Ø.945	right, marked	Ø.945	0
+onshape 6	beside-100	Ø.945	right	Ø.945	0
+onshape 6	beside-150	Ø.945	right	Ø.945	0
+onshape 6	beside-300	Ø.945	right, marked	Ø.945	0
+onshape 7	alone-100	Ø32	right, marked	Ø32	0
+onshape 7	alone-150	Ø32	right, marked	Ø32	0
+onshape 7	alone-300	Ø32	right, marked	Ø32	0
+onshape 7	beside-100	Ø32	wrong, marked	Ø32 ¦ � ¦ � ¦ Ø ¦ Ø	0
+onshape 7	beside-150	Ø32	right, marked	Ø32	0
+onshape 7	beside-300	Ø32	right, marked	Ø32	0
+onshape 8	alone-100	Ø6.6	right, marked	Ø6.6	0
+onshape 8	alone-150	Ø6.6	right, marked	Ø6.6	0
+onshape 8	alone-300	Ø6.6	right, marked	Ø6.6	0
+onshape 8	beside-100	Ø6.6	wrong, marked	Q ¦ 6 ¦ 6., ¦ Ø ¦ � ¦ �	0
+onshape 8	beside-150	Ø6.6	right, marked	Ø6.6	0
+onshape 8	beside-300	Ø6.6	wrong, marked	O ¦ 6.6	0
+onshape 9	alone-100	Ø1.575	right	Ø1.575	0
+onshape 9	alone-150	Ø1.575	right, marked	Ø1.575	0
+onshape 9	alone-300	Ø1.575	right, marked	Ø1.575	0
+onshape 9	beside-100	Ø1.575	right	Ø1.575	0
+onshape 9	beside-150	Ø1.575	right, marked	Ø1.575	0
+onshape 9	beside-300	Ø1.575	right, marked	Ø1.575	0
+onshape 10	alone-100	.472	right	.472	0
+onshape 10	alone-150	.472	right	.472	0
+onshape 10	alone-300	.472	right	.472	0
+onshape 10	beside-100	.472	right	.472	0
+onshape 10	beside-150	.472	right	.472	0
+onshape 10	beside-300	.472	right	.472	0
+onshape 11	alone-100	40	right	40	0
+onshape 11	alone-150	40	right	40	0
+onshape 11	alone-300	40	right	40	0
+onshape 11	beside-100	40	nothing		0
+onshape 11	beside-150	40	right	40	0
+onshape 11	beside-300	40	right	40	0
+onshape 12	alone-100	41	right	41	0
+onshape 12	alone-150	41	right	41	0
+onshape 12	alone-300	41	right	41	0
+onshape 12	beside-100	41	right	41	0
+onshape 12	beside-150	41	right	41	0
+onshape 12	beside-300	41	right	41	0
+onshape 13	alone-100	2.362	right	2.362	0
+onshape 13	alone-150	2.362	right, marked	2.362	0
+onshape 13	alone-300	2.362	right	2.362	0
+onshape 13	beside-100	2.362	right	2.362	0
+onshape 13	beside-150	2.362	right, marked	2.362	0
+onshape 13	beside-300	2.362	right	2.362	0
+onshape 14	alone-100	10.5	right, marked	10.5	0
+onshape 14	alone-150	10.5	right, marked	10.5	0
+onshape 14	alone-300	10.5	right, marked	10.5	0
+onshape 14	beside-100	10.5	nothing		0
+onshape 14	beside-150	10.5	right, marked	10.5	0
+onshape 14	beside-300	10.5	wrong, marked	0.	0
+onshape 15	alone-100	Ø.354	right, marked	Ø.354	0
+onshape 15	alone-150	Ø.354	right	Ø.354	0
+onshape 15	alone-300	Ø.354	right	Ø.354	0
+onshape 15	beside-100	Ø.354	wrong, marked	Ø 354 ¦ �	0
+onshape 15	beside-150	Ø.354	right	Ø.354	0
+onshape 15	beside-300	Ø.354	right	Ø.354	0
+onshape 16	alone-100	Ø25	right, marked	Ø25	0
+onshape 16	alone-150	Ø25	right, marked	Ø25	0
+onshape 16	alone-300	Ø25	right, marked	Ø25	0
+onshape 16	beside-100	Ø25	wrong, marked	tll	0
+onshape 16	beside-150	Ø25	wrong, marked	� ¦ Ø2	0
+onshape 16	beside-300	Ø25	wrong, marked	tll	0
+onshape 17	alone-100	Ø6.6	right	Ø6.6	0
+onshape 17	alone-150	Ø6.6	right	Ø6.6	0
+onshape 17	alone-300	Ø6.6	right	Ø6.6	0
+onshape 17	beside-100	Ø6.6	wrong, marked	..Ø..��f	0
+onshape 17	beside-150	Ø6.6	wrong, marked	-.-Ø.-.�.��	0
+onshape 17	beside-300	Ø6.6	wrong, marked	Ø6.	0
+onshape 18	alone-100	.236	right	.236	0
+onshape 18	alone-150	.236	right	.236	0
+onshape 18	alone-300	.236	right	.236	0
+onshape 18	beside-100	.236	wrong, marked	.23	0
+onshape 18	beside-150	.236	wrong, marked	3 ¦ k�	0
+onshape 18	beside-300	.236	wrong, marked	3 ¦ k�	0
+onshape 19	alone-100	28	right	28	0
+onshape 19	alone-150	28	right	28	0
+onshape 19	alone-300	28	right	28	0
+onshape 19	beside-100	28	right	28	0
+onshape 19	beside-150	28	right	28	0
+onshape 19	beside-300	28	right	28	0
+onshape 20	alone-100	20	right	20	0
+onshape 20	alone-150	20	right	20	0
+onshape 20	alone-300	20	right	20	0
+onshape 20	beside-100	20	right	20	0
+onshape 20	beside-150	20	right	20	0
+onshape 20	beside-300	20	right	20	0
+onshape 21	alone-100	29.5	right	29.5	0
+onshape 21	alone-150	29.5	right	29.5	0
+onshape 21	alone-300	29.5	right	29.5	0
+onshape 21	beside-100	29.5	right	29.5	0
+onshape 21	beside-150	29.5	right	29.5	0
+onshape 21	beside-300	29.5	right, marked	29.5	0
+onshape 22	alone-100	17.5	right, marked	17.5	0
+onshape 22	alone-150	17.5	right, marked	17.5	0
+onshape 22	alone-300	17.5	right	17.5	0
+onshape 22	beside-100	17.5	right, marked	17.5	0
+onshape 22	beside-150	17.5	right, marked	17.5	0
+onshape 22	beside-300	17.5	right, marked	17.5	0
+onshape 23	alone-100	Ø.315	right, marked	Ø.315	0
+onshape 23	alone-150	Ø.315	right, marked	Ø.315	0
+onshape 23	alone-300	Ø.315	right, marked	Ø.315	0
+onshape 23	beside-100	Ø.315	WRONG	5	0
+onshape 23	beside-150	Ø.315	wrong, marked	Ø ¦ S	0
+onshape 23	beside-300	Ø.315	wrong, marked	Ø ¦ S	0
+onshape 24	alone-100	Ø30	right	Ø30	0
+onshape 24	alone-150	Ø30	right	Ø30	0
+onshape 24	alone-300	Ø30	right	Ø30	0
+onshape 24	beside-100	Ø30	wrong, marked	.Ø.�Q	0
+onshape 24	beside-150	Ø30	wrong, marked	-.Ø.-3.-.�..	0
+onshape 24	beside-300	Ø30	right	Ø30	0
+onshape 25	alone-100	.945	right	.945	0
+onshape 25	alone-150	.945	right	.945	0
+onshape 25	alone-300	.945	right, marked	.945	0
+onshape 25	beside-100	.945	right	.945	0
+onshape 25	beside-150	.945	right	.945	0
+onshape 25	beside-300	.945	right, marked	.945	0
+onshape 26	alone-100	70	right	70	0
+onshape 26	alone-150	70	right	70	0
+onshape 26	alone-300	70	right	70	0
+onshape 26	beside-100	70	right	70	0
+onshape 26	beside-150	70	right	70	0
+onshape 26	beside-300	70	right	70	0
+onshape 27	alone-100	4	right, marked	4	0
+onshape 27	alone-150	4	right, marked	4	0
+onshape 27	alone-300	4	right, marked	4	0
+onshape 27	beside-100	4	right, marked	4	0
+onshape 27	beside-150	4	right, marked	4	0
+onshape 27	beside-300	4	right, marked	4	0
+onshape 28	alone-100	1.181	right, marked	1.181	0
+onshape 28	alone-150	1.181	right, marked	1.181	0
+onshape 28	alone-300	1.181	right	1.181	0
+onshape 28	beside-100	1.181	right, marked	1.181	0
+onshape 28	beside-150	1.181	right, marked	1.181	0
+onshape 28	beside-300	1.181	right	1.181	0
+onshape 29	alone-100	Ø.276	right	Ø.276	0
+onshape 29	alone-150	Ø.276	right	Ø.276	0
+onshape 29	alone-300	Ø.276	right	Ø.276	0
+onshape 29	beside-100	Ø.276	wrong, marked	.276	0
+onshape 29	beside-150	Ø.276	wrong, marked	.276	0
+onshape 29	beside-300	Ø.276	right, marked	Ø.276	0
+onshape 30	alone-100	Ø20	right	Ø20	0
+onshape 30	alone-150	Ø20	right	Ø20	0
+onshape 30	alone-300	Ø20	right	Ø20	0
+onshape 30	beside-100	Ø20	wrong, marked	.Ø..�.q	0
+onshape 30	beside-150	Ø20	wrong, marked	Ø'0 ¦ l ¦ x ¦ l ¦ x ¦ l	0
+onshape 30	beside-300	Ø20	right	Ø20	0
+onshape 31	alone-100	14	right, marked	14	0
+onshape 31	alone-150	14	right, marked	14	0
+onshape 31	alone-300	14	right	14	0
+onshape 31	beside-100	14	right	14	0
+onshape 31	beside-150	14	right, marked	14	0
+onshape 31	beside-300	14	right, marked	14	0
+onshape 32	alone-100	24	right	24	0
+onshape 32	alone-150	24	right	24	0
+onshape 32	alone-300	24	right	24	0
+onshape 32	beside-100	24	right	24	0
+onshape 32	beside-150	24	right	24	0
+onshape 32	beside-300	24	right	24	0
+onshape 33	alone-100	10.5	right, marked	10.5	0
+onshape 33	alone-150	10.5	right, marked	10.5	0
+onshape 33	alone-300	10.5	right	10.5	0
+onshape 33	beside-100	10.5	wrong, marked	10�	0
+onshape 33	beside-150	10.5	wrong, marked	10.	0
+onshape 33	beside-300	10.5	wrong, marked	0.	0
+onshape 34	alone-100	Ø.630	right, marked	Ø.630	0
+onshape 34	alone-150	Ø.630	right	Ø.630	0
+onshape 34	alone-300	Ø.630	right	Ø.630	0
+onshape 34	beside-100	Ø.630	right, marked	Ø.630	0
+onshape 34	beside-150	Ø.630	right	Ø.630	0
+onshape 34	beside-300	Ø.630	right	Ø.630	0
+onshape 35	alone-100	Ø11	right, marked	Ø11	0
+onshape 35	alone-150	Ø11	right, marked	Ø11	0
+onshape 35	alone-300	Ø11	right, marked	Ø11	0
+onshape 35	beside-100	Ø11	wrong, marked	Ø,,, ¦ � ¦ �	0
+onshape 35	beside-150	Ø11	wrong, marked	� ¦ Ø11	0
+onshape 35	beside-300	Ø11	wrong, marked	� ¦ Ø11	0
+onshape 36	alone-100	75	right	75	0
+onshape 36	alone-150	75	right	75	0
+onshape 36	alone-300	75	right	75	0
+onshape 36	beside-100	75	right	75	0
+onshape 36	beside-150	75	right	75	0
+onshape 36	beside-300	75	right	75	0
+onshape 37	alone-100	60	right, marked	60	0
+onshape 37	alone-150	60	right, marked	60	0
+onshape 37	alone-300	60	right, marked	60	0
+onshape 37	beside-100	60	right, marked	60	0
+onshape 37	beside-150	60	right, marked	60	0
+onshape 37	beside-300	60	right, marked	60	0
+onshape 38	alone-100	2.520	right	2.520	0
+onshape 38	alone-150	2.520	right	2.520	0
+onshape 38	alone-300	2.520	right	2.520	0
+onshape 38	beside-100	2.520	right	2.520	0
+onshape 38	beside-150	2.520	right	2.520	0
+onshape 38	beside-300	2.520	right	2.520	0
+onshape 39	alone-100	Ø22	right	Ø22	0
+onshape 39	alone-150	Ø22	right	Ø22	0
+onshape 39	alone-300	Ø22	right	Ø22	0
+onshape 39	beside-100	Ø22	wrong, marked	.Ø.��	0
+onshape 39	beside-150	Ø22	right	Ø22	0
+onshape 39	beside-300	Ø22	right	Ø22	0
+onshape 40	alone-100	8	right	8	0
+onshape 40	alone-150	8	right	8	0
+onshape 40	alone-300	8	right	8	0
+onshape 40	beside-100	8	right	8	0
+onshape 40	beside-150	8	right	8	0
+onshape 40	beside-300	8	right	8	0
+onshape 41	alone-100	40	right	40	0
+onshape 41	alone-150	40	right	40	0
+onshape 41	alone-300	40	right	40	0
+onshape 41	beside-100	40	wrong, marked	8	0
+onshape 41	beside-150	40	right	40	0
+onshape 41	beside-300	40	right	40	0
+onshape 42	alone-100	85.5	right	85.5	0
+onshape 42	alone-150	85.5	right	85.5	0
+onshape 42	alone-300	85.5	right	85.5	0
+onshape 42	beside-100	85.5	right	85.5	0
+onshape 42	beside-150	85.5	right	85.5	0
+onshape 42	beside-300	85.5	right	85.5	0
+onshape 43	alone-100	Ø15	right, marked	Ø15	0
+onshape 43	alone-150	Ø15	right, marked	Ø15	0
+onshape 43	alone-300	Ø15	right, marked	Ø15	0
+onshape 43	beside-100	Ø15	wrong, marked	Ø15 ¦ �	0
+onshape 43	beside-150	Ø15	wrong, marked	Ø15 ¦ l ¦ l	0
+onshape 43	beside-300	Ø15	right, marked	Ø15	0
+onshape 44	alone-100	9	right	9	0
+onshape 44	alone-150	9	right	9	0
+onshape 44	alone-300	9	right	9	0
+onshape 44	beside-100	9	wrong, marked	4 ¦ 9	0
+onshape 44	beside-150	9	wrong, marked	⌴ ¦ 9	0
+onshape 44	beside-300	9	wrong, marked	⌴ ¦ 9	0
+onshape 45	alone-100	8	right, marked	8	0
+onshape 45	alone-150	8	right, marked	8	0
+onshape 45	alone-300	8	right, marked	8	0
+onshape 45	beside-100	8	right, marked	8	0
+onshape 45	beside-150	8	right, marked	8	0
+onshape 45	beside-300	8	right, marked	8	0
+onshape 46	alone-100	66.5	right	66.5	0
+onshape 46	alone-150	66.5	right	66.5	0
+onshape 46	alone-300	66.5	right	66.5	0
+onshape 46	beside-100	66.5	right	66.5	0
+onshape 46	beside-150	66.5	right	66.5	0
+onshape 46	beside-300	66.5	right	66.5	0
+onshape 47	alone-100	Ø12	right, marked	Ø12	0
+onshape 47	alone-150	Ø12	right, marked	Ø12	0
+onshape 47	alone-300	Ø12	right, marked	Ø12	0
+onshape 47	beside-100	Ø12	wrong, marked	Ø12 ¦ Ø ¦ � ¦ Ø	0
+onshape 47	beside-150	Ø12	wrong, marked	� ¦ Ø12	0
+onshape 47	beside-300	Ø12	right, marked	Ø12	0
+onshape 48	alone-100	82	right	82	0
+onshape 48	alone-150	82	right	82	0
+onshape 48	alone-300	82	right	82	0
+onshape 48	beside-100	82	right	82	0
+onshape 48	beside-150	82	right	82	0
+onshape 48	beside-300	82	right	82	0
+onshape 49	alone-100	12	right, marked	12	0
+onshape 49	alone-150	12	right, marked	12	0
+onshape 49	alone-300	12	right	12	0
+onshape 49	beside-100	12	wrong, marked	U	0
+onshape 49	beside-150	12	right, marked	12	0
+onshape 49	beside-300	12	right, marked	12	0
+onshape 50	alone-100	Ø13	right, marked	Ø13	0
+onshape 50	alone-150	Ø13	right, marked	Ø13	0
+onshape 50	alone-300	Ø13	right, marked	Ø13	0
+onshape 50	beside-100	Ø13	wrong, marked	Ø13 ¦ � ¦ Ø ¦ Ø	0
+onshape 50	beside-150	Ø13	wrong, marked	� ¦ Ø13	0
+onshape 50	beside-300	Ø13	right, marked	Ø13	0
+onshape 51	alone-100	90	right	90	0
+onshape 51	alone-150	90	right	90	0
+onshape 51	alone-300	90	right	90	0
+onshape 51	beside-100	90	right	90	0
+onshape 51	beside-150	90	right	90	0
+onshape 51	beside-300	90	right	90	0
+onshape 52	alone-100	9	right, marked	9	0
+onshape 52	alone-150	9	right, marked	9	0
+onshape 52	alone-300	9	right, marked	9	0
+onshape 52	beside-100	9	right, marked	9	1
+onshape 52	beside-150	9	wrong, marked	l� ¦ 9 X	0
+onshape 52	beside-300	9	wrong, marked	9 ¦ �	0
+onshape 53	alone-100	Ø8	right, marked	Ø8	0
+onshape 53	alone-150	Ø8	right, marked	Ø8	0
+onshape 53	alone-300	Ø8	right, marked	Ø8	0
+onshape 53	beside-100	Ø8	nothing		0
+onshape 53	beside-150	Ø8	nothing		0
+onshape 53	beside-300	Ø8	nothing		0
+onshape 54	alone-100	58	right	58	0
+onshape 54	alone-150	58	right	58	0
+onshape 54	alone-300	58	right	58	0
+onshape 54	beside-100	58	right	58	0
+onshape 54	beside-150	58	right	58	0
+onshape 54	beside-300	58	right	58	0
+onshape 55	alone-100	25	right, marked	25	0
+onshape 55	alone-150	25	right	25	0
+onshape 55	alone-300	25	right, marked	25	0
+onshape 55	beside-100	25	right, marked	25	0
+onshape 55	beside-150	25	right	25	0
+onshape 55	beside-300	25	right	25	0
+onshape 56	alone-100	Ø70	right, marked	Ø70	0
+onshape 56	alone-150	Ø70	right, marked	Ø70	0
+onshape 56	alone-300	Ø70	right, marked	Ø70	0
+onshape 56	beside-100	Ø70	right, marked	Ø70	0
+onshape 56	beside-150	Ø70	wrong, marked	Ø70 ¦ l	0
+onshape 56	beside-300	Ø70	right, marked	Ø70	0
+onshape 57	alone-100	18	right, marked	18	0
+onshape 57	alone-150	18	right, marked	18	0
+onshape 57	alone-300	18	right	18	0
+onshape 57	beside-100	18	right, marked	18	0
+onshape 57	beside-150	18	right, marked	18	0
+onshape 57	beside-300	18	right	18	0
+onshape 58	alone-100	32	right, marked	32	0
+onshape 58	alone-150	32	right	32	0
+onshape 58	alone-300	32	right	32	0
+onshape 58	beside-100	32	right, marked	32	0
+onshape 58	beside-150	32	right	32	0
+onshape 58	beside-300	32	right	32	0
+onshape 59	alone-100	24	right	24	0
+onshape 59	alone-150	24	right	24	0
+onshape 59	alone-300	24	right	24	0
+onshape 59	beside-100	24	right	24	0
+onshape 59	beside-150	24	right	24	0
+onshape 59	beside-300	24	right	24	0
+onshape 60	alone-100	36	right, marked	36	0
+onshape 60	alone-150	36	right, marked	36	0
+onshape 60	alone-300	36	right, marked	36	0
+onshape 60	beside-100	36	wrong, marked	9E	0
+onshape 60	beside-150	36	right, marked	36	0
+onshape 60	beside-300	36	right, marked	36	0
+onshape 61	alone-100	96	right	96	0
+onshape 61	alone-150	96	right	96	0
+onshape 61	alone-300	96	right	96	0
+onshape 61	beside-100	96	right	96	0
+onshape 61	beside-150	96	right	96	0
+onshape 61	beside-300	96	right	96	0
+onshape 62	alone-100	14	right, marked	14	0
+onshape 62	alone-150	14	right, marked	14	0
+onshape 62	alone-300	14	right	14	0
+onshape 62	beside-100	14	right	14	0
+onshape 62	beside-150	14	right, marked	14	0
+onshape 62	beside-300	14	right, marked	14	0
+onshape 63	alone-100	25	right	25	0
+onshape 63	alone-150	25	right	25	0
+onshape 63	alone-300	25	right	25	0
+onshape 63	beside-100	25	right	25	0
+onshape 63	beside-150	25	right	25	0
+onshape 63	beside-300	25	right	25	0
+onshape 64	alone-100	80	right	80	0
+onshape 64	alone-150	80	right	80	0
+onshape 64	alone-300	80	right	80	0
+onshape 64	beside-100	80	right	80	0
+onshape 64	beside-150	80	right	80	0
+onshape 64	beside-300	80	right	80	0
+onshape 65	alone-100	71	right	71	0
+onshape 65	alone-150	71	right	71	0
+onshape 65	alone-300	71	right	71	0
+onshape 65	beside-100	71	right	71	0
+onshape 65	beside-150	71	right	71	0
+onshape 65	beside-300	71	right	71	0
+onshape 66	alone-100	15	right, marked	15	0
+onshape 66	alone-150	15	right, marked	15	0
+onshape 66	alone-300	15	right	15	0
+onshape 66	beside-100	15	right, marked	15	0
+onshape 66	beside-150	15	right, marked	15	0
+onshape 66	beside-300	15	right	15	0
+onshape 67	alone-100	12	right, marked	12	0
+onshape 67	alone-150	12	right, marked	12	0
+onshape 67	alone-300	12	right	12	0
+onshape 67	beside-100	12	right, marked	12	0
+onshape 67	beside-150	12	right, marked	12	0
+onshape 67	beside-300	12	right, marked	12	0
+onshape 68	alone-100	64	right	64	0
+onshape 68	alone-150	64	right	64	0
+onshape 68	alone-300	64	right	64	0
+onshape 68	beside-100	64	nothing		0
+onshape 68	beside-150	64	right	64	0
+onshape 68	beside-300	64	right	64	0

@@ -1,6 +1,6 @@
 """Holds each answer of the reader byte for byte: a change that nobody looked at is red.
 
-    python3 -I tests/judge/answers.py doors|alike|sheets|damaged [--write] [--from target/letters]
+    python3 -I tests/judge/answers.py doors|alike|cadfonts|sheets|damaged [--write] [--from target/letters]
 
 tests/answers/SET.tsv has a line for each page: its pack and name, the first 16 digits of the SHA-256 of the line that the example
 `ask` prints for it, and for a person the texts of that line, with `?` behind a text that has a doubt or a second reading as good. The
@@ -16,7 +16,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 LISTS = ROOT / "tests" / "answers"
-SETS = {"doors": "doors", "alike": "alike", "sheets": "sheets", "damaged": "sheets/damaged-1"}  # the folder of each under target/letters
+SETS = {"doors": "doors", "alike": "alike", "cadfonts": "cadfonts", "sheets": "sheets", "damaged": "sheets/damaged-1"}  # the folder of each under target/letters
 SHOWN = 12
 
 
