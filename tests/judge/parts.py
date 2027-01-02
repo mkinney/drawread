@@ -1,15 +1,17 @@
 """The parts of the long check, `./check.sh --daily`, which the CI runs as jobs side by side (.github/workflows/daily.yml).
 
-    python3 -I tests/judge/parts.py names                       all parts
-    python3 -I tests/judge/parts.py made_of CHANGED             which of the changed files the network is made of; CHANGED: a file with their names
-    python3 -I tests/judge/parts.py sum target/check            adds up the parts of the large set, and compares them with known-large.txt
-    python3 -I tests/judge/parts.py ended target/parts          the last job: red when a part is red, was cancelled or is missing
+    python3 -I tests/judge/parts.py names                                  all parts
+    python3 -I tests/judge/parts.py large NAME...                          all, some or none of the large parts in NAME...
+    python3 -I tests/judge/parts.py made_of CHANGED                        which of the changed files the network is made of; CHANGED: a file with their names
+    python3 -I tests/judge/parts.py sum target/check [--write] [--known F] adds up the parts of the large set, and compares them with known-large.txt
+    python3 -I tests/judge/parts.py ended target/parts                     the last job: red when a part is red, was cancelled or is missing
 
 Only `taught` is ever left out, and only on a pull request that changes nothing of TAUGHT_OF; then its job leaves LEFT_OUT. A job whose
 parts are well leaves their logs in a folder of target/parts; `ended` looks for each of them, and at the result of the jobs in NEEDS.
 test_parts.py checks all this with parts that are put in by hand. Original code, no packages.
 """
 
+import argparse
 import fnmatch
 import json
 import os
@@ -34,12 +36,18 @@ TAUGHT_OF = (
 )
 
 
+def large_status(chosen):
+    """Whether `chosen` holds all, some or none of the parts of the large set."""
+    got = set(chosen) & set(LARGE)
+    return "all" if len(got) == len(LARGE) else "some" if got else "none"
+
+
 def made_of(changed):
     """Those of the changed files that the network is made of."""
     return [name for name in changed if any(fnmatch.fnmatchcase(name, of) for of in TAUGHT_OF)]
 
 
-def add_up(folder, known=doors.HERE / "known-large.txt"):
+def add_up(folder, known=doors.HERE / "known-large.txt", write=False):
     """The parts of the large set as one: the same tables and the same comparison as in one piece. 1 when it is red."""
     counts, faces, wrong, cases, every = {}, {}, [], 0, set()
     for i, name in enumerate(LARGE, 1):
@@ -60,7 +68,7 @@ def add_up(folder, known=doors.HERE / "known-large.txt"):
     if every != {cases}:
         print(f"the parts have {cases} cases together, and the large set has {sorted(every)}")
         return 1
-    return doors.report(counts, faces, wrong, known)
+    return doors.report(counts, faces, wrong, known, write)
 
 
 def faults(needs, folder, event):
@@ -81,10 +89,17 @@ def main():
     what, more = (sys.argv[1:] or [""])[0], sys.argv[2:]
     if what == "names":
         print(*NAMES)
+    elif what == "large":
+        print(large_status(more))
     elif what == "made_of" and more:
         print("\n".join(made_of(pathlib.Path(more[0]).read_text(encoding="utf-8").splitlines())))
-    elif what == "sum" and more:
-        sys.exit(add_up(more[0]))
+    elif what == "sum":
+        ask = argparse.ArgumentParser(prog="parts.py sum")
+        ask.add_argument("folder")
+        ask.add_argument("--write", action="store_true")
+        ask.add_argument("--known", type=pathlib.Path, default=doors.HERE / "known-large.txt")
+        given = ask.parse_args(more)
+        sys.exit(add_up(given.folder, given.known, given.write))
     elif what == "ended" and more:
         off = faults(json.loads(os.environ["NEEDS"]), more[0], os.environ.get("GITHUB_EVENT_NAME"))
         off += ["the large set"] if add_up(more[0]) else []
