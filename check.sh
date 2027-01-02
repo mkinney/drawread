@@ -6,7 +6,7 @@
 #     ./check.sh --daily [--write] [NAME...]
 #                           what is slow: damaged, chance, sizes, large-1 to large-4, taught; --write makes their lists new (all four large parts together for known-large.txt)
 #
-# The logs are in target/check. It needs Rust and Python 3 without packages.
+# The logs are in target/check, and the badges and the table that are drawn from them in target/board (docs/score.md). It needs Rust and Python 3 without packages.
 set -u
 cd "$(dirname "$0")" || exit 1
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" PYTHONDONTWRITEBYTECODE=1
@@ -67,6 +67,8 @@ large() {
 cad() { python3 -I tests/cad/test_cut.py && judge test_cad && judge cad $write; }
 chance() { judge turned chance --seed 1 $write && judge aslant target/letters/turned/chance.pack; }
 sizes() { judge sizes --seed 1 $write && judge aslant target/letters/turned/sizes-1.pack && judge aslant --chance; }
+# The numbers of the front page, out of the logs of this run: red when a judge says its counts in a way that is not understood.
+board() { BOARD_DAY=$(date -u +%F) target/release/examples/board "$1" target/board "$logs"; }
 # After the others, as it reads the pages that they made.
 aslant() { judge aslant; }
 # The same numbers come out again, byte for byte, on Linux x86-64 (docs/letters.md).
@@ -128,6 +130,7 @@ fi
 
 mkdir -p "$logs"
 rm -f "$logs"/*.failed "$logs"/large-*.json
+rm -rf target/board
 
 step packs-of-signs packs_of_signs &
 case " $daily " in "  " | *" damaged "*) step packs-of-sheets judge sheets pack & ;; esac
@@ -144,6 +147,8 @@ if [ -n "$daily" ]; then
   wait
   [ "$large_mode" != all ] || step signs-large judge parts sum "$logs" $write
   case " $daily " in *" taught "*) step taught taught ;; esac
+  all_well
+  step board board daily
   all_well
   for name in $daily; do tail -n 2 "$logs/$name.log"; done
   [ "$large_mode" != all ] || grep -h '^WRONG without' "$logs/signs-large.log"
@@ -167,7 +172,10 @@ step page page &
 all_well
 step aslant aslant
 all_well
+step board board check
+all_well
 echo
 grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^sure:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^cad:\|^cadfonts: .* in \|^WRONG WITHOUT\|^aslant:\|^weak: [0-9]* pages' "$logs/signs.log" "$logs/cad.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log" "$logs/weak.log" "$logs/cadfonts.log" "$logs/aslant.log"
 grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned' "$logs/tests.log"
+grep -h '^board: ' "$logs/board.log"
 echo "All is well, $SECONDS s"

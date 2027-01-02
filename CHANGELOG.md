@@ -2,6 +2,7 @@
 
 ## Not released
 
+- The table of the README and three badges are drawn by CI from the last run of main and the last daily run (#64). `examples/board` draws them; the crate does not change by it.
 - **What "sure" means is one test at one place** (`src/sure.rs`): a text is sure only when the page allows no other reading of it that is nearly as good: another turn, another split, another sign, or a neighbour that can be a part of it. It only takes sureness away; no letter, place or angle changes. New marks, with the other reading where it is known: `1121` whose gap can be a blank, `1.52.5`, `S°`, `°S`, a number beside a small mark that can be its point, comma or minus, a text beside ink in its line that was not read, and the parts of `135-135`, `38,2` and `6.11±0.3` that came out apart. A text that is a size only from its other end has one in more forms: `(E6)`, `9'1`, `LL`, `LS`, `S`. **A 6, 9, 66, 98 or 196 that stands alone on its page, or whose neighbours do not say how it stands, is no longer sure, also level** (#13).
 
 ## 0.1.0 (2027-01-02)

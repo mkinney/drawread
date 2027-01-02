@@ -41,6 +41,10 @@ required-features = ["inside"]
 
 # The examples that have tests of their own.
 [[example]]
+name = "board"
+test = true
+
+[[example]]
 name = "read"
 test = true
 

@@ -1,0 +1,76 @@
+# Puts the numbers of a run of main on the branch `board`, which the README shows. Only ci.yml (for a push to main, after the check) and
+# daily.yml (by the clock or by hand, on main) call it. `run` says whose sets these are; the rows of the other one stay as they are.
+# The pattern is from mkinney/drawing-to-part (.github/workflows/ci.yml, Apache-2.0, ours).
+# The caller puts all of it into one queue (concurrency: board), so that no two runs draw at the same time.
+name: Board
+on:
+  workflow_call:
+    inputs:
+      run: {description: "check or daily", type: string, required: true}
+      red: {description: "was that run red?", type: boolean, required: true}
+      logs: {description: "the artifacts with its logs, as a pattern", type: string, required: true}
+permissions: {}
+jobs:
+  # Runs code of the repository, and may not write.
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: read}
+    outputs:
+      drawn: ${{ steps.drawn.outputs.artifact-id }}
+    steps:
+      # With all commits: git says whether the numbers that are there are of a newer one.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, fetch-depth: 0}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {pattern: "${{ inputs.logs }}", path: target/logs}
+      - name: Install Rust
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal
+          rustup default 1.99.1
+      - name: Take what is there, and draw it with the numbers of this run
+        env:
+          RUN: ${{ inputs.run }}
+          BOARD_RED: ${{ inputs.red && '1' || '0' }}
+        run: bash examples/board/draw.sh "$RUN" target/logs target/board
+      # Nothing is there when the numbers on the board are newer.
+      - id: drawn
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: board, path: target/board, if-no-files-found: ignore, overwrite: true, retention-days: 7}
+  # The only job that may write, and it runs no code of the repository. A push with the token of a run starts no other run.
+  put:
+    needs: draw
+    if: needs.draw.outputs.drawn != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: board, path: new}
+      - name: Put it on the branch board
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git init -q -b board old
+          cd old
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          drawn_on=$(cat ../new/drawn-on)
+          if [ "$drawn_on" != nothing ]; then
+            git fetch -q --depth 1 origin board
+            git reset -q --hard FETCH_HEAD
+            if [ "$(git rev-parse HEAD)" != "$drawn_on" ]; then
+              echo "somebody else has written to the board since this was drawn: start this run again"
+              exit 1
+            fi
+          fi
+          git rm -rfq --ignore-unmatch .
+          for file in badge-goldens.svg badge-tests.svg badge-wrong.svg table.svg board.tsv; do cp "../new/$file" .; done
+          git add -A
+          if git diff --cached --quiet; then
+            echo "the same numbers"
+            exit 0
+          fi
+          git -c user.name=board -c user.email=none commit -q -m "The numbers of $GITHUB_SHA"
+          # Without force: when the branch has moved in the meantime, this is refused.
+          git push -q origin board

@@ -6,6 +6,7 @@ Rules for each contributor, human or agent.
 
 - **A wrong answer never looks sure.** What is not certain gets a doubt or another reading beside it. Never take a doubt away to make a count look better. An answer that is asked for costs a look; a wrong size in silence costs a part.
 - **One fault, one pull request, with its case.** The case goes into `tests/values.tsv` (or the test that fits), and the pull request shows the count before and after.
+- **Nobody types in a number of the front page.** CI puts them there from the run of main ([docs/score.md](docs/score.md#the-public-sets)).
 - **The lists are the truth of today.** `./check.sh` is red when an answer gets worse and when one gets better. Look at each change, then `./check.sh --write`. A list of known faults may only get shorter.
 
 ## What may come in

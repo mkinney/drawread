@@ -1,4 +1,5 @@
 # What has to hold before a pull request goes in: ./check.sh, the same as by hand. What is slow is in daily.yml.
+# After a push to main, board.yml puts the numbers of this run on the front page. A pull request never does, and gets no right to write.
 name: CI
 on:
   push:
@@ -12,6 +13,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      logs: ${{ steps.logs.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
@@ -37,3 +40,21 @@ jobs:
             target/wasm32-unknown-unknown
           key: cargo-1.99.1-${{ hashFiles('Cargo.toml', 'Cargo.lock') }}
       - run: ./check.sh
+      # Also when the check is red: then the front page says so. Whether this step works never changes what the check says.
+      - name: The logs of this run
+        id: logs
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: logs, path: target/check/*.log, if-no-files-found: ignore, overwrite: true, retention-days: 7}
+  board:
+    needs: test
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.test.outputs.logs != '' }}
+    # One queue with the daily run.
+    concurrency: {group: board, cancel-in-progress: false}
+    permissions: {contents: write}
+    uses: ./.github/workflows/board.yml
+    with:
+      run: check
+      red: ${{ needs.test.result != 'success' }}
+      logs: logs
