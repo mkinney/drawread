@@ -51,7 +51,7 @@ impl Reader {
             },
             _ => first,
         };
-        self.hold_rests(&sheet, &mut read.texts);
+        self.hold_sure(page, &sheet, &mut read.texts);
         Ok(read)
     }
 }

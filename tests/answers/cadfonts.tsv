@@ -7,7 +7,7 @@ cadfonts/sign_5_in_txt,_usual_pen,_level	790335b3a160ec86	5
 cadfonts/sign_6_in_txt,_usual_pen,_level	94dadab0afa02a60	9?
 cadfonts/sign_7_in_txt,_usual_pen,_level	efd859df5838dfba	7
 cadfonts/sign_8_in_txt,_usual_pen,_level	fda566d39b6fab23	8
-cadfonts/sign_9_in_txt,_usual_pen,_level	d9fde7c0626fe458	9
+cadfonts/sign_9_in_txt,_usual_pen,_level	bbb057ca6654e58e	9?
 cadfonts/sign_A_in_txt,_usual_pen,_level	9d44230c168d00fa	A?
 cadfonts/sign_B_in_txt,_usual_pen,_level	cb38a6a5701abb6e	B
 cadfonts/sign_C_in_txt,_usual_pen,_level	64a7fe1414ca3ad7	C?
@@ -41,7 +41,7 @@ cadfonts/sign_d_in_txt,_usual_pen,_level	652471221c6f3596	d
 cadfonts/sign_e_in_txt,_usual_pen,_level	f19dbd085ebdd693	e
 cadfonts/sign_f_in_txt,_usual_pen,_level	897ba7a043a7257b	�?
 cadfonts/sign_g_in_txt,_usual_pen,_level	344ef7b93339101c	g
-cadfonts/sign_h_in_txt,_usual_pen,_level	95b29289996f5eb9	h
+cadfonts/sign_h_in_txt,_usual_pen,_level	726390647fe106de	h?
 cadfonts/sign_i_in_txt,_usual_pen,_level	b5d29c2fb583e2fa	-?
 cadfonts/sign_j_in_txt,_usual_pen,_level	2bf2cef1138ec159	J'
 cadfonts/sign_k_in_txt,_usual_pen,_level	650c7c08534b11d5	k
@@ -79,7 +79,7 @@ cadfonts/sign_5_in_txt,_usual_pen,_small	5245132fca1b571e	5
 cadfonts/sign_6_in_txt,_usual_pen,_small	7d3b268f48a6f6bd	9?
 cadfonts/sign_7_in_txt,_usual_pen,_small	97e2d6014ea58984	7
 cadfonts/sign_8_in_txt,_usual_pen,_small	973801d7671bc9e0	8
-cadfonts/sign_9_in_txt,_usual_pen,_small	488fbfc248be39c2	9
+cadfonts/sign_9_in_txt,_usual_pen,_small	cdb3245d6ef387f0	9?
 cadfonts/sign_A_in_txt,_usual_pen,_small	78458d3098804cbb	A?
 cadfonts/sign_B_in_txt,_usual_pen,_small	fcaa98ae10aec342	B
 cadfonts/sign_C_in_txt,_usual_pen,_small	425ca2d1914cbae9	C?
@@ -113,7 +113,7 @@ cadfonts/sign_d_in_txt,_usual_pen,_small	f8af0cdc543b7251	d
 cadfonts/sign_e_in_txt,_usual_pen,_small	2d7b3ac94390ce10	e
 cadfonts/sign_f_in_txt,_usual_pen,_small	f4adddc3ae36667a	�?
 cadfonts/sign_g_in_txt,_usual_pen,_small	6acdea28dddd69fb	g
-cadfonts/sign_h_in_txt,_usual_pen,_small	8f5194c52a21b080	h
+cadfonts/sign_h_in_txt,_usual_pen,_small	8b9a30bcba016593	h?
 cadfonts/sign_i_in_txt,_usual_pen,_small	635a17c3f167c982	-?
 cadfonts/sign_j_in_txt,_usual_pen,_small	565fc23af466abe9	J'
 cadfonts/sign_k_in_txt,_usual_pen,_small	37f9e386c6f4c6d8	k
@@ -161,7 +161,7 @@ cadfonts/text_4X_Ø6.6_THRU_in_txt,_usual_pen,_level	1b5aa7ae770f8104	4X �6,6 
 cadfonts/text_R.25_in_txt,_usual_pen,_level	a1e2e2ed6a73e88c	R,25?
 cadfonts/text_1_1/2_in_txt,_usual_pen,_level	848a548a1a02fc46	1 1/2?
 cadfonts/text_.500±.005_in_txt,_usual_pen,_level	c5cd37abb619305d	,500±,005?
-cadfonts/text_1/4-20_UNC_in_txt,_usual_pen,_level	5d4bd2e7a0155060	-20 UNC ¦ 1/4?
+cadfonts/text_1/4-20_UNC_in_txt,_usual_pen,_level	d51521238c42420d	-20 UNC? ¦ 1/4?
 cadfonts/text_M8X1.25_in_txt,_usual_pen,_level	700478b69f08ceeb	M8X1,25?
 cadfonts/text_DIA_in_txt,_usual_pen,_level	e8c8062824b66b81	DIA?
 cadfonts/text_DEEP_in_txt,_usual_pen,_level	aa82692a1bb9a355	DEEP
@@ -171,7 +171,7 @@ cadfonts/text_4X_Ø6.6_THRU_in_txt,_usual_pen,_small	5a1e6f50096b8246	4X �6,6 
 cadfonts/text_R.25_in_txt,_usual_pen,_small	6376238521ec333d	R,25?
 cadfonts/text_1_1/2_in_txt,_usual_pen,_small	334bda78d5717dab	1 1/2?
 cadfonts/text_.500±.005_in_txt,_usual_pen,_small	3c8b4d7300fe75c8	,500±,005?
-cadfonts/text_1/4-20_UNC_in_txt,_usual_pen,_small	fec66b94e50efdc7	20 UNC ¦ 1/4-?
+cadfonts/text_1/4-20_UNC_in_txt,_usual_pen,_small	c8331430f5042486	20 UNC? ¦ 1/4-?
 cadfonts/text_M8X1.25_in_txt,_usual_pen,_small	cf3b30e3d68f1916	M8X1,25?
 cadfonts/text_DIA_in_txt,_usual_pen,_small	17509f4291869296	DIA?
 cadfonts/text_DEEP_in_txt,_usual_pen,_small	a6f71a03e6bed709	DEEP
@@ -181,16 +181,16 @@ cadfonts/text_4X_Ø6.6_THRU_in_txt,_usual_pen,_upright	81af5acc9e579316	4X �6,
 cadfonts/text_R.25_in_txt,_usual_pen,_upright	f230857d43f7046a	R,25?
 cadfonts/text_1_1/2_in_txt,_usual_pen,_upright	32f87232393f8eba	1 1/2?
 cadfonts/text_.500±.005_in_txt,_usual_pen,_upright	fc0c75c613254d9c	,500±,005?
-cadfonts/text_1/4-20_UNC_in_txt,_usual_pen,_upright	d12769c2e9feb9ef	20 UNC ¦ 1/4-?
+cadfonts/text_1/4-20_UNC_in_txt,_usual_pen,_upright	bf51b0f2bbc41ccc	20 UNC? ¦ 1/4-?
 cadfonts/text_M8X1.25_in_txt,_usual_pen,_upright	3f040c403613d8f3	M8X1,25?
 cadfonts/text_DIA_in_txt,_usual_pen,_upright	d92c310dafed8fa7	DIA?
 cadfonts/text_DEEP_in_txt,_usual_pen,_upright	e888f891248a83f9	DEEP
 cadfonts/text_TYP_in_txt,_usual_pen,_upright	1328bd3c3a31689e	TYP
 cadfonts/text_Ø12.5_in_txt,_usual_pen,_slanted	9d3d147156d01cd9	�12,5?
-cadfonts/text_4X_Ø6.6_THRU_in_txt,_usual_pen,_slanted	5891881f0be47934	THRU ¦ 6 ¦ Ø6? ¦ ��?
+cadfonts/text_4X_Ø6.6_THRU_in_txt,_usual_pen,_slanted	b062084336841622	THRU ¦ 6? ¦ Ø6? ¦ ��?
 cadfonts/text_R.25_in_txt,_usual_pen,_slanted	55f2fc5e9896e6f4	R,25?
 cadfonts/text_1_1/2_in_txt,_usual_pen,_slanted	42cf13832f5bf2cc	1 1/2?
-cadfonts/text_.500±.005_in_txt,_usual_pen,_slanted	a970f605b002bcaf	005 ¦ 'X? ¦ ,500
+cadfonts/text_.500±.005_in_txt,_usual_pen,_slanted	caf81b84367c05a3	005? ¦ 'X? ¦ ,500
 cadfonts/text_1/4-20_UNC_in_txt,_usual_pen,_slanted	06a8dec27f287e43	UNC ¦ 20? ¦ 1/4? ¦ '?
 cadfonts/text_M8X1.25_in_txt,_usual_pen,_slanted	7dc4aa773ebd4e1c	M8X1,25?
 cadfonts/text_DIA_in_txt,_usual_pen,_slanted	f8d6fe521dce19dd	DIA
@@ -205,7 +205,7 @@ cadfonts/sign_5_in_txt,_thin_pen,_level	3151d8b7661e06b7	S?
 cadfonts/sign_6_in_txt,_thin_pen,_level	4f4bf73d538507a4	9?
 cadfonts/sign_7_in_txt,_thin_pen,_level	8b941b85f6bbd86b	7
 cadfonts/sign_8_in_txt,_thin_pen,_level	254097421c79c5af	8
-cadfonts/sign_9_in_txt,_thin_pen,_level	25985d2781ba7097	9
+cadfonts/sign_9_in_txt,_thin_pen,_level	f4cdbf9268bfd803	9?
 cadfonts/sign_A_in_txt,_thin_pen,_level	59fd68da142cb4af	�?
 cadfonts/sign_B_in_txt,_thin_pen,_level	19692212c77f6cd9	B
 cadfonts/sign_C_in_txt,_thin_pen,_level	8f33ed676ef8df3a	C?
@@ -239,7 +239,7 @@ cadfonts/sign_d_in_txt,_thin_pen,_level	311d77a701692a3e	d
 cadfonts/sign_e_in_txt,_thin_pen,_level	4bd83ad74964af91	e
 cadfonts/sign_f_in_txt,_thin_pen,_level	580baf1ed544baab	F?
 cadfonts/sign_g_in_txt,_thin_pen,_level	4e393e666c7d1dae	g
-cadfonts/sign_h_in_txt,_thin_pen,_level	78c050b315ccdcb9	h
+cadfonts/sign_h_in_txt,_thin_pen,_level	b69ccecf00752fa9	h?
 cadfonts/sign_i_in_txt,_thin_pen,_level	e527b3b190cd3efe	-? ¦ ,?
 cadfonts/sign_j_in_txt,_thin_pen,_level	e545a96baf633e8b	J'?
 cadfonts/sign_k_in_txt,_thin_pen,_level	2c2cef332c72f074	'?
@@ -277,7 +277,7 @@ cadfonts/sign_5_in_txt,_thin_pen,_small	31d323967de113c1	S?
 cadfonts/sign_6_in_txt,_thin_pen,_small	7599998bd2587a79	9?
 cadfonts/sign_7_in_txt,_thin_pen,_small	2d2475cdf5f9cedf	7
 cadfonts/sign_8_in_txt,_thin_pen,_small	cc7f17a98d357efb	8
-cadfonts/sign_9_in_txt,_thin_pen,_small	f68c381826585259	9
+cadfonts/sign_9_in_txt,_thin_pen,_small	c3901c4bf64dec9e	9?
 cadfonts/sign_A_in_txt,_thin_pen,_small	a07d3e1eda1bfe64	�?
 cadfonts/sign_B_in_txt,_thin_pen,_small	ac56a395e829ff60	B
 cadfonts/sign_C_in_txt,_thin_pen,_small	8d4f1deae07d0cd0	C?
@@ -311,7 +311,7 @@ cadfonts/sign_d_in_txt,_thin_pen,_small	8f658006cc9263ac	d
 cadfonts/sign_e_in_txt,_thin_pen,_small	d0ae1d7af041981b	e
 cadfonts/sign_f_in_txt,_thin_pen,_small	3f589ca47a172a54	F?
 cadfonts/sign_g_in_txt,_thin_pen,_small	123dfee2130b17f0	g
-cadfonts/sign_h_in_txt,_thin_pen,_small	b40a82fea8bbf705	h
+cadfonts/sign_h_in_txt,_thin_pen,_small	4a291f73f789a0d0	h?
 cadfonts/sign_i_in_txt,_thin_pen,_small	90d167f0b636ee3d	-? ¦ ,?
 cadfonts/sign_j_in_txt,_thin_pen,_small	9b96f3b335e6d949	J'?
 cadfonts/sign_k_in_txt,_thin_pen,_small	49671c937d97c3fd	'?
@@ -369,7 +369,7 @@ cadfonts/text_4X_Ø6.6_THRU_in_txt,_thin_pen,_small	c101dbedb3a53da2	THRU ¦ �
 cadfonts/text_R.25_in_txt,_thin_pen,_small	4fae2d3ee0407afd	R,25?
 cadfonts/text_1_1/2_in_txt,_thin_pen,_small	8a940adf24fc8314	1/2? ¦ 1?
 cadfonts/text_.500±.005_in_txt,_thin_pen,_small	020999aa43752d82	,500±,005?
-cadfonts/text_1/4-20_UNC_in_txt,_thin_pen,_small	92d0689b4bcb0e51	UNC ¦ 20 ¦ 1/4-?
+cadfonts/text_1/4-20_UNC_in_txt,_thin_pen,_small	aae44b1fec5ed79d	UNC ¦ 20? ¦ 1/4-?
 cadfonts/text_M8X1.25_in_txt,_thin_pen,_small	4224088943181501	M8X1,25?
 cadfonts/text_DIA_in_txt,_thin_pen,_small	e479e4e124583fdc	DI�?
 cadfonts/text_DEEP_in_txt,_thin_pen,_small	4f2c9265ad4e57d1	DEEP
@@ -379,7 +379,7 @@ cadfonts/text_4X_Ø6.6_THRU_in_txt,_thin_pen,_upright	cecd8d81b2a384c9	THRU? ¦ 
 cadfonts/text_R.25_in_txt,_thin_pen,_upright	b610cd5d050e794a	R,25?
 cadfonts/text_1_1/2_in_txt,_thin_pen,_upright	6430cd938fb6735f	1/2? ¦ 1?
 cadfonts/text_.500±.005_in_txt,_thin_pen,_upright	f12690d785c56cf6	,500±,005?
-cadfonts/text_1/4-20_UNC_in_txt,_thin_pen,_upright	617d388af58f648c	UNC ¦ 20 ¦ 1/4-?
+cadfonts/text_1/4-20_UNC_in_txt,_thin_pen,_upright	9730c5a98e42d7e8	UNC ¦ 20? ¦ 1/4-?
 cadfonts/text_M8X1.25_in_txt,_thin_pen,_upright	6481c3fd4b1b821e	M8X1,25?
 cadfonts/text_DIA_in_txt,_thin_pen,_upright	a53224a9bc3c0ef2	DI�?
 cadfonts/text_DEEP_in_txt,_thin_pen,_upright	305ab952d8f686a0	DEEP
@@ -400,10 +400,10 @@ cadfonts/sign_2_in_simplex,_usual_pen,_level	a3847951a2d7f492	2
 cadfonts/sign_3_in_simplex,_usual_pen,_level	fef5e58d5746dee4	3
 cadfonts/sign_4_in_simplex,_usual_pen,_level	2046c9e61b0616a4	4
 cadfonts/sign_5_in_simplex,_usual_pen,_level	5d3ba588dac98cf0	5
-cadfonts/sign_6_in_simplex,_usual_pen,_level	ff59c5d9871d0c71	6
+cadfonts/sign_6_in_simplex,_usual_pen,_level	6bbc39b9954ef9e0	6?
 cadfonts/sign_7_in_simplex,_usual_pen,_level	1c21189cc0a107b0	7
 cadfonts/sign_8_in_simplex,_usual_pen,_level	9b541013d96a4a53	8
-cadfonts/sign_9_in_simplex,_usual_pen,_level	4d8e64347200e99d	9
+cadfonts/sign_9_in_simplex,_usual_pen,_level	d7398c6ce5f881bc	9?
 cadfonts/sign_A_in_simplex,_usual_pen,_level	06b422303bbd74cf	A
 cadfonts/sign_B_in_simplex,_usual_pen,_level	e8ec4dfbd91972c1	B
 cadfonts/sign_C_in_simplex,_usual_pen,_level	ace568f795a14856	C?
@@ -437,7 +437,7 @@ cadfonts/sign_d_in_simplex,_usual_pen,_level	524c94f3e0844dbf	d
 cadfonts/sign_e_in_simplex,_usual_pen,_level	039982d2f488b6cd	e
 cadfonts/sign_f_in_simplex,_usual_pen,_level	066e629870a1def3	f
 cadfonts/sign_g_in_simplex,_usual_pen,_level	db70c066a77bc886	g
-cadfonts/sign_h_in_simplex,_usual_pen,_level	cde5c83bcef81f8a	h
+cadfonts/sign_h_in_simplex,_usual_pen,_level	1403db4890de4139	h?
 cadfonts/sign_i_in_simplex,_usual_pen,_level	dfa0f15d26fe6b90	1? ¦ .?
 cadfonts/sign_j_in_simplex,_usual_pen,_level	8e4d9041803b1114	J? ¦ .?
 cadfonts/sign_k_in_simplex,_usual_pen,_level	b42a7f8a6e5ec542	k
@@ -472,10 +472,10 @@ cadfonts/sign_2_in_simplex,_usual_pen,_small	0db1e5abdece1e43	2
 cadfonts/sign_3_in_simplex,_usual_pen,_small	39b840ae0ba01c60	3
 cadfonts/sign_4_in_simplex,_usual_pen,_small	e1bd6351d1756a6f	4
 cadfonts/sign_5_in_simplex,_usual_pen,_small	3eba75a82af8d451	5
-cadfonts/sign_6_in_simplex,_usual_pen,_small	ba7234deca04a0c0	6
+cadfonts/sign_6_in_simplex,_usual_pen,_small	7897b7c92166f6dd	6?
 cadfonts/sign_7_in_simplex,_usual_pen,_small	cb786b6a250ebf2b	7
 cadfonts/sign_8_in_simplex,_usual_pen,_small	effcf78d33040bf6	8
-cadfonts/sign_9_in_simplex,_usual_pen,_small	b42d608fc2e5f562	9
+cadfonts/sign_9_in_simplex,_usual_pen,_small	9aee7e6569891753	9?
 cadfonts/sign_A_in_simplex,_usual_pen,_small	4010edd45829525c	A
 cadfonts/sign_B_in_simplex,_usual_pen,_small	5443903b5ecad8b6	B
 cadfonts/sign_C_in_simplex,_usual_pen,_small	1a4f6a0b52d6a462	C?
@@ -509,7 +509,7 @@ cadfonts/sign_d_in_simplex,_usual_pen,_small	ef9fdb3936eee0e0	d
 cadfonts/sign_e_in_simplex,_usual_pen,_small	3a92ac713cd8a86f	e
 cadfonts/sign_f_in_simplex,_usual_pen,_small	772fec7d9f7ea56f	f
 cadfonts/sign_g_in_simplex,_usual_pen,_small	c9a8440684121e42	g
-cadfonts/sign_h_in_simplex,_usual_pen,_small	d5c214b09f9ea112	h
+cadfonts/sign_h_in_simplex,_usual_pen,_small	fea390d527b12ab8	h?
 cadfonts/sign_i_in_simplex,_usual_pen,_small	1c3e20d38a6d28d5	1? ¦ .?
 cadfonts/sign_j_in_simplex,_usual_pen,_small	0440bd1e53fb418e	J? ¦ .?
 cadfonts/sign_k_in_simplex,_usual_pen,_small	844ef45c2de412e9	k
@@ -557,7 +557,7 @@ cadfonts/text_4X_Ø6.6_THRU_in_simplex,_usual_pen,_level	2c10e8f0b7c5116c	4X Ø6
 cadfonts/text_R.25_in_simplex,_usual_pen,_level	3a26d8edc914dec0	R.25
 cadfonts/text_1_1/2_in_simplex,_usual_pen,_level	96ea0cd3ce88d420	1/2? ¦ 1?
 cadfonts/text_.500±.005_in_simplex,_usual_pen,_level	0990d9ff226856b7	.500±.005
-cadfonts/text_1/4-20_UNC_in_simplex,_usual_pen,_level	e2e1fe7fdbded8ff	UNC ¦ 20 ¦ 1/4? ¦ -?
+cadfonts/text_1/4-20_UNC_in_simplex,_usual_pen,_level	8c0e194e8ad4bf98	UNC ¦ 20? ¦ 1/4? ¦ -?
 cadfonts/text_M8X1.25_in_simplex,_usual_pen,_level	41499107e394025b	M8X1.25?
 cadfonts/text_DIA_in_simplex,_usual_pen,_level	fa8aa3ee88b02d2f	DIA
 cadfonts/text_DEEP_in_simplex,_usual_pen,_level	64b3860673e0a28f	DEEP
@@ -567,7 +567,7 @@ cadfonts/text_4X_Ø6.6_THRU_in_simplex,_usual_pen,_small	c608fa3a60fad693	4X Ø6
 cadfonts/text_R.25_in_simplex,_usual_pen,_small	95fd7f7bfe0c721b	R.25
 cadfonts/text_1_1/2_in_simplex,_usual_pen,_small	95855c87dfbf222c	1/2? ¦ 1?
 cadfonts/text_.500±.005_in_simplex,_usual_pen,_small	b14b794c2fa3c67e	.500±.005
-cadfonts/text_1/4-20_UNC_in_simplex,_usual_pen,_small	fdc32af776abb0ee	UNC ¦ 20 ¦ 1/4? ¦ -?
+cadfonts/text_1/4-20_UNC_in_simplex,_usual_pen,_small	47645952769ca88f	UNC ¦ 20? ¦ 1/4? ¦ -?
 cadfonts/text_M8X1.25_in_simplex,_usual_pen,_small	cf93589fd0e6d3f2	M8X1.25?
 cadfonts/text_DIA_in_simplex,_usual_pen,_small	1aa4da8cb7956abf	DIA
 cadfonts/text_DEEP_in_simplex,_usual_pen,_small	37112f6ae720eef1	DEEP
@@ -598,10 +598,10 @@ cadfonts/sign_2_in_simplex,_thin_pen,_level	b46be90d854b111f	2
 cadfonts/sign_3_in_simplex,_thin_pen,_level	6149e9735be1b105	3
 cadfonts/sign_4_in_simplex,_thin_pen,_level	64de3afa4ca0a20a	4
 cadfonts/sign_5_in_simplex,_thin_pen,_level	8d6fe2b7285ffa3d	5
-cadfonts/sign_6_in_simplex,_thin_pen,_level	b0689befc7656854	6
+cadfonts/sign_6_in_simplex,_thin_pen,_level	03e7448fb2053a73	6?
 cadfonts/sign_7_in_simplex,_thin_pen,_level	d2da5c0e06967c88	7
 cadfonts/sign_8_in_simplex,_thin_pen,_level	c4e337a1336dc3f9	8
-cadfonts/sign_9_in_simplex,_thin_pen,_level	8d2d5d65bbc58fa8	9
+cadfonts/sign_9_in_simplex,_thin_pen,_level	45b438f68b06d1ea	9?
 cadfonts/sign_A_in_simplex,_thin_pen,_level	c73e6e54b31c4642	A
 cadfonts/sign_B_in_simplex,_thin_pen,_level	76d12d1b9d7278ff	B
 cadfonts/sign_C_in_simplex,_thin_pen,_level	b5dd4312e8694a59	C?
@@ -635,7 +635,7 @@ cadfonts/sign_d_in_simplex,_thin_pen,_level	c1fe5cd4b594a191	d
 cadfonts/sign_e_in_simplex,_thin_pen,_level	f5e65911aba3b8c9	e
 cadfonts/sign_f_in_simplex,_thin_pen,_level	6048f8ea09768547	f
 cadfonts/sign_g_in_simplex,_thin_pen,_level	10414107fe60a97d	g
-cadfonts/sign_h_in_simplex,_thin_pen,_level	4d9a3f4c97276305	h
+cadfonts/sign_h_in_simplex,_thin_pen,_level	7366b5e0deb43df9	h?
 cadfonts/sign_i_in_simplex,_thin_pen,_level	b485fbfb8efc6832	I? ¦ .?
 cadfonts/sign_j_in_simplex,_thin_pen,_level	94e1fd520569e844	J? ¦ .?
 cadfonts/sign_k_in_simplex,_thin_pen,_level	29f15da8356b7328	k
@@ -670,10 +670,10 @@ cadfonts/sign_2_in_simplex,_thin_pen,_small	485081eec8a94541	2
 cadfonts/sign_3_in_simplex,_thin_pen,_small	ec2adaedda94ce2a	3
 cadfonts/sign_4_in_simplex,_thin_pen,_small	4eb8733fcb3ae105	4
 cadfonts/sign_5_in_simplex,_thin_pen,_small	750df7da9912868d	5
-cadfonts/sign_6_in_simplex,_thin_pen,_small	3efae05edf197963	6
+cadfonts/sign_6_in_simplex,_thin_pen,_small	b37043076da1d333	6?
 cadfonts/sign_7_in_simplex,_thin_pen,_small	89a5be7f93df874a	7
 cadfonts/sign_8_in_simplex,_thin_pen,_small	e599b1e180335efe	8
-cadfonts/sign_9_in_simplex,_thin_pen,_small	17ee69fd25f49f66	9
+cadfonts/sign_9_in_simplex,_thin_pen,_small	7f3f48fca8b880d0	9?
 cadfonts/sign_A_in_simplex,_thin_pen,_small	60fa52d49cb588b3	A
 cadfonts/sign_B_in_simplex,_thin_pen,_small	367bfac8830d9031	B
 cadfonts/sign_C_in_simplex,_thin_pen,_small	627b2388291ef2fb	C?
@@ -707,7 +707,7 @@ cadfonts/sign_d_in_simplex,_thin_pen,_small	8dc8d8e47eabc4e0	d
 cadfonts/sign_e_in_simplex,_thin_pen,_small	ded6039f4a4c8410	e
 cadfonts/sign_f_in_simplex,_thin_pen,_small	33532ff1b8611d99	f
 cadfonts/sign_g_in_simplex,_thin_pen,_small	788833661b2580c3	g
-cadfonts/sign_h_in_simplex,_thin_pen,_small	9c9d54738fb245e8	h
+cadfonts/sign_h_in_simplex,_thin_pen,_small	95c446d950fdfa01	h?
 cadfonts/sign_i_in_simplex,_thin_pen,_small	e479eeb6b6eff5fc	I? ¦ .?
 cadfonts/sign_j_in_simplex,_thin_pen,_small	d9c56a5d0931f516	J? ¦ .?
 cadfonts/sign_k_in_simplex,_thin_pen,_small	6c6cf569996b328a	k
@@ -741,14 +741,14 @@ cadfonts/row_1_I_l_7_in_simplex,_thin_pen,_level	2908f7d0fdc99436	7 ¦ I? ¦ I? 
 cadfonts/row_5_S_in_simplex,_thin_pen,_level	f057e7c7ec92faf7	S ¦ 5
 cadfonts/row_8_B_3_in_simplex,_thin_pen,_level	3849cf1d4e579f84	3 ¦ B ¦ 8
 cadfonts/row_2_Z_in_simplex,_thin_pen,_level	19a139b95629aa15	Z ¦ 2
-cadfonts/row_6_G_in_simplex,_thin_pen,_level	b721d19c4a14976e	G ¦ 6
+cadfonts/row_6_G_in_simplex,_thin_pen,_level	688979685862f3e1	G ¦ 6?
 cadfonts/row_U_V_in_simplex,_thin_pen,_level	6012db6de993c73e	A? ¦ U?
 cadfonts/row_0_O_D_Q_in_simplex,_thin_pen,_small	bd105546835c8e9c	D Q? ¦ O? ¦ 0?
 cadfonts/row_1_I_l_7_in_simplex,_thin_pen,_small	a0bf2153b3b4beb0	7 ¦ I? ¦ I? ¦ 1?
 cadfonts/row_5_S_in_simplex,_thin_pen,_small	03f4f679712aec4d	S ¦ 5
 cadfonts/row_8_B_3_in_simplex,_thin_pen,_small	19478772d7daea28	3 ¦ B ¦ 8
 cadfonts/row_2_Z_in_simplex,_thin_pen,_small	87380e0e5f42ad3b	Z ¦ 2
-cadfonts/row_6_G_in_simplex,_thin_pen,_small	935dd69bf4dbb338	G ¦ 6
+cadfonts/row_6_G_in_simplex,_thin_pen,_small	0e37474486769824	G ¦ 6?
 cadfonts/row_U_V_in_simplex,_thin_pen,_small	f7f9c0d2af99a0cf	A? ¦ U?
 cadfonts/text_Ø12.5_in_simplex,_thin_pen,_level	867b6fc133383573	Ø12.5
 cadfonts/text_4X_Ø6.6_THRU_in_simplex,_thin_pen,_level	806e7fedcd7377b4	4X Ø6.6 THRU?
@@ -765,7 +765,7 @@ cadfonts/text_4X_Ø6.6_THRU_in_simplex,_thin_pen,_small	0e346988e418e16a	4X Ø6.
 cadfonts/text_R.25_in_simplex,_thin_pen,_small	3ae4578b6bce836f	R.25
 cadfonts/text_1_1/2_in_simplex,_thin_pen,_small	4d04ff7472d898f5	1/2? ¦ 1?
 cadfonts/text_.500±.005_in_simplex,_thin_pen,_small	9073b989550ace9c	500+ 005? ¦ .? ¦ -? ¦ .?
-cadfonts/text_1/4-20_UNC_in_simplex,_thin_pen,_small	5219a8a634d84c1e	UNC ¦ 20 ¦ 1/4? ¦ -?
+cadfonts/text_1/4-20_UNC_in_simplex,_thin_pen,_small	fcd07e60ac71760c	UNC ¦ 20? ¦ 1/4? ¦ -?
 cadfonts/text_M8X1.25_in_simplex,_thin_pen,_small	a2776b96beb26221	.25? ¦ M8X1?
 cadfonts/text_DIA_in_simplex,_thin_pen,_small	590b07e09e8efcab	DIA?
 cadfonts/text_DEEP_in_simplex,_thin_pen,_small	166f30b3b8656b58	DEEP
@@ -796,10 +796,10 @@ cadfonts/sign_2_in_duplex,_usual_pen,_level	47235798072ca834	2
 cadfonts/sign_3_in_duplex,_usual_pen,_level	627bf742f95ba45d	3
 cadfonts/sign_4_in_duplex,_usual_pen,_level	a13ec3d4fa516ae4	4
 cadfonts/sign_5_in_duplex,_usual_pen,_level	af923f79c6e7eaa9	5
-cadfonts/sign_6_in_duplex,_usual_pen,_level	e42861636d67ecb1	6
+cadfonts/sign_6_in_duplex,_usual_pen,_level	6e33801b2ae90660	6?
 cadfonts/sign_7_in_duplex,_usual_pen,_level	2697f26a19cabe7a	7
 cadfonts/sign_8_in_duplex,_usual_pen,_level	d870abc2ad6f2f5d	8
-cadfonts/sign_9_in_duplex,_usual_pen,_level	704418c524c34d78	9
+cadfonts/sign_9_in_duplex,_usual_pen,_level	632105f70f62ed37	9?
 cadfonts/sign_A_in_duplex,_usual_pen,_level	f9ba46924dbc139b	A
 cadfonts/sign_B_in_duplex,_usual_pen,_level	b470ead9cb791763	B
 cadfonts/sign_C_in_duplex,_usual_pen,_level	ce6f18a4f43cb7eb	C?
@@ -833,7 +833,7 @@ cadfonts/sign_d_in_duplex,_usual_pen,_level	cc7cab7864e01924	P?
 cadfonts/sign_e_in_duplex,_usual_pen,_level	3b93abdb12f21ea4	e
 cadfonts/sign_f_in_duplex,_usual_pen,_level	6a4699d4e8f30d6a	f
 cadfonts/sign_g_in_duplex,_usual_pen,_level	4da1e543c4bfdb37	6?
-cadfonts/sign_h_in_duplex,_usual_pen,_level	6164c78be0924dd3	h
+cadfonts/sign_h_in_duplex,_usual_pen,_level	630e90bd306fe59b	h?
 cadfonts/sign_i_in_duplex,_usual_pen,_level	3e90c60c78b84fa5	.?
 cadfonts/sign_j_in_duplex,_usual_pen,_level	a6d1dba37ce542dc	.?
 cadfonts/sign_k_in_duplex,_usual_pen,_level	db85e180654757d6	k
@@ -868,10 +868,10 @@ cadfonts/sign_2_in_duplex,_usual_pen,_small	e3edd8c5c1a551fd	2
 cadfonts/sign_3_in_duplex,_usual_pen,_small	f303260fa487a6f4	3
 cadfonts/sign_4_in_duplex,_usual_pen,_small	2ee4e88a019f3213	4
 cadfonts/sign_5_in_duplex,_usual_pen,_small	e3e89310986fc412	5
-cadfonts/sign_6_in_duplex,_usual_pen,_small	b84beb330e4d0f18	6
+cadfonts/sign_6_in_duplex,_usual_pen,_small	f005f0f1262bd2a5	6?
 cadfonts/sign_7_in_duplex,_usual_pen,_small	243260ecdd8baedf	7
 cadfonts/sign_8_in_duplex,_usual_pen,_small	2d35335813b22ed7	8
-cadfonts/sign_9_in_duplex,_usual_pen,_small	809670f596acc6cd	9
+cadfonts/sign_9_in_duplex,_usual_pen,_small	d59fe366bc854659	9?
 cadfonts/sign_A_in_duplex,_usual_pen,_small	c641ef3d2a388bea	A
 cadfonts/sign_B_in_duplex,_usual_pen,_small	819027e130edc080	B
 cadfonts/sign_C_in_duplex,_usual_pen,_small	b703ef333d44553f	C?
@@ -905,7 +905,7 @@ cadfonts/sign_d_in_duplex,_usual_pen,_small	44ac29d98d8365ed	P?
 cadfonts/sign_e_in_duplex,_usual_pen,_small	88aba17928970188	e
 cadfonts/sign_f_in_duplex,_usual_pen,_small	bd7001eb2dd9da4c	f
 cadfonts/sign_g_in_duplex,_usual_pen,_small	88eaaa923e3c96ac	6?
-cadfonts/sign_h_in_duplex,_usual_pen,_small	277647108ec6cdf8	h
+cadfonts/sign_h_in_duplex,_usual_pen,_small	4625c77bd4b4ae41	h?
 cadfonts/sign_i_in_duplex,_usual_pen,_small	c2d215dac9892cc1	.?
 cadfonts/sign_j_in_duplex,_usual_pen,_small	a22814ea34ce2a26	.?
 cadfonts/sign_k_in_duplex,_usual_pen,_small	923d3f5ec95d5f9d	k
@@ -994,10 +994,10 @@ cadfonts/sign_2_in_duplex,_thin_pen,_level	cde7421c3144861c	2
 cadfonts/sign_3_in_duplex,_thin_pen,_level	c43f7e27ab9fa8b2	3
 cadfonts/sign_4_in_duplex,_thin_pen,_level	9b92a6b50578a390	4
 cadfonts/sign_5_in_duplex,_thin_pen,_level	bb3f0ad24a1cd6df	5
-cadfonts/sign_6_in_duplex,_thin_pen,_level	773469510dee35b5	6
+cadfonts/sign_6_in_duplex,_thin_pen,_level	056fb572674031f9	6?
 cadfonts/sign_7_in_duplex,_thin_pen,_level	fdc4065de736f779	7
 cadfonts/sign_8_in_duplex,_thin_pen,_level	e8347183ee0a3bf2	8
-cadfonts/sign_9_in_duplex,_thin_pen,_level	5112f6923e4fc7d2	9
+cadfonts/sign_9_in_duplex,_thin_pen,_level	b374f1c5855ad658	9?
 cadfonts/sign_A_in_duplex,_thin_pen,_level	e6bd855e06f76096	A
 cadfonts/sign_B_in_duplex,_thin_pen,_level	aaa73fd99fc7c9f6	B
 cadfonts/sign_C_in_duplex,_thin_pen,_level	4f9a796d96e81846	C?
@@ -1031,7 +1031,7 @@ cadfonts/sign_d_in_duplex,_thin_pen,_level	97e0d1430e8ba96e	d
 cadfonts/sign_e_in_duplex,_thin_pen,_level	6d03349927982273	e
 cadfonts/sign_f_in_duplex,_thin_pen,_level	21f31de669613560	f
 cadfonts/sign_g_in_duplex,_thin_pen,_level	4e249678dd7bc44e	g?
-cadfonts/sign_h_in_duplex,_thin_pen,_level	356425df53cf9782	h
+cadfonts/sign_h_in_duplex,_thin_pen,_level	ed45e92def6bcea9	h?
 cadfonts/sign_i_in_duplex,_thin_pen,_level	8fcc9217c9af21df	I? ¦ .?
 cadfonts/sign_j_in_duplex,_thin_pen,_level	483dd852161e9763	I? ¦ .?
 cadfonts/sign_k_in_duplex,_thin_pen,_level	f0be33783c9fa91b	k
@@ -1066,10 +1066,10 @@ cadfonts/sign_2_in_duplex,_thin_pen,_small	4e8d15e71429aedd	2
 cadfonts/sign_3_in_duplex,_thin_pen,_small	e53b0826402f234b	3
 cadfonts/sign_4_in_duplex,_thin_pen,_small	51d2cd574df88b05	4
 cadfonts/sign_5_in_duplex,_thin_pen,_small	b82f300edffdaf53	5
-cadfonts/sign_6_in_duplex,_thin_pen,_small	7738c99651924c9c	6
+cadfonts/sign_6_in_duplex,_thin_pen,_small	50fb610a1f55c2d9	6?
 cadfonts/sign_7_in_duplex,_thin_pen,_small	c6ecbc35d7c8ae61	7
 cadfonts/sign_8_in_duplex,_thin_pen,_small	1302e432501190d5	8
-cadfonts/sign_9_in_duplex,_thin_pen,_small	990d726d7e5cec66	9
+cadfonts/sign_9_in_duplex,_thin_pen,_small	a4382433e4b6b04c	9?
 cadfonts/sign_A_in_duplex,_thin_pen,_small	161d15a40e614e22	A
 cadfonts/sign_B_in_duplex,_thin_pen,_small	00c5624509135e7c	B
 cadfonts/sign_C_in_duplex,_thin_pen,_small	74d053b7cd0a4064	C?
@@ -1103,7 +1103,7 @@ cadfonts/sign_d_in_duplex,_thin_pen,_small	20a000200ef5d610	d
 cadfonts/sign_e_in_duplex,_thin_pen,_small	1ce83692691ab2fe	e
 cadfonts/sign_f_in_duplex,_thin_pen,_small	c9819ded56a5a574	f
 cadfonts/sign_g_in_duplex,_thin_pen,_small	cde195b7a843aa43	g?
-cadfonts/sign_h_in_duplex,_thin_pen,_small	0c37b7a36f80ec22	h
+cadfonts/sign_h_in_duplex,_thin_pen,_small	238ccb35ccf50d9e	h?
 cadfonts/sign_i_in_duplex,_thin_pen,_small	fabb0cfb9505e73d	I? ¦ .?
 cadfonts/sign_j_in_duplex,_thin_pen,_small	a1cadd5ec16a8fcc	I? ¦ .?
 cadfonts/sign_k_in_duplex,_thin_pen,_small	f4287cc1a1a203ad	k
@@ -1137,21 +1137,21 @@ cadfonts/row_1_I_l_7_in_duplex,_thin_pen,_level	e6d165613fde3240	7 ¦ I? ¦ I? �
 cadfonts/row_5_S_in_duplex,_thin_pen,_level	2088c60401efab15	S ¦ 5
 cadfonts/row_8_B_3_in_duplex,_thin_pen,_level	4cf497ae2aa68be7	3 ¦ B ¦ 8
 cadfonts/row_2_Z_in_duplex,_thin_pen,_level	e6b627ff7e19b683	Z ¦ 2
-cadfonts/row_6_G_in_duplex,_thin_pen,_level	5e175be4db920e82	G ¦ 6
+cadfonts/row_6_G_in_duplex,_thin_pen,_level	c97c356879ef45ee	G ¦ 6?
 cadfonts/row_U_V_in_duplex,_thin_pen,_level	8152f2b1e512de79	A? ¦ U?
 cadfonts/row_0_O_D_Q_in_duplex,_thin_pen,_small	60ba09dda920741c	D Q? ¦ O? ¦ 0?
 cadfonts/row_1_I_l_7_in_duplex,_thin_pen,_small	4280492e483d6175	7 ¦ I? ¦ I? ¦ 1?
 cadfonts/row_5_S_in_duplex,_thin_pen,_small	b31f276e6aa48076	S ¦ 5
 cadfonts/row_8_B_3_in_duplex,_thin_pen,_small	140dffb9ea274375	3 ¦ B ¦ 8
 cadfonts/row_2_Z_in_duplex,_thin_pen,_small	6ec110a4d346945c	Z ¦ 2
-cadfonts/row_6_G_in_duplex,_thin_pen,_small	fc1d25791f8797d8	G ¦ 6
+cadfonts/row_6_G_in_duplex,_thin_pen,_small	cc97ba3d4011d666	G ¦ 6?
 cadfonts/row_U_V_in_duplex,_thin_pen,_small	56014b00ebb4ad4b	A? ¦ U?
 cadfonts/text_Ø12.5_in_duplex,_thin_pen,_level	eb8ab85a4d017f0d	Ø12.5
 cadfonts/text_4X_Ø6.6_THRU_in_duplex,_thin_pen,_level	d8e5d8258fc52b32	THRU ¦ 4X Ø6.6
 cadfonts/text_R.25_in_duplex,_thin_pen,_level	ae6bc4b38ce70fcd	R.25
 cadfonts/text_1_1/2_in_duplex,_thin_pen,_level	75effce06fd86b89	1/2? ¦ 1?
 cadfonts/text_.500±.005_in_duplex,_thin_pen,_level	e6a7fdd531911c5e	.500±.005
-cadfonts/text_1/4-20_UNC_in_duplex,_thin_pen,_level	457b9b2798678f57	UNC ¦ 20 ¦ 1/4? ¦ -?
+cadfonts/text_1/4-20_UNC_in_duplex,_thin_pen,_level	23994731eb671dc2	UNC ¦ 20? ¦ 1/4? ¦ -?
 cadfonts/text_M8X1.25_in_duplex,_thin_pen,_level	8f8a878c6e7cc11d	.25? ¦ M8X1?
 cadfonts/text_DIA_in_duplex,_thin_pen,_level	2bab11c054b55bc7	DIA
 cadfonts/text_DEEP_in_duplex,_thin_pen,_level	2c55ce1b1e2e4505	DEEP
@@ -1161,7 +1161,7 @@ cadfonts/text_4X_Ø6.6_THRU_in_duplex,_thin_pen,_small	bdfd239ad0d7ed9e	THRU ¦ 
 cadfonts/text_R.25_in_duplex,_thin_pen,_small	36450edfa047cfbd	R.25
 cadfonts/text_1_1/2_in_duplex,_thin_pen,_small	9b8bf750e7092ec1	1/2? ¦ 1?
 cadfonts/text_.500±.005_in_duplex,_thin_pen,_small	4c3822350abd3175	.500±.005
-cadfonts/text_1/4-20_UNC_in_duplex,_thin_pen,_small	4cd42b8fd5956dfc	UNC ¦ 20 ¦ 1/4? ¦ -?
+cadfonts/text_1/4-20_UNC_in_duplex,_thin_pen,_small	ee8f2bf260ca8ffa	UNC ¦ 20? ¦ 1/4? ¦ -?
 cadfonts/text_M8X1.25_in_duplex,_thin_pen,_small	430a3f018b7e2b5f	.25? ¦ M8X1?
 cadfonts/text_DIA_in_duplex,_thin_pen,_small	7afab03c8548500c	DIA
 cadfonts/text_DEEP_in_duplex,_thin_pen,_small	40a16510bb090551	DEEP
@@ -1192,10 +1192,10 @@ cadfonts/sign_2_in_times,_level	a6dc651c2fb2398e	2
 cadfonts/sign_3_in_times,_level	abfd3be257d3c634	3?
 cadfonts/sign_4_in_times,_level	1201047c8c26c5b0	4
 cadfonts/sign_5_in_times,_level	9592d45b67f78971	5
-cadfonts/sign_6_in_times,_level	19b47e891891c398	6
+cadfonts/sign_6_in_times,_level	67a53f819dacc657	6?
 cadfonts/sign_7_in_times,_level	0ae55dfee37bb9d2	7
 cadfonts/sign_8_in_times,_level	c38767c022da7c61	8
-cadfonts/sign_9_in_times,_level	6cc69a24bd8ba607	9
+cadfonts/sign_9_in_times,_level	7ffd8359aa558e2f	9?
 cadfonts/sign_A_in_times,_level	180de8806d6b95a1	A
 cadfonts/sign_B_in_times,_level	af50b32570dfef52	B
 cadfonts/sign_C_in_times,_level	e087792da19f5450	C?
@@ -1264,10 +1264,10 @@ cadfonts/sign_2_in_times,_small	0bb64fab82b9a7f4	2
 cadfonts/sign_3_in_times,_small	5bd2fd06a1f39343	3?
 cadfonts/sign_4_in_times,_small	eceb797723dd62d2	4
 cadfonts/sign_5_in_times,_small	8efade8970387117	5
-cadfonts/sign_6_in_times,_small	c9baeb36324dd082	6
+cadfonts/sign_6_in_times,_small	b5328ea16835353f	6?
 cadfonts/sign_7_in_times,_small	e76e27288e30ee5d	7
 cadfonts/sign_8_in_times,_small	01f0a29718145b73	8
-cadfonts/sign_9_in_times,_small	98955361a3092c9f	9
+cadfonts/sign_9_in_times,_small	02838796adef7e58	9?
 cadfonts/sign_A_in_times,_small	9f31935c0eb0ae12	A
 cadfonts/sign_B_in_times,_small	840f0c874c799335	B
 cadfonts/sign_C_in_times,_small	9e65ec4e6b3efa72	C?
@@ -1390,10 +1390,10 @@ cadfonts/sign_2_in_times-italic,_level	59ed46f6eeeaa3f5	2
 cadfonts/sign_3_in_times-italic,_level	5df85942824d15bb	3?
 cadfonts/sign_4_in_times-italic,_level	5c738ab15b3e8cee	4
 cadfonts/sign_5_in_times-italic,_level	bd488b7b8deafd78	5
-cadfonts/sign_6_in_times-italic,_level	666e072acb608aae	6
+cadfonts/sign_6_in_times-italic,_level	ffb7bc9304c0d264	6?
 cadfonts/sign_7_in_times-italic,_level	bce8e8ca88547d56	7
 cadfonts/sign_8_in_times-italic,_level	9f738c5800868134	8
-cadfonts/sign_9_in_times-italic,_level	6a7be9d7654969df	9
+cadfonts/sign_9_in_times-italic,_level	c6dec3120f7a99d2	9?
 cadfonts/sign_A_in_times-italic,_level	e9935b92dfd2fb63	A
 cadfonts/sign_B_in_times-italic,_level	7726aa56c903df3e	B
 cadfonts/sign_C_in_times-italic,_level	3df27501d8b2c3ed	C?
@@ -1427,7 +1427,7 @@ cadfonts/sign_d_in_times-italic,_level	23977be615541eb4	d
 cadfonts/sign_e_in_times-italic,_level	2cef4587092b2565	e
 cadfonts/sign_f_in_times-italic,_level	6258c4ebf45092e9	f
 cadfonts/sign_g_in_times-italic,_level	ad3991cb85073330	g
-cadfonts/sign_h_in_times-italic,_level	8578a378a413f349	h
+cadfonts/sign_h_in_times-italic,_level	7bc79c74c099e77f	h?
 cadfonts/sign_i_in_times-italic,_level	b6a5399e6c8e631b	z? ¦ .?
 cadfonts/sign_j_in_times-italic,_level	5b1d391d70dd67bf	J? ¦ .?
 cadfonts/sign_k_in_times-italic,_level	355771d8ff179741	k
@@ -1462,10 +1462,10 @@ cadfonts/sign_2_in_times-italic,_small	3b5b16c1f9446358	2
 cadfonts/sign_3_in_times-italic,_small	f405c99f2d3b26db	E?
 cadfonts/sign_4_in_times-italic,_small	c21fad152bb678e2	4
 cadfonts/sign_5_in_times-italic,_small	a8ab5ef604ab0c14	S?
-cadfonts/sign_6_in_times-italic,_small	f598456e4c4be601	6
+cadfonts/sign_6_in_times-italic,_small	b8bdbcbef7c0b90a	6?
 cadfonts/sign_7_in_times-italic,_small	9a369c741acf4a82	7
 cadfonts/sign_8_in_times-italic,_small	13ce07c314b7f652	8
-cadfonts/sign_9_in_times-italic,_small	088896b089b9a56f	9
+cadfonts/sign_9_in_times-italic,_small	7ba6cfadcadc0ee7	9?
 cadfonts/sign_A_in_times-italic,_small	4658bb3d18130a2c	A
 cadfonts/sign_B_in_times-italic,_small	353b1a4de1c82085	B
 cadfonts/sign_C_in_times-italic,_small	b9929e484aa0aef9	C?
@@ -1499,7 +1499,7 @@ cadfonts/sign_d_in_times-italic,_small	a045883375a4ba4c	d
 cadfonts/sign_e_in_times-italic,_small	daf669d9b53cbdf1	e
 cadfonts/sign_f_in_times-italic,_small	17055148503422f1	f
 cadfonts/sign_g_in_times-italic,_small	db21bb872a92cb9b	g
-cadfonts/sign_h_in_times-italic,_small	36dd2e29556d472e	h
+cadfonts/sign_h_in_times-italic,_small	48ecddaba9fdc467	h?
 cadfonts/sign_i_in_times-italic,_small	412ea3ca76718435	z? ¦ .?
 cadfonts/sign_j_in_times-italic,_small	b671a2f6a5773e6f	J? ¦ .?
 cadfonts/sign_k_in_times-italic,_small	1a3c33e317ae2ca1	k
@@ -1588,10 +1588,10 @@ cadfonts/sign_2_in_baskerville,_level	36a4630f46f5402c	2
 cadfonts/sign_3_in_baskerville,_level	e13cf796e958b934	8?
 cadfonts/sign_4_in_baskerville,_level	ee89cc85c6a38dd0	4
 cadfonts/sign_5_in_baskerville,_level	59b9780c0f6b0d02	5
-cadfonts/sign_6_in_baskerville,_level	2cca3ef6811ddda0	6
+cadfonts/sign_6_in_baskerville,_level	dca70dc304fc49c8	6?
 cadfonts/sign_7_in_baskerville,_level	0c7a985f3b156cd8	7
 cadfonts/sign_8_in_baskerville,_level	e6e56748339d6311	8
-cadfonts/sign_9_in_baskerville,_level	c74cb4dd56457f44	9
+cadfonts/sign_9_in_baskerville,_level	1d2071b498039598	9?
 cadfonts/sign_A_in_baskerville,_level	e864bb61eabf3c38	A
 cadfonts/sign_B_in_baskerville,_level	5ca48830496a6bfd	B
 cadfonts/sign_C_in_baskerville,_level	8b86c984d8bda21c	C?
@@ -1660,10 +1660,10 @@ cadfonts/sign_2_in_baskerville,_small	162b808882e08d37	2
 cadfonts/sign_3_in_baskerville,_small	a532cbdd4e396c1c	8?
 cadfonts/sign_4_in_baskerville,_small	29c29e165f8f0ae0	4
 cadfonts/sign_5_in_baskerville,_small	d9ee8b3801815225	5
-cadfonts/sign_6_in_baskerville,_small	f3a77ce65c181c56	6
+cadfonts/sign_6_in_baskerville,_small	dfc3efe9ce58e1c1	6?
 cadfonts/sign_7_in_baskerville,_small	764409408b2f5d02	7
 cadfonts/sign_8_in_baskerville,_small	352467fc568d88a1	8
-cadfonts/sign_9_in_baskerville,_small	34b1f9675a3f2f7e	9
+cadfonts/sign_9_in_baskerville,_small	6453e232737ab193	9?
 cadfonts/sign_A_in_baskerville,_small	9af420dd43ea917a	A
 cadfonts/sign_B_in_baskerville,_small	3677100d87fd8f83	B
 cadfonts/sign_C_in_baskerville,_small	f5a209998b50313d	C?
@@ -1786,10 +1786,10 @@ cadfonts/sign_2_in_baskerville-italic,_level	1c376b9a7c2e225c	2
 cadfonts/sign_3_in_baskerville-italic,_level	6818f8d0ef8bc321	8?
 cadfonts/sign_4_in_baskerville-italic,_level	ab37e7c8b7865a29	4
 cadfonts/sign_5_in_baskerville-italic,_level	2ca6819caddd18ce	5
-cadfonts/sign_6_in_baskerville-italic,_level	95edd6a7c876daeb	6
+cadfonts/sign_6_in_baskerville-italic,_level	1839af67dcbf5c73	6?
 cadfonts/sign_7_in_baskerville-italic,_level	f9358ff19d0098b3	7?
 cadfonts/sign_8_in_baskerville-italic,_level	842b654df2c25322	8
-cadfonts/sign_9_in_baskerville-italic,_level	418a71f947dbc5d6	9
+cadfonts/sign_9_in_baskerville-italic,_level	58e9951925726c00	9?
 cadfonts/sign_A_in_baskerville-italic,_level	4e46c0f21f95a4ec	A
 cadfonts/sign_B_in_baskerville-italic,_level	064467c12e9db42f	B
 cadfonts/sign_C_in_baskerville-italic,_level	c63973c34ae699b5	C?
@@ -1858,10 +1858,10 @@ cadfonts/sign_2_in_baskerville-italic,_small	571198dec1fcddc8	2
 cadfonts/sign_3_in_baskerville-italic,_small	bedd9c7ba3e3c886	8?
 cadfonts/sign_4_in_baskerville-italic,_small	9ae9e33ceb1dfab5	4
 cadfonts/sign_5_in_baskerville-italic,_small	a48233d457642e11	5
-cadfonts/sign_6_in_baskerville-italic,_small	0fc117cd145defd0	6
+cadfonts/sign_6_in_baskerville-italic,_small	344dc055a09b58da	6?
 cadfonts/sign_7_in_baskerville-italic,_small	5266b0536ad43ca2	7?
 cadfonts/sign_8_in_baskerville-italic,_small	e91dfc6b12182dde	8
-cadfonts/sign_9_in_baskerville-italic,_small	67f35b693c41fda5	9
+cadfonts/sign_9_in_baskerville-italic,_small	48fcd8aa5e1d1aa0	9?
 cadfonts/sign_A_in_baskerville-italic,_small	6b01d9b13197f0db	A
 cadfonts/sign_B_in_baskerville-italic,_small	a3ab4c43525763fc	B
 cadfonts/sign_C_in_baskerville-italic,_small	903895570388f269	C?
@@ -1984,10 +1984,10 @@ cadfonts/sign_2_in_plain,_level	a03c363c563e39f5	2
 cadfonts/sign_3_in_plain,_level	97c984cfc8b19e9e	3
 cadfonts/sign_4_in_plain,_level	d8630b534d2db590	4
 cadfonts/sign_5_in_plain,_level	95415b742d4139f2	5
-cadfonts/sign_6_in_plain,_level	9f3bf6f5a0ca29c3	6
+cadfonts/sign_6_in_plain,_level	7d67e8754f233a8e	6?
 cadfonts/sign_7_in_plain,_level	3a53e7cd302869b2	7
 cadfonts/sign_8_in_plain,_level	4c6cd55aac187795	8
-cadfonts/sign_9_in_plain,_level	12f7014813f08ba1	9
+cadfonts/sign_9_in_plain,_level	085a637b1fb81382	9?
 cadfonts/sign_A_in_plain,_level	281e0f64065e36a1	A
 cadfonts/sign_B_in_plain,_level	4bc1ba6207375f27	B
 cadfonts/sign_C_in_plain,_level	9fe2ee329ae9c71a	C?
@@ -2021,7 +2021,7 @@ cadfonts/sign_d_in_plain,_level	8885db5ceaf55c64	d
 cadfonts/sign_e_in_plain,_level	ac83db6507001110	e
 cadfonts/sign_f_in_plain,_level	812e4ec2b717465e	f
 cadfonts/sign_g_in_plain,_level	5a413b199f7c70c0	g
-cadfonts/sign_h_in_plain,_level	b4797b5eefdcdc56	h
+cadfonts/sign_h_in_plain,_level	3be9db07973b3a1e	h?
 cadfonts/sign_i_in_plain,_level	37b99854630cdba7	I? ¦ .?
 cadfonts/sign_j_in_plain,_level	5b3ef665f3526c0d	]? ¦ .?
 cadfonts/sign_k_in_plain,_level	1ee960a2f486e485	k
@@ -2056,10 +2056,10 @@ cadfonts/sign_2_in_plain,_small	09845b59544b1299	2
 cadfonts/sign_3_in_plain,_small	4293328c4aabf13d	3
 cadfonts/sign_4_in_plain,_small	6ef693e3849370fd	4
 cadfonts/sign_5_in_plain,_small	5e6d745978aa2b29	5
-cadfonts/sign_6_in_plain,_small	44624a2d07baaa07	6
+cadfonts/sign_6_in_plain,_small	96213894493f2fde	6?
 cadfonts/sign_7_in_plain,_small	d335a40118a35788	7
 cadfonts/sign_8_in_plain,_small	ed0f56622429ed43	8
-cadfonts/sign_9_in_plain,_small	cc44daf4486c3cbe	9
+cadfonts/sign_9_in_plain,_small	baf0ac538c3c2b29	9?
 cadfonts/sign_A_in_plain,_small	c8a41a1311180fc7	A
 cadfonts/sign_B_in_plain,_small	50178cd75238c13e	B
 cadfonts/sign_C_in_plain,_small	4af47a95a15daaf8	C?
@@ -2093,7 +2093,7 @@ cadfonts/sign_d_in_plain,_small	ddbc02a5f5eab129	d
 cadfonts/sign_e_in_plain,_small	931059d6aa768a29	e
 cadfonts/sign_f_in_plain,_small	acdc6f6f4c8d238f	f
 cadfonts/sign_g_in_plain,_small	739c8c0d27011f86	g
-cadfonts/sign_h_in_plain,_small	2b3ebef382c75ad7	h
+cadfonts/sign_h_in_plain,_small	1f037c453a18b3a9	h?
 cadfonts/sign_i_in_plain,_small	4cce8791a287de2c	I? ¦ .?
 cadfonts/sign_j_in_plain,_small	b3d1caf0c0af5d07	]? ¦ .?
 cadfonts/sign_k_in_plain,_small	03cba187ab7bb49b	k
@@ -2127,14 +2127,14 @@ cadfonts/row_1_I_l_7_in_plain,_level	2549969376e84b5c	11 17?
 cadfonts/row_5_S_in_plain,_level	f622e8b6724b9b27	5 S
 cadfonts/row_8_B_3_in_plain,_level	f865c15bac9fa831	8 B 3
 cadfonts/row_2_Z_in_plain,_level	9f8c8e14df3db654	2 Z
-cadfonts/row_6_G_in_plain,_level	c83ac995e969b44c	6 G
+cadfonts/row_6_G_in_plain,_level	d3e3d5c4eada3b72	6 G?
 cadfonts/row_U_V_in_plain,_level	7efe9b22afb5f386	U V
 cadfonts/row_0_O_D_Q_in_plain,_small	051cdd5a9e41a87c	O O D Q?
 cadfonts/row_1_I_l_7_in_plain,_small	be02a96614acc49f	11 17?
 cadfonts/row_5_S_in_plain,_small	a770cb21722633cb	5 S
 cadfonts/row_8_B_3_in_plain,_small	4d17a6b9293f9943	8 B 3
 cadfonts/row_2_Z_in_plain,_small	0bf3a06e6ad85853	2 Z
-cadfonts/row_6_G_in_plain,_small	2445f95c64a8ede3	6 G
+cadfonts/row_6_G_in_plain,_small	1e886a040b110b03	6 G?
 cadfonts/row_U_V_in_plain,_small	84bc9ee79fb5976e	U V
 cadfonts/text_Ø12.5_in_plain,_level	5d6b7302ac239438	Ø12.5
 cadfonts/text_4X_Ø6.6_THRU_in_plain,_level	015a13aebf1ee387	4X Ø6.6 THRU
@@ -2170,7 +2170,7 @@ cadfonts/text_Ø12.5_in_plain,_slanted	fb9e3d0e863363b8	Ø12.5?
 cadfonts/text_4X_Ø6.6_THRU_in_plain,_slanted	508f7df7e4876ade	4X Ø6.6 THRU?
 cadfonts/text_R.25_in_plain,_slanted	e1ff356ff4d4f0a4	R.25?
 cadfonts/text_1_1/2_in_plain,_slanted	b20ca76f4ae6abb0	1 1/2?
-cadfonts/text_.500±.005_in_plain,_slanted	991bc327e4febed9	005 ¦ 'X? ¦ .500 ¦ .?
+cadfonts/text_.500±.005_in_plain,_slanted	729af76c46f0033f	005? ¦ 'X? ¦ .500 ¦ .?
 cadfonts/text_1/4-20_UNC_in_plain,_slanted	4d8f9573d8089fd0	1/4-20 UNC?
 cadfonts/text_M8X1.25_in_plain,_slanted	6d0ef1cfb2c62fb7	M8X1.25?
 cadfonts/text_DIA_in_plain,_slanted	855f38bb959337c9	DIA
@@ -2182,10 +2182,10 @@ cadfonts/sign_2_in_letter-gothic,_level	975c0caefdcf7dfd	2
 cadfonts/sign_3_in_letter-gothic,_level	e2ff6ed6054adb2e	3
 cadfonts/sign_4_in_letter-gothic,_level	a002afe19562b966	�?
 cadfonts/sign_5_in_letter-gothic,_level	b0090d848580d824	5
-cadfonts/sign_6_in_letter-gothic,_level	6b6005f51985b374	6
+cadfonts/sign_6_in_letter-gothic,_level	f84f6fc9fd5c856d	6?
 cadfonts/sign_7_in_letter-gothic,_level	2f08674196008bea	7
 cadfonts/sign_8_in_letter-gothic,_level	145ca15b57113b14	8
-cadfonts/sign_9_in_letter-gothic,_level	8c843255f518147a	9
+cadfonts/sign_9_in_letter-gothic,_level	37d78459f00bf2e7	9?
 cadfonts/sign_A_in_letter-gothic,_level	ae2ae833957dda11	A
 cadfonts/sign_B_in_letter-gothic,_level	712df2bdb3bf9c9d	B
 cadfonts/sign_C_in_letter-gothic,_level	79e19c06f2639298	C?
@@ -2219,7 +2219,7 @@ cadfonts/sign_d_in_letter-gothic,_level	7532978dc2e07788	d
 cadfonts/sign_e_in_letter-gothic,_level	a8f6a1870c3ecea9	e
 cadfonts/sign_f_in_letter-gothic,_level	24651788696c7806	f
 cadfonts/sign_g_in_letter-gothic,_level	9b296bc8ed878a91	g
-cadfonts/sign_h_in_letter-gothic,_level	4238d0af90cbe9f1	h
+cadfonts/sign_h_in_letter-gothic,_level	e1db76dd8af5c802	h?
 cadfonts/sign_i_in_letter-gothic,_level	1d5b740cc8cde9ae	.T?
 cadfonts/sign_j_in_letter-gothic,_level	d0847070fd6e143d	]? ¦ .?
 cadfonts/sign_k_in_letter-gothic,_level	3d3a8454f9a4ab93	k
@@ -2254,10 +2254,10 @@ cadfonts/sign_2_in_letter-gothic,_small	f3965649cee99ac8	2
 cadfonts/sign_3_in_letter-gothic,_small	40baf89d0dec396d	3
 cadfonts/sign_4_in_letter-gothic,_small	e228586234f4c94a	�?
 cadfonts/sign_5_in_letter-gothic,_small	8f44bd802c9616be	5
-cadfonts/sign_6_in_letter-gothic,_small	5bd666b4284ff599	6
+cadfonts/sign_6_in_letter-gothic,_small	8bfe1247733d9efc	6?
 cadfonts/sign_7_in_letter-gothic,_small	48b9330ba87a7ed9	7
 cadfonts/sign_8_in_letter-gothic,_small	1d162b1c4dff4199	8
-cadfonts/sign_9_in_letter-gothic,_small	4823376d8eb840d2	9
+cadfonts/sign_9_in_letter-gothic,_small	62cfa9fa0dc97d48	9?
 cadfonts/sign_A_in_letter-gothic,_small	c9c7e3c6afc5b597	A
 cadfonts/sign_B_in_letter-gothic,_small	71f29bdc6282fb51	B
 cadfonts/sign_C_in_letter-gothic,_small	c0acb756c4d51f03	C?
@@ -2291,7 +2291,7 @@ cadfonts/sign_d_in_letter-gothic,_small	64a934f66615e33c	d
 cadfonts/sign_e_in_letter-gothic,_small	1f3417553d4a9d26	e
 cadfonts/sign_f_in_letter-gothic,_small	a5c4925687f8df64	f
 cadfonts/sign_g_in_letter-gothic,_small	ebb6cff29c919266	g
-cadfonts/sign_h_in_letter-gothic,_small	050127d2ecd2284e	h
+cadfonts/sign_h_in_letter-gothic,_small	1df3a3171d846543	h?
 cadfonts/sign_i_in_letter-gothic,_small	037db4d20fb7a03c	.T?
 cadfonts/sign_j_in_letter-gothic,_small	e161024486b20a64	]? ¦ .?
 cadfonts/sign_k_in_letter-gothic,_small	000471faf8f6e390	k
@@ -2325,47 +2325,47 @@ cadfonts/row_1_I_l_7_in_letter-gothic,_level	99dbd460db0e534e	7 ¦ l? ¦ I? ¦ 1
 cadfonts/row_5_S_in_letter-gothic,_level	c6829bbf13a40659	S ¦ 5
 cadfonts/row_8_B_3_in_letter-gothic,_level	5d5daaa1b5bdf5c4	3 ¦ B ¦ 8
 cadfonts/row_2_Z_in_letter-gothic,_level	1387d935ef037416	Z ¦ 2
-cadfonts/row_6_G_in_letter-gothic,_level	8bb1c349946e1b2f	6 G
+cadfonts/row_6_G_in_letter-gothic,_level	a17847b347ac1190	6 G?
 cadfonts/row_U_V_in_letter-gothic,_level	4e5ce38ad5e0cba9	U V
 cadfonts/row_0_O_D_Q_in_letter-gothic,_small	d5b87e1200b8c154	O O D Q?
 cadfonts/row_1_I_l_7_in_letter-gothic,_small	952b0d55f346c7e9	7 ¦ l? ¦ I? ¦ 1?
 cadfonts/row_5_S_in_letter-gothic,_small	c9a53b6b18c36eac	S ¦ 5
 cadfonts/row_8_B_3_in_letter-gothic,_small	6adf6f807cfc4343	3 ¦ B ¦ 8
 cadfonts/row_2_Z_in_letter-gothic,_small	08ba00a81765fe28	Z ¦ 2
-cadfonts/row_6_G_in_letter-gothic,_small	3183d67d8f1b19f9	6 G
+cadfonts/row_6_G_in_letter-gothic,_small	beb6157d1dc52faa	6 G?
 cadfonts/row_U_V_in_letter-gothic,_small	3a5da543e0dfb8cc	U V
 cadfonts/text_Ø12.5_in_letter-gothic,_level	270c4e4f19b14955	Ø12.5?
 cadfonts/text_4X_Ø6.6_THRU_in_letter-gothic,_level	a58c726708b3fb9e	�X Ø6.6 THRU?
-cadfonts/text_R.25_in_letter-gothic,_level	4b1cf163fa4a9633	.25 ¦ R
+cadfonts/text_R.25_in_letter-gothic,_level	b25d9c785b948b63	.25? ¦ R?
 cadfonts/text_1_1/2_in_letter-gothic,_level	5a1f6e13cc34df5e	1/2? ¦ 1?
-cadfonts/text_.500±.005_in_letter-gothic,_level	8bd37c8159c1f994	.005 ¦ ± ¦ .500
-cadfonts/text_1/4-20_UNC_in_letter-gothic,_level	f594ad89cdf87a38	UNC ¦ 20 ¦ 1/�? ¦ -?
+cadfonts/text_.500±.005_in_letter-gothic,_level	8c0127f25bbd66ff	.005? ¦ ±? ¦ .500?
+cadfonts/text_1/4-20_UNC_in_letter-gothic,_level	a2944b2bb167533e	UNC ¦ 20? ¦ 1/�? ¦ -?
 cadfonts/text_M8X1.25_in_letter-gothic,_level	3650fb684542cfba	M8X1.25?
 cadfonts/text_DIA_in_letter-gothic,_level	3e2abf70f67d07d9	DIA
 cadfonts/text_DEEP_in_letter-gothic,_level	cc2a7fbb010f55ad	DEEP
 cadfonts/text_TYP_in_letter-gothic,_level	8c2fcdda48d5ff74	TYP
 cadfonts/text_Ø12.5_in_letter-gothic,_small	22c0b7275305f189	Ø12.5?
 cadfonts/text_4X_Ø6.6_THRU_in_letter-gothic,_small	3b40590594460fe0	�X Ø6.6 THRU?
-cadfonts/text_R.25_in_letter-gothic,_small	c10ca59a09b460c0	.25 ¦ R
+cadfonts/text_R.25_in_letter-gothic,_small	718f73417e85b45e	.25? ¦ R?
 cadfonts/text_1_1/2_in_letter-gothic,_small	2391fabf42bfa95e	1/2? ¦ 1?
-cadfonts/text_.500±.005_in_letter-gothic,_small	c91a31c5acd96250	.005 ¦ ± ¦ .500
-cadfonts/text_1/4-20_UNC_in_letter-gothic,_small	74484aa37de76ff4	UNC ¦ 20 ¦ 1/�? ¦ -?
+cadfonts/text_.500±.005_in_letter-gothic,_small	a18e68dcc35cdac1	.005? ¦ ±? ¦ .500?
+cadfonts/text_1/4-20_UNC_in_letter-gothic,_small	4188dd0a760f7749	UNC ¦ 20? ¦ 1/�? ¦ -?
 cadfonts/text_M8X1.25_in_letter-gothic,_small	ff61722584d4d63e	M8X1.25?
 cadfonts/text_DIA_in_letter-gothic,_small	3cd3933d7da63ecb	DIA
 cadfonts/text_DEEP_in_letter-gothic,_small	7ec33061926ead6e	DEEP
 cadfonts/text_TYP_in_letter-gothic,_small	d4ccf05c8ae12f27	TYP
 cadfonts/text_Ø12.5_in_letter-gothic,_upright	818a2fac427d279a	Ø12.5?
 cadfonts/text_4X_Ø6.6_THRU_in_letter-gothic,_upright	bd25858076c8c4f6	�X Ø6.6 THRU?
-cadfonts/text_R.25_in_letter-gothic,_upright	e760d5abfa16232b	.25 ¦ R
+cadfonts/text_R.25_in_letter-gothic,_upright	24b244d7e488e095	.25? ¦ R?
 cadfonts/text_1_1/2_in_letter-gothic,_upright	a68b325ef0891cdd	1? ¦ 1/2?
 cadfonts/text_.500±.005_in_letter-gothic,_upright	3c37a1da14381894	+1? ¦ .005 ¦ .500
-cadfonts/text_1/4-20_UNC_in_letter-gothic,_upright	678c65eb1da4818c	20 ¦ UNC ¦ 1/�? ¦ -?
+cadfonts/text_1/4-20_UNC_in_letter-gothic,_upright	da4954e5fa55d3aa	20? ¦ UNC ¦ 1/�? ¦ -?
 cadfonts/text_M8X1.25_in_letter-gothic,_upright	0616b22c82df986c	M8X1.25?
 cadfonts/text_DIA_in_letter-gothic,_upright	b5a23a98c652a035	DIA
 cadfonts/text_DEEP_in_letter-gothic,_upright	795881945377f1a6	DEEP
 cadfonts/text_TYP_in_letter-gothic,_upright	35bb997240806766	TYP
 cadfonts/text_Ø12.5_in_letter-gothic,_slanted	22f15631adf1c645	Ø12.5?
-cadfonts/text_4X_Ø6.6_THRU_in_letter-gothic,_slanted	7a96e0420a0bc750	THRU ¦ 6 ¦ Ø6? ¦ �%? ¦ .?
+cadfonts/text_4X_Ø6.6_THRU_in_letter-gothic,_slanted	3c3b8661511715d6	THRU ¦ 6? ¦ Ø6? ¦ �%? ¦ .?
 cadfonts/text_R.25_in_letter-gothic,_slanted	512300bdaed60101	25? ¦ 8? ¦ .?
 cadfonts/text_1_1/2_in_letter-gothic,_slanted	e268872ce7c44143	1/2? ¦ 1?
 cadfonts/text_.500±.005_in_letter-gothic,_slanted	6379b1becbd376dc	.005? ¦ �+? ¦ .500?

@@ -2,7 +2,8 @@
 
 ## Not released
 
-Nothing yet.
+- **What "sure" means is one test at one place** (`src/sure.rs`): a text is sure only when the page allows no other reading of it that is nearly as good: another turn, another split, another sign, or a neighbour that can be a part of it. It only takes sureness away; no letter, place or angle changes. New marks, with the other reading where it is known: `1121` whose gap can be a blank, `1.52.5`, `S°`, `°S`, a number beside a small mark that can be its point, comma or minus, a text beside ink in its line that was not read, and the parts of `135-135`, `38,2` and `6.11±0.3` that came out apart. A text that is a size only from its other end has one in more forms: `(E6)`, `9'1`, `LL`, `LS`, `S`. **A 6, 9, 66, 98 or 196 that stands alone on its page, or whose neighbours do not say how it stands, is no longer sure, also level** (#13).
+- **What is only the rest of a value gets a mark** (#60). Where an edge of the part runs through a number of a picture, a sign can hang together with it and be lost: what is left, such as a `5` of `Ø.315` or a `2` of `24`, has the doubt `Crossed` when ink of a sign stands in its row that is in no text. A count, a `Ø`, an `R` or an `M` that came out as a text of its own has the doubt `Beside`, and so has the number behind it: `2x` and `.787`. No letter changes, and nothing gets sure by it.
 
 ## 0.1.0 (2027-01-02)
 

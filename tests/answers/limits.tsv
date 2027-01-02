@@ -9,15 +9,15 @@ two limits	narrow-2	0	116	76	0	0
 two limits	slanted	59	76	57	0	0
 angle, limits	stencil-round	6	92	94	0	0
 angle, limits	stencil-narrow	36	74	81	1	0
-angle, limits	mono	0	0	186	6	0
-angle, limits	narrow	0	16	168	8	0
+angle, limits	mono	0	0	192	0	0
+angle, limits	narrow	0	16	176	0	0
 angle, limits	plain	52	38	102	0	0
 angle, limits	typewriter	12	82	98	0	0
-angle, limits	narrow-2	0	26	158	8	0
+angle, limits	narrow-2	0	26	166	0	0
 angle, limits	slanted	15	65	111	1	0
 angle	stencil-round	43	104	45	0	0
 angle	stencil-narrow	39	148	5	0	0
-angle	mono	18	81	93	0	0
+angle	mono	16	83	93	0	0
 angle	narrow	88	66	38	0	0
 angle	plain	102	60	30	0	0
 angle	typewriter	36	132	24	0	0
