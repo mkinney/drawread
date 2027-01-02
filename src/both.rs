@@ -1,8 +1,8 @@
 //! Two readings of one page: without any row aslant, and with them. The first one is kept whole, and a row aslant comes into its
 //! place only so:
-//! - It takes a sign of a sure text only when three of its signs or more agree (`Draft::agree`). Then it has a doubt, and what was
-//!   sure is its other reading. With fewer the sure text stays as it is, and there is no row aslant; nor do fewer tear a text
-//!   apart that could be read, with a mark.
+//! - It takes the signs of a sure text only when it is longer, with all of them and more, and three of its signs or more agree
+//!   (`Draft::agree`). Then it has a doubt, and what was sure is its other reading. Else the sure text stays as it is, and there is
+//!   no row aslant. Nor do fewer than three tear a text apart that could be read, with a mark.
 //! - What is new is sure only when three of its signs or more agree and none of them was in a sure text. The same letters from
 //!   the same signs are not new: a doubt that they had stays.
 //! - No sign that the first reading handed on goes out of the answer: what is in no new text stays a text of its own, with a doubt.
@@ -20,13 +20,14 @@ impl Reader {
     /// The texts of a page, for `door.rs`.
     pub fn found(&self, page: &Page) -> Result<Read, Refusal> {
         let (sheet, large) = Sheet::of(page)?;
-        let first = self.pass(&sheet, page, large, None)?;
+        let mut first = self.pass(page, &sheet, None)?;
+        first.left += large;
         let mut held = vec![false; sheet.count()];
         for text in first.texts.iter().filter(|t| t.claim.is_sure()) {
             text.pieces.iter().for_each(|i| held[*i] = true);
         }
         // A page on which it is too much to look for rows aslant was read without them.
-        Ok(match self.pass(&sheet, page, large, Some(&held)) {
+        Ok(match self.pass(page, &sheet, Some(&held)) {
             Ok(second) if second.texts.iter().any(|t| t.aslant) => Read {
                 texts: both(first.texts, second.texts),
                 left: first.left,
@@ -111,8 +112,13 @@ fn instead(first: &[&Found], second: &[&Found]) -> Option<Vec<Found>> {
             let sure = own.claim.is_sure();
             let readable = !own.claim.doubts().contains(&Doubt::Unknown);
             let torn = own.pieces.iter().any(|i| !text.pieces.contains(i));
+            let longer = !torn && text.pieces.iter().any(|i| !own.pieces.contains(i));
             let may = text.agree || !text.aslant && taken.contains(&at);
-            if !may && (sure || readable && torn) {
+            let stays = match sure {
+                true => !(longer && text.agree),
+                false => readable && torn && !may,
+            };
+            if stays {
                 return None;
             }
             if sure || readable && !text.agree {
@@ -217,6 +223,15 @@ mod tests {
     }
 
     #[test]
+    fn what_was_sure_goes_only_into_a_longer_text() {
+        let first = || vec![text("80.90", &[0, 1, 2, 3, 4], true, None)];
+        let without_its_point = vec![text("8090", &[0, 1, 3, 4], true, Some(true))];
+        assert_eq!(said(first(), without_its_point), ["80.90"]);
+        let in_two = vec![text("80 .90", &[0, 1, 2, 3, 4], true, Some(true))];
+        assert_eq!(said(first(), in_two), ["80.90"]);
+    }
+
+    #[test]
     fn what_is_new_is_sure_only_when_three_signs_agree() {
         let first = || vec![text("2", &[0], false, None), text("5", &[1], false, None)];
         let two = vec![text("25", &[0, 1], true, Some(false))];
@@ -227,14 +242,19 @@ mod tests {
 
     #[test]
     fn the_rest_of_a_text_that_three_signs_take_from_is_marked() {
-        for (sure, other) in [(true, "200? or 25"), (false, "200")] {
-            let second = vec![
+        let second = || {
+            vec![
                 text("200", &[0, 2, 3], true, Some(true)),
                 text("5", &[1], true, None),
-            ];
-            let first = vec![text("25", &[0, 1], sure, None)];
-            assert_eq!(said(first, second), [other, "5? or 25"]);
-        }
+            ]
+        };
+        let first = |sure| vec![text("25", &[0, 1], sure, None)];
+        assert_eq!(said(first(false), second()), ["200", "5? or 25"]);
+        assert_eq!(
+            said(first(true), second()),
+            ["25"],
+            "a sure one stays whole"
+        );
         let second = vec![
             text("20", &[0, 2], true, Some(false)),
             text("5", &[1], true, None),

@@ -36,6 +36,7 @@ mod doubt;
 mod draft;
 mod form;
 mod frame;
+mod gap;
 mod heads;
 mod ink;
 mod joined;
@@ -66,6 +67,8 @@ mod stubs;
 mod through;
 mod torn;
 mod turn;
+mod twice;
+mod whole;
 
 pub use door::{Answer, Text};
 pub use doubt::Doubt;

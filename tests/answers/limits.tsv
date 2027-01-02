@@ -1,33 +1,33 @@
 set	font	right	right, marked	wrong, marked	WRONG	nothing
 two limits	stencil-round	0	117	75	0	0
 two limits	stencil-narrow	0	125	67	0	0
-two limits	mono	0	18	169	5	0
+two limits	mono	0	125	67	0	0
 two limits	narrow	111	38	43	0	0
 two limits	plain	0	138	54	0	0
-two limits	typewriter	0	13	166	13	0
+two limits	typewriter	0	83	109	0	0
 two limits	narrow-2	0	116	76	0	0
-two limits	slanted	98	37	57	0	0
+two limits	slanted	59	76	57	0	0
 angle, limits	stencil-round	6	92	94	0	0
 angle, limits	stencil-narrow	36	74	81	1	0
-angle, limits	mono	0	0	170	22	0
+angle, limits	mono	0	0	186	6	0
 angle, limits	narrow	0	16	168	8	0
 angle, limits	plain	52	38	102	0	0
-angle, limits	typewriter	12	24	95	61	0
+angle, limits	typewriter	12	82	98	0	0
 angle, limits	narrow-2	0	26	158	8	0
-angle, limits	slanted	19	61	111	1	0
+angle, limits	slanted	15	65	111	1	0
 angle	stencil-round	43	104	45	0	0
 angle	stencil-narrow	39	148	5	0	0
-angle	mono	18	70	86	18	0
+angle	mono	18	81	93	0	0
 angle	narrow	88	66	38	0	0
 angle	plain	102	60	30	0	0
-angle	typewriter	36	118	22	16	0
-angle	narrow-2	46	79	67	0	0
+angle	typewriter	36	132	24	0	0
+angle	narrow-2	44	81	67	0	0
 angle	slanted	25	51	116	0	0
 one 0	stencil-round	0	17	175	0	0
 one 0	stencil-narrow	0	35	157	0	0
-one 0	mono	0	82	95	15	0
+one 0	mono	0	95	97	0	0
 one 0	narrow	6	24	162	0	0
 one 0	plain	0	26	166	0	0
-one 0	typewriter	0	18	158	16	0
+one 0	typewriter	0	23	169	0	0
 one 0	narrow-2	0	39	153	0	0
-one 0	slanted	8	29	152	0	3
+one 0	slanted	6	31	152	0	3

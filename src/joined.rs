@@ -14,6 +14,8 @@ const OFTEN: usize = 3;
 /// two digits of one number.
 const SHARED: f64 = 0.5;
 const APART: f64 = 0.62;
+/// And less than this, where a point stands at one of the two ends: some fonts give it the room of a digit.
+const AT_POINT: f64 = 0.8;
 
 /// Marks each text with a sign that is wider than its like. `Found::wide` has the widths.
 pub fn joined(texts: &mut [Found]) {
@@ -38,10 +40,13 @@ pub fn joined(texts: &mut [Found]) {
     }
 }
 
-/// Two texts of one line, with a digit at the ends that face each other and less room between them than between two
-/// words: one number can have come apart. `caps`: how high a capital of each text is.
-pub fn cut(texts: &mut [Found], caps: &[f64]) {
+/// Two texts of one line, with a digit at the ends that face each other, or a digit and its point at one of them, and
+/// less room between them than between two words: one number can have come apart. `caps`: how high a capital of each text is.
+/// `by_rule`: points count, as in `gap.rs`; the old way knows digits alone.
+pub fn cut(texts: &mut [Found], caps: &[f64], by_rule: bool) {
     let digit = |c: Option<char>| c.is_some_and(|c| c.is_ascii_digit());
+    let point = |c: char| by_rule && ".,".contains(c);
+    let letters = |i: usize| texts[i].claim.value().letters.as_str();
     let mut both: Vec<usize> = Vec::new();
     // Along the row, and across it from head to foot.
     let sides = |t: &Found| {
@@ -57,11 +62,11 @@ pub fn cut(texts: &mut [Found], caps: &[f64]) {
     let ends: Vec<usize> = read
         .iter()
         .copied()
-        .filter(|i| digit(texts[*i].claim.value().letters.chars().last()))
+        .filter(|i| digit(letters(*i).trim_end_matches(point).chars().last()))
         .collect();
     let mut begins: Vec<usize> = read
         .into_iter()
-        .filter(|i| digit(texts[*i].claim.value().letters.chars().next()))
+        .filter(|i| digit(letters(*i).trim_start_matches(point).chars().next()))
         .collect();
     // In the order in which they begin, so that only those near the end of a text are looked at.
     let head = |i: usize| sides(&texts[i]).0[0];
@@ -70,7 +75,7 @@ pub fn cut(texts: &mut [Found], caps: &[f64]) {
         let end = sides(&texts[*a]).0[1];
         let from = begins.partition_point(|b| head(*b) < end - SHARED * caps[*a]);
         let near = begins[from..].iter();
-        let near = near.take_while(|b| head(**b) < end + APART * caps[*a]);
+        let near = near.take_while(|b| head(**b) < end + AT_POINT * caps[*a]);
         for b in near.filter(|b| *b != a) {
             if (texts[*a].turned - texts[*b].turned).abs() > 10.0 {
                 continue;
@@ -79,7 +84,14 @@ pub fn cut(texts: &mut [Found], caps: &[f64]) {
             let cap = caps[*a].min(caps[*b]);
             let shared = across[1].min(beside[1]) - across[0].max(beside[0]);
             let room = next[0] - along[1];
-            if shared > SHARED * cap && (-SHARED * cap..APART * cap).contains(&room) {
+            let pointed = [letters(*a).ends_with(point), letters(*b).starts_with(point)];
+            // `1.` and `.5` are no number.
+            let apart = match pointed {
+                [false, false] => APART,
+                [true, true] => continue,
+                _ => AT_POINT,
+            };
+            if shared > SHARED * cap && (-SHARED * cap..apart * cap).contains(&room) {
                 both.extend([*a, *b]);
             }
         }
@@ -133,9 +145,19 @@ mod tests {
             at("7", [10.0, 21.0, 16.0, 31.0]),
             at("THRU", [47.0, 10.0, 80.0, 20.0]),
         ];
-        cut(&mut texts, &[10.0; 5]);
+        cut(&mut texts, &[10.0; 5], true);
         let marks: Vec<usize> = texts.iter().map(|t| t.claim.doubts().len()).collect();
         assert_eq!(marks, [1, 1, 0, 0, 0]);
+        let mut texts = vec![
+            at("1.", [10.0, 10.0, 15.0, 20.0]),
+            at("6", [22.0, 10.0, 28.0, 20.0]),
+            at(".5", [35.0, 10.0, 41.0, 20.0]),
+            at("2.", [60.0, 10.0, 66.0, 20.0]),
+            at("3", [75.0, 10.0, 81.0, 20.0]),
+        ];
+        cut(&mut texts, &[10.0; 5], true);
+        let marks: Vec<usize> = texts.iter().map(|t| t.claim.doubts().len()).collect();
+        assert_eq!(marks, [1, 1, 1, 0, 0], "a point has the room of a digit");
     }
 
     #[test]

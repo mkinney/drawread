@@ -37,18 +37,19 @@ fn alike(signs: &[Span]) -> bool {
 /// stand level beside each other are no two of them, when their middles are 0.6 of a capital apart or more: along such a direction one
 /// of them misses its lines.
 pub fn agree(row: &Draft) -> bool {
-    let (Lines { top, base, .. }, most) = (row.lines, EXACT * row.high());
-    // The bar of a Ø stands out of its row at the head and at the foot: three others have to agree.
-    let out = |s: &Span| s.v0 < top - most && s.v1 > base + most;
-    let signs: Vec<Span> = row.spans.iter().filter(|s| !out(s)).copied().collect();
-    let off = |s: &Span| (s.v0 - top).abs().max((s.v1 - base).abs());
     let gaps = || row.spans.windows(2).map(|w| w[1].u0 - w[0].u1);
     let uneven = gaps().fold(f64::MIN, f64::max) - gaps().fold(f64::MAX, f64::min);
-    signs.len() > 2
-        && leans(&row.frame)
-        && signs.iter().all(|s| off(s) <= most)
-        && alike(&signs)
-        && uneven <= EVEN * row.high()
+    in_line(&row.spans, &row.lines, &row.frame) && uneven <= EVEN * row.high()
+}
+
+/// The same, but for the spacing: of a number with much room at its point `gap.rs` says whether it is one.
+pub fn in_line(spans: &[Span], lines: &Lines, frame: &Frame) -> bool {
+    let (Lines { top, base, .. }, most) = (*lines, EXACT * lines.cap());
+    // The bar of a Ø stands out of its row at the head and at the foot: three others have to agree.
+    let out = |s: &Span| s.v0 < top - most && s.v1 > base + most;
+    let signs: Vec<Span> = spans.iter().filter(|s| !out(s)).copied().collect();
+    let off = |s: &Span| (s.v0 - top).abs().max((s.v1 - base).abs());
+    signs.len() > 2 && leans(frame) && signs.iter().all(|s| off(s) <= most) && alike(&signs)
 }
 
 /// Do the pieces of this row read as writing, from one of its ends? Dashes, crosses and specks of a drawing stand in line

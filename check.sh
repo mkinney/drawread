@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # All that has to hold before a pull request goes in. The job `test` of the CI runs the same.
 #
-#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the limits and the sheets, and the count of the values
+#     ./check.sh            format, clippy, tests, the judges of the signs, the traps, the limits, the sheets and the room at a point, and the count of the values
 #     ./check.sh --write    the same, and the lists of what is read today are made new: look at their diff
 #     ./check.sh --daily    what is slow: the damaged sheets, the large set of signs, values by chance at each angle, sizes with their limits by chance, the network taught again
 #     ./check.sh --daily NAME...    only these parts of it, as the jobs of the CI do: damaged, chance, sizes, large-1 to large-4, taught
@@ -50,6 +50,7 @@ lint() {
 build() { cargo build --locked --release --all-features --examples --tests; }
 page() { cargo build --locked --release --lib --target wasm32-unknown-unknown; }
 fonts() { python3 -I tests/signs/fonts.py --check; }
+gaps() { judge gaps $write && judge before $write && judge before --rows $write; }
 packs_of_signs() { fonts && judge doors pack; }
 tests() { cargo test --locked --release --all-features -- --nocapture; }
 signs() { judge run doors $write && judge alike $write && judge turned traps $write && judge beside $write; }
@@ -126,9 +127,10 @@ step tests tests &
 step signs signs &
 step sheets sheets &
 step limits judge limits $write &
+step gaps gaps &
 step page page &
 all_well
 echo
-grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^limits:\|^sheets:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/limits.log" "$logs/sheets.log"
+grep -h '^doors:\|^alike:\|^traps:\|^beside:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^WRONG WITHOUT' "$logs/signs.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log"
 grep -h '^[0-9]* values: \|^[0-9]* values turned: \|^[0-9]* are right level and not turned' "$logs/tests.log"
 echo "All is well, $SECONDS s"

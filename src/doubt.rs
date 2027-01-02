@@ -21,6 +21,7 @@ pub enum Doubt {
     /// A line runs through the row or touches it: a sign can be hidden in it.
     Crossed,
     /// Ink of the size of a sign stands at the text and could not be read: the text can go on in it.
+    /// Or a number of the page was joined at its point, and without that there is no such text from these signs (`twice.rs`).
     Beside,
     /// A sign is wider than the same sign elsewhere on the page: it can be two that hang together (`2.` or `IN`).
     Joined,
