@@ -182,8 +182,6 @@ words: words: .250 in the font cad-slanted at 1.0 mm, clean: wanted .250, got 25
 words: words: .250 in the font cad-slanted at 2.0 mm, rough, on its side: wanted .250, got 250
 words: words: .250 in the font cad-slanted at 2.0 mm, rough: wanted .250, got 250
 words: words: .250 in the font stencil-cut at 1.5 mm, rough: wanted .250, got .25FJ
-words: words: 1/4-20 by hand, way 2, slanted: wanted 1/4-20, got 114-20
-words: words: 1/4-20 by hand, way 4, out of proportion: wanted 1/4-20, got 114-20
 words: words: 12,5 by hand, way 1, dirt: wanted 12,5, got F2,5
 words: words: 12,5 by hand, way 2, dirt: wanted 12,5, got 12.,5
 words: words: 12,5 in the font stencil-cut at 1.5 mm, rough, on its side: wanted 12,5, got 12.5

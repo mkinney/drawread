@@ -7,7 +7,7 @@ use crate::net::NONE;
 use crate::signs::digit_for;
 
 /// What stands directly behind a size, where the blank between them was too small to be seen: how it begins.
-const NOTES: [&str; 19] = [
+pub const NOTES: [&str; 19] = [
     "TYP", "THR", "MAX", "MIN", "REF", "MM", "CM", "DIA", "DEEP", "DR", "HOLE", "PL", "REAM",
     "TAP", "UN", "BC", "CB", "CS", "X",
 ];
