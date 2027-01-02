@@ -31,7 +31,8 @@ import signs  # noqa: E402
 
 ROUNDS = 12
 O = signs.bow(0.3, 0.5, 0.3, 0.5, 90, 450)
-# The letter, what it can be taken for, its strokes, its weak stroke, and words in which it stands at the place of the star.
+# The letter, what it can be taken for, its strokes, its weak stroke, words in which it stands at the place of the star, and how much they
+# lean, where they do.
 FORMS = (
     ("E", "C", [[(0.5, 1), (0, 1), (0, 0), (0.5, 0)]], [(0, 0.52), (0.42, 0.52)], "*-* HOL* R*F D*PTH"),
     ("E", "C", [signs.bow(0.32, 0.5, 0.32, 0.5, 50, 310)], [(0, 0.5), (0.42, 0.5)], "*-* HOL* R*F D*PTH"),
@@ -41,6 +42,8 @@ FORMS = (
     ("R", "P", [[(0, 0), (0, 1), (0.3, 1), *signs.bow(0.3, 0.75, 0.22, 0.25, 90, -90), (0, 0.5)]], [(0.25, 0.5), (0.52, 0)], "*5 *12 TH*U"),
     # The same with a steep leg, as in Arimo and Routed Gothic. Its words are its own, so that a fault says which R it is.
     ("R", "P", [[(0, 0), (0, 1), (0.3, 1), *signs.bow(0.3, 0.75, 0.22, 0.25, 90, -90), (0, 0.5)]], [(0.34, 0.5), (0.52, 0)], "*8 *25 *EF"),
+    # In slanted lettering, as in Routed Gothic Italic: the whole word leans, and the leg of the R stands upright.
+    ("R", "P", [[(0, 0), (0, 1), (0.3, 1), *signs.bow(0.3, 0.75, 0.22, 0.25, 90, -90), (0, 0.5)]], [(0.33, 0.5), (0.53, 0)], "*3 *32 *AD", 0.4),
     ("Q", "O", [O], [(0.34, 0.25), (0.64, -0.06)], "*-* S*"),
     ("B", "3", [[(0.04, 1), (0.3, 1), *signs.bow(0.3, 0.76, 0.22, 0.24, 90, -90), (0.1, 0.52)], [(0.3, 0.52), *signs.bow(0.3, 0.26, 0.26, 0.26, 90, -90), (0.04, 0)]], [(0, 0), (0, 1)], "*-* *5"),
     ("8", "3", [signs.bow(0.28, 0.76, 0.24, 0.24, 140, -90), signs.bow(0.28, 0.26, 0.27, 0.26, 90, -140)],
@@ -86,7 +89,8 @@ def weakened(stroke, kind, luck):
 class Case:
     def __init__(self, number, seed, form, word, kind):
         luck = random.Random(f"{seed}/{form[0]}{form[1]}/{word}/{kind}/{number}")
-        self.letter, self.taken, strong, weak, _ = form
+        self.letter, self.taken, strong, weak, _, *lean = form
+        lean = lean[0] if lean else 0.0
         self.kind, self.dpi = kind, luck.choice((100, 150, 200))
         self.says = word.replace("*", self.taken if kind == "other" else self.letter)
         narrow, self.mm = luck.choice((0.6, 0.75, 1.0)), luck.uniform(2.5, 4.0)
@@ -101,6 +105,7 @@ class Case:
                 own += weakened(weak, kind, luck) if i == star and kind != "whole" else [(weak, 1.0, 1.0)]
             else:
                 own = [(list(s), 1.0, 1.0) for _, s in self.plain(c)]
+            own = [([(x + lean * y, y) for x, y in s], wide, dark) for s, wide, dark in own]
             xs = [x for s, _, _ in own for x, _ in s]
             shapes += [([((x - min(xs)) * narrow + at, y) for x, y in s], wide, dark) for s, wide, dark in own]
             at += (max(xs) - min(xs)) * narrow + GAP

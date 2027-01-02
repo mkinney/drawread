@@ -59,10 +59,12 @@ const IN_F: [Place; 2] = [
     place('E', [0.6, 0.9], [0.95, 0.9], [0.0, 0.1]),
     place('P', [0.85, 0.27], [0.85, 0.32], [0.2, 0.0]),
 ];
-const IN_P: [Place; 3] = [
+const IN_P: [Place; 4] = [
     place('R', [0.42, 0.6], [0.88, 0.97], [0.2, 0.0]),
     // The steep leg of Arimo and Routed Gothic, beside which the line above has the leg itself on one side.
     place('R', [0.6, 0.6], [0.8, 0.97], [0.2, 0.0]),
+    // The leg of slanted lettering, as in Routed Gothic Italic, which stands upright.
+    place('R', [0.55, 0.62], [0.55, 0.97], [0.2, 0.0]),
     place('R', [0.7, 0.85], [1.0, 0.85], [0.0, 0.1]),
 ];
 const IN_RING: [Place; 2] = [
@@ -275,6 +277,22 @@ mod tests {
         assert_eq!(shown('3', [0.0, 0.0], [0.0, 20.0], 0.3), Some('8'));
         assert_eq!(shown('+', [0.0, 26.0], [10.0, 26.0], 0.3), Some('±'));
         assert_eq!(shown('1', [-6.0, 1.0], [0.0, 1.0], 0.3), Some('7'));
+    }
+
+    /// The box of a slanted P is as wide as it is high, and the leg stands upright in it.
+    #[test]
+    fn the_upright_leg_of_slanted_lettering_shows() {
+        let dark = |p: Point| match (p[0] - 13.0).abs() <= 1.0 && (11.0..20.0).contains(&p[1]) {
+            true => 0.3,
+            false => 0.0,
+        };
+        let (foreign, step) = (&|_: Point| false, 1.0);
+        let seen = Seen {
+            dark: &dark,
+            foreign,
+            step,
+        };
+        assert_eq!(other('P', &Span { u1: 20.0, ..BOX }, &seen), Some('R'));
     }
 
     #[test]
