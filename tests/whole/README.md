@@ -32,19 +32,19 @@ Counted on 2027-01-02, the 62 sizes and notes: right / right, marked / in pieces
 
 | dots per inch | before | now | junk before | junk now |
 |---|---|---|---|---|
-| 100 | 41 / 18 / 0 / 3 | 47 / 15 / 0 / 0 | 75 | 75 |
-| 150 | 39 / 21 / 1 / 1 | 45 / 16 / 1 / 0 | 93 | 93 |
+| 100 | 41 / 18 / 0 / 3 | 45 / 16 / 0 / 1 | 75 | 75 |
+| 150 | 39 / 21 / 1 / 1 | 44 / 17 / 1 / 0 | 93 | 93 |
 | 200 | 39 / 21 / 1 / 1 | 46 / 15 / 1 / 0 | 84 | 84 |
-| 300 | 42 / 18 / 1 / 1 | 47 / 14 / 1 / 0 | 83 | 83 |
-| 200, JPEG | 41 / 20 / 1 / 0 | 47 / 14 / 1 / 0 | 84 | 84 |
-| all | 202 / 98 / 4 / 6 | **232 / 74 / 4 / 0** | 419 | **419** |
+| 300 | 42 / 18 / 1 / 1 | 46 / 15 / 1 / 0 | 83 | 83 |
+| 200, JPEG | 41 / 20 / 1 / 0 | 43 / 18 / 1 / 0 | 84 | 84 |
+| all | 202 / 98 / 4 / 6 | **224 / 81 / 4 / 1** | 419 | **419** |
 
 All junk has a mark, before and now. [docs/letters.md](../../docs/letters.md#whole-sheets-and-what-is-left-of-their-lines) says which rules did it.
 
 **What is left:**
 
 - **Junk:** about seventeen on a sheet, and the issue asks for a handful. It is the heads of arrows, the dashes of hidden edges and middle lines, corners and crossings of short hidden edges, the two short strokes of a middle mark, the two circles of the sign of the projection, the rings of a thread and parts of a slanted section. Each is ink that could be a sign, so none is dropped without a rule that is right on other drawings too. Rules for heads, dashes and circles were tried, and each took real signs away.
-- **Marks on right texts:** `Ø8` and `Ø10` can be `#8` and `#10`; a lone `6` can be a 9; `1/4-20` keeps a mark by the rule for a fraction; a `12` or `15` beside the head of an arrow, and a `Ø0.375 THRU` with other ink beside it, which can hide a sign; `118°` behind a word can have a point before it; `2.500` beside ink that crosses it; `SLOT THRU`, where the blank is lost at 100 and 150 dots per inch.
+- **Marks on right texts:** `Ø8` and `Ø10` can be `#8` and `#10`; a lone `6` can be a 9; `1/4-20` keeps a mark by the rule for a fraction; a `12` or `15` beside the head of an arrow, and a `Ø0.375 THRU` with other ink beside it, which can hide a sign, also the pale blocks of a JPEG; a `10` beside ink, one of them as a marked `1O`; `118°` behind a word can have a point before it; `2.500` beside ink that crosses it; `SLOT THRU`, where the blank is lost at 100 and 150 dots per inch.
 - **The title block,** 129 texts a sheet size: 13 in all five sizes are WRONG without a mark, as before. Two are kinds of large and small letters that look alike: `Slot and pocket plate` as `slot and pocket plate`, `Step block` as `step block`, and `drawing` as `draWing`. The sizes of the part are not among them. `tests/answers/whole.tsv` has each.
 
 These five sheets are few, and one program drew them: the counts say how these are read, and not how well any sheet is.

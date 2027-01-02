@@ -462,8 +462,8 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	200-jpeg	frame	215.9 x 279.4 mm	right, marked	215.9 x 279.4 mm
 02-round-corner-plate	200-jpeg	frame	1	right, marked	1
 02-round-corner-plate	200-jpeg	frame	1	right, marked	1
-02-round-corner-plate	200-jpeg	size	Ø0.281 THRU	right	Ø0.281 THRU
-02-round-corner-plate	200-jpeg	size	C'BORE Ø0.500 ↧ 0.250	right	C'BORE Ø0.500 ↧ 0.250
+02-round-corner-plate	200-jpeg	size	Ø0.281 THRU	right, marked	Ø0.281 THRU
+02-round-corner-plate	200-jpeg	size	C'BORE Ø0.500 ↧ 0.250	right, marked	C'BORE Ø0.500 ↧ 0.250
 02-round-corner-plate	200-jpeg	size	2.500	right	2.500
 02-round-corner-plate	200-jpeg	size	0.500	right	0.500
 02-round-corner-plate	200-jpeg	size	1.250	right	1.250
@@ -473,7 +473,7 @@ sheet	view	part	says	verdict	read
 02-round-corner-plate	200-jpeg	size	2.000	right	2.000
 02-round-corner-plate	200-jpeg	size	3.125	right	3.125
 02-round-corner-plate	200-jpeg	size	4.000	right	4.000
-02-round-corner-plate	200-jpeg	size	2X Ø0.201 THRU	right	2X Ø0.201 THRU
+02-round-corner-plate	200-jpeg	size	2X Ø0.201 THRU	right, marked	2X Ø0.201 THRU
 02-round-corner-plate	200-jpeg	size	1/4-20 UNC-2B THRU	right, marked	1/4-20 UNC-2B THRU
 02-round-corner-plate	200-jpeg	frame	3	right	3
 02-round-corner-plate	200-jpeg	frame	3	right	3
@@ -769,7 +769,7 @@ sheet	view	part	says	verdict	read
 04-step-block	100	size	28	right	28
 04-step-block	100	size	50	right	50
 04-step-block	100	size	24	right	24
-04-step-block	100	size	10	right	10
+04-step-block	100	size	10	wrong, marked	1O
 04-step-block	100	size	40	right	40
 04-step-block	100	size	20	right	20
 04-step-block	100	-	212,107	junk, marked	-
@@ -845,7 +845,7 @@ sheet	view	part	says	verdict	read
 04-step-block	150	size	28	right	28
 04-step-block	150	size	50	right	50
 04-step-block	150	size	24	right	24
-04-step-block	150	size	10	right	10
+04-step-block	150	size	10	right, marked	10
 04-step-block	150	size	40	right	40
 04-step-block	150	size	20	right	20
 04-step-block	150	-	212,107	junk, marked	-
@@ -997,7 +997,7 @@ sheet	view	part	says	verdict	read
 04-step-block	300	size	28	right	28
 04-step-block	300	size	50	right	50
 04-step-block	300	size	24	right	24
-04-step-block	300	size	10	right	10
+04-step-block	300	size	10	right, marked	10
 04-step-block	300	size	40	right	40
 04-step-block	300	size	20	right	20
 04-step-block	300	-	212,107	junk, marked	-
@@ -1142,7 +1142,7 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	100	frame	4	right	4
 05-arc-link-with-boss	100	frame	SCALE	wrong, marked	S LE
 05-arc-link-with-boss	100	frame	1:1	right	1:1
-05-arc-link-with-boss	100	size	Ø0.375 THRU	right	Ø0.375 THRU
+05-arc-link-with-boss	100	size	Ø0.375 THRU	right, marked	Ø0.375 THRU
 05-arc-link-with-boss	100	frame	NOTE	right, marked	NOTE
 05-arc-link-with-boss	100	frame	made for drawing-to-part	wrong, marked	made for draWlng-to-part
 05-arc-link-with-boss	100	size	R0.500	right	R0.500
@@ -1325,7 +1325,7 @@ sheet	view	part	says	verdict	read
 05-arc-link-with-boss	200-jpeg	frame	215.9 x 279.4 mm	right, marked	215.9 x 279.4 mm
 05-arc-link-with-boss	200-jpeg	frame	1	right, marked	1
 05-arc-link-with-boss	200-jpeg	frame	1	right, marked	1
-05-arc-link-with-boss	200-jpeg	size	Ø0.625 THRU	right	Ø0.625 THRU
+05-arc-link-with-boss	200-jpeg	size	Ø0.625 THRU	right, marked	Ø0.625 THRU
 05-arc-link-with-boss	200-jpeg	size	R1.000	right	R1.000
 05-arc-link-with-boss	200-jpeg	size	0.875	right	0.875
 05-arc-link-with-boss	200-jpeg	frame	2	right	2

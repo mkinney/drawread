@@ -18,6 +18,10 @@ const SECOND: f64 = 28.0;
 const AWAY: f64 = 0.3;
 /// Ink lies at least this many spreads of the paper's grain away from the paper.
 const FAR: f64 = 3.5;
+/// Ink this much as dark as the ink of the page can be a sign, though it is too pale to be read.
+const PALE: f64 = 0.1;
+/// Greys: the paper of a picture that shows nothing is at least so light; else it can be a piece of ink or of a blueprint.
+const LIGHT: f64 = 224.0;
 
 /// The grey that splits `counts` into the two heaps that lie farthest apart, and the mean of each (the threshold known
 /// by the name of Otsu). None where there is only one grey.
@@ -97,6 +101,20 @@ pub fn levels(counts: &[usize; 256]) -> Option<(u8, f64, f64)> {
     };
     let at = usize::from(bound) + 1;
     Some((bound, mean(&counts[..at], 0)?, mean(&counts[at..], at)?))
+}
+
+/// Up to which grey a pixel can be ink that is too pale to be read (`company`). `found`: the mean grey of the ink and of the paper;
+/// without them the picture shows nothing, and its paper is the grey that most pixels have.
+pub fn pale(grey: &[u8], found: Option<(f64, f64)>) -> f64 {
+    if let Some((ink, paper)) = found {
+        return paper - PALE * (paper - ink);
+    }
+    let counts = counts(grey);
+    let most = (0..256).max_by_key(|g| counts[*g]).unwrap_or(0) as f64;
+    match most < LIGHT {
+        true => 255.0,
+        false => most - PALE * 255.0,
+    }
 }
 
 pub fn counts(grey: &[u8]) -> [usize; 256] {

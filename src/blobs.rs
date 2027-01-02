@@ -11,7 +11,7 @@ use crate::lines::{BACK, Plane, take_out};
 use crate::mend::{put_back, without_crumbs};
 use crate::net::{INPUT, SIDE};
 use crate::paint::{Grid, Map};
-use crate::paper::{counts, evened, levels, second};
+use crate::paper::{counts, evened, levels, pale, second};
 use crate::seam::Point;
 
 /// Fewer pixels than this are dust.
@@ -54,6 +54,8 @@ pub struct Blobs {
     pub ink: f64,
     /// The lightest grey that is ink.
     bound: u8,
+    /// The lightest grey that can be ink, too pale to be read.
+    pale: f64,
     /// The picture as dark ink on even paper, where it was not so; else empty.
     even: Vec<u8>,
 }
@@ -137,12 +139,13 @@ impl Blobs {
         // Dark ink on even paper (`paper`): a blueprint is turned, light that falls off is evened out.
         let even = evened(&picture.grey, w, h);
         let grey: &[u8] = even.as_deref().unwrap_or(&picture.grey);
-        let Some((bound, ink, paper)) = levels(&counts(grey)) else {
-            return Self::default();
+        let found = levels(&counts(grey)).filter(|(_, ink, paper)| paper - ink >= APART);
+        let Some((bound, ink, paper)) = found else {
+            return Self {
+                pale: pale(&picture.grey, None),
+                ..Self::default()
+            };
         };
-        if paper - ink < APART {
-            return Self::default();
-        }
         // Numbers in a lighter ink than the lines are ink too.
         let bound = second(grey, w, h, bound).unwrap_or(bound);
         let all = hung(w, h, &|i| grey[i] <= bound);
@@ -193,12 +196,13 @@ impl Blobs {
             paper,
             ink,
             bound,
+            pale: pale(grey, Some((ink, paper))),
             even: even.unwrap_or_default(),
         }
     }
 
     /// The greys in which the ink was looked for: those of the picture, or evened ones.
-    fn grey<'a>(&'a self, picture: &'a Picture) -> &'a [u8] {
+    pub fn grey<'a>(&'a self, picture: &'a Picture) -> &'a [u8] {
         match self.even.is_empty() {
             true => &picture.grey,
             false => &self.even,
@@ -208,6 +212,14 @@ impl Blobs {
     /// Whether the pixel with this number, counted row by row, is ink, whatever it was taken for.
     pub fn is_ink(&self, picture: &Picture, i: usize) -> bool {
         self.grey(picture).get(i).is_some_and(|g| *g <= self.bound)
+    }
+
+    /// The same for ink that is too pale to be read. `other`: what is asked about lies in another picture, and what is dark here
+    /// can be ink also where this one was taken for a sheet that is light on dark.
+    pub fn can_be_ink(&self, picture: &Picture, i: usize, other: bool) -> bool {
+        let dark = |g: &u8| other && *g < 128;
+        let pale = |g: &u8| f64::from(*g) <= self.pale;
+        self.grey(picture).get(i).is_some_and(pale) || picture.grey.get(i).is_some_and(dark)
     }
 
     /// How dark the picture is at a place of a frame, between its four pixels: 0 is paper, 1 the ink of the page.
