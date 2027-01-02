@@ -28,13 +28,13 @@ sys.path.insert(0, str(HERE))
 import doors  # noqa: E402
 
 LARGE = [f"large-{i}" for i in range(1, doors.PARTS + 1)]
-NAMES = ["damaged", "chance", "sizes", *LARGE, "taught"]
+NAMES = ["damaged", "chance", "sizes", "screenshots", *LARGE, "taught"]
 LEFT_OUT = "taught.left-out"  # daily.yml writes it
 # The steps of ./check.sh that can run alone, and the packs in target/letters that each one makes: aslant.py reads them once more.
 STEPS = {
     "lint": (), "page": (), "tests": ("../../tests/*.pack",), "sheets": ("sheets/*.pack",), "limits": ("limits/*.pack",), "gaps": ("gaps/*.pack",),
     "signs": ("doors/*.pack", "alike/*.pack", "turned/traps.pack", "beside/*.pack", "sure/*.pack"),
-    "cad": ("cad/*.pack",), "weak": ("weak/*.pack",), "cadfonts": ("cadfonts/*.pack",), "usual": ("usual/*.pack",),
+    "cad": ("cad/*.pack",), "shots": ("shots/small.pack",), "weak": ("weak/*.pack",), "cadfonts": ("cadfonts/*.pack",), "usual": ("usual/*.pack",),
 }
 BEFORE = {"signs": "packs-of-signs", "sheets": "packs-of-sheets"}
 # What the network is made of: the program that teaches it with the modules that it reads, the shapes with all that draws them, and what

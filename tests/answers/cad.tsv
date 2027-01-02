@@ -455,12 +455,12 @@ freecad 76	alone-300	2x 40	right, marked	2x 40	0
 freecad 76	beside-100	2x 40	right, marked	2x 40	0
 freecad 76	beside-150	2x 40	right, marked	2x 40	0
 freecad 76	beside-300	2x 40	right, marked	2x 40	0
-freecad 77	alone-100	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
-freecad 77	alone-150	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
-freecad 77	alone-300	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
-freecad 77	beside-100	2x Ø10	right, marked	2 ¦ X ¦ Ø10	0
-freecad 77	beside-150	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
-freecad 77	beside-300	2x Ø10	right, marked	2 ¦ x ¦ Ø10	0
+freecad 77	alone-100	2x Ø10	WRONG	2 ¦ x ¦ Ø10	0
+freecad 77	alone-150	2x Ø10	WRONG	2 ¦ x ¦ Ø10	0
+freecad 77	alone-300	2x Ø10	WRONG	2 ¦ x ¦ Ø10	0
+freecad 77	beside-100	2x Ø10	WRONG	2 ¦ X ¦ Ø10	0
+freecad 77	beside-150	2x Ø10	WRONG	2 ¦ x ¦ Ø10	0
+freecad 77	beside-300	2x Ø10	WRONG	2 ¦ x ¦ Ø10	0
 freecad 78	alone-100	Ø25	right, marked	Ø25	0
 freecad 78	alone-150	Ø25	right, marked	Ø25	0
 freecad 78	alone-300	Ø25	right, marked	Ø25	0

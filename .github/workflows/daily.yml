@@ -1,5 +1,5 @@
 # What is too slow for each pull request: the parts of ./check.sh --daily, side by side. The damaged sheets, the large set of signs in
-# four parts, values by chance at each angle, sizes with their limits by chance, and the network taught again, which has to give the bytes of src/letters.bin and
+# four parts, values by chance at each angle, sizes with their limits by chance, screenshots of dimensions, and the network taught again, which has to give the bytes of src/letters.bin and
 # src/examples.bin. It also runs for a change of the reader or of what the long check is made of; then the network is taught only when something has changed that the
 # network is made of (TAUGHT_OF in tests/judge/parts.py). By the clock and by hand all parts run. The last job, `daily`, says how it ended.
 name: Daily
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   pull_request:
     # All of TAUGHT_OF and all of src/ have to be covered here, on one line: tests/judge/test_parts.py reads it.
-    paths: [".github/workflows/daily.yml", "check.sh", "Cargo.toml", "Cargo.lock", "src/**", "examples/again/**", "examples/ask.rs", "examples/check/**", "examples/each/**", "examples/spent/**", "examples/teach/**", "examples/pack/**", "tests/answers/damaged.tsv", "tests/judge/known*.txt", "tests/judge/answers.py", "tests/judge/aslant.py", "tests/judge/bysign.py", "tests/judge/damage.py", "tests/judge/doors.py", "tests/judge/parts.py", "tests/judge/run.py", "tests/judge/score.py", "tests/judge/shapes.py", "tests/judge/sheets.py", "tests/judge/sizes.py", "tests/judge/truepage.py", "tests/judge/turned.py", "tests/charts/**", "tests/fonts/**", "tests/signs/**", "tests/sheets/**"]
+    paths: [".github/workflows/daily.yml", "check.sh", "Cargo.toml", "Cargo.lock", "src/**", "examples/again/**", "examples/ask.rs", "examples/check/**", "examples/each/**", "examples/spent/**", "examples/teach/**", "examples/pack/**", "tests/answers/damaged.tsv", "tests/judge/known*.txt", "tests/judge/answers.py", "tests/judge/aslant.py", "tests/judge/bysign.py", "tests/judge/cad.py", "tests/judge/damage.py", "tests/judge/doors.py", "tests/judge/parts.py", "tests/judge/run.py", "tests/judge/score.py", "tests/judge/shapes.py", "tests/judge/sheets.py", "tests/judge/shots.py", "tests/judge/sizes.py", "tests/judge/truepage.py", "tests/judge/turned.py", "tests/charts/**", "tests/fonts/**", "tests/signs/**", "tests/sheets/**", "tests/shots/**"]
 permissions: {contents: read}
 concurrency:
   group: daily-${{ github.ref }}
@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         # Each part once. Few jobs, because each one waits for a machine; two parts of the large set fit on one.
-        parts: [large-1 large-2, large-3 large-4, chance damaged sizes, taught]
+        parts: [large-1 large-2 screenshots, large-3 large-4, chance damaged sizes, taught]
     steps:
       # A pull request is checked out as its merge into the base: what it changes is the difference to the first parent.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

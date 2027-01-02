@@ -28,4 +28,6 @@ These files are only for the tests, and are not ours. They are in the repository
   the pictures show letters of osifont (Copyright 2015-2023 Zefram Cochrane, GPL or LGPL with the font exception), DejaVu Sans
   (as above), Arimo (SIL Open Font License 1.1) and Noto Sans (Copyright 2022 The Noto Project Authors, SIL Open Font License
   1.1). No font file and no outline of osifont is here, and no font file of Noto Sans. tests/cad/README.md says more.
+- tests/shots/letters.tsv: outlines of letters of DejaVu Sans (as above) and Arimo (SIL Open Font License 1.1), as they stand on
+  drawings of our own parts. tests/shots/README.md says more.
 - tests/hand/sheets: letters cut out of plates in the public domain in the United States. tests/README.md names each book.

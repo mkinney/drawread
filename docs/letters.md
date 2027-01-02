@@ -70,7 +70,7 @@ Measured with a line to the middle of one slim sign, in up to nine ways and two 
 
 The first three rows are in Arimo, PT Serif, Routed Gothic, Share Tech Mono, Courier Prime and PT Sans Narrow. No number of the rule was chosen on the other eight, but one of them, slanted, showed that the head of a 1 can stand farther off than its foot; before that was put in, 37 of the 6,912 were WRONG and not 12. With the whole drawing leaning by 3 to 65 degrees a line at the first sign left 448 of 4,536 WRONG, and 15 with the rule before a number; that was counted with other pictures, and not again for the two new places.
 
-**The price:** a right number with an edge so close to it has a mark, as nobody can say that there is no point or 1 in the edge. Of the 1,404 dimensions of [tests/cad](../tests/cad/README.md) that were right and sure 6 have one: the `100` of FreeCAD's number 144, with an edge before it, and the `85` of its number 72, with an extension line right behind it, each at three resolutions. On five whole sheets of a CAD program at five resolutions ([#68](https://github.com/mkinney/drawread/pull/68)) none of the 602 texts that were right and sure lost it. Of the made-up sheets a `0.500` beside the tick of its dimension line did. On made-up pages an extension line less than 0.4 of a capital behind a right number always takes its "sure", and one 0.6 behind it never does.
+**The price:** a right number with an edge so close to it has a mark, as nobody can say that there is no point or 1 in the edge. Of the 1,404 dimensions of [tests/cad](../tests/cad/README.md) that were right and sure 6 have one: the `100` of FreeCAD's number 144, with an edge before it, and the `85` of its number 72, with an extension line right behind it, each at three resolutions. On five whole sheets of a CAD program at five resolutions ([#68](https://github.com/mkinney/drawread/pull/68)) none of the 602 texts that were right and sure lost it. Of a quarter of the [screenshots](../tests/shots/README.md) 150 of 11,136 lost it for an extension line right behind them (`85`, `30` and `120` of FreeCAD), and none for a line between two signs. Of the made-up sheets a `0.500` beside the tick of its dimension line did. On made-up pages an extension line less than 0.4 of a capital behind a right number always takes its "sure", and one 0.6 behind it never does.
 
 **Not solved:**
 
@@ -467,6 +467,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
     python3 -I tests/judge/limits.py [--seed 1]                             a degree sign or a limit of 0, by chance
     python3 -I tests/judge/sizes.py [--seed 1] [--other ASK]                sizes with two limits, by chance, level and aslant
     python3 -I tests/judge/aslant.py [PACK...] [--chance] [--other ASK]     no text is sure only with the rows aslant
+    python3 -I tests/judge/shots.py [--daily] [--seed 1]                    screenshots of dimensions, by the height of a capital (tests/shots/README.md)
     python3 -I tests/judge/sheets.py pack                                   the sheets, into target/letters/sheets
     python3 -I tests/judge/damage.py --seed 1                               the damaged sheets, for `--damaged 1`
     python3 -I tests/judge/run.py sheets [--damaged 1] [--worn faint] [--known tests/judge/known.txt]
