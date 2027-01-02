@@ -31,6 +31,10 @@ pub enum Doubt {
     /// A small ring stands at the head of a number, and it is not settled whether it is the sign of its degrees or a limit
     /// of 0. Each text of the group has this doubt: the number, the ring, and the small signs that stand with them.
     Limit,
+    /// A thread or a number drill of the text is not in the list of the usual ones (`table.rs`): a sign of it can be read wrong, or it
+    /// is a special one. What one look-alike makes of it, where that is in the list, is among the `others`. Said only of what was read:
+    /// a text that the file names itself has no such doubt.
+    Unusual,
 }
 
 impl Doubt {
@@ -62,6 +66,9 @@ impl Doubt {
             }
             Self::Limit => {
                 "A small ring beside this number can be its degree sign or a limit of 0. Compare it with the drawing."
+            }
+            Self::Unusual => {
+                "This thread or drill is not in the list of the usual ones. It can be a special one. Compare it with the drawing."
             }
             Self::Crossed => {
                 "A line runs through this text, and a sign can be hidden in it. Compare it with the drawing."

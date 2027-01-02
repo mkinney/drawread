@@ -1,0 +1,55 @@
+# Clearance holes: how wide the hole is through which a screw of this size goes.
+# Metric: IS 1821 (1987), Bureau of Indian Standards, which is ISO 273-1979 word for word, clause 2 on its page with the table,
+# https://law.resource.org/pub/in/bis/S01/is.1821.1987.pdf: fine, medium and coarse. The 16 sizes of
+# https://amesweb.info/Screws/Metric-Clearance-Hole-Chart.aspx (ASME B18.2.8: close, normal, loose) are the same.
+# Inch: "Tap & Drill Chart", LittleMachineShop.com, page 1, close and free fit, which has no third one,
+# https://web.mae.ufl.edu/designlab/Lab%20Assignments/EML2322L%20Tap%20Drill%20Chart.pdf; the 13 sizes of
+# https://medesign.seas.upenn.edu/index.php/Guides.TapDrillChart have the same drills. The wide of a drill: drills.tsv. All read 2027-01-02.
+size	unit	close	medium	free
+M1.6	mm	1.7	1.8	2
+M1.8	mm	2	2.1	2.2
+M2	mm	2.2	2.4	2.6
+M2.5	mm	2.7	2.9	3.1
+M3	mm	3.2	3.4	3.6
+M3.5	mm	3.7	3.9	4.2
+M4	mm	4.3	4.5	4.8
+M4.5	mm	4.8	5	5.3
+M5	mm	5.3	5.5	5.8
+M6	mm	6.4	6.6	7
+M7	mm	7.4	7.6	8
+M8	mm	8.4	9	10
+M10	mm	10.5	11	12
+M12	mm	13	13.5	14.5
+M14	mm	15	15.5	16.5
+M16	mm	17	17.5	18.5
+M18	mm	19	20	21
+M20	mm	21	22	24
+M22	mm	23	24	26
+M24	mm	25	26	28
+M27	mm	28	30	32
+M30	mm	31	33	35
+M33	mm	34	36	38
+M36	mm	37	39	42
+0	in	0.0635	-	0.07
+1	in	0.076	-	0.081
+2	in	0.089	-	0.096
+3	in	0.104	-	0.11
+4	in	0.116	-	0.1285
+5	in	0.1285	-	0.136
+6	in	0.144	-	0.1495
+8	in	0.1695	-	0.177
+10	in	0.196	-	0.201
+12	in	0.221	-	0.228
+1/4	in	0.257	-	0.266
+5/16	in	0.323	-	0.332
+3/8	in	0.386	-	0.397
+7/16	in	0.453125	-	0.46875
+1/2	in	0.515625	-	0.53125
+9/16	in	0.578125	-	0.59375
+5/8	in	0.640625	-	0.65625
+11/16	in	0.703125	-	0.71875
+3/4	in	0.765625	-	0.78125
+13/16	in	0.828125	-	0.84375
+7/8	in	0.890625	-	0.90625
+15/16	in	0.953125	-	0.96875
+1	in	1.015625	-	1.03125

@@ -6,6 +6,7 @@ use crate::ink::{Page, Refusal};
 use crate::limits::sizes;
 use crate::read::{Found, Read, Reader};
 use crate::seam::{Alt, Area, Margin};
+use crate::usual::or_usual;
 
 /// One text of the page.
 #[derive(Clone, Debug, PartialEq)]
@@ -33,6 +34,23 @@ impl Text {
     pub fn is_sure(&self) -> bool {
         self.margin != Margin::Narrow && self.doubts.is_empty()
     }
+
+    /// A thread that is not in the list gets its doubt and the near ones that are, last of the `others`. Nothing else changes.
+    fn looked_up(mut self) -> Self {
+        let near = match self.named {
+            true => None,
+            false => or_usual(&self.letters, &self.alts),
+        };
+        if let Some(mut near) = near {
+            self.doubts.push(Doubt::Unusual);
+            near.retain(|n| !self.others.contains(n));
+            self.others.append(&mut near);
+            if self.margin == Margin::Only && !self.others.is_empty() {
+                self.margin = Margin::Clear;
+            }
+        }
+        self
+    }
 }
 
 /// All that was found on a page.
@@ -47,7 +65,7 @@ impl From<Found> for Text {
     fn from(found: Found) -> Self {
         let claim = &found.claim;
         let value = claim.value();
-        Self {
+        let text = Self {
             letters: value.letters.clone(),
             area: value.area,
             angle: found.turned,
@@ -57,7 +75,8 @@ impl From<Found> for Text {
             alts: value.alts.clone(),
             others: claim.others().iter().map(|o| o.letters.clone()).collect(),
             doubts: claim.doubts().to_vec(),
-        }
+        };
+        text.looked_up()
     }
 }
 
