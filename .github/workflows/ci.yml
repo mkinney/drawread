@@ -1,4 +1,5 @@
-# What has to hold before a pull request goes in: ./check.sh, the same as by hand. What is slow is in daily.yml.
+# What has to hold before a pull request goes in: ./check.sh, the same as by hand, with its steps on two computers side by side. What is
+# slow is in daily.yml. The job `test` is the check that the protection of main asks for: it is green only when each step ran and is well.
 # After a push to main, board.yml puts the numbers of this run on the front page. A pull request never does, and gets no right to write.
 name: CI
 on:
@@ -10,11 +11,14 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  test:
+  parts:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    outputs:
-      logs: ${{ steps.logs.outputs.artifact-id }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each step once, about as much work on each side (the tables in the summary of a run). tests/judge/test_parts.py reads this line.
+        steps: [lint page tests signs gaps cadfonts, sheets limits weak cad]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
@@ -23,6 +27,7 @@ jobs:
           rustup toolchain install 1.99.1 --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
           rustup default 1.99.1
       - name: The made-up sheets, made again when something that makes them has changed
+        if: contains(matrix.steps, 'sheets')
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -39,17 +44,27 @@ jobs:
             target/release
             target/wasm32-unknown-unknown
           key: cargo-1.99.1-${{ hashFiles('Cargo.toml', 'Cargo.lock') }}
-      - run: ./check.sh
-      # Also when the check is red: then the front page says so. Whether this step works never changes what the check says.
-      - name: The logs of this run
-        id: logs
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: {name: logs, path: target/check/*.log, if-no-files-found: ignore, overwrite: true, retention-days: 7}
+      - run: ./check.sh --only ${{ matrix.steps }}
+      # Only a job whose steps are well leaves something: the last job looks for it.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: "steps-${{ strategy.job-index }}", path: target/check/*.log, if-no-files-found: error, overwrite: true, retention-days: 7}
+  test:
+    needs: parts
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {pattern: steps-*, path: target/parts}
+      - name: Did each step run, and is it well?
+        run: python3 -I tests/judge/parts.py ran target/parts
+        env: {NEEDS: "${{ toJSON(needs) }}"}
   board:
     needs: test
-    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.test.outputs.logs != '' }}
+    # Also when the check is red: then the front page says so, and a set whose job left no logs keeps its older numbers, with their commit.
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     # One queue with the daily run.
     concurrency: {group: board, cancel-in-progress: false}
     permissions: {contents: write}
@@ -57,4 +72,4 @@ jobs:
     with:
       run: check
       red: ${{ needs.test.result != 'success' }}
-      logs: logs
+      logs: steps-*
