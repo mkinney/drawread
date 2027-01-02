@@ -193,22 +193,33 @@ fn what_is_read_wrong_gets_the_right_one() {
         ("M8x1.25-GH", "M8x1.25-6H"),
         ("1/4-20 UNC-28", "1/4-20 UNC-2B"),
         ("1/4-20 UNC-/B", "1/4-20 UNC-1B"),
-        ("DIN 912 M8x1.ZS", ""),
+        ("M8 AND M8x1.2S", "M8 AND M8x1.25"),
         ("#7O DRILL", "#70 DRILL"),
         ("1O-32", "10-32"),
     ] {
-        let near = unusual(read);
-        let has = near.as_ref().is_some_and(|n| n.iter().any(|n| n == right));
-        assert!(
-            has || right.is_empty() && near.is_none(),
-            "{read}: {near:?}"
-        );
+        let near = unusual(read).unwrap_or_default();
+        assert!(near.iter().any(|n| n == right), "{read}: {near:?}");
+        // No proposal takes the thread away.
+        assert!(!near.iter().any(|n| n.contains("MB")), "{read}: {near:?}");
     }
     // A point that was lost makes a pitch that no size has.
     assert_eq!(unusual("M8X125"), Some(vec![]));
     assert_eq!(unusual("#81 DRILL"), Some(vec![]));
+    assert_eq!(unusual("DIN 912 M8x1.ZS"), Some(vec![]), "two signs");
     assert_eq!(unusual("M67"), Some(vec![]), "and not M07");
     assert_eq!(unusual("2.\u{fffd}M0\u{fffd}ALL BURRS"), None);
+}
+
+/// A row as long as a page can be made to hold: marked, without proposals, and at once.
+#[test]
+fn a_very_long_text_is_marked_without_proposals() {
+    let usual = "M8 ".repeat(5000);
+    assert_eq!(unusual(&usual), None);
+    for bad in ["M8x1.2S", "M13"] {
+        assert_eq!(unusual(&format!("{usual}{bad}")), Some(vec![]), "{bad}");
+    }
+    let note = format!("{}M8x1.2S", "M8 ".repeat(60));
+    assert_eq!(unusual(&note), Some(vec![note.replace("1.2S", "1.25")]));
 }
 
 /// Marked, the right one among the proposals, the right one alone, and in silence.

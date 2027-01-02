@@ -19,6 +19,9 @@ const PAIRS: [(char, &str); 7] = [
     ('C', "["),
 ];
 
+/// A longer text gets its mark and no proposals: each sign that is tried looks at the whole text again. A note is shorter.
+const LONGEST: usize = 200;
+
 /// What else this sign can be.
 pub fn alike(c: char) -> impl Iterator<Item = char> {
     let there = PAIRS.iter().filter(move |p| p.0 == c);
@@ -43,11 +46,14 @@ pub fn unusual(text: &str) -> Option<Vec<String>> {
 /// a far second for the `R` of `R14` makes no thread of it.
 pub fn or_usual(text: &str, alts: &[Alt]) -> Option<Vec<String>> {
     let signs: Vec<char> = text.chars().collect();
-    let say = judge(&signs);
+    let (say, many) = judge(&signs);
     // Two letters alone can be a thread without a digit that is left (`MS`), and a word is none.
     let digits = signs.iter().any(|c| c.is_ascii_digit() || *c == '#');
     if say == Say::Usual || say == Say::Nothing && !digits && signs.len() != 2 {
         return None;
+    }
+    if signs.len() > LONGEST {
+        return (say > Say::Usual).then(Vec::new);
     }
     let mut near: Vec<String> = Vec::new();
     for (at, sign) in signs.iter().enumerate() {
@@ -57,7 +63,9 @@ pub fn or_usual(text: &str, alts: &[Alt]) -> Option<Vec<String>> {
             let mut changed = signs.clone();
             changed[at] = other;
             let new: String = changed.iter().collect();
-            if judge(&changed) == Say::Usual && !near.contains(&new) {
+            // `MBx1.2S` is no repair of `M8x1.2S` beside another thread: the thread is gone.
+            let (then, left) = judge(&changed);
+            if then == Say::Usual && left >= many && !near.contains(&new) {
                 near.push(new);
             }
         }

@@ -143,6 +143,7 @@ O and 0, I or l and 1 are the same ink in many hands; S and 5, B and 8, Z and 2,
 - **How they are written:** `M8`, `M8x1.25`, `M8X1.25`, `M8×1.25-6H`, `M8 X 1.25`, `M8-1.25`, `M8x1,25`, `4-M5`, `4X M5`; `1/4-20 UNC-2B`, `#10-32`, `NO. 10-32`, `.250-20 UNC`, `1-1/8-7`, `4-1/4-20`, `1/4 NPT`; `#7 DRILL`. A class that no standard of the list has (`UNC-28`) gets the mark too.
 - **A length is no pitch:** in `DIN 912 M6x20`, `ISO 4762 M6x20`, `M6x20 LG` and `M6 x 12 DEEP`. `M6x20` alone gets the mark, because it can be a pitch that lost its point, as in `M8X125`.
 - **Look-alikes** are those that the reader takes for each other itself: 1 I l / (, 0 O o, 5 S, 6 0 O G, 8 B, 2 Z, C [, and the other candidates of the sign (`alts`).
+- **A text of more than 200 signs** gets its mark and no proposals, so that a long row costs no time.
 - **No mark:** sizes, lengths and hole sizes, whatever they are; `10-30`, which can be anything without a `#` or a series; BSP, NPS and stub Acme threads, which the list does not have; a text that the file names.
 
 **One sign of each row read as its look-alike** (`tests/usual.rs`; the silent ones stand by name in `tests/answers/misread.tsv`):

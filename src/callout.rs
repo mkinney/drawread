@@ -204,7 +204,9 @@ impl Line<'_> {
             return Some((of_size.max(class), pitch.end));
         }
         if self.goes_on(pitch.end) || zero(self.blanks(next + 1)) {
-            return Some((Say::Broken, pitch.end));
+            // `M8x1.ZS` is a pitch that was read wrong, whatever it was. Behind a dash many things can stand.
+            let say = if crossed { Say::Unusual } else { Say::Broken };
+            return Some((say, pitch.end));
         }
         let same = |t: &crate::table::Thread| {
             t.is_metric() && t.major == Some(size.value) && (t.pitch - pitch.value).abs() < 1e-9
@@ -378,11 +380,11 @@ impl Line<'_> {
     }
 }
 
-/// What the lists say of all threads and number drills of a text.
-pub fn judge(signs: &[char]) -> Say {
+/// What the lists say of all threads and number drills of a text, and how many there are.
+pub fn judge(signs: &[char]) -> (Say, usize) {
     let upper = signs.iter().collect::<String>().to_uppercase();
     let line = Line { signs, upper };
-    let (mut all, mut at) = (Say::Nothing, 0);
+    let (mut all, mut many, mut at) = (Say::Nothing, 0, 0);
     while at < signs.len() {
         let found = line.free(at).then(|| {
             let inch = || line.inch(at, line.only_count(at));
@@ -390,7 +392,8 @@ pub fn judge(signs: &[char]) -> Say {
         });
         let (say, end) = found.flatten().unwrap_or((Say::Nothing, 0));
         all = all.max(say);
+        many += usize::from(say != Say::Nothing);
         at = end.max(at + 1);
     }
-    all
+    (all, many)
 }
