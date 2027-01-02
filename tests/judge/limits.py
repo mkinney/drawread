@@ -173,6 +173,7 @@ def main():
     for name in SETS:
         all_fonts = sum((counts[name, face] for face in FONTS), collections.Counter())
         print(f"limits: {name}: " + ", ".join(f"{all_fonts[g]} {g}" for g in turned.GRADES))
+    print(f"limits: {len(cases)} values with a small ring, {sum(n['WRONG'] for n in counts.values())} WRONG without a mark")
     if given.than:
         return against(cases, said, asked(given.than, pack))
     if given.seed != 1:

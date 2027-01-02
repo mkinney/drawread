@@ -7,7 +7,8 @@
     python3 -I tests/judge/parts.py sum target/check [--write] [--known F] adds up the parts of the large set, and compares them with known-large.txt
     python3 -I tests/judge/parts.py ended target/parts                     the last job: red when a part is red, was cancelled or is missing
     python3 -I tests/judge/parts.py only NAME...                           all that `./check.sh --only NAME...` has to run
-    python3 -I tests/judge/parts.py ran target/parts                       the last job of the short check, which is called `test`: the same for its steps
+    python3 -I tests/judge/parts.py ran target/parts                       the job of the short check that is called `test`: the same for its steps
+    python3 -I tests/judge/parts.py counted check|daily [NAME...]          the logs that have counts for the front page (examples/board), of all steps or of NAME...
 
 Only `taught` is ever left out, and only on a pull request that changes nothing of TAUGHT_OF; then its job leaves LEFT_OUT. A job whose
 parts are well leaves their logs in a folder of target/parts; `ended` looks for each of them, and at the result of the jobs in NEEDS.
@@ -101,7 +102,15 @@ def only(chosen):
     if not chosen or not set(chosen) <= set(STEPS):
         return None
     before = [BEFORE[name] for name in chosen if name in BEFORE]
-    return [*dict.fromkeys(["build", *before, *chosen, *(["aslant"] if any(STEPS[name] for name in chosen) else [])])]
+    return [*dict.fromkeys(["build", *before, *chosen, *(["aslant", "board"] if any(STEPS[name] for name in chosen) else [])])]
+
+
+def counted(run, chosen=()):
+    """The logs in which examples/board has to find counts, of these steps or parts or of all: what reads pages counts what it read."""
+    if run == "check":
+        return [name for name in chosen or STEPS if STEPS[name]]
+    some = chosen or NAMES
+    return [name for name in some if name not in (*LARGE, "taught")] + ["signs-large"] * (large_status(some) == "all")
 
 
 def not_run(needs, folder):
@@ -114,6 +123,9 @@ def not_run(needs, folder):
     said = "\n".join(file.read_text(encoding="utf-8") for file in sorted(home.glob("*/aslant.log")))
     asked = {name for names in re.findall(r"^aslant of: (.*)$", said, re.M) for name in names.split()}
     out += [f"the rule of a text aslant was not asked for the pages of {name}" for name, packs in STEPS.items() if packs and name not in asked]
+    said_of = "\n".join(file.read_text(encoding="utf-8") for file in sorted(home.glob("*/board.log")))
+    drawn = {name for names in re.findall(r"^board of: (.*)$", said_of, re.M) for name in names.split()}
+    out += [f"the counts of {name} were not looked at for the front page" for name in counted("check") if name not in drawn]
     counts = [[int(n) for n in found] for found in re.findall(r"^aslant: (\d+) pages in (\d+) packs", said, re.M)]
     print(f"{len(STEPS)} steps; aslant: {sum(n for n, _ in counts)} pages in {sum(n for _, n in counts)} packs")
     return out
@@ -138,6 +150,8 @@ def main():
         steps = only(more)
         print(*(steps or ["the steps are:", *STEPS]))
         sys.exit(0 if steps else 1)
+    elif what == "counted" and more and more[0] in ("check", "daily"):
+        print(*counted(more[0], more[1:]))
     elif what == "ran" and more:
         off = not_run(json.loads(os.environ["NEEDS"]), more[0])
         print("\n".join(f"RED       {one}" for one in off) or "All is well")

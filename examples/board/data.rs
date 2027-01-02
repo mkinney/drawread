@@ -2,8 +2,9 @@
 //! own sets and leaves all others as they are, so the daily run never touches what the check of main has counted, and the other way round.
 //! Provenance: original code; the idea is the board.json of mkinney/drawing-to-part (tools/score/src/board.rs, Apache-2.0, ours).
 
-use crate::counted::{Counts, tests};
-use crate::sets::{GOLDENS, Run, SETS, Set, TESTS};
+use crate::counted::Counts;
+use crate::judges::tests;
+use crate::sets::{COMING, Read, Run, SETS, TESTS};
 
 const HEAD: &str = "set\trun\tcommit\tday\tred\tright\tright_marked\twrong_marked\tunsure\tnothing\twrong_without_a_mark";
 const ABOUT: &str = "# Written by examples/board from the logs of a run, and by nobody else. An empty cell: the judge does not count that.\n\
@@ -17,6 +18,31 @@ pub struct From {
     /// As 2027-01-02, in UTC.
     pub day: String,
     pub red: bool,
+}
+
+/// The steps whose logs have counts, as tests/judge/parts.py knows them (`parts.py counted`).
+#[derive(Clone, Debug, Default)]
+pub struct Steps {
+    /// All that a whole run has: with a new one among them, or one that is gone, the table would be wrong without a word.
+    pub all: Vec<String>,
+    /// Those of this run: each has to have left its log.
+    pub ran: Vec<String>,
+}
+
+impl Steps {
+    /// Where the steps and the rows of the table do not fit together.
+    fn off(&self, run: Run) -> Vec<String> {
+        let sets = || SETS.iter().filter(move |set| set.run == run);
+        let new = self
+            .all
+            .iter()
+            .filter(|step| !sets().any(|s| s.log == **step));
+        let new = new.map(|step| format!("the step {step} has no row in examples/board/sets.rs"));
+        let gone =
+            sets().filter(|s| !COMING.contains(&s.log) && !self.all.iter().any(|a| a == s.log));
+        let gone = gone.map(|s| format!("{}: there is no step {} any more", s.name, s.log));
+        new.chain(gone).collect()
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -54,15 +80,21 @@ impl Board {
         }
     }
 
-    /// WRONG without a mark over all sets of the check that are counted, and how many sets have no counts of its last run.
-    /// Nobody judges the five whole sheets yet (#54): that they are missing is no gap until they have been there.
+    /// Is this row of the last run of its kind?
+    pub fn is_new(&self, row: &Row) -> bool {
+        run_of(&row.set).is_some_and(|run| self.last(run) == Some(&row.from))
+    }
+
+    /// WRONG without a mark over the sets that the last run of the check has counted, and how many it has not. Only when that is none is it
+    /// the sum of the check. That a set is missing whose judge is still to come is no gap, until it has been there.
     pub fn silent(&self) -> (u64, usize) {
         let (mut wrong, mut missing) = (0, 0);
         for set in SETS.iter().filter(|set| set.run == Run::Check) {
-            let row = self.row(set.name);
-            wrong += row.map_or(0, |row| row.counts.silent);
-            let old = row.is_some_and(|row| Some(&row.from) != self.check.as_ref());
-            missing += usize::from(old || (row.is_none() && set.name != GOLDENS));
+            match self.row(set.name) {
+                Some(row) if self.is_new(row) => wrong += row.counts.silent,
+                None if COMING.contains(&set.log) => {}
+                _ => missing += 1,
+            }
         }
         (wrong, missing)
     }
@@ -160,25 +192,30 @@ impl Board {
         out
     }
 
-    /// Puts in what a run has counted. `log` gives the text of a log, None where that step did not run: then the set keeps its old
-    /// numbers, with the commit and the day that they are from. Says which sets have a log in which their counts are not found.
+    /// Puts in what a run has counted. `log` gives the text of a log, None where that step left none: then the set keeps its old numbers,
+    /// with the commit and the day that they are from. Says all that is not as it should be: a step without a row, a row without a step, a
+    /// step that ran and left no log, and a log in which the counts of a set are not found.
     pub fn take(
         &mut self,
         run: Run,
         from: &From,
+        steps: &Steps,
         log: impl Fn(&str) -> Option<String>,
-    ) -> Vec<&'static str> {
+    ) -> Vec<String> {
         match run {
             Run::Check => self.check = Some(from.clone()),
             Run::Daily => self.daily = Some(from.clone()),
         }
-        let mut lost = Vec::new();
-        let mut put = |name: &'static str, file: &str, read: fn(&str) -> Option<Counts>| {
+        let mut off = steps.off(run);
+        let mut put = |name: &str, file: &str, read: Read| {
             let Some(text) = log(file) else {
+                if steps.ran.iter().any(|step| step == file) {
+                    off.push(format!("{name}: {file}.log is not there"));
+                }
                 return;
             };
             let Some(counts) = read(&text) else {
-                lost.push(name);
+                off.push(format!("{name}: its counts are not found in {file}.log"));
                 return;
             };
             self.rows.retain(|row| row.set != name);
@@ -188,15 +225,12 @@ impl Board {
                 counts,
             });
         };
-        for Set {
-            name, log, read, ..
-        } in SETS.iter().filter(|set| set.run == run)
-        {
-            put(name, log, *read);
+        for set in SETS.iter().filter(|set| set.run == run) {
+            put(set.name, set.log, set.read);
         }
         if run == Run::Check {
             put(TESTS, "tests", tests);
         }
-        lost
+        off
     }
 }

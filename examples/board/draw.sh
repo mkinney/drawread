@@ -30,7 +30,9 @@ if [ -n "$there" ]; then
 fi
 
 BOARD_DAY=$(date -u +%F)
-export BOARD_DAY
+# A green run has counted all of them. What a red one has not counted keeps its older numbers, with their day and commit.
+BOARD_ALL=$(python3 -I tests/judge/parts.py counted "$run")
+export BOARD_DAY BOARD_ALL BOARD_RAN=$BOARD_ALL
 folders=("$logs")
 for folder in "$logs"/*/; do [ ! -d "$folder" ] || folders+=("$folder"); done
 cargo run --quiet --locked --release --example board -- "$run" "$out" "${folders[@]}"

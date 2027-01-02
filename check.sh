@@ -79,8 +79,13 @@ large() {
 cad() { python3 -I tests/cad/test_cut.py && judge test_cad && judge cad $write; }
 chance() { judge turned chance --seed 1 $write && judge aslant target/letters/turned/chance.pack; }
 sizes() { judge sizes --seed 1 $write && judge aslant target/letters/turned/sizes-1.pack && judge aslant --chance; }
-# The numbers of the front page, out of the logs of this run: red when a judge says its counts in a way that is not understood.
-board() { BOARD_DAY=$(date -u +%F) target/release/examples/board "$1" target/board "$logs"; }
+# The numbers of the front page, out of the logs of this run. Red when a judge says its counts in a way that is not understood, and when a
+# step that counts something has no row there, or a row no step.
+board() {
+  local all ran
+  all=$(judge parts counted "$1") && ran=$(judge parts counted "$@") &&
+    BOARD_DAY=$(date -u +%F) BOARD_ALL=$all BOARD_RAN=$ran target/release/examples/board "$1" target/board "$logs"
+}
 # After the others, as it reads the pages that they made.
 aslant() { judge aslant --since "$logs/began" ${steps:+--of $steps}; }
 # The same numbers come out again, byte for byte, on Linux x86-64 (docs/letters.md).
@@ -171,7 +176,7 @@ if [ -n "$daily" ]; then
   [ "$large_mode" != all ] || step signs-large judge parts sum "$logs" $write
   case " $daily " in *" taught "*) step taught taught ;; esac
   all_well
-  step board board daily
+  step board board daily $daily
   all_well
   for name in $daily; do tail -n 2 "$logs/$name.log"; done
   [ "$large_mode" != all ] || grep -h '^WRONG without' "$logs/signs-large.log"
@@ -196,7 +201,7 @@ step page page &
 all_well
 step aslant aslant
 all_well
-step board board check
+step board board check $chosen
 all_well
 echo
 grep -hs '^doors:\|^alike:\|^traps:\|^beside:\|^sure:\|^limits:\|^sheets:\|^gaps:\|^before:\|^rows:\|^cad:\|^cadfonts: .* in \|^WRONG WITHOUT\|^aslant:\|^weak: [0-9]* pages' "$logs/signs.log" "$logs/cad.log" "$logs/limits.log" "$logs/sheets.log" "$logs/gaps.log" "$logs/weak.log" "$logs/cadfonts.log" "$logs/aslant.log"

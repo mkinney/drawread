@@ -5,7 +5,7 @@
 
 use crate::counted::Counts;
 use crate::data::{Board, From};
-use crate::sets::{GOLDENS, Run, SETS, TESTS};
+use crate::sets::{COMING, FRAMES, GOLDENS, Run, SETS, TESTS};
 
 pub const GREEN: &str = "#1a7f37";
 pub const RED: &str = "#b42318";
@@ -68,33 +68,37 @@ pub fn badge(label: &str, says: &str, ground: &str) -> String {
     )
 }
 
-/// The texts of the five whole sheets that are read right and sure. A right one with a mark is a question to a person, so it is not green.
+/// The sizes and notes of the five whole sheets that are read right and sure. A right one with a mark is a question to a person, so it is
+/// not green. What is WRONG counts wherever it stands on them. A badge has no room for a day, so it has no number of an older run.
 pub fn badge_of_goldens(board: &Board) -> String {
     let Some(row) = board.row(GOLDENS) else {
         return badge("goldens", "not measured yet", GREY);
     };
+    if !board.is_new(row) {
+        return badge("goldens", "not counted", GREY);
+    }
     let c = &row.counts;
     let right = c.right.unwrap_or(0);
     let marked = [c.right_marked, c.wrong_marked, c.nothing];
     let others = marked.into_iter().flatten().sum::<u64>() + c.silent;
+    let wrong = c.silent + board.row(FRAMES).map_or(0, |row| row.counts.silent);
     let says = format!(
         "{} of {} texts right and sure",
         number(right),
         number(right + others)
     );
-    if c.silent > 0 {
-        let says = format!("{says}, {} WRONG", number(c.silent));
+    if wrong > 0 {
+        let says = format!("{says}, {} WRONG", number(wrong));
         return badge("goldens", &says, RED);
     }
-    let old = Some(&row.from) != board.last(Run::Check);
-    let all = right > 0 && others == 0 && !old && !row.from.red;
+    let all = right > 0 && others == 0 && !row.from.red;
     badge("goldens", &says, if all { GREEN } else { BLUE })
 }
 
 pub fn badge_of_tests(board: &Board) -> String {
     let last = board.last(Run::Check);
     let red = last.is_some_and(|from| from.red);
-    let row = board.row(TESTS).filter(|row| Some(&row.from) == last);
+    let row = board.row(TESTS).filter(|row| board.is_new(row));
     let Some(row) = row else {
         return match red {
             true => badge("tests", "the check is red", RED),
@@ -109,7 +113,7 @@ pub fn badge_of_tests(board: &Board) -> String {
     }
 }
 
-/// Green only at 0, with each set of the check counted in its last run.
+/// Green only at 0, and with each set of the check counted in its last run. The sum of a part of them is no number for the front page.
 pub fn badge_of_wrong(board: &Board) -> String {
     let label = "wrong without a mark";
     let (wrong, missing) = board.silent();
@@ -117,13 +121,9 @@ pub fn badge_of_wrong(board: &Board) -> String {
     match (wrong, missing) {
         (0, 0) if !red => badge(label, "0", GREEN),
         (0, 0) => badge(label, "0, the check is red", GREY),
-        (0, _) => badge(label, "0, not all is counted", GREY),
         (_, 0) => badge(label, &number(wrong), RED),
-        _ => badge(
-            label,
-            &format!("{}, not all is counted", number(wrong)),
-            RED,
-        ),
+        (0, _) => badge(label, "not all is counted", GREY),
+        _ => badge(label, "not all is counted", RED),
     }
 }
 
@@ -190,24 +190,32 @@ impl Table {
     fn sets(&mut self, board: &Board, run: Run) {
         for set in SETS.iter().filter(|set| set.run == run) {
             let Some(row) = board.row(set.name) else {
+                if COMING.contains(&set.log) && set.name != GOLDENS {
+                    continue;
+                }
                 self.text(EDGE, "", set.title);
                 self.text(COLUMNS[2], "m q", "not measured yet");
                 self.line();
                 continue;
             };
             self.counted(set.title, &row.counts);
-            if run == Run::Daily || Some(&row.from) != board.last(run) {
-                self.y += ROW - 8;
-                let commit = short(&row.from);
-                let of = if commit.is_empty() {
-                    "a run by hand".to_string()
-                } else {
-                    format!("commit {commit}")
-                };
-                self.text(EDGE, "q", &format!("of {}, {of}", row.from.day));
+            if run == Run::Daily || !board.is_new(row) {
+                self.of(&row.from);
             }
             self.line();
         }
+    }
+
+    /// Of which run the row above is.
+    fn of(&mut self, from: &From) {
+        self.y += ROW - 8;
+        let commit = short(from);
+        let of = if commit.is_empty() {
+            "a run by hand".to_string()
+        } else {
+            format!("commit {commit}")
+        };
+        self.text(EDGE, "q", &format!("of {}, {of}", from.day));
     }
 
     /// A line of small print.
@@ -242,12 +250,11 @@ pub fn table(board: &Board) -> String {
     t.sets(board, Run::Check);
     let (wrong, missing) = board.silent();
     t.text(EDGE, "b", "All WRONG of the check");
-    let look = match (wrong, missing) {
-        (0, 0) => "m ok",
-        (0, _) => "m q",
-        _ => "m bad",
-    };
-    t.text(COLUMNS[4], look, &number(wrong));
+    match (wrong, missing) {
+        (0, 0) => t.text(COLUMNS[4], "m ok", "0"),
+        (_, 0) => t.text(COLUMNS[4], "m bad", &number(wrong)),
+        _ => t.text(COLUMNS[3], "m q", "not all is counted"),
+    }
     t.line();
     t.text(EDGE, "", "Rust tests");
     match board.row(TESTS) {
@@ -258,6 +265,9 @@ pub fn table(board: &Board) -> String {
             let look = if row.counts.silent == 0 { "q" } else { "bad" };
             let says = format!("{} failed", number(row.counts.silent));
             t.text(COLUMNS[3], &format!("m {look}"), &says);
+            if !board.is_new(row) {
+                t.of(&row.from);
+            }
         }
         None => t.text(COLUMNS[2], "m q", "not counted"),
     }

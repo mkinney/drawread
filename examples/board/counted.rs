@@ -1,5 +1,8 @@
-//! The counts of a set, read from the log that its judge leaves in target/check.
-//! A line that is not understood gives no counts, never wrong ones: where a judge prints a sum beside its counts, they have to fit.
+//! Counts, and how they stand in a log: as words behind numbers, or as a table. judges.rs says which judge prints what.
+//!
+//! What is not understood gives no counts, never wrong ones. So nothing is read by its place alone: a table needs the head that is known,
+//! and its rows have to add up to its last one; a number needs the word that says what it counts; and a line that should be there once is
+//! refused when it is there twice.
 //! Provenance: original code.
 
 /// How many answers of each kind. None: the judge of this set does not count that.
@@ -17,7 +20,7 @@ pub struct Counts {
 }
 
 impl Counts {
-    fn all(&self) -> u64 {
+    pub fn all(&self) -> u64 {
         let marked = [
             self.right,
             self.right_marked,
@@ -27,7 +30,7 @@ impl Counts {
         marked.into_iter().flatten().sum::<u64>() + self.nothing.unwrap_or(0) + self.silent
     }
 
-    fn add(&mut self, other: Counts) {
+    pub fn add(&mut self, other: Counts) {
         let put = |to: &mut Option<u64>, n: Option<u64>| {
             if let Some(n) = n {
                 *to = Some(to.unwrap_or(0) + n);
@@ -42,13 +45,8 @@ impl Counts {
     }
 }
 
-pub fn both(mut a: Counts, b: Counts) -> Counts {
-    a.add(b);
-    a
-}
-
-/// `147 right; 195 right, marked; 23 WRONG` as counts. None when a word is no verdict, or one of the four is missing.
-fn verdicts(text: &str) -> Option<Counts> {
+/// `147 right; 195 right, marked; 23 WRONG` as counts. None when a word is no verdict, or is there twice, or one of the four is missing.
+pub fn verdicts(text: &str) -> Option<Counts> {
     let mut out = Counts::default();
     let mut silent = None;
     let mut rest = text.trim();
@@ -76,13 +74,30 @@ fn verdicts(text: &str) -> Option<Counts> {
     (out.right.is_some() && out.right_marked.is_some() && out.wrong_marked.is_some()).then_some(out)
 }
 
-/// All numbers of a row of a table, and nothing for a row with none.
-fn numbers(row: &str) -> Vec<u64> {
-    let words = row.split([' ', '|']).filter(|w| !w.is_empty());
+/// All numbers of a line, without its words.
+pub fn numbers(line: &str) -> Vec<u64> {
+    let words = line.split([' ', '|']).filter(|w| !w.is_empty());
     words.filter_map(|w| w.parse().ok()).collect()
 }
 
-/// The one line with `mark` in it: a sum before it, and the verdicts behind it, which have to give that sum.
+/// The number that stands right before these words, which are there once: 23 for ` WRONG` in `531 values, 23 WRONG`.
+pub fn before(line: &str, words: &str) -> Option<u64> {
+    let (before, after) = line.split_once(words)?;
+    let n = before.rsplit([' ', '(']).next()?;
+    (!after.contains(words)).then(|| n.parse().ok())?
+}
+
+/// The place of the one line that begins so. None when there is none, or more than one.
+pub fn only(lines: &[&str], head: &str) -> Option<usize> {
+    let mut at = lines
+        .iter()
+        .enumerate()
+        .filter(|(_, line)| line.starts_with(head));
+    let (first, _) = at.next()?;
+    at.next().is_none().then_some(first)
+}
+
+/// The one line with `mark` in it: the sum of its texts is its first number, and the verdicts behind it have to give that sum.
 pub fn summed(text: &str, mark: &str) -> Option<Counts> {
     let mut lines = text.lines().filter_map(|line| line.split_once(mark));
     let (before, said) = lines.next()?;
@@ -91,221 +106,33 @@ pub fn summed(text: &str, mark: &str) -> Option<Counts> {
     (lines.next().is_none() && counts.all() == sum).then_some(counts)
 }
 
-/// The sum of all lines that begin with `head` and have their verdicts behind the last `mark`.
-pub fn each(text: &str, head: &str, mark: &str) -> Option<Counts> {
-    let mut out: Option<Counts> = None;
-    for line in text.lines().filter(|line| line.starts_with(head)) {
-        if let Some((_, said)) = line.rsplit_once(mark) {
-            out = Some(both(out.unwrap_or_default(), verdicts(said)?));
+/// The rows right above `at` that are `name: verdicts`, from the last one up. The first line that is none ends them: so a row that is not
+/// understood is missing, and the sum has to show it.
+pub fn rows_above<'a>(lines: &[&'a str], at: usize) -> Vec<(&'a str, Counts)> {
+    let row = |line: &&'a str| {
+        let (name, said) = line.rsplit_once(": ")?;
+        Some((name, verdicts(said)?))
+    };
+    lines[..at].iter().rev().map_while(row).collect()
+}
+
+/// The last N numbers of the rows of a table: the lines behind the one that has just the words of `head`, until the row `all`. Each of them
+/// has to have its numbers, and they have to add up to those of `all`, which are given back. `lines` begin with that head, or come to it.
+pub fn table<const N: usize>(lines: &[&str], head: &str) -> Option<[u64; N]> {
+    let words = |line: &str| line.split_whitespace().eq(head.split_whitespace());
+    let at = lines.iter().position(|line| words(line))?;
+    let mut sum = [0; N];
+    for (i, line) in lines[at + 1..].iter().enumerate() {
+        let cells: Vec<&str> = line.split_whitespace().collect();
+        let first = cells.len().checked_sub(N)?;
+        let row: Option<Vec<u64>> = cells[first..].iter().map(|n| n.parse().ok()).collect();
+        let row: [u64; N] = row?.try_into().ok()?;
+        if cells[0] == "all" && first == 1 {
+            return (i > 0 && sum == row).then_some(row);
+        }
+        for (to, n) in sum.iter_mut().zip(row) {
+            *to += n;
         }
     }
-    out
-}
-
-/// The row `all` of the table that stands before the line of this set.
-pub fn by_angle(text: &str, head: &str) -> Option<Counts> {
-    let lines: Vec<&str> = text.lines().collect();
-    let at = lines.iter().position(|line| line.starts_with(head))?;
-    let before = lines[..at].iter().rev();
-    let row = before
-        .map(|line| line.trim())
-        .find(|line| line.starts_with("all "))?;
-    let [right, right_marked, wrong_marked, silent, nothing] = numbers(row).try_into().ok()?;
-    let counts = Counts {
-        right: Some(right),
-        right_marked: Some(right_marked),
-        wrong_marked: Some(wrong_marked),
-        nothing: Some(nothing),
-        unsure: None,
-        silent,
-    };
-    (numbers(lines[at]).first() == Some(&counts.all())).then_some(counts)
-}
-
-/// The first table of doors.py: right, unsure, none, WRONG, all.
-pub fn signs(text: &str) -> Option<Counts> {
-    let table = text.lines().skip_while(|line| !line.starts_with("door "));
-    let row = table.skip(1).find(|line| line.starts_with("all "))?;
-    let [right, unsure, nothing, silent, all] = numbers(row).try_into().ok()?;
-    let counts = Counts {
-        right: Some(right),
-        unsure: Some(unsure),
-        nothing: Some(nothing),
-        silent,
-        ..Counts::default()
-    };
-    (counts.all() == all).then_some(counts)
-}
-
-/// The table of score.py. What the PDF names itself is not read, and not counted; what was invented is wrong in silence too.
-pub fn sheets(text: &str) -> Option<Counts> {
-    let mut rows = text.lines().filter(|line| line.starts_with("all "));
-    let row = numbers(rows.next()?);
-    let [
-        right,
-        right_marked,
-        asked,
-        wrong_marked,
-        wrong,
-        named,
-        invented,
-        texts,
-    ] = row.try_into().ok()?;
-    let counts = Counts {
-        right: Some(right),
-        right_marked: Some(right_marked),
-        wrong_marked: Some(wrong_marked),
-        nothing: Some(asked),
-        unsure: None,
-        silent: wrong + invented,
-    };
-    (counts.all() + named == texts + invented).then_some(counts)
-}
-
-/// The two tables of tests/hand.rs, by level: right, right with a mark, wrong with a mark, WRONG, nothing, all.
-pub fn by_hand(text: &str) -> Option<Counts> {
-    let mut out = Counts::default();
-    for head in ["open: | right |", "test only: | right |"] {
-        let table = text.lines().skip_while(|line| !line.starts_with(head));
-        let rows = table.skip(1).take_while(|line| line.starts_with('|'));
-        let mut some = false;
-        for row in rows.filter(|row| !row.starts_with("|---")) {
-            let [right, right_marked, wrong_marked, silent, nothing, all] =
-                numbers(row).try_into().ok()?;
-            let counts = Counts {
-                right: Some(right),
-                right_marked: Some(right_marked),
-                wrong_marked: Some(wrong_marked),
-                nothing: Some(nothing),
-                unsure: None,
-                silent,
-            };
-            if counts.all() != all {
-                return None;
-            }
-            out.add(counts);
-            some = true;
-        }
-        if !some {
-            return None;
-        }
-    }
-    Some(out)
-}
-
-/// `weak: 3432 pages, seed 1, ...: 1415 / 800 / 1134 / 24 / 59`. A row of its table begins with `weak: ` too.
-pub fn weak(text: &str) -> Option<Counts> {
-    let line = text
-        .lines()
-        .find(|line| line.starts_with("weak: ") && line.contains(" pages, seed "))?;
-    let (before, said) = line.rsplit_once(": ")?;
-    let cells = said.split(" / ").map(|n| n.trim().parse().ok());
-    let cells: Vec<u64> = cells.collect::<Option<_>>()?;
-    let [right, right_marked, wrong_marked, silent, nothing] = cells.try_into().ok()?;
-    let counts = Counts {
-        right: Some(right),
-        right_marked: Some(right_marked),
-        wrong_marked: Some(wrong_marked),
-        nothing: Some(nothing),
-        unsure: None,
-        silent,
-    };
-    (numbers(before).first() == Some(&counts.all())).then_some(counts)
-}
-
-/// A row for each issue: `#19  3 WRONG  0 GONE  8 marked  2 right, marked  2 right`. A text that is gone without a mark is wrong in silence.
-pub fn examples(text: &str) -> Option<Counts> {
-    let mut out = Counts::default();
-    let rows = text
-        .lines()
-        .filter(|l| l.starts_with('#') && l.contains(" GONE "));
-    for row in rows {
-        let (_, said) = row.split_once("  ")?;
-        let (wrong, said) = said.split_once(" WRONG  ")?;
-        let (gone, said) = said.split_once(" GONE  ")?;
-        let gone: u64 = gone.trim().parse().ok()?;
-        let wrong: u64 = wrong.trim().parse().ok()?;
-        out.add(verdicts(&format!("{} WRONG, {said}", wrong + gone))?);
-    }
-    let line = text.lines().find(|line| line.starts_with("sure: "))?;
-    (numbers(line).first() == Some(&out.all())).then_some(out)
-}
-
-/// Pages whose ink can be one number or two: a sure answer is wrong in silence. Its judge asks no more.
-pub fn gaps(text: &str) -> Option<Counts> {
-    text.lines().find(|line| line.starts_with("gaps: "))?;
-    let sure = text.lines().filter_map(|line| {
-        let (n, what) = line.strip_prefix("one or two: ")?.split_once(' ')?;
-        (what == "sure").then(|| n.parse::<u64>().ok())
-    });
-    Some(Counts {
-        silent: sure.sum::<Option<u64>>()?,
-        ..Counts::default()
-    })
-}
-
-/// `level: 4032 pages, the size is right and sure in 1460, WRONG without a mark 119`. The rest is not told apart.
-pub fn sizes(text: &str) -> Option<Counts> {
-    let (mut right, mut silent, mut pages) = (0, 0, 0);
-    for line in text.lines() {
-        let Some((before, said)) = line.split_once(" pages, the size is right and sure in ") else {
-            continue;
-        };
-        let (a, b) = said.split_once(", WRONG without a mark ")?;
-        pages += numbers(before).last()?;
-        right += a.parse::<u64>().ok()?;
-        silent += b.trim().parse::<u64>().ok()?;
-    }
-    let line = text.lines().find(|line| line.starts_with("sizes: "))?;
-    (pages > 0 && numbers(line).first() == Some(&pages)).then_some(Counts {
-        right: Some(right),
-        silent,
-        ..Counts::default()
-    })
-}
-
-/// The sizes and notes of the five whole sheets (#54). A text in pieces has all its letters right and a mark. What is WRONG without a mark
-/// counts wherever it stands: in the title block and between the lines too, a row of the log for each.
-pub fn goldens(text: &str) -> Option<Counts> {
-    let line = text.lines().find(|line| line.starts_with("whole: "))?;
-    let (line, _) = line.split_once("; junk: ")?;
-    let (before, said) = line.rsplit_once(": ")?;
-    let (pieces, said): (Vec<&str>, Vec<&str>) = said
-        .split("; ")
-        .partition(|one| one.ends_with(" in pieces"));
-    let pieces = pieces
-        .iter()
-        .map(|one| numbers(one).into_iter().sum::<u64>());
-    let mut counts = verdicts(&said.join("; "))?;
-    counts.right_marked = counts.right_marked.map(|n| n + pieces.sum::<u64>());
-    if numbers(before).first() != Some(&counts.all()) {
-        return None;
-    }
-    let rows = text
-        .lines()
-        .filter(|line| line.starts_with("WRONG WITHOUT A MARK: "));
-    counts.silent = counts.silent.max(rows.count() as u64);
-    Some(counts)
-}
-
-/// The sums of what `cargo test` printed: its rows `test result: ok. 5 passed; 0 failed; ...`.
-pub fn tests(text: &str) -> Option<Counts> {
-    let (mut passed, mut failed) = (0, 0);
-    let rows = text
-        .lines()
-        .filter_map(|l| l.trim().strip_prefix("test result: "));
-    for row in rows {
-        let count = |what: &str| -> Option<u64> {
-            let mut parts = row.split(['.', ';']);
-            let n = parts.find_map(|part| part.trim().strip_suffix(what))?;
-            n.trim().parse().ok()
-        };
-        passed += count(" passed")?;
-        failed += count(" failed")?;
-    }
-    (passed + failed > 0).then_some(Counts {
-        right: Some(passed),
-        silent: failed,
-        ..Counts::default()
-    })
+    None
 }

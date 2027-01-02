@@ -1,7 +1,8 @@
 //! The sets of the board: what each is called, and where its counts stand. docs/score.md says what is in them.
 //! Provenance: original code.
 
-use crate::counted::*;
+use crate::counted::{Counts, summed};
+use crate::judges::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Run {
@@ -20,27 +21,30 @@ impl Run {
     }
 }
 
+pub type Read = fn(&str) -> Option<Counts>;
+
 pub struct Set {
     pub name: &'static str,
     /// What the table calls it: at most 24 letters have room.
     pub title: &'static str,
     pub run: Run,
-    /// NAME.log in target/check.
+    /// NAME.log in target/check: the step that counts it.
     pub log: &'static str,
-    pub read: fn(&str) -> Option<Counts>,
+    pub read: Read,
 }
 
 pub const GOLDENS: &str = "goldens";
+/// The title blocks and frames of the same sheets.
+pub const FRAMES: &str = "frames";
 /// The Rust tests are no set of texts: `right` has those that passed, `silent` those that failed.
 pub const TESTS: &str = "tests";
 
-const fn set(
-    name: &'static str,
-    title: &'static str,
-    run: Run,
-    log: &'static str,
-    read: fn(&str) -> Option<Counts>,
-) -> Set {
+/// Steps whose judges are in open pull requests (#54, #57, #58, #68). Until check.sh has such a step, its sets may be missing; from then on
+/// they have to be there as all others.
+pub const COMING: [&str; 5] = ["whole", "lost", "usual", "shots", "screenshots"];
+
+const fn check(name: &'static str, title: &'static str, log: &'static str, read: Read) -> Set {
+    let run = Run::Check;
     Set {
         name,
         title,
@@ -50,68 +54,87 @@ const fn set(
     }
 }
 
-use Run::{Check, Daily};
-pub const SETS: [Set; 22] = [
-    set(GOLDENS, "Five whole sheets", Check, "whole", goldens),
-    set("values", "Values, one by one", Check, "tests", |t| {
+const fn daily(name: &'static str, title: &'static str, log: &'static str, read: Read) -> Set {
+    let run = Run::Daily;
+    Set {
+        name,
+        title,
+        run,
+        log,
+        read,
+    }
+}
+
+pub const SETS: [Set; 29] = [
+    check(GOLDENS, "Five whole sheets", "whole", |t| {
+        whole(t).map(|[sizes, _]| sizes)
+    }),
+    check(FRAMES, "Their title blocks", "whole", |t| {
+        whole(t).map(|[_, frames]| frames)
+    }),
+    check("values", "Values, one by one", "tests", |t| {
         summed(t, " values: ")
     }),
-    set("turned", "Values at one angle", Check, "tests", |t| {
+    check("turned", "Values at one angle", "tests", |t| {
         summed(t, " values turned: ")
     }),
-    set("hand", "Lettering by hand", Check, "tests", by_hand),
-    set("cad", "Sizes of CAD programs", Check, "cad", |t| {
+    check("hand", "Lettering by hand", "tests", by_hand),
+    check("cad", "Sizes of CAD programs", "cad", |t| {
         summed(t, " pictures of dimensions of CAD programs: ")
     }),
-    set(
-        "cadfonts",
-        "Fonts of CAD drawings",
-        Check,
-        "cadfonts",
-        |t| summed(t, " fonts of CAD drawings: "),
-    ),
-    set("sheets", "Made-up sheets", Check, "sheets", sheets),
-    set("rows", "Several texts on a page", Check, "gaps", |t| {
-        each(t, "rows: ", "text by text: ")
+    check("shots", "Screenshots", "shots", |t| {
+        shots(t).map(|[whole, _]| whole)
     }),
-    set("on-head", "Head down, beside text", Check, "signs", |t| {
-        each(t, "", " beside 25, on its head: ").and_then(|a| {
-            let more = each(t, "", " SECTION, on its head: ")?;
-            Some(both(a, more))
-        })
+    check("shots-cut", "Screenshots, cut off", "shots", |t| {
+        shots(t).map(|[_, cut]| cut)
     }),
-    set("level", "Level, beside text", Check, "signs", |t| {
-        each(t, "", " beside 25, level: ").and_then(|a| {
-            let more = each(t, "", " SECTION, level: ")?;
-            Some(both(a, more))
-        })
+    check("cadfonts", "Fonts of CAD drawings", "cadfonts", |t| {
+        summed(t, " fonts of CAD drawings: ")
     }),
-    set("traps", "6, 9 and their like", Check, "signs", |t| {
+    check("usual", "Threads and drills", "usual", usual),
+    check("sheets", "Made-up sheets", "sheets", sheets),
+    check("rows", "Several texts on a page", "gaps", |t| {
+        summed(t, " pages with more than one text: ")
+    }),
+    check("on-head", "Head down, beside text", "signs", |t| {
+        beside(t, ", on its head")
+    }),
+    check("level", "Level, beside text", "signs", |t| {
+        beside(t, ", level")
+    }),
+    check("traps", "6, 9 and their like", "signs", |t| {
         by_angle(t, "traps: ")
     }),
-    set("limits", "Degree sign or limit", Check, "limits", |t| {
-        each(t, "limits: ", ": ")
-    }),
-    set("before", "Blank before a point", Check, "gaps", |t| {
+    check("limits", "Degree sign or limit", "limits", limits),
+    check("before", "Blank before a point", "gaps", |t| {
         summed(t, " pages with a blank before the point: ")
     }),
-    set("gaps", "Room at a point", Check, "gaps", gaps),
-    set("alike", "Signs that look alike", Check, "signs", |t| {
+    check("gaps", "Room at a point", "gaps", gaps),
+    check("alike", "Signs that look alike", "signs", |t| {
         summed(t, " words: ")
     }),
-    set("weak", "One weak stroke", Check, "weak", weak),
-    set("sure", "Examples of the issues", Check, "signs", examples),
-    set("signs", "Single signs", Check, "signs", signs),
-    set(
+    check("lost", "Signs like lines", "lost", lost),
+    check("weak", "One weak stroke", "weak", weak),
+    check("sure", "Examples of the issues", "signs", examples),
+    check("signs", "Single signs", "signs", signs),
+    daily(
         "signs-large",
         "Single signs, large set",
-        Daily,
         "signs-large",
         signs,
     ),
-    set("chance", "Values at each angle", Daily, "chance", |t| {
+    daily("chance", "Values at each angle", "chance", |t| {
         by_angle(t, "chance: ")
     }),
-    set("sizes", "Sizes with two limits", Daily, "sizes", sizes),
-    set("damaged", "Damaged sheets", Daily, "damaged", sheets),
+    daily("sizes", "Sizes with two limits", "sizes", sizes),
+    daily("damaged", "Damaged sheets", "damaged", sheets),
+    daily(
+        "screenshots",
+        "Screenshots, large set",
+        "screenshots",
+        |t| shots(t).map(|[whole, _]| whole),
+    ),
+    daily("screenshots-cut", "The same, cut off", "screenshots", |t| {
+        shots(t).map(|[_, cut]| cut)
+    }),
 ];
