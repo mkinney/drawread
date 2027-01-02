@@ -12,6 +12,7 @@ use crate::mend::{put_back, without_crumbs};
 use crate::net::{INPUT, SIDE};
 use crate::paint::{Grid, Map};
 use crate::paper::{counts, evened, levels, second};
+use crate::seam::Point;
 
 /// Fewer pixels than this are dust.
 const DUST: usize = 3;
@@ -199,6 +200,29 @@ impl Blobs {
             true => &picture.grey,
             false => &self.even,
         }
+    }
+
+    /// How dark the picture is at a place of a frame, between its four pixels: 0 is paper, 1 the ink of the page.
+    pub fn dark<'a>(
+        &'a self,
+        picture: &'a Picture,
+        frame: &Frame,
+    ) -> Option<impl Fn(Point) -> f64 + use<'a>> {
+        let back = Map(picture.to_page).followed_by(&frame.map()).back()?;
+        let (grey, whole) = (self.grey(picture), (self.paper - self.ink).max(1.0));
+        let (paper, w, h) = (self.paper, picture.w as isize, picture.h as isize);
+        let at = move |x: f64, y: f64| {
+            let (x, y) = (x as isize, y as isize);
+            let inside = (0..w).contains(&x) && (0..h).contains(&y);
+            let here = inside.then(|| f64::from(grey[(y * w + x) as usize]));
+            here.map_or(0.0, |g| ((paper - g) / whole).min(1.0))
+        };
+        Some(move |p: Point| {
+            let [x, y] = back.of(p);
+            let ([x0, y0], dx, dy) = ([x.floor(), y.floor()], x - x.floor(), y - y.floor());
+            let row = |y: f64| at(x0, y) * (1.0 - dx) + at(x0 + 1.0, y) * dx;
+            row(y0) * (1.0 - dy) + row(y0 + 1.0) * dy
+        })
     }
 
     /// A line of the drawing was taken out of the ink of this blob, or runs through its box: something of a sign can

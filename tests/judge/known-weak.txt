@@ -1,0 +1,28 @@
+# Pages of tests/judge/weak.py (seed 1, the usual rounds) whose answer is wrong without a mark: one letter of the word has a weak stroke.
+# The aim is an empty list. ./check.sh is red when one is new, and when one went; ./check.sh --write makes it new.
+# A line: the word, its letter and what that can be taken for, how the stroke is weak, how high a capital is, pixels to the inch, what was read.
+12±3, ± or +, pale, 4.0 mm at 100: 12+3
+27, 7 or 1, pale, 2.7 mm at 150: 21
+28, 8 or 3, pale, 3.0 mm at 100: 23
+85, 8 or 3, pale, 3.3 mm at 100: 35
+85, 8 or 3, short, 3.1 mm at 150: 95
+DEEP, P or F, broken, 2.6 mm at 150: DEEF
+DEEP, P or F, short, 3.3 mm at 150: DEEF
+DEPTH, E or F, short, 2.6 mm at 150: DFPTH
+GAGE, G or C, thin, 3.5 mm at 100: GACE
+P-P, P or F, short, 2.6 mm at 150: P-F
+R12, R or P, pale, 3.2 mm at 100: P12
+R5, R or P, thin, 3.2 mm at 100: P5
+SIZE, Z or %, pale, 3.8 mm at 100: SIE
+THRU, R or P, pale, 3.0 mm at 100: THPU
+THRU, R or P, pale, 3.4 mm at 150: THPU
+Ø12, Ø or 0, pale, 2.6 mm at 200: 012
+Ø12, Ø or 0, pale, 3.0 mm at 100: 012
+Ø12, Ø or 0, thin, 2.8 mm at 150: 012
+Ø12, Ø or 0, thin, 3.3 mm at 100: 012
+Ø25, Ø or 0, pale, 2.8 mm at 100: 025
+Ø25, Ø or 0, pale, 3.2 mm at 100: 025
+Ø25, Ø or 0, pale, 3.8 mm at 100: 025
+Ø25, Ø or 0, thin, 2.6 mm at 100: 025
+Ø25, Ø or 0, thin, 4.0 mm at 100: 025
+Ø6.5, Ø or 0, pale, 2.6 mm at 150: 06.5
