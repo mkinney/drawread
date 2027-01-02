@@ -79,7 +79,7 @@ cad() { python3 -I tests/cad/test_cut.py && judge test_cad && judge cad $write; 
 chance() { judge turned chance --seed 1 $write && judge aslant target/letters/turned/chance.pack; }
 sizes() { judge sizes --seed 1 $write && judge aslant target/letters/turned/sizes-1.pack && judge aslant --chance; }
 # After the others, as it reads the pages that they made.
-aslant() { judge aslant ${steps:+--of $steps}; }
+aslant() { judge aslant --since "$logs/began" ${steps:+--of $steps}; }
 # The same numbers come out again, byte for byte, on Linux x86-64 (docs/letters.md).
 taught() {
   python3 -I tests/judge/shapes.py --taught &&
@@ -147,6 +147,8 @@ mkdir -p "$logs"
 rm -f "$logs"/*.log "$logs"/*.failed "$logs"/*.time "$logs"/asked.tsv "$logs"/tests.tsv "$logs"/large-*.json
 # What `ask` said in a run before is of another program, or of other pages.
 rm -rf "$logs/asked"
+# A pack that is older than this file is of a run before, or of the long check: the short one does not count it (aslant.py).
+: >"$logs/began"
 export CHECK_TIMES="$PWD/$logs"
 
 step packs-of-signs packs_of_signs &

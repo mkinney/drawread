@@ -1,7 +1,7 @@
 """The rule of a text aslant, over all pages that the judges made: none is sure that is not sure without the rows aslant (#12).
 
-    python3 -I tests/judge/aslant.py [PACK...]                                          these packs, or else those of ./check.sh
-    python3 -I tests/judge/aslant.py --of STEP...                                       the packs of these steps of ./check.sh
+    python3 -I tests/judge/aslant.py [PACK...]                                          these packs, or else those of all steps of ./check.sh
+    python3 -I tests/judge/aslant.py --of STEP... [--since FILE]                        the packs of these steps, and only those newer than FILE
     python3 -I tests/judge/aslant.py --chance [--seed 1] [--ask A] [--other B]          four kinds of pages by chance
 
 Each page is read as the crate reads it, and once more by `ask --level`, which looks for no row aslant. A text that is sure has to be sure
@@ -76,23 +76,21 @@ def drawn(s, name, face, texts):
     return doors.drawn(name, shapes=[shape for _, shape in out])
 
 
-def made():
-    """The packs that ./check.sh made. Those of the long check are asked there, each in its part."""
-    long = ("doors-large", "damaged-", "worn-", "chance.pack", "sizes-", "aslant-")
-    every = [p for p in (doors.ROOT / "target/letters").glob("**/*.pack") if not any(name in str(p) for name in long)]
-    return sorted(every) + sorted((doors.ROOT / "tests").glob("*.pack"))
-
-
-def of_steps(names, every):
-    """Those of `every` that these steps made. A pack of no step, or a step without a pack, is red: else nobody would miss it."""
-    letters = doors.ROOT / "target/letters"
-    own = {name: [p.resolve() for of in parts.STEPS[name] for p in sorted(letters.glob(of))] for name in parts.STEPS}
-    strays = {p.resolve() for p in every} - {p for some in own.values() for p in some}
-    empty = [name for name in names if not own[name]]
-    if strays or empty:
-        sys.exit("\n".join([f"{p.name} is of no step in parts.py" for p in sorted(strays)] + [f"{name} has made no pack" for name in empty]))
+def of_steps(names, letters=doors.ROOT / "target/letters", since=None):
+    """The packs that these steps made in `letters`. `since`: a file that ./check.sh made when it began. What was there before is of a run
+    before, or of the long check, and does not count; and a new pack of none of these steps is red, as nobody would miss it. A step that
+    has made no pack of a kind that parts.py names is always red."""
+    letters, began = letters.resolve(), since.stat().st_mtime_ns if since else 0
+    of_now = lambda some: [p for p in sorted({p.resolve() for p in some}) if not p.is_relative_to(letters) or p.stat().st_mtime_ns >= began]
+    own = {(name, kind): of_now(letters.glob(kind)) for name in names for kind in parts.STEPS[name]}
+    packs = [p for some in own.values() for p in some]
+    strays = [p for p in of_now(letters.glob("**/*.pack")) if p not in packs] if since else []
+    off = [f"{p.relative_to(letters)} is new and of no step in parts.py that ran" for p in strays]
+    off += [f"{name} has made no pack {kind}" for (name, kind), some in own.items() if not some]
+    if off:
+        sys.exit("\n".join(off))
     print("aslant of:", *names)
-    return [p for name in names for p in own[name]]
+    return packs
 
 
 def read(call):
@@ -135,6 +133,7 @@ def main():
     ask = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ask.add_argument("packs", nargs="*", type=pathlib.Path)
     ask.add_argument("--of", nargs="+", default=[], help="steps of ./check.sh; what has no packs of its own is passed over")
+    ask.add_argument("--since", type=pathlib.Path, help="only packs that are newer than this file, and each of them has to be of these steps")
     ask.add_argument("--chance", action="store_true")
     ask.add_argument("--seed", type=int, default=1)
     ask.add_argument("--many", type=float, default=1, help="so many times as many pages")
@@ -149,7 +148,7 @@ def main():
         packs[0].parent.mkdir(parents=True, exist_ok=True)
         lines = (line for i, (_, face, texts) in enumerate(pages) for line in drawn(s, i, face, texts))
         packs[0].write_text("\n".join(lines) + "\n", encoding="utf-8")
-    packs = packs or of_steps([name for name, some in parts.STEPS.items() if some and name in (given.of or parts.STEPS)], made())
+    packs = packs or of_steps([name for name, some in parts.STEPS.items() if some and name in (given.of or parts.STEPS)], since=given.since)
     off, counts, many = [], collections.defaultdict(collections.Counter), 0
     for pack, here, there in both(packs, (given.ask,), (given.other,) if given.other else (given.ask, "--level")):
         for i, (a, b) in enumerate(zip(here, there, strict=True)):
