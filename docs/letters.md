@@ -187,6 +187,29 @@ The doors (1,916 signs), by where the letters are from:
 
 A font that was never seen is read as often as one that was taught (34 % and 35 %), and never wrong in silence.
 
+### The fonts of CAD drawings
+
+`tests/judge/cadfonts.py` asks for the fonts that CAD programs write with ([#45](https://github.com/mkinney/drawread/issues/45)): three stroke fonts, each as lines of a usual pen (a tenth of a capital) and of a thin one (half of that), and seven as filled shapes ([which ones](../tests/fonts/FONTS.md#the-fonts-of-cad-drawings)). First each of 72 signs alone, then signs that look alike side by side (`0 O D Q`, `1 I l 7`), both with capitals of 3.5 and of 1.8 mm; then ten texts of a drawing (`4X Ø6.6 THRU`, `.500±.005`), level in the two heights, read from the right, and slanted by 30 degrees. Signs that are one shape in a font, as `I` and `l` of a sans, are right alone only with a mark. Counted on 2027-01-02, signs, look-alikes and texts together:
+
+| font | right | right, marked | wrong, marked | nothing | WRONG without a mark | all |
+|---|---|---|---|---|---|---|
+| `txt`, blocky strokes, as AutoCAD Txt, usual pen | 84 | 56 | 48 | 8 | **2** | 198 |
+| `txt`, blocky strokes, as AutoCAD Txt, thin pen | 62 | 55 | 71 | 10 | 0 | 198 |
+| `simplex`, one line for each stroke, as Roman Simplex, usual pen | 118 | 58 | 21 | 1 | 0 | 198 |
+| `simplex`, one line for each stroke, as Roman Simplex, thin pen | 106 | 51 | 41 | 0 | 0 | 198 |
+| `duplex`, two lines side by side, as Roman Duplex, usual pen | 114 | 46 | 30 | 4 | **4** | 198 |
+| `duplex`, two lines side by side, as Roman Duplex, thin pen | 118 | 54 | 22 | 4 | 0 | 198 |
+| `times`, serif, as Times New Roman | 125 | 57 | 16 | 0 | 0 | 198 |
+| `times-italic`, the same, italic | 121 | 63 | 14 | 0 | 0 | 198 |
+| `baskerville`, serif, as Baskerville | 115 | 64 | 19 | 0 | 0 | 198 |
+| `baskerville-italic`, the same, italic | 77 | 77 | 26 | 18 | 0 | 198 |
+| `plain`, sans serif, as Arial | 128 | 56 | 14 | 0 | 0 | 198 |
+| `letter-gothic`, thin, equally wide, as Letter Gothic | 102 | 60 | 27 | 2 | **7** | 198 |
+| `playbill`, heavy slab, as Playbill | 5 | 19 | 21 | 37 | 0 | 82 |
+| all | 1,275 | 716 | 370 | 84 | **13** | 2,458 |
+
+What is wrong without a mark stands by name in [known-cadfonts.txt](../tests/judge/known-cadfonts.txt). Nothing was repaired for it, and none of the new fonts teaches.
+
 ## At any angle
 
 `tests/judge/turned.py chance --seed 1` makes 300 values by chance (sizes, diameters, radii, angles, threads, counts), each in one of 18 fonts and faces, and turns each by every 5 degrees against the clock: 21,600 readings. **15 are wrong without a mark**, by name, font and angle in [known-turned.txt](../tests/judge/known-turned.txt). Counted on 2027-01-01, for each angle right + right with a mark, **WRONG without a mark**, of 300:
@@ -341,6 +364,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
     python3 -I tests/judge/weak.py [--seed 1] [--than ASK]                  letters with one weak stroke, by chance
     python3 -I tests/judge/gaps.py [--seed 1] [--rounds 1]                  the room at a point, by chance
     python3 -I tests/judge/before.py [--seed 2]                             a blank before the point, on 3,600 pages
+    python3 -I tests/judge/cadfonts.py [--font FILE]                        the fonts of CAD drawings, or a font file of your own
     python3 -I tests/judge/turned.py traps                                  values that are another value on their head
     python3 -I tests/judge/beside.py                                        values on their head beside texts that stand level
     python3 -I tests/judge/turned.py chance [--seed 1]                      300 values by chance, at each 5 degrees (5 minutes)
@@ -351,6 +375,7 @@ It opens one PNG and prints a line for each text. With `--json` it is one line o
     python3 -I tests/judge/damage.py --seed 1                               the damaged sheets, for `--damaged 1`
     python3 -I tests/judge/run.py sheets [--damaged 1] [--worn faint] [--known tests/judge/known.txt]
     python3 -I tests/judge/test_score.py                                    the judge judges itself
+    python3 -I tests/judge/test_cadfonts.py                                 the judge of the fonts judges itself
     python3 -I tests/judge/test_parts.py                                    a worse or missing part of the long check is red
     cargo test --release --test hand -- --nocapture                         real lettering by hand, cut out of old plates
     cargo run --release --all-features --example trace -- PACK [OUT.pgm]    the pieces and rows of a page, to see why a sign was lost
