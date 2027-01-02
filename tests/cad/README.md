@@ -46,9 +46,9 @@ After that more than 150 cuttings of FreeCAD and Mitcad were looked at beside th
 | FreeCAD alone | 100 | 72 | 64 | 33 | 0 | 1 |
 | | 150 | 75 | 78 | 17 | 0 | 0 |
 | | 300 | 78 | 77 | 15 | 0 | 0 |
-| FreeCAD beside its lines | 100 | 50 | 69 | 51 | 0 | 0 |
-| | 150 | 55 | 81 | 33 | 0 | 1 |
-| | 300 | 61 | 70 | 38 | 0 | 1 |
+| FreeCAD beside its lines | 100 | 49 | 70 | 51 | 0 | 0 |
+| | 150 | 54 | 82 | 33 | 0 | 1 |
+| | 300 | 60 | 71 | 38 | 0 | 1 |
 | Mitcad alone | 100 | 138 | 27 | 5 | 0 | 0 |
 | | 150 | 153 | 17 | 0 | 0 | 0 |
 | | 300 | 163 | 7 | 0 | 0 | 0 |

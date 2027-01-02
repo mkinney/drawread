@@ -172,12 +172,6 @@ letters: letters: word-SEP-REQT in the font typewriter at 3.5 mm, rough, on its 
 symbol: symbol: perpendicularity in the font signs-3 at 2.7 mm, rough: wanted ⟂, got .T
 words: words: #10-32 in the font signs at 2.0 mm, rough: wanted #10-32, got #.10-32
 words: words: (25) by hand, way 4, unsteady: wanted (25), got 1251
-words: words: .250 in the font cad at 1.0 mm, clean, on its side: wanted .250, got 250
-words: words: .250 in the font cad at 1.0 mm, clean: wanted .250, got 250
-words: words: .250 in the font cad-slanted at 1.0 mm, clean, on its side: wanted .250, got 250
-words: words: .250 in the font cad-slanted at 1.0 mm, clean: wanted .250, got 250
-words: words: .250 in the font cad-slanted at 2.0 mm, rough, on its side: wanted .250, got 250
-words: words: .250 in the font cad-slanted at 2.0 mm, rough: wanted .250, got 250
 words: words: .250 in the font stencil-cut at 1.5 mm, rough: wanted .250, got .25FJ
 words: words: 1/4-20 by hand, way 2, slanted: wanted 1/4-20, got 114-20
 words: words: 1/4-20 by hand, way 4, out of proportion: wanted 1/4-20, got 114-20
@@ -198,7 +192,6 @@ words: words: Ø12 by hand, way 3, dirt: wanted Ø12, got Ø12.
 words: words: Ø12 in the font narrow at 2.0 mm, rough: wanted Ø12, got 012
 words: words: ↧.25 by hand, way 1, dirt: wanted ↧.25, got ↧:25
 words: words: ↧.25 by hand, way 3, dirt: wanted ↧.25, got ↧.25.
-words: words: ↧.25 in the font cad-slanted at 1.5 mm, rough, on its side: wanted ↧.25, got 25
 words: words: ⌴Ø.5 by hand, way 4, turned: wanted ⌴Ø.5, got Ø.5⌴
 words: words: ⌴Ø.5 in the font cad at 1.5 mm, clean, on its side: wanted ⌴Ø.5, got Ø.5⌴
 words: words: ⌴Ø.5 in the font cad at 2.0 mm, rough: wanted ⌴Ø.5, got ⌴Ø5

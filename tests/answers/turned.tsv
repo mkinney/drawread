@@ -537,3 +537,11 @@ g6 ¦ +0.02 ¦ 0 in PTSerif	180	wrong, marked	9� ¦ 0 ¦ +0.02
 80 with an edge through it	180	wrong, marked	8
 2x .787 with a wide blank	80	right, marked	2X ¦ .787
 4x .787 x45° with a wide blank, on its side	315	right, marked	4x.787x45°
+.315 with an edge through its point	25	wrong, marked	315
+.315 with an edge through its point, on its side	265	wrong, marked	315
+.25 with a corner at its point, on its side	230	wrong, marked	25
+.787 with an edge aslant at its point	40	wrong, marked	787
+.787 with an edge through its point, half a capital off	90	wrong, marked	787
+125 with an edge through its 1	105	wrong, marked	25
+125 with an edge through its 1, on its side	345	wrong, marked	25
+787 with an edge half a capital before it	135	right, marked	787

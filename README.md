@@ -50,21 +50,21 @@ A page can also have `strokes` and `fills`, and the texts that the file names it
 
 | what is read | right | right, with a mark | wrong, with a mark | nothing, or "I do not know" | **WRONG without a mark** |
 |---|---|---|---|---|---|
-| 538 values alone, one by one | 147 | 197 | 171 | 0 | **23** |
-| the same 538 values, each at one other angle | 42 | 170 | 303 | 19 | **4** |
+| 546 values alone, one by one | 148 | 197 | 178 | 0 | **23** |
+| the same 546 values, each at one other angle | 42 | 171 | 310 | 19 | **4** |
 | 300 values by chance, each at every 5 degrees: 21,600 | 3,123 | 10,674 | 7,748 | 53 | **2** |
 | 8 values that are another one on their head, in 18 fonts at each quarter: 576 | 64 | 259 | 199 | 54 | **0** |
 | 1,032 values on their head beside texts that stand level | 2 | 489 | 466 | 11 | **64** |
 | 6,144 values with a small ring at the head of a number: a degree sign, or a limit of 0 | 696 | 2,226 | 3,217 | 3 | **2** |
 | 700 made-up pages with more than one text, text by text | 692 | 896 | 1,470 | not counted | **13** |
-| 6,488 texts on 273 made-up sheets | 3,629 | 1,181 | 179 | 1,498 | **1** |
+| 6,488 texts on 273 made-up sheets | 3,628 | 1,182 | 179 | 1,498 | **1** |
 | 1,728 words with signs that look alike (0 and O, 1 and I) | 627 | 708 | 393 | – | **0** |
 | 2,458 signs and texts in 10 fonts that CAD drawings use | 1,205 | 786 | 375 | 84 | **8** |
 | 1,916 single signs | 703 | 1,124, right or wrong | | 89 | **0** |
-| 108,441 signs, the same at each size, angle and trouble | 35,685 | 65,983, right or wrong | | 6,563 | **210** |
+| 108,441 signs, the same at each size, angle and trouble | 35,670 | 66,005, right or wrong | | 6,563 | **203** |
 | 2,511 signs by hand, from books printed before 1931 and one of the US Navy | 406 | 1,015 | 642 | 386 | **62** |
 
-The last column is the one that must become 0. The 23 are signs of a surface finish; nearly half of the 210 are single letters on their side, such as a C that looks like the sign of a counterbore. A 9 on its head, alone on its sheet, is the same ink as a level 6, so neither is sure. The 64 beside level texts are another size on their head (6, 66, 196) whose neighbours speak for the wrong one ([#13](https://github.com/mkinney/drawread/issues/13)). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
+The last column is the one that must become 0. The 23 are signs of a surface finish; nearly half of the 203 are single letters on their side, such as a C that looks like the sign of a counterbore. A 9 on its head, alone on its sheet, is the same ink as a level 6, so neither is sure. The 64 beside level texts are another size on their head (6, 66, 196) whose neighbours speak for the wrong one ([#13](https://github.com/mkinney/drawread/issues/13)). It reads no Chinese, no frames of tolerances and no fractions as one text. [docs/letters.md](docs/letters.md) says how it reads and what it cannot do.
 
 ## Add a case
 

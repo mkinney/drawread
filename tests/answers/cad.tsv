@@ -860,9 +860,9 @@ freecad 143	beside-300	Ø0.866	wrong, marked	Ø0.866�	0
 freecad 144	alone-100	100	right	100	0
 freecad 144	alone-150	100	right	100	0
 freecad 144	alone-300	100	right	100	0
-freecad 144	beside-100	100	right	100	0
-freecad 144	beside-150	100	right	100	0
-freecad 144	beside-300	100	right	100	0
+freecad 144	beside-100	100	right, marked	100	0
+freecad 144	beside-150	100	right, marked	100	0
+freecad 144	beside-300	100	right, marked	100	0
 freecad 145	alone-100	21	right	21	0
 freecad 145	alone-150	21	right	21	0
 freecad 145	alone-300	21	right	21	0
